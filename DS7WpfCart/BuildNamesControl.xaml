@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="DS7TrqCartWpf.BuildNamesControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DS7TrqCartWpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Column="0">
+            <Button x:Name="btnCollapseSideMenu"  Foreground="#FFFFFF" Style="{StaticResource TransparentStyle}" HorizontalAlignment="Right" Width="80" Click="btnCollapseSideMenu_Click">
+                <Button.Content>
+                    <Path Stretch="Fill" Fill="#FFFFFF" 
+                          Data="M 0,110 70,110 45,90 75,90 120,120 75,150 45,150 70,130 0,130 Z"
+                          HorizontalAlignment="Right"  Width="20" Height="12" Margin="0,0,2,0"
+                          RenderTransformOrigin=".5,.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="180" />
+                        </Path.RenderTransform>
+                    </Path>
+                </Button.Content>
+            </Button>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Grid.Row="1" >
+            <Image Source="\Images\Build.PNG" Width="40" Height="40"/>
+            <TextBlock Text="Build" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="#5DADE2" FontSize="16" />
+        </StackPanel>
+        <ListBox x:Name="lstBuildNames" Grid.Row="2" ItemsSource="{Binding BuildNames}" SelectionChanged="lstBuildNames_SelectionChanged">
+
+        </ListBox>
+    </Grid>
+</UserControl>

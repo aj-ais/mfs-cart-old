@@ -1,0 +1,1175 @@
+﻿using Microsoft.VisualBasic;
+using System;
+using System.Data;
+using System.Threading;
+using XCoreNet;
+using XSoftOpen;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Microsoft.VisualBasic.Compatibility.VB6;
+
+namespace DS7Cart
+{
+
+    internal class RunSeqComm 
+    {
+        public string[] pstrSelectedToolModel = new string[128];
+
+        private StepInfoType[] Steps => onGet_Steps(); 
+        private SeqExecInfoType Seq => onGet_Seq();
+
+
+        public Func<StepInfoType[]> onGet_Steps;
+        public Func<SeqExecInfoType> onGet_Seq;
+        public Func<String> onGet_CurrentBuildNumber;
+        public Func<String> onGet_CurrentStationName;
+
+        public Func<string> onGet_pstrToolSerial;
+        public Action<string> onSet_pstrToolSerial;
+
+
+        public static Action<string> onSplashHint;
+
+        public Action<bool> onMyAPI_evChangeConnectionStatus;
+        public Action<float, float, string> onUpdateControls_evNewRundown;
+        public Action<string, string> onChangeTcpStatus;
+        public Action<string> onStartCommunicationsCallback;
+        public Action<bool, int, int> onStopCommunicationsCallback;
+        public Action onIdentifierDownloadCallback;
+        public Action onSendCartStepParameters;
+        public Action<short> onSelectPsetByMID18;
+        public Action<float, float, string, string> synchrStoreRundownResults;
+        public Action<string, string, string> onActivateSeqId; 
+
+        public Action<Delegate> doBeginInvoke;
+        public Action<Delegate> doInvoke;
+
+        public Action<Delegate> doRunIdle;
+
+        public static string[] pstrSpindlesIsUsed = new string[128]; // is used for Disable; 888 - if OP, else spindle number from ToolInfo, or 777 - if not used. 
+
+
+
+
+        private void RunIdle()
+        {
+            doRunIdle(null); 
+        }
+
+
+        public double ConvertTorqueToNm(string OrigUnits, double OrigVal)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) / 0.101972;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) / 10.1972;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) / 0.737562;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) / 8.85074;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) / 141.612;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToNm(string OrigUnits, object OrigVal)
+        {
+            return ConvertTorqueToNm(OrigUnits, Convert.ToDouble(OrigVal));
+
+        }
+
+        public bool OnLogEvent(int connector, int subscriber, String msg)
+        {
+            return true;
+        }
+
+
+        public XSoftOpen.SoftOpen myOP = null;
+
+        private static XSoftOpen.SoftOpen ActivatingXSoftOpen()
+        {
+            onSplashHint("Activating XSoftOpen");
+            XSoftOpen.SoftOpen obj = new SoftOpen(); ;
+            onSplashHint("XSoftOpen Activated");
+            return obj;
+        }
+
+
+
+        public bool bolPINPointConnected;
+
+        static List<int> myOP_active_connections;
+
+
+
+        private string SendAppData(ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings, int producerIndex, int spindleNumber, bool isTTypeAny)
+        {
+            string rv;
+            if (isTTypeAny)
+            {
+                rv = SendAppDataTTypeAny(producerIndex, spindleNumber, ref AppSettings);
+            }
+            else
+            {
+                rv = SendAppDataOP(producerIndex, spindleNumber, ref AppSettings);
+            }
+
+            return rv;
+        }
+        private string SendAppDataOP(int producerIndex, int spindleNumber, ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SendAppDataOP() {0} {1}", producerIndex, spindleNumber));
+            int error = 0;
+
+            myOP.SendPSetLimits(producerIndex, AppSettings, ref error);
+
+            modDatabase.AppendLogString(string.Format("exit: SendAppDataOP() {0} {1}", producerIndex, spindleNumber));
+            return error + "    ";
+        }
+        private string SendAppDataTTypeAny(int producerIndex, int spindleNumber, ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SendAppDataTTypeAny() {0} {1}", producerIndex, spindleNumber));
+
+
+            XCoreNet.XCOREAPI_CREATE_BASIC_APPLICATION CreateBasicApp = new XCoreNet.XCOREAPI_CREATE_BASIC_APPLICATION();
+
+
+
+            XCoreNet.XCOREAPI_SPINDLE_BASIC_APP basic_App = new XCoreNet.XCOREAPI_SPINDLE_BASIC_APP();
+
+            basic_App.basic_appl = AppSettings;
+
+            basic_App.name = "Application 1";
+
+            basic_App.sequence_description = "DS7Cart App.";
+
+            basic_App.sequence_number = 1;
+            basic_App.spindle = Convert.ToInt32(Conversion.Val(spindleNumber));
+            basic_App.timestamp = "";
+            //Number of Application, One based array
+            basic_App.uid = 1;
+            //0 = Nm
+            basic_App.units = 0;
+
+
+            //Transfer data to the variable to be passed to the controller
+
+            CreateBasicApp.appl = basic_App;
+            //This is an override
+            CreateBasicApp.no_duplicates = 1;
+
+
+            modDatabase.AppendLogString(string.Format("exit: SendAppDataTTypeAny() {0} {1}", producerIndex, spindleNumber));
+
+            //Place error mesage for call to controller.  0 = no error
+            return basic_App.errorcode + "    " + basic_App.errorstr;
+
+
+        }
+
+        private void ClearToolInfoByHostIndex(int hostindex, string mfr)
+        {
+            modDatabase.AppendLogString(string.Format("enter: ClearToolInfoByHostIndex() {0} {1}", hostindex, mfr));
+            lock (ToolLib.ToolInfo)
+            {
+                int x;
+                for (x = 1; x < ToolLib.ToolInfo.Length; ++x)
+                {
+                    if (Strings.InStr(ToolLib.ToolInfo[x].strToolName, mfr) != 0)
+                    {
+                        if (ToolLib.ToolInfo[x].intHostIndex == hostindex)
+                        {
+                            ToolLib.ToolInfo[x] = new ToolLib.ToolInfoType();
+                            pstrSpindlesIsUsed[x] = "777";
+                        }
+                    }
+                }
+                ToolLib.ToolInfo = ToolLib.ToolInfo.OrderBy(inf => inf.sngMaxTorque).ToArray();
+            }
+            modDatabase.AppendLogString(string.Format("exit: ClearToolInfoByHostIndex() {0} {1}", hostindex, mfr));
+        }
+
+        private void myAPI_evChangeConnectionStatus(int p1, int p2)
+        {
+            modDatabase.AppendLogString(string.Format("enter: myAPI_evChangeConnectionStatus() {0} {1}", p1, p2));
+            doBeginInvoke((Action)delegate ()
+            {
+                onMyAPI_evChangeConnectionStatus(true);
+            });
+            modDatabase.AppendLogString(string.Format("exit: myAPI_evChangeConnectionStatus() {0} {1}", p1, p2));
+        }
+
+        private Task onMyAPI_EventNewRundown(short pintProducerIndex, int Spindle, int Aplication)
+        {
+            modDatabase.AppendLogString(string.Format("enter: onMyAPI_EventNewRundown() {0} {1}", pintProducerIndex, Spindle));
+            var obj = Task.Run(() =>
+            {
+                float sngTorque = 0;
+                float sngAngle = 0;
+                string strTimeStamp = null;
+                onUpdateControls_evNewRundown(sngTorque, sngAngle, strTimeStamp);
+            });
+            modDatabase.AppendLogString(string.Format("exit: onMyAPI_EventNewRundown() {0} {1}", pintProducerIndex, Spindle));
+            return obj; 
+        }
+        private void myAPI_evNewRundown(int p1, int Spindle, int Aplication)
+        {
+            var obj = onMyAPI_EventNewRundown((short)p1, Spindle, Aplication);
+            if(obj.IsFaulted)
+            {
+
+            }
+        }
+
+        private void DiscoverOPSpindlesMaxTorque(int producer_index)
+        {
+            modDatabase.AppendLogString(string.Format("enter: DiscoverOPSpindlesMaxTorque() {0} {1}", producer_index, "!"));
+            SoftOpenToolData obj = new SoftOpenToolData();
+            myOP.QueryToolDataMID40(producer_index, obj);
+            if (obj.error == 97)
+            {
+                obj.isValid = true;
+                obj.error = 0;
+                obj.tool_max_torque = 20;
+                obj.tool_serialnumber = "ToolDoesNotSupportRev3mid41";
+            }
+            if (obj.isValid && obj.error == 0)
+            {
+                lock (ToolLib.ToolInfo)
+                {
+                    int x;
+                    for (x = 1; x < ToolLib.ToolInfo.Length; ++x)
+                    {
+                        if (Strings.InStr(ToolLib.ToolInfo[x].strToolName, "AtlasCopco") != 0)
+                        {
+                            if (ToolLib.ToolInfo[x].intHostIndex == 0 || ToolLib.ToolInfo[x].intHostIndex == producer_index)
+                            {
+                                ToolLib.ToolInfo[x] = new ToolLib.ToolInfoType();
+                            }
+                        }
+                    }
+                    for (x = ToolLib.ToolInfo.Length - 1; x > 0; --x)
+                    {
+                        var toolinfo = ToolLib.ToolInfo[x];
+                        if (toolinfo.strSpNumber == null)
+                        {
+                            toolinfo.strSpNumber = producer_index.ToString();
+                            string serialNo = obj.tool_serialnumber.TrimEnd();
+                            if(serialNo.Length == 0)
+                            {
+                                serialNo = "???";
+                            }
+                            toolinfo.strToolName = "AtlasCopco_" + obj.tool_serialnumber.TrimEnd();
+                            toolinfo.intToolType = obj.tool_type;
+                            toolinfo.sngMaxTorque = obj.tool_max_torque;
+                            toolinfo.sngMaxTorque /= (float)100.0;
+                            toolinfo.sngMinTorque = toolinfo.sngMaxTorque * 0.01f;
+                            //toolinfo.sngMaxSpeed = (float)(6000.0 * 600.0 / obj.gear_ratio);
+                            if(toolinfo.intToolType > 0)
+                            {
+                                toolinfo.sngMaxSpeed = (float)(-1.9408 * (obj.gear_ratio / 100.0) - 0.5617 * toolinfo.sngMaxTorque + 27.5829 * toolinfo.intToolType + 495.1568);
+                            }
+                            else
+                            {
+                                toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
+                            }
+                            toolinfo.intHostIndex = producer_index;
+                            toolinfo.strIPAddress = (from k in CartConfig.listOPIPAddresses where k.index == producer_index select k.IPAddress).SingleOrDefault();
+                            ToolLib.ToolInfo[x] = toolinfo;
+                            toolinfo.intCurrentStepNumber = -1; 
+                            break;
+                        }
+                    }
+
+                    ToolLib.ToolInfo = ToolLib.ToolInfo.OrderBy(inf => inf.sngMaxTorque).ToArray();
+                }
+
+            }
+            modDatabase.AppendLogString(string.Format("exit: DiscoverOPSpindlesMaxTorque() {0} {1}", producer_index, "!"));
+        }
+
+
+        private void IntializeConnectionToXSoftOpen()
+        {
+            if (myOP_active_connections != null)
+            {
+                return;
+            }
+
+            modDatabase.AppendLogString(string.Format("enter: IntializeConnectionToXSoftOpen() {0} {1}", "!", "!"));
+            if (myOP == null)
+            {
+                myOP = ActivatingXSoftOpen(); 
+            }
+
+            myOP_active_connections = new List<int>();
+
+            myOP.Set_OnChangeTcpStatusDelegate(OnChangeTcpStatus);
+            myOP.Set_OnDisableToolDelegate(OnDisableTool);
+            myOP.Set_OnEnableToolDelegate(OnEnableTool);
+            myOP.Set_OnFasteningDataSubscribeDelegate(OnFasteningDataSubscribe);
+            myOP.Set_OnIdentifierDownloadDelegate(OnIdentifierDownload);
+            myOP.Set_OnLogEventDelegate(OnLogEvent);
+            myOP.Set_OnSelectPSetDelegate(OnSelectPSet);
+            myOP.Set_OnRequest2SendPSetNumbersDelegate(OnRequest2SendPSetNumbers);
+            myOP.Set_OnStartCommunicationsDelegate(OnStartCommunications);
+            myOP.Set_OnStopCommunicationsDelegate(OnStopCommunications);
+            myOP.Set_OnRundownResults(OnRundownResult);
+            myOP.Set_OnGetDbDataDelegate(OnGetDbData); 
+
+            myOP.Set_ControllerName(CartConfig.GenCfg.CartName, CartConfig.GenCfg.ToolsNetDataPath);
+
+            myOP.Start();
+
+            List<XSoftOpen.SoftOpenProducerAddress> addresses = new List<SoftOpenProducerAddress>();
+            int producer_index = 0;
+            foreach (var addrEx in CartConfig.listOPIPAddresses)
+            {
+                producer_index += 1;
+                string addr = addrEx.IPAddress;
+
+                var addrOP = (CartConfig.OPAddress)addrEx;
+                if (addrOP.Port > 0)
+                {
+                    addr += ':' + addrOP.Port.ToString();
+                }
+                addrEx.index = producer_index; 
+                addresses.Add(new SoftOpenProducerAddress() { address = addr, index = producer_index });
+            }
+            if (addresses.Count > 0)
+            {
+                myOP.Set_Producers(addresses.ToArray());
+            }
+
+            myOP.Connect_ToolsNet("");
+            modDatabase.AppendLogString(string.Format("exit: IntializeConnectionToXSoftOpen() {0} {1}", "!", "!"));
+        }
+
+
+
+
+        public void OnChangeTcpStatus(int connector, int subscriber, int status)
+        {
+            modDatabase.AppendLogString(string.Format("enter: OnChangeTcpStatus() {0} {1} {2}", connector, subscriber, status));
+            if (status == 0)
+            {
+                OnStopCommunications(connector, subscriber);
+
+                IEnumerable<int> akey = from k in myOP_active_connections where k == (connector * 1000 + subscriber) select k;
+                myOP_active_connections.RemoveAll(k => akey.Contains<int>(k));
+            }
+            else
+            {
+                myOP_active_connections.Add(connector * 1000 + subscriber);
+            }
+
+            string text = "Subscriber " + connector.ToString() + "," + subscriber.ToString() + " " + (status > 0 ? "connected" : "disconnected");
+
+            onChangeTcpStatus(text, status == 0? "Yellow": "Green");
+            modDatabase.AppendLogString(string.Format("exit: OnChangeTcpStatus() {0} {1} {2}", connector, subscriber, status));
+        }
+
+        public bool OnStartCommunications(int connector, int subscriber)
+        { // return defines ACK/NACK to send. 
+            modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+            string text = null;
+            if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
+            {
+                DiscoverOPSpindlesMaxTorque(subscriber);
+
+                onMyAPI_evChangeConnectionStatus(true);
+
+                int error = 0;
+                myOP.DisableTool(subscriber, ref error);
+                myOP.SubscribeResults(subscriber, 4, ref error);
+                text = "OP Tool " + subscriber.ToString() + " " + "started communication";
+            }
+            else
+            {
+                bolPINPointConnected = true;
+                text = "PINPoint " + connector.ToString() + "," + subscriber.ToString() + " " + "started communication";
+            }
+
+            onStartCommunicationsCallback(text);
+
+            modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+            return true;
+        }
+
+        public bool OnStopCommunications(int connector, int subscriber)
+        { // return defines ACK/NACK to send. 
+            modDatabase.AppendLogString(string.Format("entering gate: OnStopCommunications() {0} {1} {2}", connector, subscriber, "!"));
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+
+            modDatabase.AppendLogString(string.Format("enter: OnStopCommunications() {0} {1} {2}", connector, subscriber, "!"));
+
+            bool lock_GUI = false; 
+
+            if (connector == 0) // OP controller, i.e. subscriber is producer
+            {
+                ClearToolInfoByHostIndex(subscriber, "AtlasCopco");
+                onMyAPI_evChangeConnectionStatus(false);
+            }
+            else // PINPoint
+            {
+                bolPINPointConnected = false;
+                lock_GUI = true; 
+
+            }
+
+            onStopCommunicationsCallback(lock_GUI, connector, subscriber);
+
+            modDatabase.AppendLogString(string.Format("exit: OnStopCommunications() {0} {1} {2}", connector, subscriber, "!"));
+            return true;
+        }
+
+        public bool OnFasteningDataSubscribe(int connector, int subscriber, int request)
+        {
+            bool isActive = new int[] { 1, 3 }.Contains(request);
+            if (!isActive)
+            {
+                if (modCommunicationStatus.pboolOPFasteningDataSubscribed &&
+                    modCommunicationStatus.pintOPSubscriberSequentialNumber == subscriber &&
+                    modCommunicationStatus.pintOPActivePort == connector)
+                {
+                    modCommunicationStatus.pintOPActivePort = connector;
+                    modCommunicationStatus.pintOPSubscriberSequentialNumber = subscriber;
+                    modCommunicationStatus.pboolOPFasteningDataSubscribed = false;
+                }
+            }
+            else
+            {
+                modCommunicationStatus.pintOPActivePort = connector;
+                modCommunicationStatus.pintOPSubscriberSequentialNumber = subscriber;
+                modCommunicationStatus.pboolOPFasteningDataSubscribed = true;
+            }
+            return true;
+        }
+
+        public bool OnIdentifierDownload(int connector, int subscriber, String id)
+        {
+            // make sure no previously started Action running. 
+            // obtain a lock. 
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+
+            bool isGood = false;
+
+            doInvoke((Action)delegate () {
+                isGood = SelectSequenceByMID150(id);
+            });
+
+            if(isGood)
+            {
+                onIdentifierDownloadCallback();
+            }
+            else
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            }
+
+            return isGood;
+        }
+
+        public bool OnEnableTool(int connector, int subscriber, int tool_index /*for open protocol it is zero*/)
+        {
+            bool rc = true;
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                modDatabase.AppendLogString(string.Format("entering gate: OnEnableTool() {0} {1} {2}", connector, subscriber, "!"));
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+            modDatabase.AppendLogString(string.Format("enter: OnEnableTool() {0} {1} {2}", connector, subscriber, "!"));
+            doInvoke((Action)delegate () {
+                modCommunicationStatus.pboolOPToolEnabled = true;
+                EnableTool();
+                modDatabase.AppendLogString(string.Format("releasing gate: OnEnableTool() {0} {1} {2}", connector, subscriber, "!"));
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            });
+            modDatabase.AppendLogString(string.Format("exit: OnEnableTool() {0} {1} {2}", connector, subscriber, "!"));
+            return rc;
+        }
+        public bool OnDisableTool(int connector, int subscriber, int tool_index /*for open protocol it is zero*/)
+        {
+            modDatabase.AppendLogString(string.Format("entering gate: OnDisableTool() {0} {1} {2}", connector, subscriber, "!"));
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+            modDatabase.AppendLogString(string.Format("enter: OnDisableTool() {0} {1} {2}", connector, subscriber, "!"));
+            doInvoke((Action)delegate () {
+                DisableTool();
+                modCommunicationStatus.pboolOPToolEnabled = false;
+                modDatabase.AppendLogString(string.Format("releasing gate: OnDisableTool() {0} {1} {2}", connector, subscriber, "!"));
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            });
+            modDatabase.AppendLogString(string.Format("exit: OnDisableTool() {0} {1} {2}", connector, subscriber, "!"));
+            return true;
+        }
+
+        public bool OnSelectPSet(int connector, int subscriber, int pset)
+        {
+            modDatabase.AppendLogString(string.Format("entering gate: OnSelectPSet() {0} {1} {2}", connector, subscriber, pset));
+            // pset is step number (Step#) in current sequence (SeqID).
+            bool isOk = true;
+
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+            modDatabase.AppendLogString(string.Format("enter: OnSelectPSet() {0} {1} {2}", connector, subscriber, pset));
+            isOk = SelectPsetByMID18((short)pset);
+
+            modDatabase.AppendLogString(string.Format("releasing gate: OnSelectPSet() {0} {1} {2}", connector, subscriber, pset));
+            Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+
+            modDatabase.AppendLogString(string.Format("exit: OnSelectPSet() {0} {1} {2}", connector, subscriber, pset));
+            return isOk;
+        }
+
+        public bool OnRequest2SendPSetNumbers(int connector, int subscriber, ref short[] psets)
+        {
+            modDatabase.AppendLogString(string.Format("enter: OnRequest2SendPSetNumbers() {0} {1} {2}", connector, subscriber, "!"));
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+            bool rv = GetPsetsArray(ref psets);
+            Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            modDatabase.AppendLogString(string.Format("exit: OnRequest2SendPSetNumbers() {0} {1} {2}", connector, subscriber, "!"));
+            return rv;
+        }
+
+        public bool OnRundownResult(int connector, int subscriber, XCOREAPI_SPINDLE_FCRDRESULT result)
+        {
+            modDatabase.CreateNewLogFile("Result"); 
+            modDatabase.AppendLogString(string.Format("enter: OnRundownResult() {0} {1} {2}", connector, subscriber, "!"));
+            var obj = Task.Run(() =>
+            {
+                PutRundownResults(result, out float sngTorque, out float sngAngle, out string strTimeStamp, ""); // also increments and decrements pintBackgroundCommunications
+                onUpdateControls_evNewRundown(sngTorque, sngAngle, strTimeStamp);
+            });
+
+            modDatabase.AppendLogString(string.Format("exit: OnRundownResult() {0} {1} {2}", connector, subscriber, "!"));
+            return !obj.IsCanceled;
+        }
+
+        public bool OnGetDbData(ref XCOREAPI_SPINDLE_FCRDRESULT result, double aDateTime)
+        {
+            bool rv = false;
+            return rv;
+        }
+
+        class Para
+        {
+            public int N;
+            public bool isTTypeAny;
+            public bool selectAnyway;
+        };
+
+
+
+        public void InitializeConnections()
+        {
+            IntializeConnectionToXSoftOpen();
+        }
+
+        private double GetTargetTorque4Fastener(bool isTTypeAny, string trqUnits)
+        {
+            double Torque; 
+            if (isTTypeAny)
+            {
+                Torque = float.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString());
+            }
+            else
+            {
+                Torque = float.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString());
+            }
+            if (Torque < Convert.ToInt64(Steps[Seq.Step_Renamed].LowTqLim))
+            {
+                Torque = Convert.ToInt64(Steps[Seq.Step_Renamed].HighTqLim);
+            }
+
+            Torque = ConvertTorqueToNm(trqUnits, Torque);
+
+            return Torque;
+        }
+
+
+        static public int sendAppData_threadsStarted = 0;
+
+
+
+        public string SendCartStepParameters()
+        {
+            modDatabase.AppendLogString(string.Format("enter: SendCartStepParameters() {0} {1} {2}", "!", "!", "!"));
+            short i = 0;
+
+            InitializeConnections(); 
+
+
+            short intDir = 0;
+
+            string strMess = null;
+
+            XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS BasicAppSettings = new XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS();
+
+            if (Steps[Seq.Step_Renamed].bAngleEnabled)
+            {
+                BasicAppSettings.eStrategy = 2;
+            }
+            else
+            {
+                BasicAppSettings.eStrategy = 1;
+
+                Steps[Seq.Step_Renamed].Ang_H = 9999;
+
+                Steps[Seq.Step_Renamed].Ang_L = 0;
+
+                Steps[Seq.Step_Renamed].TargetAng = 0;
+            }
+
+            onSendCartStepParameters(); 
+
+
+            //Remove fastner torque limit....If tool hits this torque value the tool is bad and needs to be replaced.  Controller will put up a message.
+            //Rundown result will have an error code to signify
+            BasicAppSettings.flRemFastTorqueLimit = 0;
+
+            //High torque limit for current rundowm
+            BasicAppSettings.flTqHighLimit = float.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString());// (float)(Steps[Seq.Step_Renamed].HighTqLim);
+
+            //Low torque limit for current rundowm
+            BasicAppSettings.flTqLowLimit = float.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString());
+
+            //Torque from which angle mesurment starts
+            BasicAppSettings.flTqThreshold = float.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString());
+
+            //Torque when data collection starts.  Must be lower than everything else but higher than noise from free run
+            BasicAppSettings.flTqTrigger = float.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString());
+
+            //Torque to shut off first stage.  first stage is fast rundown to get bolt engauged.  Maybe same as threashold
+            BasicAppSettings.flTqTurnOffStage1 = float.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString());
+
+            //Final Statge to stop tool motor.  Taget torque to achinve for staragy 1
+            BasicAppSettings.flTqTurnOffStage2 = float.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString());
+
+
+            //BasicAppSettings.flTqHighLimit = (float)7;
+            //BasicAppSettings.flTqLowLimit = (float)3;
+            //BasicAppSettings.flTqThreshold = (float)2;
+            //BasicAppSettings.flTqTrigger = (float)1;
+            //BasicAppSettings.flTqTurnOffStage1 = (float)2.5;
+            //BasicAppSettings.flTqTurnOffStage2 = (float)5.5;
+
+
+            //Angle limit
+
+            BasicAppSettings.iAngleHighLimit = Convert.ToInt32(Steps[Seq.Step_Renamed].Ang_H);
+            if (BasicAppSettings.iAngleHighLimit <= 0)
+            {
+                BasicAppSettings.iAngleHighLimit = 9999;
+
+                Steps[Seq.Step_Renamed].Ang_H = 9999;
+            }
+
+            //Angle limit
+
+            BasicAppSettings.iAngleLowLimit = Convert.ToInt32(Steps[Seq.Step_Renamed].Ang_L);
+            //Does not work with eStrategy = 1.  only used for eStrategy = 2
+
+            if (Convert.ToInt32(Steps[Seq.Step_Renamed].TargetAng) > 0)
+            {
+
+                BasicAppSettings.iShutOffAngle = Convert.ToInt32(Steps[Seq.Step_Renamed].TargetAng);
+            }
+            else
+            {
+                BasicAppSettings.iShutOffAngle = 0;
+            }
+
+            intDir = 1;
+            if (Steps[Seq.Step_Renamed].CCW == true)
+                intDir = -1;
+
+            //Stage 1 speed, high speed
+            BasicAppSettings.iStage1Speed = Convert.ToInt16(Steps[Seq.Step_Renamed].RunDownSpd) * intDir; // 10/26/2017
+
+            //60-70 Nm at high speed is dangerous
+            //Stage 2 speed
+
+            BasicAppSettings.iStage2Speed = Convert.ToInt16(Steps[Seq.Step_Renamed].DownShiftSpd) * intDir;
+            //60-70 Nm at high speed is dangerous
+            //Max limit of torque when tool is in reverse
+            BasicAppSettings.iBackOffMaxTorque = 30;
+            //Speed when tool is starting to reverse
+            BasicAppSettings.iStartingBackOffSpeed = 20 * intDir;
+            //Second statge for backoff reverse. Controller controls time of speed switch
+            BasicAppSettings.iBackoffSpeed = 90 * intDir;
+
+            double Torque = 0;
+
+            string trqUnits = "Nm";
+            if(Steps[Seq.Step_Renamed].TorqueUnits.Length > 0)
+            {
+                trqUnits = Steps[Seq.Step_Renamed].TorqueUnits; 
+            }
+
+            for (i = 0; i <= ToolLib.ToolsTot; ++i)
+            {
+                pstrSpindlesIsUsed[i] = "777";
+            }
+
+            ToolLib.pstrMultiToolsString = ""; 
+
+            int idxToolInfo = -1; 
+
+            for (i = ToolLib.ToolsTot; i >= 0; i--) // sorted ASC by max. torque 
+            {
+                bool sendNow = false;
+                bool isTTypeAny = Strings.InStr(ToolLib.ToolInfo[i].strToolName, "TTypeAny") != 0;
+
+                bool selectAnyway = false/*isTTypeAny && i == ToolLib.ToolsTot*/;
+
+                Torque = GetTargetTorque4Fastener(isTTypeAny, trqUnits);
+
+                if (Torque >= ToolLib.ToolInfo[i].sngMinTorque && (selectAnyway || Torque < ToolLib.ToolInfo[i].sngMaxTorque))
+                {
+                    sendNow = ToolLib.pBoolMultiToolsEnabled;
+
+                    if (isTTypeAny)
+                    {
+                        pstrSpindlesIsUsed[i] = ToolLib.ToolInfo[i].strSpNumber;
+                    }
+                    else
+                    {
+                        pstrSpindlesIsUsed[i] = "888";
+                    }
+                    idxToolInfo = i; 
+                }
+                else
+                if (Torque >= ToolLib.ToolInfo[i].sngMaxTorque)
+                {
+                    sendNow = idxToolInfo > 0 && !ToolLib.pBoolMultiToolsEnabled;
+                }
+
+                if (sendNow)
+                {
+                    ++sendAppData_threadsStarted;
+
+                    InitializeConnections();
+
+                    new Thread((delegate (object j) {
+                        Para obj = (Para)j;
+                        modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isTTypeAny, obj.selectAnyway));
+                        string msg = "";
+                        if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed || obj.isTTypeAny)
+                        {
+                            msg = SendAppData(ref BasicAppSettings, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                        }
+                        if (Conversion.Val(msg) == 0)
+                        {
+                            msg = "";
+                            if (modCommunicationStatus.pboolOPToolEnabled)
+                            {
+                                string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                                int err = 0;
+                                if (!String.IsNullOrEmpty(errstr))
+                                {
+                                    err = (int)Conversion.Val(errstr);
+                                    if (err != 0)
+                                    {
+                                        msg = String.Format("{0}", err);
+                                    }
+                                }
+                                if (obj.isTTypeAny || err == 0)
+                                {
+                                    ToolLib.pstrMultiToolsString += String.Format("<{0}>", ToolLib.ToolInfo[obj.N].strToolName);
+                                    ToolLib.ToolInfo[obj.N].intCurrentStepNumber = Seq.Step_Renamed;
+                                }
+                            }
+                        }
+
+                        if (Conversion.Val(msg) != 0)
+                        {
+                            if (pstrSpindlesIsUsed[obj.N] == "888" || (!ToolLib.pBoolMultiToolsEnabled && !obj.selectAnyway))
+                            {
+                                pstrSpindlesIsUsed[obj.N] = "";
+                            }
+                        }
+                        else
+                        if (!ToolLib.pBoolMultiToolsEnabled)
+                        {
+                            for (int x = obj.N + 2; x <= ToolLib.ToolsTot; ++x)
+                            {
+                                pstrSpindlesIsUsed[x] = "";
+                            }
+                        }
+
+                        if(msg.Length > 0)
+                        {
+                            if(strMess?.Length > 0)
+                            {
+                                strMess += ' ';
+                            }
+                            strMess += msg;
+                        }
+                        modDatabase.AppendLogString(string.Format("exit: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isTTypeAny, msg));
+
+                        --sendAppData_threadsStarted;
+
+                    })).Start(new Para { N = idxToolInfo, isTTypeAny = isTTypeAny, selectAnyway = selectAnyway });
+                }
+
+                if (Torque >= ToolLib.ToolInfo[i].sngMaxTorque)
+                {
+                    break;
+                }
+            }
+
+            int count = 0; 
+            while (sendAppData_threadsStarted > 0)
+            {
+                RunIdle();
+                ++count; 
+            }
+
+            if (!bolPINPointConnected)
+            {
+                double err = Conversion.Val(strMess); 
+                if (err == 0 || err == 999)
+                {
+                    EnableOP();
+                }
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: SendCartStepParameters() {0} {1} {2}", strMess, "!", "!"));
+            return strMess;
+
+        }
+
+        public string EnableTool()
+        {
+            string str;
+            str = EnableTTypeAny();
+            str += EnableOP();
+
+            return str;
+        }
+
+        private string EnableTTypeAny()
+        {
+            modDatabase.AppendLogString(string.Format("enter: EnableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+            string rv = "";
+            XCoreNet.XCOREAPI_SELECT_APPLICATION SelectApp = new XCoreNet.XCOREAPI_SELECT_APPLICATION();
+            short i = 0;
+
+            XCoreNet.XCOREAPI_SELECT_APP selapp = new XCoreNet.XCOREAPI_SELECT_APP();
+            SelectApp.appsel = selapp;
+            for (i = 1; i <= ToolLib.ToolsTot; i++)
+            {
+                if (pstrSpindlesIsUsed[i] != "888" & pstrSpindlesIsUsed[i] != "777" & !string.IsNullOrEmpty(pstrSpindlesIsUsed[i]))
+                {
+                    rv += SelectApplicationCurrentTTypeAny(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)));
+
+                    pstrSelectedToolModel[i] = ToolLib.ToolInfo[i].strToolName;
+                }
+
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: EnableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+            return rv;
+
+        }
+
+        private string EnableOP()
+        {
+            modDatabase.AppendLogString(string.Format("enter: EnableOP() {0} {1} {2}", "!", "!", "!"));
+            string rv = "";
+
+            for (short i = 1; i <= ToolLib.ToolsTot; i++)
+            {
+                if (pstrSpindlesIsUsed[i] == "888")
+                {
+                    int error = 0;
+                    myOP.EnableTool(ToolLib.ToolInfo[i].intHostIndex, ref error);
+                    if (error != 0)
+                    {
+                        rv += String.Format("EnableTool OP error {0};", error);
+                    }
+                    else
+                    {
+                        rv += SelectApplicationCurrentOP(ToolLib.ToolInfo[i].intHostIndex);
+
+                        pstrSelectedToolModel[i] = ToolLib.ToolInfo[i].strToolName;
+                    }
+                }
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: EnableOP() {0} {1} {2}", "!", "!", "!"));
+            return rv;
+        }
+
+        public string DisableTool()
+        {
+            string str;
+            str = DisableTTypeAny();
+            str += DisableOP();
+
+            for (int x = 0; x < pstrSelectedToolModel.Length; ++x)
+            {
+                pstrSelectedToolModel[x] = "";
+            }
+
+
+            return str;
+        }
+
+        private string DisableTTypeAny()
+        {
+            modDatabase.AppendLogString(string.Format("enter: DisableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+
+            modDatabase.AppendLogString(string.Format("exit: DisableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+
+            return "";
+
+        }
+
+        private string DisableOP()
+        {
+            modDatabase.AppendLogString(string.Format("enter: DisableOP() {0} {1} {2}", "!", "!", "!"));
+            string functionReturnValue = "";
+
+            for (short i = 1; i <= ToolLib.ToolsTot; i++)
+            {
+                bool isOP = Strings.InStr(ToolLib.ToolInfo[i].strToolName, "AtlasCopco") != 0;
+
+                if (isOP && pstrSpindlesIsUsed[i] != "777")
+                {
+                    int error = 0;
+                    myOP.DisableTool(ToolLib.ToolInfo[i].intHostIndex, ref error);
+                    if (error != 0)
+                    {
+                        functionReturnValue += String.Format("DisableTool OP error {0};", error);
+                    }
+                    myOP.SelectPSet(ToolLib.ToolInfo[i].intHostIndex, 0, ref error);
+                }
+
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: DisableOP() {0} {1} {2}", "!", "!", "!"));
+            return functionReturnValue;
+
+        }
+
+        private string SelectApplicationCurrent(int producerIndex, int spindleNumber, bool isTTypeAny)
+        {
+            string rv = "";
+            if (isTTypeAny)
+            {
+                rv = SelectApplicationCurrentTTypeAny(producerIndex, spindleNumber);
+            }
+            else
+            {
+                rv = SelectApplicationCurrentOP(producerIndex);
+            }
+            return rv;
+        }
+        private string SelectApplicationCurrentOP(int producerIndex)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
+            string rv = "";
+            int error = 0;
+            myOP.SelectPSet(producerIndex, 1, ref error);
+            if (error != 0)
+            {
+                rv = "Open Protocol error " + error.ToString();
+            }
+            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
+            return rv;
+        }
+        private string SelectApplicationCurrentTTypeAny(int producerIndex, int spindleNumber)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentTTypeAny() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+
+            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentTTypeAny() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+
+            return "";
+
+        }
+
+        public void PutRundownResults(XCoreNet.XCOREAPI_SPINDLE_FCRDRESULT res, out float sngTorque, out float sngAngle, out string strTimeStamp, string pstrToolModel_Spindle)
+        {
+            bool decrementOnExit = false;
+            bool doSendRFesult = true; 
+
+            if(String.IsNullOrEmpty(res.rdresult.Vehicle) || String.IsNullOrWhiteSpace(res.rdresult.Vehicle))
+            {
+                res.rdresult.Vehicle = onGet_CurrentBuildNumber();
+                res.rdresult.Controller = onGet_CurrentStationName(); 
+            }
+
+            if (modCommunicationStatus.pboolOPFasteningDataSubscribed || doSendRFesult)
+            {
+                modDatabase.AppendLogString(string.Format("entering gate: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
+                while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+                {
+                    Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                    Thread.Sleep(10);
+                }
+                myOP.Send_SpindleFCRundownResult(res, modCommunicationStatus.pintOPActivePort, modCommunicationStatus.pintOPSubscriberSequentialNumber);
+                decrementOnExit = true;
+            }
+
+            modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
+
+            float torq = sngTorque = (float)(res.rdresult.FINALTRQ);
+            float angl = sngAngle = res.rdresult.FINALANGLE;
+            string tmst = strTimeStamp = res.rdresult.CREATIONTIME;
+
+            onSet_pstrToolSerial(res.rdresult.Serialnumber);
+
+
+            if (CartConfig.pbolDisplayData2Grid == true)
+            {
+                int iCurrFast = Seq.Fast;
+                int iCurrStep = Seq.Step_Renamed;
+
+                modCommunicationStatus.pboolOPToolEnabled = true;
+
+                synchrStoreRundownResults(torq, angl, tmst, pstrToolModel_Spindle); 
+
+                modCommunicationStatus.pboolOPToolEnabled = false; 
+            }
+
+            if (decrementOnExit)
+            {
+                modDatabase.AppendLogString(string.Format("releasing gate: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            }
+            modDatabase.AppendLogString(string.Format("exit: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
+        }
+
+
+        public bool SelectPsetByMID18(short pset)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SelectPsetByMID18() {0} {1} {2}", pset, "!", "!"));
+            bool isOk = modCommunicationStatus.pintOPSequenceSelected > 0 && pset > 0 && pset < Steps.Length;
+            if (isOk)
+            {
+                var obj = Task.Run(() =>
+                {
+                    onSelectPsetByMID18(pset);
+                });
+            }
+            modDatabase.AppendLogString(string.Format("exit: SelectPsetByMID18() {0} {1} {2}", pset, "!", "!"));
+            return isOk;
+        }
+
+        public bool GetPsetsArray(ref short[] psets)
+        {
+            if (modCommunicationStatus.pintOPSequenceSelected == 0 || Steps == null)
+            {
+                return false;
+            }
+            if (Steps.Length <= 1)
+            {
+                return false;
+            }
+            psets = new short[Steps.Length - 1];
+            for (int j = 0; j < psets.Length; ++j)
+            {
+                psets[j] = (short)(j + 1);
+            }
+            return true;
+        }
+
+        public bool SelectSequenceByMID150(string identificator)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
+            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\]*)\%([\w\s\-/\\]*))|(^\d{1,6}$)");
+
+            //          PS> "%Program-name%Area51%111" -Match '(?:\%([\w\s\-]*)\%([\w\s\-]*))|(^\d{1,6}$)'
+            //          True
+            //          PS> $matches
+            //          Name                           Value
+            //          -------- -
+            //          2                              Area51
+            //          1                              Program-name
+            //          0                              %Program-name%Area51
+
+            //          PS> "12346" - Match '(?:\%([\w\s\-]*)\%([\w\s\-]*))|(^\d{1,6}$)'
+            //          True
+            //          PS> $matches
+            //          Name                           Value
+            //          -------- -
+            //          3                              12346
+            //          0                              12346
+
+            String seqId = "";
+            String cat1Label = "";
+            String cat4Label = "";
+
+            string sConnect = CartConfig.CONN_STR_PART1 + CartConfig.GenCfg.SeqLibPath + CartConfig.GenCfg.CurrSeqLib + ".DS7SeqLib.accdb" + CartConfig.CONN_STR_PART2;
+
+            MatchCollection matches = parseRegex.Matches(identificator);
+            if (matches.Count == 1)
+            {
+                GroupCollection groups = matches[0].Groups;
+                if (groups.Count == 4)
+                {
+                    if (groups[3].Value.Length > 0)
+                    {
+                        seqId = groups[3].Value;
+                    }
+                    else
+                    {
+                        cat1Label = groups[1].Value;
+                        cat4Label = groups[2].Value;
+                    }
+                }
+            }
+            else
+            {
+                cat1Label = identificator;
+            }
+
+            onActivateSeqId(seqId, cat1Label, cat4Label);
+
+            modDatabase.AppendLogString(string.Format("exit: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
+            return false;
+        }
+
+    }
+
+
+}

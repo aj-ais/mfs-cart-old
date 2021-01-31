@@ -1,0 +1,27 @@
+[AllowChangesDuringBuild]
+=1
+[AllowReruns]
+=False
+[AutoRerun]
+=False
+[AutoStep]
+=True
+[MultiToolsSelect]
+=True
+[Rerun Option]
+=1
+[ATG_IP_Addresses]
+=192.168.0.102,192.168.0.103,192.168.0.108
+[OP_IP_Addresses]
+=192.168.1.101:4545,192.168.1.103:4545,192.168.0.105:4545,192.168.0.104:4545,192.168.0.103:4545
+[Seq_Lib_Path]
+=C:\ProgramData\DS7Cart\Sequence\
+[BuildData_Path]
+=C:\ProgramData\DS7Cart\History\
+[ToolsNetData_Path]
+=C:\ProgramData\DS7Cart\
+[Seq_Lib_ConnectString]
+=Data Source=(local)\SQLEXPRESS2014;Integrated Security=True;Connect Timeout=30;AttachDbFilename=C:\DS7Cart\Sequence\DS7CARTSEQUENCES2014.MDF
+[CartName]
+=CartTest3
+

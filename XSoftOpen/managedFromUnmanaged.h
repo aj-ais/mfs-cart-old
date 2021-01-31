@@ -1,0 +1,29 @@
+/*
+ * interface for unmanaged code. 
+ * declares managed functions that can be called from unmanaged code. 
+ * 
+ * Author: alex bourakov
+ */
+
+struct FPMessageLastPowerFocusResultData998; 
+
+void __stdcall OnEvent_LogEvent(int connector, int subscriber_index, const std::string& msg); 
+
+void __stdcall OnEvent_ChangeTcpStatus(int connector, int subscriber_index, int status/*0 - disconnected, 1 - connected*/); 
+
+bool __stdcall OnEvent_StartCommunications(int connector, int connection_index); // return defines ACK/NACK to send. 
+bool __stdcall OnEvent_StopCommunications(int connector, int connection_index); // return defines ACK/NACK to send. 
+
+bool __stdcall OnEvent_FasteningDataSubscribe(int connector, int connection_index, int request);
+
+bool __stdcall OnEvent_IdentifierDownload(int connector, int connection_index, const std::string& id);
+
+bool __stdcall OnEvent_EnableTool(int connector, int connection_index, int tool_index = 0 /*for open protocol it is zero*/);
+bool __stdcall OnEvent_DisableTool(int connector, int connection_index, int tool_index = 0 /*for open protocol it is zero*/);
+
+bool __stdcall OnEvent_LastPowerFocusResultSubscribe(int connector, int connection_index, int request);
+bool __stdcall OnEvent_SelectPSet(int connector, int connection_index, int pset);
+bool __stdcall OnEvent_Request2SendPSetNumbers(int connector, int subscriber_index, std::vector<short>& psets); 
+
+bool __stdcall GetDbData(FPMessageLastPowerFocusResultData998& result, double oleDateFrom); 
+

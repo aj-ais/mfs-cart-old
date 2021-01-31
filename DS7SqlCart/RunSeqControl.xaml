@@ -1,0 +1,285 @@
+﻿<UserControl x:Class="DS7TrqCartWpf.RunSeqControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DS7TrqCartWpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="900" Background="#55a8e0">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </UserControl.Resources>
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Margin="10,10,10,5" Grid.Row="0" Background="WhiteSmoke" BorderThickness="1" BorderBrush="WhiteSmoke" CornerRadius="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" Margin="5,10" CornerRadius="3" Width="170" HorizontalAlignment="Left">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="15*"/>
+                            <ColumnDefinition Width="15*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnStart" Grid.Column="0" Template="{Binding Source={StaticResource RoundButtonWithImage}}" Margin="5,5,15,9" Click="btnStart_Click" ToolTip="{Binding RunButtonText}">
+                        </Button>
+                        <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="1" Text="Start/Stop" FontSize="9" VerticalAlignment="Bottom" Foreground="Navy"/>
+                        <Button x:Name="btnRerun" Grid.Column="1" Template="{Binding Source={StaticResource RerunButtonWithImage}}" Margin="5,5,15,9" Click="btnRerun_Click" ToolTip="Rerun">
+                        </Button>
+                        <TextBlock Visibility="Visible" Grid.Column="1" Grid.Row="1" Text="Rerun" FontSize="9" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="Navy"/>
+
+                    </Grid>
+                </Border>
+                <Border Visibility="Visible" Grid.Column="1" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="0" Margin="5,10" CornerRadius="3" HorizontalAlignment="Left">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Grid.Row="0" Text="Property Number" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cmbBuildNames" Grid.Column="1" Grid.Row="0" Height="26" Margin="5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=BuildNames}" SelectedItem="{Binding Path=SelectedBuildName}" LostFocus="cmbBuildNames_LostFocus" KeyDown="cmbBuildNames_KeyDown" SelectionChanged="cmbBuildNames_SelectionChanged" IsEditable="True" Text="{Binding NewBuildName}"/>
+                        <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="1" Text="Program"/>
+                        <ComboBox Visibility="Visible" x:Name="cmbProgram" Grid.Column="1" Grid.Row="1" Height="26" Margin="0.2,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=ProgramNames}" SelectedItem="{Binding Path=SelectedProgramName}" SelectionChanged="cmbProgram_SelectionChanged"/>
+                        <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="2" Text="Assembly Station"/>
+                        <ComboBox Visibility="Visible" x:Name="cmbAssemblyStations" Grid.Column="1" Grid.Row="2" Height="26" Margin="0.2,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=AssemblyStations}" SelectedItem="{Binding Path=SelectedAssemblyStationName}" SelectionChanged="cmbAssemblyStations_SelectionChanged"/>
+
+                    </Grid>
+                </Border>
+                <Border x:Name="toolsNetPlaceholder" Grid.Column="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" Margin="10" CornerRadius="3" MinWidth="230" MaxWidth="300">
+                    <!--<Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="STATUS" FontWeight="SemiBold" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" />
+                        <TextBlock Text="Server" FontWeight="SemiBold" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                        <Ellipse x:Name="serverIcon" Fill="{Binding StatusSymbols.ServerStatus}" Grid.Row="1" Grid.Column="1" Width="15" Height="15" VerticalAlignment="Center"/>
+                        <TextBlock Text="Tool Net" FontWeight="SemiBold" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                        <Ellipse x:Name="toolNetIcon" Fill="{Binding StatusSymbols.ToolNetStatus}" Grid.Row="3" Grid.Column="1" Width="15" Height="15" VerticalAlignment="Center"/>
+                    </Grid>-->
+
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Margin="10,0,10,0" Grid.Row="1" Background="WhiteSmoke" BorderThickness="1" BorderBrush="WhiteSmoke" CornerRadius="10">
+            <Grid Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="2*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Background="LightGray" Grid.Row="0" Grid.Column="0" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
+                        <TextBlock x:Name="tbTay" Text="{Binding Tay}" Background="#FF8000" FontWeight="Bold" HorizontalAlignment="Center" Foreground="Black" FontSize="18" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
+                        <TextBlock x:Name="tbStatus" Text="{Binding Status}" Background="{Binding StatusBackground}" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border Background="LightGray" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <StackPanel >
+                                <TextBlock x:Name="tbHint" Text="{Binding InstructionMessage}" FontWeight="Bold" FontSize="12" TextWrapping="WrapWithOverflow" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="txtCaution" Grid.Row="0" Background="#FF8000" FontWeight="DemiBold" FontSize="22" TextWrapping="WrapWithOverflow" Margin="1,1" Text="{Binding WarningMessage}" Visibility="Hidden"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5">
+                        <TextBlock x:Name="tbStep1" Text="{Binding Step}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5">
+                        <TextBlock x:Name="tbFast1" Text="{Binding Fast}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5">
+                        <TextBlock x:Name="tbNm" Text="{Binding NM}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5,5,5,17">
+                        <TextBlock x:Name="tbTorque" Text="Torque" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="3,0,0,0"/>
+                    </Border>
+                    <Border Grid.Column="0" Background="{Binding TorqueValueColor}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5,24,5,1" Grid.RowSpan="2">
+                        <Viewbox Stretch="Uniform">
+                            <TextBlock x:Name="tbTorqueValue" Text="{Binding TorqueValue}" Background="{Binding TorqueValueColor}" TextWrapping="Wrap" FontWeight="DemiBold" FontSize="50" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Padding="0,0,0,0" />
+                        </Viewbox>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Column="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5,5,5,17">
+                        <TextBlock x:Name="tbAngle" Text="Angle" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="3,0,0,0"/>
+                    </Border>
+                    <Border Grid.Column="0" Background="{Binding AngleValueColor}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5,23,5,2" Grid.RowSpan="2" >
+                        <Viewbox Stretch="Uniform">
+                            <TextBlock x:Name="tbAngleValue" Text="{Binding AngleValue}" Background="{Binding AngleValueColor}" TextWrapping="Wrap" FontFamily="Consolas" FontWeight="DemiBold" FontSize="50" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0"/>
+                        </Viewbox>
+                    </Border>
+                </Grid>
+                <Border Grid.Column="4" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="2" CornerRadius="3">
+                    <Grid >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="0" CornerRadius="3" >
+                            <TextBlock x:Name="tbTestRunStatus" Text="{Binding TestRunValue}" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="3,0,0,0"/>
+                        </Border>
+                        <Border Grid.Row="1" Grid.Column="0" Background="LightGray" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="0" CornerRadius="3">
+                            <TextBlock x:Name="tbSysErrorDetails" Text="{Binding SystemErrorDetails}" Foreground="{Binding Path=SystemErrorColor}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="3,0,0,0"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" Grid.Column="0" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <!--<ScrollViewer  Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
+            <DataGrid Name="stepTable" Grid.Row="0"   
+                AutoGenerateColumns="False"    
+                ItemsSource="{Binding Path=StepTable}"    
+                CanUserResizeRows="False"
+                CanUserSortColumns="False"
+                      
+                SelectionMode="Single"
+
+                CanUserAddRows="False" SelectionChanged="stepTable_SelectionChanged">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="50"/>
+                    <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="*">
+                        <DataGridTextColumn.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
+                            </DataTemplate>
+                        </DataGridTextColumn.HeaderTemplate>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Reqd #" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="100"/>
+                    <DataGridTextColumn Header="Done #" Binding="{Binding Path=Done}" IsReadOnly="True" Width="100"/>
+                    <!--<DataGridTextColumn Header="Step Done" Binding="{Binding Path=StepDone}" IsReadOnly="True" Width="120"/>-->
+                    <DataGridTemplateColumn Header="Step Done">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding Path=StepDone}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+                <DataGrid.RowStyle>
+                    <Style TargetType="{x:Type DataGridRow}">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True" >
+                                <Setter Property="Background" Value="DeepSkyBlue" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+            </DataGrid>
+            <!--</ScrollViewer>-->
+            <!--<ScrollViewer   Grid.Row="0"  
+                      Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,10,5"    >-->
+            <DataGrid Name="fastTable" 
+                Grid.Row="0"  
+                Grid.Column="1"  
+                AutoGenerateColumns="False"    
+                ItemsSource="{Binding Path=FastTable}"    
+                CanUserResizeRows="False"    
+                CanUserAddRows="False"
+                SelectionChanged="FastTable_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Fast #" Binding="{Binding Path=Fast}" IsReadOnly="True" Width="50"/>
+                    <DataGridTextColumn Header="Params" Binding="{Binding Path=Params}" IsReadOnly="True" Width="120"/>
+                    <DataGridTextColumn Header="Peak Trq" Binding="{Binding Path=PeakTorque}" IsReadOnly="True" Width="80"/>
+                    <DataGridTextColumn Header="Angle" Binding="{Binding Path=Angle}" IsReadOnly="True" Width="80"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" IsReadOnly="True" Width="80"/>
+                    <DataGridTextColumn Header="OK" Binding="{Binding Path=OK}" IsReadOnly="True" Width="50" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Graph" Binding="{Binding Path=Graph}" IsReadOnly="True" Width="80" Visibility="Collapsed"/>
+                    <!--<DataGridTextColumn Header="Done ?" Binding="{Binding Path=Done}" IsReadOnly="True" Width="*"/>-->
+                    <DataGridTemplateColumn Header="Done ?">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding Path=Done}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+                <DataGrid.RowStyle>
+                    <Style TargetType="{x:Type DataGridRow}">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True" >
+                                <Setter Property="Background" Value="DeepSkyBlue" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="{x:Type DataGridCell}">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True" >
+                                <Setter Property="Background" Value="DeepSkyBlue" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="DeepSkyBlue"/>
+                </DataGrid.Resources>
+            </DataGrid>
+            <!--</ScrollViewer>-->
+        </Grid>
+    </Grid>
+</UserControl>

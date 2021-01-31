@@ -1,0 +1,4 @@
+
+
+SELECT * FROM Rundowns WHERE [SeqID] =  1 AND Integer2 = 0 AND StepID IN (SELECT StepID FROM Steps IN 'C:\\Users\\Alex\\Documents\\Projects\\TA.Cart\\bin\\Default.MFSIISeqlib.mdb' WHERE SeqID =  3531 AND [Step#] > 0 ) ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;"
+

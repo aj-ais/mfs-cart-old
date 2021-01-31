@@ -1,0 +1,66 @@
+
+
+><$XRemoting 
+
+
+><$Connector ResponseTimeoutSecs=3 UseClones=1 
+
+>< Listener Name=Tool1 Address='0.0.0.0:9001'
+
+>< Subscriber IsDefault=1 Name=OP1 Parser=CFepParser IsIndexed=1 IsNonBlocking=1 OutBufferSizeKBytes=16 Receives={M002 M004 M005 M011 M041 M061 M061R02 M061R03 M061R04 M061R05 M061R06 M061R998 M065 M065R6 M105 M106 M107 M9999} 
+Sends={M0 M001 M003 M010 M018 M040 M042 M043 M060 M062 M063 M064 M105 M108 M150 M9999} 
+
+$
+
+
+><$Connector ResponseTimeoutSecs=3 UseClones=1 
+
+>< Listener Name=Tool2 Address='0.0.0.0:9002'
+
+>< Subscriber IsDefault=1 Name=OP2 Parser=CFepParser IsIndexed=1 IsNonBlocking=1 OutBufferSizeKBytes=16 Receives={M002 M004 M005 M011 M041 M061 M061R02 M061R03 M061R04 M061R05 M061R06 M061R998 M065 M065R6 M105 M106 M107 M9999} 
+Sends={M0 M001 M003 M010 M018 M040 M042 M043 M060 M062 M063 M064 M105 M108 M150 M9999} 
+
+$
+
+
+><$Connector ResponseTimeoutSecs=3 UseClones=1 
+
+>< Listener Name=Tool3 Address='0.0.0.0:9003'
+
+>< Subscriber IsDefault=1 Name=OP3 Parser=CFepParser IsIndexed=1 IsNonBlocking=1 OutBufferSizeKBytes=16 Receives={M002 M004 M005 M011 M041 M061 M061R02 M061R03 M061R04 M061R05 M061R06 M061R998 M065 M065R6 M105 M106 M107 M9999} 
+Sends={M0 M001 M003 M010 M018 M040 M042 M043 M060 M062 M063 M064 M105 M108 M150 M9999} 
+
+$
+
+
+><$Connector ResponseTimeoutSecs=3 UseClones=1 
+
+>< Listener Name=Tool4 Address='0.0.0.0:9004' 
+
+>< Subscriber IsDefault=1 Name=OP4 Parser=CFepParser IsIndexed=1 IsNonBlocking=1 OutBufferSizeKBytes=16 Receives={M002 M004 M005 M011 M041 M061 M061R02 M061R03 M061R04 M061R05 M061R06 M061R998 M065 M065R6 M105 M106 M107 M9999} 
+Sends={M0 M001 M003 M010 M018 M040 M042 M043 M060 M062 M063 M064 M105 M108 M150 M9999} 
+
+$
+
+
+><$Connector ResponseTimeoutSecs=3 UseClones=1 
+
+>< Listener Name=Tool5 Address='0.0.0.0:9005'
+
+>< Subscriber IsDefault=1 Name=OP5 Parser=CFepParser IsIndexed=1 IsNonBlocking=1 OutBufferSizeKBytes=16 Receives={M002 M004 M005 M011 M041 M061 M061R02 M061R03 M061R04 M061R05 M061R06 M061R998 M065 M065R6 M105 M106 M107 M9999} 
+Sends={M0 M001 M003 M010 M018 M040 M042 M043 M060 M062 M063 M064 M105 M108 M150 M9999} 
+
+$
+
+
+><$Connector ResponseTimeoutSecs=3 UseClones=1 
+
+>< Listener Name=Tool6 Address='0.0.0.0:9006'
+
+>< Subscriber IsDefault=1 Name=OP6 Parser=CFepParser IsIndexed=1 IsNonBlocking=1 OutBufferSizeKBytes=16 Receives={M002 M004 M005 M011 M041 M061 M061R02 M061R03 M061R04 M061R05 M061R06 M061R998 M065 M065R6 M105 M106 M107 M9999} 
+Sends={M0 M001 M003 M010 M018 M040 M042 M043 M060 M062 M063 M064 M105 M108 M150 M9999} 
+
+$
+
+
+$ 

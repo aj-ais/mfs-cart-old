@@ -1,0 +1,76 @@
+
+
+Import-Module WebAdministration
+
+$FTPSiteName='Default FTP Site'
+$FTPRootDir='D:\FTPRoot'
+$FTPPort=21
+
+New-WebFtpSite -Name $FTPSiteName -Port $FTPPort -PhysicalPath $FTPRootDir
+
+$FTPUserGroupName = "FTP Users"
+$ADSI = [ADSI]"WinNT://$env:ComputerName"
+$FTPUserGroup = $ADSI.Create("Group", "$FTPUserGroupName")
+$FTPUserGroup.SetInfo()
+$FTPUserGroup.Description = "Members of this group can connect through FTP"
+$FTPUserGroup.SetInfo()
+
+
+$FTPUserName = "alex"
+$CreateUserFTPUser = $ADSI.Create("User", "$FTPUserName")
+$CreateUserFTPUser.SetInfo()
+$FTPPassword = 'MyPassword$20'
+$CreateUserFTPUser.SetPassword("$FTPPassword")
+$CreateUserFTPUser.SetInfo()
+
+#ADSI is a set of COM objects that are used to programmatically manipulate a namespace. 
+#A namespace could be anything from the Active Directory to an application such as MS Exchange Server. 
+#Since ADSI is based on COM, it may be scripted using any language with COM bindings (any language that supports accessing the COM subsystem).
+
+$UserAccount = New-Object System.Security.Principal.NTAccount("$FTPUserName")
+$SID = $UserAccount.Translate([System.Security.Principal.SecurityIdentifier])
+$Group = [ADSI]"WinNT://$env:ComputerName/$FTPUserGroupName,Group"
+$User = [ADSI]"WinNT://$SID"
+$Group.Add($User.Path)
+
+#enable basic authentication on the FTP site and authorize the Windows group that contains the FTP user so it can access the FTP site.
+
+$FTPSitePath = "IIS:\Sites\$FTPSiteName"
+$BasicAuth = 'ftpServer.security.authentication.basicAuthentication.enabled'
+Set-ItemProperty -Path $FTPSitePath -Name $BasicAuth -Value $True
+
+#Add an authorization read rule for FTP Users.
+$Param = @{
+    Filter   = "/system.ftpServer/security/authorization"
+    Value    = @{
+        accessType  = "Allow"
+        roles       = "$FTPUserGroupName"
+        permissions = 1
+    }
+    PSPath   = 'IIS:\'
+    Location = $FTPSiteName
+}
+Add-WebConfiguration @param
+
+#change the SSL policy from Require SSL to Allow SSL connections.
+$SSLPolicy = @(
+    'ftpServer.security.ssl.controlChannelPolicy',
+    'ftpServer.security.ssl.dataChannelPolicy'
+)
+Set-ItemProperty -Path $FTPSitePath -Name $SSLPolicy[0] -Value $false
+Set-ItemProperty -Path $FTPSitePath -Name $SSLPolicy[1] -Value $false
+
+#set the NTFS permissions on the FTPRoot folder to allow the FTP user group to access the files.
+$UserAccount = New-Object System.Security.Principal.NTAccount("$FTPUserGroupName")
+$AccessRule = [System.Security.AccessControl.FileSystemAccessRule]::new($UserAccount,
+    'ReadAndExecute',
+    'ContainerInherit,ObjectInherit',
+    'None',
+    'Allow'
+)
+$ACL = Get-Acl -Path $FTPRootDir
+$ACL.SetAccessRule($AccessRule)
+$ACL | Set-Acl -Path $FTPRootDir
+
+Restart-WebItem "IIS:\Sites\$FTPSiteName" -Verbose
+

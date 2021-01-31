@@ -1,0 +1,109 @@
+void setBatch_size(unsigned int v) { Batch_size.setValue(v); } unsigned int getBatch_size() { return Batch_size.getValue<unsigned int>(); }
+void setBatch_count(unsigned int v) { Batch_count.setValue(v); } unsigned int getBatch_count() { return Batch_count.getValue<unsigned int>(); }
+void setTightening_program_Number(unsigned int v) { Tightening_program_Number.setValue(v); } unsigned int getTightening_program_Number() { return Tightening_program_Number.getValue<unsigned int>(); }
+void setControl_Tightening_program_Strategy(unsigned int v) { Control_Tightening_program_Strategy.setValue(v); } unsigned int getControl_Tightening_program_Strategy() { return Control_Tightening_program_Strategy.getValue<unsigned int>(); }
+void setTightening_Strategy(unsigned int v) { Tightening_Strategy.setValue(v); } unsigned int getTightening_Strategy() { return Tightening_Strategy.getValue<unsigned int>(); }
+void setTrace_Tool_Start(unsigned int v) { Trace_Tool_Start.setValue(v); } unsigned int getTrace_Tool_Start() { return Trace_Tool_Start.getValue<unsigned int>(); }
+void setMeasure_Torque_at(unsigned int v) { Measure_Torque_at.setValue(v); } unsigned int getMeasure_Torque_at() { return Measure_Torque_at.getValue<unsigned int>(); }
+void setMonitor_Angle_High_limit(unsigned int v) { Monitor_Angle_High_limit.setValue(v); } unsigned int getMonitor_Angle_High_limit() { return Monitor_Angle_High_limit.getValue<unsigned int>(); }
+void setMeasure_Angle_to(unsigned int v) { Measure_Angle_to.setValue(v); } unsigned int getMeasure_Angle_to() { return Measure_Angle_to.getValue<unsigned int>(); }
+void setRehit_Angle(unsigned int v) { Rehit_Angle.setValue(v); } unsigned int getRehit_Angle() { return Rehit_Angle.getValue<unsigned int>(); }
+void setZoom_Step_Speed(unsigned int v) { Zoom_Step_Speed.setValue(v); } unsigned int getZoom_Step_Speed() { return Zoom_Step_Speed.getValue<unsigned int>(); }
+void setErgo_Ramp(unsigned int v) { Ergo_Ramp.setValue(v); } unsigned int getErgo_Ramp() { return Ergo_Ramp.getValue<unsigned int>(); }
+void setMonitor_End(unsigned int v) { Monitor_End.setValue(v); } unsigned int getMonitor_End() { return Monitor_End.getValue<unsigned int>(); }
+void setMax_Coherent_NOK(unsigned int v) { Max_Coherent_NOK.setValue(v); } unsigned int getMax_Coherent_NOK() { return Max_Coherent_NOK.getValue<unsigned int>(); }
+void setHigh_Speed_Rundown_Speed(unsigned int v) { High_Speed_Rundown_Speed.setValue(v); } unsigned int getHigh_Speed_Rundown_Speed() { return High_Speed_Rundown_Speed.getValue<unsigned int>(); }
+void setHigh_Speed_Rundown_Interval(unsigned int v) { High_Speed_Rundown_Interval.setValue(v); } unsigned int getHigh_Speed_Rundown_Interval() { return High_Speed_Rundown_Interval.getValue<unsigned int>(); }
+void setHigh_Speed_Rundown_Ramp_at(unsigned int v) { High_Speed_Rundown_Ramp_at.setValue(v); } unsigned int getHigh_Speed_Rundown_Ramp_at() { return High_Speed_Rundown_Ramp_at.getValue<unsigned int>(); }
+void setTool_type(unsigned int v) { Tool_type.setValue(v); } unsigned int getTool_type() { return Tool_type.getValue<unsigned int>(); }
+void setAngle_target(unsigned int v) { Angle_target.setValue(v); } unsigned int getAngle_target() { return Angle_target.getValue<unsigned int>(); }
+void setAngle_upper_limit(unsigned int v) { Angle_upper_limit.setValue(v); } unsigned int getAngle_upper_limit() { return Angle_upper_limit.getValue<unsigned int>(); }
+void setAngle_lower_limit(unsigned int v) { Angle_lower_limit.setValue(v); } unsigned int getAngle_lower_limit() { return Angle_lower_limit.getValue<unsigned int>(); }
+void setAngle_Max_Rundown(unsigned int v) { Angle_Max_Rundown.setValue(v); } unsigned int getAngle_Max_Rundown() { return Angle_Max_Rundown.getValue<unsigned int>(); }
+void setAngle_Min_Rundown(unsigned int v) { Angle_Min_Rundown.setValue(v); } unsigned int getAngle_Min_Rundown() { return Angle_Min_Rundown.getValue<unsigned int>(); }
+void setRundown_Angle(unsigned int v) { Rundown_Angle.setValue(v); } unsigned int getRundown_Angle() { return Rundown_Angle.getValue<unsigned int>(); }
+void setStep_Speed(unsigned int v) { Step_Speed.setValue(v); } unsigned int getStep_Speed() { return Step_Speed.getValue<unsigned int>(); }
+void setSoft_start_speed(unsigned int v) { Soft_start_speed.setValue(v); } unsigned int getSoft_start_speed() { return Soft_start_speed.getValue<unsigned int>(); }
+void setStep_Ramp(unsigned int v) { Step_Ramp.setValue(v); } unsigned int getStep_Ramp() { return Step_Ramp.getValue<unsigned int>(); }
+void setRotate_Direction(unsigned int v) { Rotate_Direction.setValue(v); } unsigned int getRotate_Direction() { return Rotate_Direction.getValue<unsigned int>(); }
+void setNumber_of_selftap_windows(unsigned int v) { Number_of_selftap_windows.setValue(v); } unsigned int getNumber_of_selftap_windows() { return Number_of_selftap_windows.getValue<unsigned int>(); }
+void setNecking_drop_torque_from_peak(unsigned int v) { Necking_drop_torque_from_peak.setValue(v); } unsigned int getNecking_drop_torque_from_peak() { return Necking_drop_torque_from_peak.getValue<unsigned int>(); }
+void setPrevail_comp_point_angle(unsigned int v) { Prevail_comp_point_angle.setValue(v); } unsigned int getPrevail_comp_point_angle() { return Prevail_comp_point_angle.getValue<unsigned int>(); }
+void setNumber_of_prevail_windows(unsigned int v) { Number_of_prevail_windows.setValue(v); } unsigned int getNumber_of_prevail_windows() { return Number_of_prevail_windows.getValue<unsigned int>(); }
+void setSelftap_monitor_interval(unsigned int v) { Selftap_monitor_interval.setValue(v); } unsigned int getSelftap_monitor_interval() { return Selftap_monitor_interval.getValue<unsigned int>(); }
+void setPrevail_Torque_Delay(unsigned int v) { Prevail_Torque_Delay.setValue(v); } unsigned int getPrevail_Torque_Delay() { return Prevail_Torque_Delay.getValue<unsigned int>(); }
+void setPrevail_Torque_Monitor_Interval(unsigned int v) { Prevail_Torque_Monitor_Interval.setValue(v); } unsigned int getPrevail_Torque_Monitor_Interval() { return Prevail_Torque_Monitor_Interval.getValue<unsigned int>(); }
+void setPost_View_Torque_Monitor_Min_Start(unsigned int v) { Post_View_Torque_Monitor_Min_Start.setValue(v); } unsigned int getPost_View_Torque_Monitor_Min_Start() { return Post_View_Torque_Monitor_Min_Start.getValue<unsigned int>(); }
+void setPost_View_Torque_Monitor_Min_Interval(unsigned int v) { Post_View_Torque_Monitor_Min_Interval.setValue(v); } unsigned int getPost_View_Torque_Monitor_Min_Interval() { return Post_View_Torque_Monitor_Min_Interval.getValue<unsigned int>(); }
+void setPost_View_Torque_Monitor_Max_Start(unsigned int v) { Post_View_Torque_Monitor_Max_Start.setValue(v); } unsigned int getPost_View_Torque_Monitor_Max_Start() { return Post_View_Torque_Monitor_Max_Start.getValue<unsigned int>(); }
+void setPost_View_Torque_Monitor_Max_Interval(unsigned int v) { Post_View_Torque_Monitor_Max_Interval.setValue(v); } unsigned int getPost_View_Torque_Monitor_Max_Interval() { return Post_View_Torque_Monitor_Max_Interval.getValue<unsigned int>(); }
+void setLoosening_speed(unsigned int v) { Loosening_speed.setValue(v); } unsigned int getLoosening_speed() { return Loosening_speed.getValue<unsigned int>(); }
+void setLoosening_ramp(unsigned int v) { Loosening_ramp.setValue(v); } unsigned int getLoosening_ramp() { return Loosening_ramp.getValue<unsigned int>(); }
+void setSpeed_unit(unsigned int v) { Speed_unit.setValue(v); } unsigned int getSpeed_unit() { return Speed_unit.getValue<unsigned int>(); }
+void setFour_stage_soft_start_angle(unsigned int v) { Four_stage_soft_start_angle.setValue(v); } unsigned int getFour_stage_soft_start_angle() { return Four_stage_soft_start_angle.getValue<unsigned int>(); }
+void setFour_stage_first_target_angle_min(unsigned int v) { Four_stage_first_target_angle_min.setValue(v); } unsigned int getFour_stage_first_target_angle_min() { return Four_stage_first_target_angle_min.getValue<unsigned int>(); }
+void setFour_stage_first_target_angle_max(unsigned int v) { Four_stage_first_target_angle_max.setValue(v); } unsigned int getFour_stage_first_target_angle_max() { return Four_stage_first_target_angle_max.getValue<unsigned int>(); }
+void setGradient_Joint_hardness(unsigned int v) { Gradient_Joint_hardness.setValue(v); } unsigned int getGradient_Joint_hardness() { return Gradient_Joint_hardness.getValue<unsigned int>(); }
+void setGradient_Angle_offset(unsigned int v) { Gradient_Angle_offset.setValue(v); } unsigned int getGradient_Angle_offset() { return Gradient_Angle_offset.getValue<unsigned int>(); }
+void setYield_control_Step_angle(unsigned int v) { Yield_control_Step_angle.setValue(v); } unsigned int getYield_control_Step_angle() { return Yield_control_Step_angle.getValue<unsigned int>(); }
+void setYield_control_window_angle(unsigned int v) { Yield_control_window_angle.setValue(v); } unsigned int getYield_control_window_angle() { return Yield_control_window_angle.getValue<unsigned int>(); }
+void setYield_slope_ratio(unsigned int v) { Yield_slope_ratio.setValue(v); } unsigned int getYield_slope_ratio() { return Yield_slope_ratio.getValue<unsigned int>(); }
+void setYield_control_Extra_Angle_step(unsigned int v) { Yield_control_Extra_Angle_step.setValue(v); } unsigned int getYield_control_Extra_Angle_step() { return Yield_control_Extra_Angle_step.getValue<unsigned int>(); }
+void setSnug_gradient_delta_angle(unsigned int v) { Snug_gradient_delta_angle.setValue(v); } unsigned int getSnug_gradient_delta_angle() { return Snug_gradient_delta_angle.getValue<unsigned int>(); }
+void setSnug_gradient_PVT_distance(unsigned int v) { Snug_gradient_PVT_distance.setValue(v); } unsigned int getSnug_gradient_PVT_distance() { return Snug_gradient_PVT_distance.getValue<unsigned int>(); }
+void setSnug_gradient_PVT_interval(unsigned int v) { Snug_gradient_PVT_interval.setValue(v); } unsigned int getSnug_gradient_PVT_interval() { return Snug_gradient_PVT_interval.getValue<unsigned int>(); }
+void setSnug_gradient_Compensate(unsigned int v) { Snug_gradient_Compensate.setValue(v); } unsigned int getSnug_gradient_Compensate() { return Snug_gradient_Compensate.getValue<unsigned int>(); }
+void setDelay_monitoring_after_cycle_start(unsigned int v) { Delay_monitoring_after_cycle_start.setValue(v); } unsigned int getDelay_monitoring_after_cycle_start() { return Delay_monitoring_after_cycle_start.getValue<unsigned int>(); }
+
+void setCycle_Tool_Start(float v) { Cycle_Tool_Start.setValue(v); } float getCycle_Tool_Start() { return Cycle_Tool_Start.getValue<float>(); }
+void setRemove_fastener_limit(float v) { Remove_fastener_limit.setValue(v); } float getRemove_fastener_limit() { return Remove_fastener_limit.getValue<float>(); }
+void setTool_Idle_time(float v) { Tool_Idle_time.setValue(v); } float getTool_Idle_time() { return Tool_Idle_time.getValue<float>(); }
+void setEnd_Time(float v) { End_Time.setValue(v); } float getEnd_Time() { return End_Time.getValue<float>(); }
+void setTight_time_out_sec(float v) { Tight_time_out_sec.setValue(v); } float getTight_time_out_sec() { return Tight_time_out_sec.getValue<float>(); }
+void setMeasured_Delay(float v) { Measured_Delay.setValue(v); } float getMeasured_Delay() { return Measured_Delay.getValue<float>(); }
+void setDs_Tuning_value(float v) { Ds_Tuning_value.setValue(v); } float getDs_Tuning_value() { return Ds_Tuning_value.getValue<float>(); }
+void setTorque_final_target(float v) { Torque_final_target.setValue(v); } float getTorque_final_target() { return Torque_final_target.getValue<float>(); }
+void setTorque_final_upper_limit(float v) { Torque_final_upper_limit.setValue(v); } float getTorque_final_upper_limit() { return Torque_final_upper_limit.getValue<float>(); }
+void setTorque_final_lower_limit(float v) { Torque_final_lower_limit.setValue(v); } float getTorque_final_lower_limit() { return Torque_final_lower_limit.getValue<float>(); }
+void setTorque_first_target(float v) { Torque_first_target.setValue(v); } float getTorque_first_target() { return Torque_first_target.getValue<float>(); }
+void setTorque_cycle_start(float v) { Torque_cycle_start.setValue(v); } float getTorque_cycle_start() { return Torque_cycle_start.getValue<float>(); }
+void setTorque_cycle_complete(float v) { Torque_cycle_complete.setValue(v); } float getTorque_cycle_complete() { return Torque_cycle_complete.getValue<float>(); }
+void setAngle_target_threshold_torque_cycle_end(float v) { Angle_target_threshold_torque_cycle_end.setValue(v); } float getAngle_target_threshold_torque_cycle_end() { return Angle_target_threshold_torque_cycle_end.getValue<float>(); }
+void setTorque_Rundown_complete_torque(float v) { Torque_Rundown_complete_torque.setValue(v); } float getTorque_Rundown_complete_torque() { return Torque_Rundown_complete_torque.getValue<float>(); }
+void setSoft_start_time(float v) { Soft_start_time.setValue(v); } float getSoft_start_time() { return Soft_start_time.getValue<float>(); }
+void setSelftap_Max_Torque(float v) { Selftap_Max_Torque.setValue(v); } float getSelftap_Max_Torque() { return Selftap_Max_Torque.getValue<float>(); }
+void setSelftap_Min_Torque(float v) { Selftap_Min_Torque.setValue(v); } float getSelftap_Min_Torque() { return Selftap_Min_Torque.getValue<float>(); }
+void setPrevail_Torque_Max(float v) { Prevail_Torque_Max.setValue(v); } float getPrevail_Torque_Max() { return Prevail_Torque_Max.getValue<float>(); }
+void setPrevail_Torque_Min(float v) { Prevail_Torque_Min.setValue(v); } float getPrevail_Torque_Min() { return Prevail_Torque_Min.getValue<float>(); }
+void setPost_View_Torque_Min(float v) { Post_View_Torque_Min.setValue(v); } float getPost_View_Torque_Min() { return Post_View_Torque_Min.getValue<float>(); }
+void setPost_View_Torque_Max(float v) { Post_View_Torque_Max.setValue(v); } float getPost_View_Torque_Max() { return Post_View_Torque_Max.getValue<float>(); }
+void setLoosening_limit_torque(float v) { Loosening_limit_torque.setValue(v); } float getLoosening_limit_torque() { return Loosening_limit_torque.getValue<float>(); }
+void setFour_stage_soft_start_angle_torque_max(float v) { Four_stage_soft_start_angle_torque_max.setValue(v); } float getFour_stage_soft_start_angle_torque_max() { return Four_stage_soft_start_angle_torque_max.getValue<float>(); }
+void setGradient_torque_min(float v) { Gradient_torque_min.setValue(v); } float getGradient_torque_min() { return Gradient_torque_min.getValue<float>(); }
+void setGradient_torque_max(float v) { Gradient_torque_max.setValue(v); } float getGradient_torque_max() { return Gradient_torque_max.getValue<float>(); }
+void setGradient_Start_torque(float v) { Gradient_Start_torque.setValue(v); } float getGradient_Start_torque() { return Gradient_Start_torque.getValue<float>(); }
+void setYield_control_Start_torque(float v) { Yield_control_Start_torque.setValue(v); } float getYield_control_Start_torque() { return Yield_control_Start_torque.getValue<float>(); }
+void setPositioning_limit(float v) { Positioning_limit.setValue(v); } float getPositioning_limit() { return Positioning_limit.getValue<float>(); }
+void setSnug_gradient_delta_torque(float v) { Snug_gradient_delta_torque.setValue(v); } float getSnug_gradient_delta_torque() { return Snug_gradient_delta_torque.getValue<float>(); }
+void setSnug_gradient_Torque_limit(float v) { Snug_gradient_Torque_limit.setValue(v); } float getSnug_gradient_Torque_limit() { return Snug_gradient_Torque_limit.getValue<float>(); }
+void setSnug_PVT_Monitoring_min(float v) { Snug_PVT_Monitoring_min.setValue(v); } float getSnug_PVT_Monitoring_min() { return Snug_PVT_Monitoring_min.getValue<float>(); }
+void setSnug_PVT_Monitoring_max(float v) { Snug_PVT_Monitoring_max.setValue(v); } float getSnug_PVT_Monitoring_max() { return Snug_PVT_Monitoring_max.getValue<float>(); }
+
+void setTightening_program_Name(const std::string&  v) { Tightening_program_Name.setValue<std::string>(v); } std::string getTightening_program_Name() { return Tightening_program_Name.getValue<std::string>(); }
+
+void setHigh_Speed_Rundown_Used(bool v) { High_Speed_Rundown_Used.setValue<unsigned short>(v?1:0); } bool getHigh_Speed_Rundown_Used() { return High_Speed_Rundown_Used.getValue<unsigned short>(); }
+void setHigh_Speed_Rundown_Disable_High_Speed_at_NOK(bool v) { High_Speed_Rundown_Disable_High_Speed_at_NOK.setValue<unsigned short>(v?1:0); } bool getHigh_Speed_Rundown_Disable_High_Speed_at_NOK() { return High_Speed_Rundown_Disable_High_Speed_at_NOK.getValue<unsigned short>(); }
+void setOptions_Soft_Stop(bool v) { Options_Soft_Stop.setValue<unsigned short>(v?1:0); } bool getOptions_Soft_Stop() { return Options_Soft_Stop.getValue<unsigned short>(); }
+void setOptions_Rehit_Detect(bool v) { Options_Rehit_Detect.setValue<unsigned short>(v?1:0); } bool getOptions_Rehit_Detect() { return Options_Rehit_Detect.getValue<unsigned short>(); }
+void setOptions_Torque_less_Target_Detect(bool v) { Options_Torque_less_Target_Detect.setValue<unsigned short>(v?1:0); } bool getOptions_Torque_less_Target_Detect() { return Options_Torque_less_Target_Detect.getValue<unsigned short>(); }
+void setOptions_Lost_trigger_detect(bool v) { Options_Lost_trigger_detect.setValue<unsigned short>(v?1:0); } bool getOptions_Lost_trigger_detect() { return Options_Lost_trigger_detect.getValue<unsigned short>(); }
+void setOptions_Socket_Release_Detect(bool v) { Options_Socket_Release_Detect.setValue<unsigned short>(v?1:0); } bool getOptions_Socket_Release_Detect() { return Options_Socket_Release_Detect.getValue<unsigned short>(); }
+void setOptions_Timeout_detect(bool v) { Options_Timeout_detect.setValue<unsigned short>(v?1:0); } bool getOptions_Timeout_detect() { return Options_Timeout_detect.getValue<unsigned short>(); }
+void setLock_at_batch_done(bool v) { Lock_at_batch_done.setValue<unsigned short>(v?1:0); } bool getLock_at_batch_done() { return Lock_at_batch_done.getValue<unsigned short>(); }
+void setNecking_shut_off(bool v) { Necking_shut_off.setValue<unsigned short>(v?1:0); } bool getNecking_shut_off() { return Necking_shut_off.getValue<unsigned short>(); }
+void setSelftap(bool v) { Selftap.setValue<unsigned short>(v?1:0); } bool getSelftap() { return Selftap.getValue<unsigned short>(); }
+void setPrevail(bool v) { Prevail.setValue<unsigned short>(v?1:0); } bool getPrevail() { return Prevail.getValue<unsigned short>(); }
+void setPrevail_Comp(bool v) { Prevail_Comp.setValue<unsigned short>(v?1:0); } bool getPrevail_Comp() { return Prevail_Comp.getValue<unsigned short>(); }
+void setPost_View_Torque(bool v) { Post_View_Torque.setValue<unsigned short>(v?1:0); } bool getPost_View_Torque() { return Post_View_Torque.getValue<unsigned short>(); }
+void setGradient_monitoring(bool v) { Gradient_monitoring.setValue<unsigned short>(v?1:0); } bool getGradient_monitoring() { return Gradient_monitoring.getValue<unsigned short>(); }
+void setPositioning_Adjustable_limit(bool v) { Positioning_Adjustable_limit.setValue<unsigned short>(v?1:0); } bool getPositioning_Adjustable_limit() { return Positioning_Adjustable_limit.getValue<unsigned short>(); }

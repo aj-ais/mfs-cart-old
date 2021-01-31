@@ -1,0 +1,26 @@
+CREATE TABLE [SequencesRun] 
+(   [SeqIdInBuild] COUNTER,
+   [SeqId] INTEGER,
+   [Category1Label] TEXT(50),
+   [Category2Label] TEXT(50),
+   [Category3Label] TEXT(50),
+   [Category4Label] TEXT(50),
+   [Description] TEXT(50),
+   [SeqLib] TEXT(128),
+   [StartTime] DATETIME,
+   [LastRunTime] DATETIME,
+   [LastOperator] TEXT(50),
+   [CartName] TEXT(50),
+   [String1] TEXT(50),
+   [String2] TEXT(50),
+   [String3] TEXT(50),
+   [Time1] DATETIME,
+   [Time2] DATETIME,
+   [Num1] FLOAT,
+   [Num2] FLOAT,
+   [Num3] FLOAT,
+   [Integer1] INTEGER,
+   [Integer2] INTEGER,
+   [Integer3] INTEGER 
+
+)

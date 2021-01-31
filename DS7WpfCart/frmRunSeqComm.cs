@@ -1,0 +1,204 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+
+using DS7Cart; 
+
+namespace DS7TrqCartWpf
+{
+    public partial class RunSeqControl : UserControl
+    {
+        internal RunSeqComm myComm = new RunSeqComm();
+
+        private string SendCartStepParameters()
+        {
+            return myComm.SendCartStepParameters();
+        }
+
+        private string EnableTool()
+        {
+            return myComm.EnableTool();
+        }
+
+        public string DisableTool()
+        {
+            return myComm.DisableTool();
+        }
+
+
+
+        public bool SelectSequenceByMID150(string identificator)
+        {
+            return myComm.SelectSequenceByMID150(identificator);
+        }
+
+
+
+
+
+
+
+
+        public void InitializeMyComm()
+        {
+            myComm.onGet_Steps = () => { return App.RunSeqCtrl.Steps; };
+            myComm.onGet_Seq = () => { return App.RunSeqCtrl.Seq; };
+            myComm.onGet_pstrToolSerial = () => { return App.RunSeqCtrl.pstrToolSerial; };
+            myComm.onSet_pstrToolSerial = delegate (string str)
+            {
+                App.RunSeqCtrl.pstrToolSerial = str; 
+            };
+            myComm.onGet_StepDataCtl = () => { return MyProject.Forms.fAdo.StepDataCtl; };
+
+            RunSeqComm.onSplashHint = delegate (string str)
+            {
+                Dispatcher.BeginInvoke((Action)delegate ()
+                {
+                    App.RunSeqModel.SplashHint = str;
+                });
+            };
+
+            myComm.onMyAPI_evChangeConnectionStatus = delegate (bool doStart)
+            {
+                Dispatcher.BeginInvoke((Action)delegate ()
+                {
+                    LoadConnectivityStatusView();
+                    if(doStart)
+                    {
+                        Start_Programmatically();
+                    }
+                });
+            };
+
+
+            myComm.onUpdateControls_evNewRundown = delegate (float sngTorque, float sngAngle, string strTimeStamp)
+            {
+                Dispatcher.BeginInvoke((Action)delegate
+                {
+                    UpdateControls_evNewRundown(sngTorque, sngAngle, strTimeStamp);
+                });
+            };
+
+            myComm.onChangeTcpStatus = delegate (string text, string color)
+            {
+                Dispatcher.BeginInvoke((Action)delegate ()
+                {
+                    DS7TrqCartDataModel.GetInstance().SystemErrorDetails = text;
+                    DS7TrqCartDataModel.GetInstance().SystemErrorColor = color;
+                });
+            };
+
+            myComm.onStartCommunicationsCallback = delegate (string text)
+            {
+                Dispatcher.BeginInvoke((Action)delegate () {
+                    DS7TrqCartDataModel.GetInstance().SystemErrorDetails = text;
+                    DS7TrqCartDataModel.GetInstance().SystemErrorColor = "Green";
+                });
+            };
+
+            myComm.onStopCommunicationsCallback = delegate (bool lock_GUI, int connector, int subscriber)
+            {
+                Dispatcher.BeginInvoke((Action)delegate () {
+                    if (lock_GUI)
+                    {
+                        SeqEx_Main((short)EventCodes.EVCODE_STOP_PRESSED);
+                    }
+
+                    modDatabase.AppendLogString(string.Format("releasing gate: onStopCommunicationsCallback() {0} {1} {2}", lock_GUI, connector, subscriber));
+                    Interlocked.Decrement(ref modApexAPI.pintBackgroundCommunications);
+                });
+
+            };
+
+            myComm.onIdentifierDownloadCallback = delegate ()
+            {
+                Dispatcher.BeginInvoke((Action)delegate ()
+                {
+                    CartConfig.GenCfg.HighTorqueWarnLimit = 0; // Disable high torque warning dialog. 
+
+                    Seq.Step_Renamed = 1;
+                    ShowStepsData(MyProject.Forms.fAdo.StepDataCtl.Recordset);
+                    SeqEx_Main((short)EventCodes.EVCODE_START_FROM_PROGRAM);
+
+                    Interlocked.Decrement(ref modApexAPI.pintBackgroundCommunications);
+                });
+            };
+
+            myComm.onSendCartStepParameters = delegate ()
+            {
+                Dispatcher.BeginInvoke((Action)delegate ()
+                {
+                    tbTay.Visibility = Steps[Seq.Step_Renamed].bAngleEnabled ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+                });
+            };
+
+            myComm.onSelectPsetByMID18 = delegate (short pset)
+            {
+                Dispatcher.BeginInvoke((Action)delegate () {
+                    if (pset != Seq.Step_Renamed)
+                    {
+                        ParamDownLoadComplete(null, null);
+                        Seq.Step_Renamed = pset;
+                        SeqEx_Main((short)EventCodes.EVCODE_NEW_STEP_SELECTED);
+                    }
+                    else
+                    {
+                        LoadFastTableCrossThread();
+                    }
+                });
+            };
+
+            myComm.synchrLoadCartProgramWithClecoResults = delegate (float sngTorque, float sngAngle, string strTimeStamp, string pstrToolModel_Spindle)
+            {
+                Dispatcher.Invoke((Action)delegate () {
+                    LoadCartProgramWithClecoResults(sngTorque, sngAngle, strTimeStamp, pstrToolModel_Spindle);
+
+                });
+            };
+
+            myComm.onActivateSeqId = delegate (string seqId, string cat1Label, string cat4Label)
+            {
+                ActivateSeqID(seqId, cat1Label, cat4Label);
+            };
+
+
+            myComm.doBeginInvoke = delegate (Delegate func)
+            {
+                Dispatcher.BeginInvoke(func);
+            };
+
+            myComm.doInvoke = delegate (Delegate func)
+            {
+                Dispatcher.Invoke(func);
+            };
+
+            myComm.doRunIdle = delegate (Delegate func)
+            {
+                if (!Dispatcher.CheckAccess())
+                {
+                    if (func == null)
+                    {
+                        //Thread.Sleep(10);
+                        Task.Yield();
+                    }
+                    else
+                    {
+                        func.DynamicInvoke(null);
+                    }
+                }
+                else
+                {
+                    System.Windows.Forms.Application.DoEvents();
+                }
+            };
+
+
+            myComm.InitializeConnections();
+
+        }
+    }
+}
