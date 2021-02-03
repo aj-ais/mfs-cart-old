@@ -1,4 +1,5 @@
 ﻿using DS7Cart;
+using DS7TrqCartSql;
 using Microsoft.Office.Interop.PowerPoint;
 using Microsoft.VisualBasic;
 using System;
@@ -1089,6 +1090,12 @@ namespace DS7TrqCartWpf
             UpdateDisplayForCurrentState();
             //UpdateRundownInfo(true);
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
+
+            BarcodeGenerator barcodeGenerator = new BarcodeGenerator();
+            barcodeGenerator.Show();
+            var currentDateTime = DateTime.Now;
+            string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
+            barcodeGenerator.ShowBarcode(dateTimeNumberString, NetBarcode.Type.Code128, true);
         }
 
         private bool DownloadParameters(bool bIsAudit, bool bAuxTrig)
