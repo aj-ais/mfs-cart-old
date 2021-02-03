@@ -549,8 +549,6 @@
   <PropertyGroup>
     <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\XSoftOpen.* "$(ProjectDir)"$(OutDir)*.*
 copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*
-copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\IPC*.* "$(ProjectDir)"$(OutDir)*.*
-copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\XCoreNet.* "$(ProjectDir)"$(OutDir)*.*
 copy /Y "$(ProjectDir)"Config\*.* "$(ProjectDir)"$(OutDir)Config\*.*
 copy /Y "$(ProjectDir)"Images\*.* "$(ProjectDir)"$(OutDir)Images\*.*</PreBuildEvent>
   </PropertyGroup>

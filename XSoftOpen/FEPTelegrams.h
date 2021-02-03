@@ -1330,12 +1330,12 @@ struct FPMessageDSTRCycleResult : FPMessageHeader {
 	int _Batchcount; 
 
 	FPMessageDSTRCycleResult(int spindle = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageHeader(spindle, 0, 0, fepheader_is_open_protocol) {
-		_mid = 7404;
+		_mid = 7406;
 	}
 };
 
 BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageDSTRCycleResult)
-SET_OBJECT_IDENTIFICATION(M7404)
+SET_OBJECT_IDENTIFICATION(M7406)
 CONTAINS_FLAT_MEMBER(_Spindlenumber, 01)
 CONTAINS_FLAT_MEMBER(_Cyclenumber, 02)
 CONTAINS_FLAT_MEMBER(_Vinnumber, 03)
@@ -1422,7 +1422,7 @@ struct FPMessageDSTRParameterSetDataChange : FPMessageHeader {
 };
 
 BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageDSTRParameterSetDataChange)
-SET_OBJECT_IDENTIFICATION(M7413)
+SET_OBJECT_IDENTIFICATION(M7414)
 CONTAINS_FLAT_MEMBER(_SpindleToolnumber, 01)
 CONTAINS_FLAT_MEMBER(_CyclePsetnumber, 02)
 CONTAINS_FLAT_MEMBER(_PhaseStepnumber, 03)
