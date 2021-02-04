@@ -25,7 +25,7 @@ namespace DS7Cart
         [DllImport("DS7Singleton.dll", EntryPoint = "EncriptString", CharSet = CharSet.Ansi, SetLastError = true)]
         public static extern void DS7EncriptString([MarshalAs(UnmanagedType.LPStr)]string str, [MarshalAs(UnmanagedType.LPStr)]StringBuilder encripted);
 
-        [DllImport("DS7Singleton.dll", EntryPoint = "_DecriptString@8", CharSet = CharSet.Ansi, SetLastError = true, ExactSpelling = true)]
+        [DllImport("DS7Singleton.dll", EntryPoint = "DecriptString", CharSet = CharSet.Ansi, SetLastError = true)]
         public static extern void DS7DecriptString([MarshalAs(UnmanagedType.LPStr)]string str, [MarshalAs(UnmanagedType.LPStr)]StringBuilder decripted);
 
 

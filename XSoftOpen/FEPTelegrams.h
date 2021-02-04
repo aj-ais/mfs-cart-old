@@ -896,7 +896,7 @@ struct FPMessageOldPowerFocusResultRev6: FPMessageOldPowerFocusResultRev1 {
 	}
 };
 
-BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageOldPowerFocusResultRev6)
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageOldPowerFocusResultRev1, FPMessageOldPowerFocusResultRev6)
 SET_OBJECT_IDENTIFICATION(M065R6)
 CONTAINS_FLAT_MEMBER(_TighteningID, 01)
 CONTAINS_FLAT_MEMBER(_VINNumber, 02)
@@ -1225,6 +1225,270 @@ SET_OBJECT_IDENTIFICATION(M0)
 END_WSI_SERIALIZATION_OBJECT()
 
 AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageGeneric)
+
+
+
+
+
+struct FPMessageDSTRPhaseResult : FPMessageHeader {
+	int _Spindlenumber; // 01, etc.
+	int _Cyclenumber; // 001, 002, etc.
+	int _Phasenumber; // 01, 02, etc.
+	std::string _Phasename; //
+	std::string _Methodname; //
+	int _Mint ; // xxxxxx value * 100 min. torque (lower limit)
+	int _Maxt ; // xxxxxx value * 100 max. torque (upper limit)
+	int _MOt; // xxxxxx value * 100 torque safety limit
+	int _MSa; // xxxxxx value * 100 angle threshold
+	int _MAt; // xxxxxx value * 100 target torque
+	int _MIt; // xxxxxx value * 100 measured torque
+	int _Wmina; // xxxxxx value * 10 min. angle (lower limit)
+	int _Wmaxa; // xxxxxx value * 10 max. angle (upper limit)
+	int _WOa; // xxxxxx value * 10 safety angle
+	int _WAa; // xxxxxx value * 10 target angle
+	int _WIa; // xxxxxx value * 10 measured angle (phase)
+	std::string _tmin; // Reserved
+	std::string _tmax; // Reserved
+	std::string _tA; // Reserved
+	std::string _tI; // Reserved
+	std::string _ns; // xxxxxx Speed in %
+	std::string _1; // Reserved
+	std::string _2; // Reserved
+	std::string _3; // Reserved
+	std::string _4; // Reserved
+	std::string _5; // Reserved
+	int _CurveIndex1; //
+	int _CurveIndex2; //
+	std::string _6; // Reserved
+	std::string _7; // Reserved
+	std::string _8; // Reserved
+	std::string _9; // Reserved
+	std::string _10; // Reserved
+	std::string _11; // Reserved
+	char _Report[10]; // status
+
+	FPMessageDSTRPhaseResult(int spindle = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageHeader(spindle, 0, 0, fepheader_is_open_protocol) {
+		_mid = 7404;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageDSTRPhaseResult)
+SET_OBJECT_IDENTIFICATION(M7404)
+CONTAINS_FLAT_MEMBER(_Spindlenumber, 01)
+CONTAINS_FLAT_MEMBER(_Cyclenumber, 02)
+CONTAINS_FLAT_MEMBER(_Phasenumber, 03)
+CONTAINS_FLAT_MEMBER(_Phasename, 04)
+CONTAINS_FLAT_MEMBER(_Methodname, 05)
+CONTAINS_FLAT_MEMBER(_Mint, 06)
+CONTAINS_FLAT_MEMBER(_Maxt, 07)
+CONTAINS_FLAT_MEMBER(_MOt, 08)
+CONTAINS_FLAT_MEMBER(_MSa, 09)
+CONTAINS_FLAT_MEMBER(_MAt, 10)
+CONTAINS_FLAT_MEMBER(_MIt, 11)
+CONTAINS_FLAT_MEMBER(_Wmina, 12)
+CONTAINS_FLAT_MEMBER(_Wmaxa, 13)
+CONTAINS_FLAT_MEMBER(_WOa, 14)
+CONTAINS_FLAT_MEMBER(_WAa, 15)
+CONTAINS_FLAT_MEMBER(_WIa, 16)
+CONTAINS_FLAT_MEMBER(_tmin, 17)
+CONTAINS_FLAT_MEMBER(_tmax, 18)
+CONTAINS_FLAT_MEMBER(_tA, 19)
+CONTAINS_FLAT_MEMBER(_tI, 20)
+CONTAINS_FLAT_MEMBER(_ns, 21)
+CONTAINS_FLAT_MEMBER(_1, 22)
+CONTAINS_FLAT_MEMBER(_2, 23)
+CONTAINS_FLAT_MEMBER(_3, 24)
+CONTAINS_FLAT_MEMBER(_4, 25)
+CONTAINS_FLAT_MEMBER(_5, 26)
+CONTAINS_FLAT_MEMBER(_CurveIndex1, 27)
+CONTAINS_FLAT_MEMBER(_CurveIndex2, 28)
+CONTAINS_FLAT_MEMBER(_6, 29)
+CONTAINS_FLAT_MEMBER(_7, 30)
+CONTAINS_FLAT_MEMBER(_8, 31)
+CONTAINS_FLAT_MEMBER(_9, 32)
+CONTAINS_FLAT_MEMBER(_10, 33)
+CONTAINS_FLAT_MEMBER(_11, 34)
+CONTAINS_FLAT_MEMBER(_Report, 35)
+
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageDSTRPhaseResult)
+
+
+
+
+struct FPMessageDSTRCycleResult : FPMessageHeader {
+	int _Spindlenumber; // 01, etc.
+	int _Cyclenumber; // 001, 002, etc.
+	std::string _Vinnumber; //
+	std::string _Timestamp; //
+	std::string _Spindlename; 
+	std::string _Spindleserialnumber; 
+	int _Tooltotalcount; 
+	int _Toolpartialcount; 
+	int _Batchsize; 
+	int _Batchcount; 
+
+	FPMessageDSTRCycleResult(int spindle = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageHeader(spindle, 0, 0, fepheader_is_open_protocol) {
+		_mid = 7406;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageDSTRCycleResult)
+SET_OBJECT_IDENTIFICATION(M7406)
+CONTAINS_FLAT_MEMBER(_Spindlenumber, 01)
+CONTAINS_FLAT_MEMBER(_Cyclenumber, 02)
+CONTAINS_FLAT_MEMBER(_Vinnumber, 03)
+CONTAINS_FLAT_MEMBER(_Timestamp, 04)
+CONTAINS_FLAT_MEMBER(_Spindlename, 05)
+CONTAINS_FLAT_MEMBER(_Spindleserialnumber, 06)
+CONTAINS_FLAT_MEMBER(_Tooltotalcount, 07)
+CONTAINS_FLAT_MEMBER(_Toolpartialcount, 08)
+CONTAINS_FLAT_MEMBER(_Batchsize, 09)
+CONTAINS_FLAT_MEMBER(_Batchcount, 10)
+
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageDSTRCycleResult)
+
+
+
+
+struct FPMessageDSTRParametersRequest : FPMessageHeader {
+	int _CyclePsetnumber; // Cycle/Pset number 3 ASCII digits. Max 999
+	int _PhaseStepnumber; // Phase/Step number 2 ASCII digits. Max 99
+
+	FPMessageDSTRParametersRequest(int spindle = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageHeader(spindle, 0, 0, fepheader_is_open_protocol) {
+		_mid = 7412;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageDSTRParametersRequest)
+SET_OBJECT_IDENTIFICATION(M7412)
+CONTAINS_FLAT_MEMBER(_CyclePsetnumber, 01)
+CONTAINS_FLAT_MEMBER(_PhaseStepnumber, 02)
+
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageDSTRParametersRequest)
+
+
+
+
+
+
+
+
+struct FPMessageDSTRParameterSetDataChange : FPMessageHeader {
+	int _SpindleToolnumber = 0; //from 01 to 99
+	int _CyclePsetnumber = 0; //001, 002, … to 250
+	int _PhaseStepnumber = 0; //01, 02, … to 40
+	std::string _PhaseSteptype;
+	int _Tighteningstrategytype = 0;
+	int _Mintorque = 0; //Min. torque (value * 100)
+	int _Maxtorque = 0; //Max. torque (value * 100)
+	int _SafetyAborttorque = 0; //Safety/Abort torque (value * 100)
+	int _Anglethreshold = 0; //Angle threshold (value * 100)
+	int _Targettorque = 0; //Target torque (value * 100)
+	int _0 = 0; //Reserved
+	int _Minangle = 0; //Min. angle (value * 10)
+	int _Maxangle = 0; //Max. angle (value * 10)
+	int _SafetyAbortangle = 0; //Safety/Abort angle (value * 10)
+	int _Targetangle = 0; //Target angle (value * 10)
+	int _1 = 0; //Reserved
+	int _2 = 0; //Reserved
+	int _3 = 0; //Reserved
+	int _Interphasetime = 0; //Interphase time/Post step delay (in milliseconds)
+	int _4 = 0; //reserved
+	int _Speed = 0; //Speed/Downshift speed in %
+	int _Targettorquerate = 0; //Rev.2
+	int _Angledelay = 0; //Rev.2
+	int _NbrofsamplesforTorquerateCalc = 0; //Rev.2
+	int _Gradienttroque = 0; //Rev.2
+	int _Gradientangle = 0; //Rev.2
+	int _CurveIndex1 = 0; //Curve index start of phase point
+	int _CurveIndex2 = 0; //Curve index end of phase point
+	int _10 = 0; //Reserved
+	int _11 = 0; //Reserved
+	int _12 = 0; //Reserved
+	std::string _Rotationdirection;
+	std::string _Rotationtype; //(CVIxII search sequence, Action on nok and Prevailing only)
+	int _Rotationtimeangle = 0; //Time or angle depending on parameter 33
+	int _Numberofrotations = 0; //search sequence number of rotations
+
+	FPMessageDSTRParameterSetDataChange(int spindle = 0, int revision = 2, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageHeader(spindle, revision, 0, fepheader_is_open_protocol) {
+		_mid = 7414;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageDSTRParameterSetDataChange)
+SET_OBJECT_IDENTIFICATION(M7414)
+CONTAINS_FLAT_MEMBER(_SpindleToolnumber, 01)
+CONTAINS_FLAT_MEMBER(_CyclePsetnumber, 02)
+CONTAINS_FLAT_MEMBER(_PhaseStepnumber, 03)
+CONTAINS_FLAT_MEMBER(_PhaseSteptype, 04)
+CONTAINS_FLAT_MEMBER(_Tighteningstrategytype, 05)
+CONTAINS_FLAT_MEMBER(_Mintorque, 06)
+CONTAINS_FLAT_MEMBER(_Maxtorque, 07)
+CONTAINS_FLAT_MEMBER(_SafetyAborttorque, 08)
+CONTAINS_FLAT_MEMBER(_Anglethreshold, 09)
+CONTAINS_FLAT_MEMBER(_Targettorque, 10)
+CONTAINS_FLAT_MEMBER(_0, 11)
+CONTAINS_FLAT_MEMBER(_Minangle, 12)
+CONTAINS_FLAT_MEMBER(_Maxangle, 13)
+CONTAINS_FLAT_MEMBER(_SafetyAbortangle, 14)
+CONTAINS_FLAT_MEMBER(_Targetangle, 15)
+CONTAINS_FLAT_MEMBER(_1, 16)
+CONTAINS_FLAT_MEMBER(_2, 17)
+CONTAINS_FLAT_MEMBER(_3, 18)
+CONTAINS_FLAT_MEMBER(_Interphasetime, 19)
+CONTAINS_FLAT_MEMBER(_4, 20)
+CONTAINS_FLAT_MEMBER(_Speed, 21)
+CONTAINS_FLAT_MEMBER(_Targettorquerate, 22)
+CONTAINS_FLAT_MEMBER(_Angledelay, 23)
+CONTAINS_FLAT_MEMBER(_NbrofsamplesforTorquerateCalc, 24)
+CONTAINS_FLAT_MEMBER(_Gradienttroque, 25)
+CONTAINS_FLAT_MEMBER(_Gradientangle, 26)
+CONTAINS_FLAT_MEMBER(_CurveIndex1, 27)
+CONTAINS_FLAT_MEMBER(_CurveIndex2, 28)
+CONTAINS_FLAT_MEMBER(_10, 29)
+CONTAINS_FLAT_MEMBER(_11, 30)
+CONTAINS_FLAT_MEMBER(_12, 31)
+CONTAINS_FLAT_MEMBER(_Rotationdirection, 32)
+CONTAINS_FLAT_MEMBER(_Rotationtype, 33)
+CONTAINS_FLAT_MEMBER(_Rotationtimeangle, 34)
+CONTAINS_FLAT_MEMBER(_Numberofrotations, 35)
+
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageDSTRParameterSetDataChange)
+
+
+
+
+
+
+
+
+struct FPMessageDSTRParameterSetData : FPMessageDSTRParameterSetDataChange {
+	std::string _TorqueUnit;
+	std::string _lastmodificationdate; //YYYY-MM-DD:HH:MM:SS
+
+	FPMessageDSTRParameterSetData(int spindle = 0, int revision = 2, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageDSTRParameterSetDataChange(spindle, revision, fepheader_is_open_protocol) {
+		_mid = 7413;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageDSTRParameterSetDataChange, FPMessageDSTRParameterSetData)
+SET_OBJECT_IDENTIFICATION(M7413)
+CONTAINS_FLAT_MEMBER(_TorqueUnit, 36)
+CONTAINS_FLAT_MEMBER(_lastmodificationdate, 37)
+
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageDSTRParameterSetData)
+
+
 
 
 

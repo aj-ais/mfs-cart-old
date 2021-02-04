@@ -12,7 +12,7 @@ namespace DS7TrqCartWpf
 {
     public partial class RunSeqControl : UserControl
     {
-        internal RunSeqComm myComm = new RunSeqComm();
+        internal RunSeqComm myComm = null;// = new RunSeqComm();
 
         private string SendCartStepParameters()
         {
@@ -45,6 +45,10 @@ namespace DS7TrqCartWpf
 
         public void InitializeMyComm()
         {
+            if(myComm == null)
+            {
+                myComm = new RunSeqComm();
+            }
             myComm.onGet_Steps = () => { return App.RunSeqCtrl.Steps; };
             myComm.onGet_Seq = () => { return App.RunSeqCtrl.Seq; };
             myComm.onGet_CurrentBuildNumber = () => { return App.RunSeqCtrl.CurrBuild; };

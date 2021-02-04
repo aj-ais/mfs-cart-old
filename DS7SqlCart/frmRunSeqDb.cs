@@ -307,6 +307,8 @@ namespace DS7TrqCartWpf
         {
             modDatabase.AppendLogString(string.Format("enter: ActivateRundownsDatabase() {0}", sBuildDataFile));
 
+            Util.CheckCreateDbFileFromTemplate(sBuildDataFile, CartConfig.GenCfg.BuildDataPath + "DS7BuildData Template.accdb");
+            
             // Create a new Build database file if necessary
             //
             string sConnect = CartConfig.CONN_STR_PART1 + sBuildDataFile + CartConfig.CONN_STR_PART2;
