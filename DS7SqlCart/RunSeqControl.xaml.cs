@@ -1095,7 +1095,7 @@ namespace DS7TrqCartWpf
             barcodeGenerator.Show();
             var currentDateTime = DateTime.Now;
             string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
-            barcodeGenerator.ShowBarcode(dateTimeNumberString, NetBarcode.Type.Code128, true);
+            barcodeGenerator.ShowBarcode(dateTimeNumberString, NetBarcode.Type.Code128B, true);
         }
 
         private bool DownloadParameters(bool bIsAudit, bool bAuxTrig)
