@@ -491,7 +491,9 @@ int _stdcall XStart(const char *szconfig) {
 			ds7remoting->GetSettings(g_remoting_settings); 
 
 			if(g_remoting_settings._changeable_addresses.size()) { 
-				g_producer_settings = g_remoting_settings._changeable_addresses[0]; 
+				for (auto& e : g_remoting_settings._changeable_addresses) {
+					g_producer_settings.insert(std::make_pair(e._name, e));
+				}
 			} 
 		} 
 		else { 
@@ -563,11 +565,20 @@ int _stdcall XStop() {
 } 
 
 
-int _stdcall XChange_IpAddress(const std::string& ipaddress, int index, bool shutdown_if_same) { 
-	std::string& server_groupname = g_producer_settings._name; 
+int _stdcall XChange_IpAddress(const std::string& group_name, const std::string& ipaddress, int index, bool shutdown_if_same) {
+	int rc = 0;
 
-	std::string server_port; 
-	check_ipaddress(g_producer_settings._addr, NULL, NULL, &server_port); 
+	auto producer_settings = g_producer_settings.begin();
+
+	auto it = g_producer_settings.find(group_name);
+	if (it != g_producer_settings.end()) {
+		producer_settings = it;
+	}
+
+	std::string server_groupname = (*producer_settings).second._name;
+
+	std::string server_port;
+	check_ipaddress((*producer_settings).second._addr, NULL, NULL, &server_port);
 
 	std::string address; 
 	std::string port; 
@@ -576,8 +587,6 @@ int _stdcall XChange_IpAddress(const std::string& ipaddress, int index, bool shu
 		port = server_port; 
 	} 
 	address += ':' + port; 
-
-	int rc = 0; 
 
 	PIPCObjInterface ds7remoting = IPCObjectGetInterface();
 	if(ds7remoting) {

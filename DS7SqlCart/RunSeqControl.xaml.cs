@@ -1853,7 +1853,7 @@ namespace DS7TrqCartWpf
                 dataTable.Columns.Add("IPAddress", typeof(string));
 
                 List<CartConfig.ControllerAddressBase> addresses = new List<CartConfig.ControllerAddressBase>();
-                foreach (var addr in CartConfig.listDSTRIPAddresses) addresses.Add(addr);
+                foreach (var addr in CartConfig.listDSTR_IPAddresses) addresses.Add(addr);
                 foreach (var addr in CartConfig.listOPIPAddresses) addresses.Add(addr);
 
                 dataGridView2_AddControllerAddresses(addresses, ref dataTable);

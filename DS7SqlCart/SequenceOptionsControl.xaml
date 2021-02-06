@@ -55,7 +55,8 @@
                 CanUserResizeRows="False"    
                 CanUserAddRows="True" CellEditEnding="GrdDSTRControllers_CellEditEnding">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="150"/>
+                <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="120"/>
+                <DataGridTextColumn Header="Port(4545 def)" Binding="{Binding Path=Port}" Width="*"/>
                 <DataGridTextColumn Header="Options" Binding="{Binding Path=Options}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>

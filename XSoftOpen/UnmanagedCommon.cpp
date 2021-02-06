@@ -31,10 +31,11 @@ std::string g_dataFolder_path;
 
 
 XRemotingSettings g_remoting_settings;
-XChangeableAddress g_producer_settings;
+std::unordered_map<std::string, XChangeableAddress> g_producer_settings;
 
 
 FPMessageN2500 g_mid2500rootObj;
+FPMessageDSTRParameterSetData g_mid7413rootObj;
 
 
 
@@ -62,7 +63,7 @@ struct ASubscriptionStatus {
 	int _tlsconnector;
 	long long _lastactivitytime; 
 	long long _lastsentkeepalivetime;
-	std::string _tlsname;	
+	std::string _tlsname; 
 	ASubscriptionStatus(bool connected = false): _connected(connected) {
 		_isvalid = false; 
 		_communicationStarted = false; 
@@ -77,12 +78,13 @@ struct ASubscriptionStatus {
 		_tooltype = 0; 
 		_toolMaxTrq = 0; 
 		_toolMaxSpeed = 0; 
+		_gearRatio = 0; 
 	}
 
 	unsigned int _tooltype; 
 	float _toolMaxTrq; 
 	size_t _toolMaxSpeed; 
-	float _gearRatio; 
+	float _gearRatio;
 };
 
 wsi_gate g_mapGate; 
@@ -433,21 +435,73 @@ void Process_EnableTool(int producer, FPMessageError& err) {
 	Process_GenericRequest(producer, req, err);
 }
 void Process_SubscribeResults(int producer, int revision, FPMessageError& err) {
-	FPMessageLastPowerFocusResultSubscribe req(0, 4, 0);
-	Process_GenericRequest(producer, req, err);
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	if (st._name == "DSTR") {
+		FPMessageSubscribeData req(7402, 2); 
+		Process_GenericRequest(producer, req, err);
+	}
+	else {
+		FPMessageLastPowerFocusResultSubscribe req(0, 4, 0);
+		Process_GenericRequest(producer, req, err);
+	}
+}
+void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
+	//Process_DisableTool(producer, err); 
+	//if(err._error) {
+	//	return; 
+	//}
+
+	unsigned int tool_type = st._tooltype;
+
+	FPMessageDSTRParameterSetData* mid7413Obj = new FPMessageDSTRParameterSetData();
+
+	FPMessageDSTRParameterSetData& mid7413rootObj = *mid7413Obj;
+
+	FPMessageDSTRParametersRequest req;
+	Process_GenericRequest(producer, req, *mid7413Obj, err);
+	if (!err._error) {
+		Get_SubscriptionStatus(0, producer, st);
+		Put_Status(st);
+	}
+	err._error = 0;
+
+
+	g_mid7413rootObj._gate.lock();
+
+	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_30) {
+	}
+	else
+	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
+	}
+	else {
+	}
+
+	mid7413rootObj = g_mid7413rootObj;
+
+	g_mid7413rootObj._gate.unlock();
+
+
+	mid7413rootObj._mid = 7413;
+	Process_GenericRequest(producer, mid7413rootObj, err);
+	delete mid7413Obj;
 }
 void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st); 
 	if(st._connected) {
-		FPMessageN2500* mid2500Obj = new FPMessageN2500();
-
+		if (st._name == "DSTR") {
+			Process_SendPSetLimitsDSTR(st, producer, appl, err); 
+			return; 
+		}
 		//Process_DisableTool(producer, err); 
 		//if(err._error) {
 		//	return; 
 		//}
 
 		unsigned int tool_type = st._tooltype;
+
+		FPMessageN2500* mid2500Obj = new FPMessageN2500();
 
 		FPMessageN2500 &mid2500rootObj = *mid2500Obj;
 

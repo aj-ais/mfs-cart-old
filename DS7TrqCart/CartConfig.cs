@@ -42,18 +42,16 @@ namespace DS7Cart
             public int index { get; set; }
         }
 
-        public class XCoreAddress : ControllerAddressBase
-        {
-            public string Options { get; set; }
-        }
         public class OPAddress : ControllerAddressBase
         {
             public int Port{ get; set; }
             public string Options { get; set; }
         }
 
-        public static List<ControllerAddressBase> listDSTRIPAddresses = new List<ControllerAddressBase>();
+        public static List<ControllerAddressBase> listDSTR_IPAddresses = new List<ControllerAddressBase>();
         public static List<ControllerAddressBase> listOPIPAddresses = new List<ControllerAddressBase>();
+
+        public static List<ControllerAddressBase> listAddresses = new List<ControllerAddressBase>();
 
         //
         // ---- Currently active configuration settings
@@ -718,25 +716,31 @@ namespace DS7Cart
 
 
 
-            string strDSTRIPAddresses = Interaction.GetSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES);
-            if (string.IsNullOrEmpty(strDSTRIPAddresses))
+            string strDSTR_IPAddresses = Interaction.GetSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES);
+            if (string.IsNullOrEmpty(strDSTR_IPAddresses))
             {
                 GenCfg.AutoUpdateLib = false;
-                strDSTRIPAddresses = "192.168.0.102";
-                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTRIPAddresses);
+                strDSTR_IPAddresses = "192.168.0.102:4545";
+                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTR_IPAddresses);
             }
 
-            if (INI.GetKeyValueWithUpdate(DSTR_IP_ADDRESSES, "", ref strDSTRIPAddresses))
+            if (INI.GetKeyValueWithUpdate(DSTR_IP_ADDRESSES, "", ref strDSTR_IPAddresses))
             {
-                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTRIPAddresses);
+                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTR_IPAddresses);
             }
 
-            if (strDSTRIPAddresses.ToUpper() != "NONE")
+            if (strDSTR_IPAddresses.ToUpper() != "NONE")
             {
-                var addrList = strDSTRIPAddresses.Split(new char[] { ',' }); 
+                var addrList = strDSTR_IPAddresses.Split(new char[] { ',' }); 
                 foreach(var addr in addrList)
                 {
-                    listDSTRIPAddresses.Add(new XCoreAddress() { IPAddress = addr }); 
+                    var addrExList = addr.Split(new char[] { ':' });
+                    int port = 0;
+                    if (addrExList.Length > 1)
+                    {
+                        int.TryParse(addrExList[1], out port);
+                    }
+                    listDSTR_IPAddresses.Add(new OPAddress() { IPAddress = addrExList[0], Port = port, Options = "DSTR" }); 
                 }
             }
 
@@ -746,12 +750,12 @@ namespace DS7Cart
             {
                 GenCfg.AutoUpdateLib = false;
                 strOPIPAddresses = "192.168.0.105:4545";
-                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTRIPAddresses);
+                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTR_IPAddresses);
             }
 
             if (INI.GetKeyValueWithUpdate(OP_IP_ADDRESSES, "", ref strOPIPAddresses))
             {
-                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTRIPAddresses);
+                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTR_IPAddresses);
             }
 
             if (strOPIPAddresses.ToUpper() != "NONE")

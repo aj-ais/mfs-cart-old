@@ -98,7 +98,15 @@ namespace DS7Cart
 
         public bool OnLogEvent(int connector, int subscriber, String msg)
         {
-            return true;
+            doBeginInvoke((Action)delegate ()
+            {
+                Console.WriteLine("~~op~~");
+                Console.WriteLine($"S{subscriber}: {msg}");
+                Console.WriteLine("--op--");
+            });
+
+            return true; 
+
         }
 
 
@@ -164,7 +172,7 @@ namespace DS7Cart
             basic_App.sequence_number = 1;
             basic_App.spindle = Convert.ToInt32(Conversion.Val(spindleNumber));
             basic_App.timestamp = "";
-            //Number of Application, One based array
+
             basic_App.uid = 1;
             //0 = Nm
             basic_App.units = 0;
@@ -277,7 +285,17 @@ namespace DS7Cart
                             {
                                 serialNo = "???";
                             }
-                            toolinfo.strToolName = "AtlasCopco_" + obj.tool_serialnumber.TrimEnd();
+                            toolinfo.intHostIndex = producer_index;
+
+                            var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault(); 
+
+                            toolinfo.strIPAddress = infoData.IPAddress;
+                            if(infoData.Options == null)
+                            {
+                                infoData.Options = "AtlasCopco"; 
+                            }
+                            toolinfo.strToolName = infoData.Options + "_" + obj.tool_serialnumber.TrimEnd();
+
                             toolinfo.intToolType = obj.tool_type;
                             toolinfo.sngMaxTorque = obj.tool_max_torque;
                             toolinfo.sngMaxTorque /= (float)100.0;
@@ -291,8 +309,6 @@ namespace DS7Cart
                             {
                                 toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
                             }
-                            toolinfo.intHostIndex = producer_index;
-                            toolinfo.strIPAddress = (from k in CartConfig.listOPIPAddresses where k.index == producer_index select k.IPAddress).SingleOrDefault();
                             ToolLib.ToolInfo[x] = toolinfo;
                             toolinfo.intCurrentStepNumber = -1; 
                             break;
@@ -339,9 +355,11 @@ namespace DS7Cart
 
             myOP.Start();
 
+            CartConfig.listAddresses = CartConfig.listOPIPAddresses.Concat(CartConfig.listDSTR_IPAddresses).ToList(); 
+
             List<XSoftOpen.SoftOpenProducerAddress> addresses = new List<SoftOpenProducerAddress>();
             int producer_index = 0;
-            foreach (var addrEx in CartConfig.listOPIPAddresses)
+            foreach (var addrEx in CartConfig.listAddresses)
             {
                 producer_index += 1;
                 string addr = addrEx.IPAddress;
@@ -352,7 +370,7 @@ namespace DS7Cart
                     addr += ':' + addrOP.Port.ToString();
                 }
                 addrEx.index = producer_index; 
-                addresses.Add(new SoftOpenProducerAddress() { address = addr, index = producer_index });
+                addresses.Add(new SoftOpenProducerAddress() { address = addr, index = producer_index, options = addrOP.Options });
             }
             if (addresses.Count > 0)
             {
