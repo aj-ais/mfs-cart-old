@@ -20,6 +20,16 @@ namespace DS7TrqCartSql
         private StreamReader streamToPrint;
         public QRCodeGeneratorForm()
         {
+            FormCollection fc = Application.OpenForms;
+
+            for (int i = 0; i < fc.Count; i++)
+            {
+                //iterate through
+                if (fc[i].Name == "QRCodeGeneratorForm")
+                {
+                    fc[i].Close();
+                }
+            }
             InitializeComponent();
         }
 
