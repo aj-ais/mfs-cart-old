@@ -1,7 +1,7 @@
 ﻿
 namespace DS7TrqCartSql
 {
-    partial class BarcodeGenerator
+    partial class QRCodeGeneratorForm
     {
         /// <summary>
         /// Required designer variable.
@@ -29,26 +29,26 @@ namespace DS7TrqCartSql
         /// </summary>
         private void InitializeComponent()
         {
-            this.barcodePictureBox = new System.Windows.Forms.PictureBox();
-            this.barcodeTextField = new System.Windows.Forms.TextBox();
+            this.imagePictureBox = new System.Windows.Forms.PictureBox();
+            this.imageTextField = new System.Windows.Forms.TextBox();
             this.printButton = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.barcodePictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.imagePictureBox)).BeginInit();
             this.SuspendLayout();
             // 
-            // barcodePictureBox
+            // imagePictureBox
             // 
-            this.barcodePictureBox.Location = new System.Drawing.Point(12, 12);
-            this.barcodePictureBox.Name = "barcodePictureBox";
-            this.barcodePictureBox.Size = new System.Drawing.Size(401, 150);
-            this.barcodePictureBox.TabIndex = 0;
-            this.barcodePictureBox.TabStop = false;
+            this.imagePictureBox.Location = new System.Drawing.Point(12, 12);
+            this.imagePictureBox.Name = "imagePictureBox";
+            this.imagePictureBox.Size = new System.Drawing.Size(199, 150);
+            this.imagePictureBox.TabIndex = 0;
+            this.imagePictureBox.TabStop = false;
             // 
-            // barcodeText
+            // imageTextField
             // 
-            this.barcodeTextField.Location = new System.Drawing.Point(12, 168);
-            this.barcodeTextField.Name = "barcodeText";
-            this.barcodeTextField.Size = new System.Drawing.Size(401, 20);
-            this.barcodeTextField.TabIndex = 1;
+            this.imageTextField.Location = new System.Drawing.Point(12, 168);
+            this.imageTextField.Name = "imageTextField";
+            this.imageTextField.Size = new System.Drawing.Size(199, 20);
+            this.imageTextField.TabIndex = 1;
             // 
             // printButton
             // 
@@ -60,17 +60,17 @@ namespace DS7TrqCartSql
             this.printButton.UseVisualStyleBackColor = true;
             this.printButton.Click += new System.EventHandler(this.printButton_Click);
             // 
-            // BarcodeGenerator
+            // QRCodeGeneratorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(424, 230);
+            this.ClientSize = new System.Drawing.Size(223, 230);
             this.Controls.Add(this.printButton);
-            this.Controls.Add(this.barcodeTextField);
-            this.Controls.Add(this.barcodePictureBox);
-            this.Name = "BarcodeGenerator";
-            this.Text = "BarcodeGenerator";
-            ((System.ComponentModel.ISupportInitialize)(this.barcodePictureBox)).EndInit();
+            this.Controls.Add(this.imageTextField);
+            this.Controls.Add(this.imagePictureBox);
+            this.Name = "QRCodeGeneratorForm";
+            this.Text = "QR Code Generator";
+            ((System.ComponentModel.ISupportInitialize)(this.imagePictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -78,8 +78,8 @@ namespace DS7TrqCartSql
 
         #endregion
 
-        private System.Windows.Forms.PictureBox barcodePictureBox;
-        private System.Windows.Forms.TextBox barcodeTextField;
+        private System.Windows.Forms.PictureBox imagePictureBox;
+        private System.Windows.Forms.TextBox imageTextField;
         private System.Windows.Forms.Button printButton;
     }
 }

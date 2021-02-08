@@ -131,11 +131,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="BarcodeGenerator.cs">
+    <Compile Include="QRCodeGeneratorForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="BarcodeGenerator.Designer.cs">
-      <DependentUpon>BarcodeGenerator.cs</DependentUpon>
+    <Compile Include="QRCodeGeneratorForm.Designer.cs">
+      <DependentUpon>QRCodeGeneratorForm.cs</DependentUpon>
     </Compile>
     <Compile Include="BuildNamesControl.xaml.cs">
       <DependentUpon>BuildNamesControl.xaml</DependentUpon>
@@ -272,8 +272,8 @@
     <EmbeddedResource Include="..\DS7TrqCart\fAdo.resX">
       <DependentUpon>..\DS7TrqCart\fAdo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="BarcodeGenerator.resx">
-      <DependentUpon>BarcodeGenerator.cs</DependentUpon>
+    <EmbeddedResource Include="QRCodeGeneratorForm.resx">
+      <DependentUpon>QRCodeGeneratorForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -410,6 +410,10 @@
     <ProjectReference Include="..\NetBarcode\NetBarcode.csproj">
       <Project>{ba2d3eee-8c17-45e8-a00f-b486762bb2ec}</Project>
       <Name>NetBarcode</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\QRCoder\QRCoder.csproj">
+      <Project>{8fbdd8cb-a763-4a64-92b2-3ace5250d9aa}</Project>
+      <Name>QRCoder</Name>
     </ProjectReference>
     <ProjectReference Include="..\XSoftOpen\XSoftOpen.vcxproj">
       <Project>{93d44b62-6b0e-4b7e-a447-45739415c98a}</Project>
