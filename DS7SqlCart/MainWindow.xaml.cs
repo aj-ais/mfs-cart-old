@@ -427,7 +427,10 @@ namespace DS7TrqCartWpf
 
                                 Task.Delay(10).ContinueWith(p =>
                                 {
-                                    App.Current.Dispatcher.Invoke(() => me.mnuOptions.Visibility = Visibility.Visible);
+                                    App.Current.Dispatcher.Invoke(() => {
+                                        me.mnuOptions.Visibility = Visibility.Visible;
+                                        App.RunSeqCtrl.cmbBuildNames.IsEditable = true;
+                                    });
                                 });
                             }
                             else
@@ -456,6 +459,7 @@ namespace DS7TrqCartWpf
                                 me.btnSequencesClose_Click(null, null);
                             }
                             me.mnuOptions.Visibility = Visibility.Collapsed;
+                            App.RunSeqCtrl.cmbBuildNames.IsEditable = false;
                         });
                     });
                 }
