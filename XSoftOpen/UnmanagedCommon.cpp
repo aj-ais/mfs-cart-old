@@ -59,6 +59,7 @@ struct ASubscriptionStatus {
 	std::string _name; 
 	std::string _addr; 
 	int _resultsrevision;
+	int _tooldatarevision;
 	int _tlssubscriber;
 	int _tlsconnector;
 	long long _lastactivitytime; 
@@ -79,6 +80,7 @@ struct ASubscriptionStatus {
 		_toolMaxTrq = 0; 
 		_toolMaxSpeed = 0; 
 		_gearRatio = 0; 
+		_tooldatarevision = 3; 
 	}
 
 	unsigned int _tooltype; 
@@ -370,11 +372,24 @@ void Process_QueryToolData(int producer, FPMessageToolDataResponse& obj, FPMessa
 	obj = *(FPMessageToolDataResponse*)GetRootSerializer((FPMessageToolDataResponse*)0).get_inner_ptr();
 	err = FPMessageError(); 
 	if(st._connected) {
-		FPMessageToolDataRequest req; 
+		int tooldatarevision = st._tooldatarevision;
+		FPMessageToolDataRequest req(0, tooldatarevision);
 		if(QueryObject(req, obj, err, st._subscriber, st._host_name.c_str())) {
+			if (err._error == 79 && tooldatarevision > 2) {
+				tooldatarevision = 2;
+				req.SetSpindleAndRevision(0, tooldatarevision);
+				QueryObject(req, obj, err, st._subscriber, st._host_name.c_str()); 
+			}
 			Get_SubscriptionStatus(0, producer, st);
+			st._tooldatarevision = tooldatarevision;
 			st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
-			st._tooltype = 0; // obj._tool_type;
+			if (tooldatarevision < 3) {
+				obj._tool_max_torque = (obj._calvalue100 * 9) / 10;
+				st._tooltype = obj._tool_type; // Not AC tool
+			}
+			else {
+				st._tooltype = 0; // take tool type from MID 2500
+			}
 			st._toolMaxTrq = obj._tool_max_torque / 100.0f;
 			st._gearRatio = obj._gear_ratio / 100.0f; 
 			//double ratio = obj._gear_ratio / 6000.0; // 60 * 100
@@ -466,24 +481,42 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 	}
 	err._error = 0;
 
-
 	g_mid7413rootObj._gate.lock();
-
-	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_30) {
-	}
-	else
-	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
-	}
-	else {
-	}
-
-	mid7413rootObj = g_mid7413rootObj;
-
+	g_mid7413rootObj = mid7413rootObj;
 	g_mid7413rootObj._gate.unlock();
 
+	{
+		FPMessageDSTRParameterSetDataChange* mid7414Obj = mid7413Obj;
 
-	mid7413rootObj._mid = 7413;
-	Process_GenericRequest(producer, mid7413rootObj, err);
+		mid7414Obj->_Maxangle = appl.iAngleHighLimit * 10;
+		mid7414Obj->_Minangle = appl.iAngleLowLimit * 10;
+		mid7414Obj->_Anglethreshold = appl.flTqThreshold * 100;
+		mid7414Obj->_Maxtorque = appl.flTqHighLimit * 100;
+		mid7414Obj->_Mintorque = appl.flTqLowLimit * 100;
+
+		if (appl.eStrategy == CORE_BASIC_STRATEGY_11_30) {
+			mid7414Obj->_Targettorque = appl.flTqTurnOffStage2 * 100;
+		}
+		else
+		if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
+			mid7414Obj->_Targetangle = appl.iShutOffAngle * 10;
+		}
+		else {
+		}
+
+		unsigned int finalTrqMaxSpeed = 50.2632 - 0.2333 * st._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
+		if (finalTrqMaxSpeed < 10) {
+			finalTrqMaxSpeed = 10;
+		}
+
+		mid7414Obj->_Speed = finalTrqMaxSpeed;
+
+		mid7414Obj->_mid = 7414;
+		Process_GenericRequest(producer, *mid7414Obj, err);
+		mid7413Obj->_mid = 7413;
+	}
+
+
 	delete mid7413Obj;
 }
 void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {

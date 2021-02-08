@@ -258,8 +258,10 @@ namespace DS7Cart
                 obj.error = 0;
                 obj.tool_max_torque = 20;
                 obj.tool_serialnumber = "ToolDoesNotSupportRev3mid41";
+                var addr = CartConfig.FindAddressByIndex(producer_index); 
+                Console.WriteLine($"Controller {addr.IPAddress} does not support Mid 41 Rev.3"); 
             }
-            if (obj.isValid && obj.error == 0)
+            if (obj.isValid && (obj.error == 0 || obj.error == 79))
             {
                 lock (ToolLib.ToolInfo)
                 {
@@ -277,7 +279,7 @@ namespace DS7Cart
                     for (x = ToolLib.ToolInfo.Length - 1; x > 0; --x)
                     {
                         var toolinfo = ToolLib.ToolInfo[x];
-                        if (toolinfo.strSpNumber == null)
+                        if (toolinfo.strSpNumber == null || (toolinfo.intToolDataError != 0 && obj.error == 0))
                         {
                             toolinfo.strSpNumber = producer_index.ToString();
                             string serialNo = obj.tool_serialnumber.TrimEnd();
@@ -287,7 +289,9 @@ namespace DS7Cart
                             }
                             toolinfo.intHostIndex = producer_index;
 
-                            var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault(); 
+                            var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+
+                            toolinfo.intToolDataError = obj.error; 
 
                             toolinfo.strIPAddress = infoData.IPAddress;
                             if(infoData.Options == null)
@@ -300,7 +304,11 @@ namespace DS7Cart
                             toolinfo.sngMaxTorque = obj.tool_max_torque;
                             toolinfo.sngMaxTorque /= (float)100.0;
                             toolinfo.sngMinTorque = toolinfo.sngMaxTorque * 0.01f;
-                            //toolinfo.sngMaxSpeed = (float)(6000.0 * 600.0 / obj.gear_ratio);
+
+                            if(obj.gear_ratio == 0 && obj.error == 79)
+                            {
+                                obj.gear_ratio = 2000; 
+                            }
                             if(toolinfo.intToolType > 0)
                             {
                                 toolinfo.sngMaxSpeed = (float)(-1.9408 * (obj.gear_ratio / 100.0) - 0.5617 * toolinfo.sngMaxTorque + 27.5829 * toolinfo.intToolType + 495.1568);
@@ -405,30 +413,37 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: OnChangeTcpStatus() {0} {1} {2}", connector, subscriber, status));
         }
 
-        public bool OnStartCommunications(int connector, int subscriber)
+        public bool OnStartCommunications(int conn, int subs)
         { // return defines ACK/NACK to send. 
-            modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
-            string text = null;
-            if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
-            {
-                DiscoverOPSpindlesMaxTorque(subscriber);
+            //new Thread(delegate (object o) {
+                //dynamic obj = Convert.ChangeType(o, o.GetType());
+                dynamic obj = new { conn, subs };
+                int connector = obj.conn;
+                int subscriber = obj.subs;
+                modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                string text = null;
+                if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
+                {
+                    DiscoverOPSpindlesMaxTorque(subscriber);
 
-                onMyAPI_evChangeConnectionStatus(true);
+                    onMyAPI_evChangeConnectionStatus(true);
 
-                int error = 0;
-                myOP.DisableTool(subscriber, ref error);
-                myOP.SubscribeResults(subscriber, 4, ref error);
-                text = "OP Tool " + subscriber.ToString() + " " + "started communication";
-            }
-            else
-            {
-                bolPINPointConnected = true;
-                text = "PINPoint " + connector.ToString() + "," + subscriber.ToString() + " " + "started communication";
-            }
+                    int error = 0;
+                    myOP.DisableTool(subscriber, ref error);
+                    myOP.SubscribeResults(subscriber, 4, ref error);
+                    text = "OP Tool " + subscriber.ToString() + " " + "started communication";
+                }
+                else
+                {
+                    bolPINPointConnected = true;
+                    text = "PINPoint " + connector.ToString() + "," + subscriber.ToString() + " " + "started communication";
+                }
 
-            onStartCommunicationsCallback(text);
+                onStartCommunicationsCallback(text);
 
-            modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+            //}).Start(new { conn, subs });
+
             return true;
         }
 
@@ -612,6 +627,7 @@ namespace DS7Cart
             public int N;
             public bool isTTypeAny;
             public bool selectAnyway;
+            public XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS A; 
         };
 
 
@@ -812,7 +828,7 @@ namespace DS7Cart
                         string msg = "";
                         if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed || obj.isTTypeAny)
                         {
-                            msg = SendAppData(ref BasicAppSettings, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                            msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
                         }
                         if (Conversion.Val(msg) == 0)
                         {
@@ -865,7 +881,7 @@ namespace DS7Cart
 
                         --sendAppData_threadsStarted;
 
-                    })).Start(new Para { N = idxToolInfo, isTTypeAny = isTTypeAny, selectAnyway = selectAnyway });
+                    })).Start(new Para { N = idxToolInfo, isTTypeAny = isTTypeAny, selectAnyway = selectAnyway, A = BasicAppSettings });
                 }
 
                 if (Torque >= ToolLib.ToolInfo[i].sngMaxTorque)

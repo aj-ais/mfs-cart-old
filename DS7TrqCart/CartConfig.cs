@@ -1,14 +1,10 @@
 using System;
-using System.Collections;
 using System.Data;
-using System.Diagnostics;
-using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.VisualBasic;
-using System.Reflection;
-
+using System.Linq;
 
 namespace DS7Cart
 {
@@ -52,6 +48,13 @@ namespace DS7Cart
         public static List<ControllerAddressBase> listOPIPAddresses = new List<ControllerAddressBase>();
 
         public static List<ControllerAddressBase> listAddresses = new List<ControllerAddressBase>();
+
+        public static ControllerAddressBase FindAddressByIndex(int index)
+        {
+            var rv = (from addr in listAddresses where index == addr.index select addr).SingleOrDefault();
+            return rv; 
+
+        } 
 
         //
         // ---- Currently active configuration settings
