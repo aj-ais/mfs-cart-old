@@ -1,6 +1,8 @@
 ﻿using DS7Cart;
+using DS7TrqCartSql;
 using Microsoft.Office.Interop.PowerPoint;
 using Microsoft.VisualBasic;
+using QRCoder;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -1089,6 +1091,13 @@ namespace DS7TrqCartWpf
             UpdateDisplayForCurrentState();
             //UpdateRundownInfo(true);
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
+
+            QRCodeGeneratorForm qrCodeGeneratorForm = new QRCodeGeneratorForm();
+            qrCodeGeneratorForm.Show();
+            var currentDateTime = DateTime.Now;
+            string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
+            var qrCodeString = CurrBuild + " " + cmbAssemblyStations.Text + " " + dateTimeNumberString + " " + Steps[Seq.Step_Renamed].TargetTorque + " " + Steps[Seq.Step_Renamed].TargetAng;
+            qrCodeGeneratorForm.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q);
         }
 
         private bool DownloadParameters(bool bIsAudit, bool bAuxTrig)

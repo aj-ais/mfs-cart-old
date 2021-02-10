@@ -34,7 +34,7 @@
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>x64</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -84,6 +84,9 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Common, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Drawing.Common.4.5.0\lib\net461\System.Drawing.Common.dll</HintPath>
+    </Reference>
     <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Memory.4.5.3\lib\netstandard2.0\System.Memory.dll</HintPath>
       <Private>False</Private>
@@ -128,6 +131,12 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="QRCodeGeneratorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QRCodeGeneratorForm.Designer.cs">
+      <DependentUpon>QRCodeGeneratorForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="BuildNamesControl.xaml.cs">
       <DependentUpon>BuildNamesControl.xaml</DependentUpon>
     </Compile>
@@ -263,6 +272,9 @@
     <EmbeddedResource Include="..\DS7TrqCart\fAdo.resX">
       <DependentUpon>..\DS7TrqCart\fAdo.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="QRCodeGeneratorForm.resx">
+      <DependentUpon>QRCodeGeneratorForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -395,6 +407,14 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\NetBarcode\NetBarcode.csproj">
+      <Project>{ba2d3eee-8c17-45e8-a00f-b486762bb2ec}</Project>
+      <Name>NetBarcode</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\QRCoder\QRCoder.csproj">
+      <Project>{8fbdd8cb-a763-4a64-92b2-3ace5250d9aa}</Project>
+      <Name>QRCoder</Name>
+    </ProjectReference>
     <ProjectReference Include="..\XSoftOpen\XSoftOpen.vcxproj">
       <Project>{93d44b62-6b0e-4b7e-a447-45739415c98a}</Project>
       <Name>XSoftOpen</Name>
