@@ -16,7 +16,7 @@ extern bool g_shutdown;
 
 
 extern XRemotingSettings g_remoting_settings;
-extern XChangeableAddress g_producer_settings;
+extern std::unordered_map<std::string, XChangeableAddress> g_producer_settings;
 
 
 extern std::vector<api_handle> g_api_handles;

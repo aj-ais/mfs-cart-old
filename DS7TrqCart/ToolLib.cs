@@ -45,6 +45,8 @@ namespace DS7Cart
 
             public int intHostIndex; // communication channel index
             public string strIPAddress; // communication channel ip-address
+
+			public int intToolDataError; 
 		}
 
 

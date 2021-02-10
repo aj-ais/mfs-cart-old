@@ -98,7 +98,15 @@ namespace DS7Cart
 
         public bool OnLogEvent(int connector, int subscriber, String msg)
         {
-            return true;
+            doBeginInvoke((Action)delegate ()
+            {
+                Console.WriteLine("~~op~~");
+                Console.WriteLine($"S{subscriber}: {msg}");
+                Console.WriteLine("--op--");
+            });
+
+            return true; 
+
         }
 
 
@@ -164,7 +172,7 @@ namespace DS7Cart
             basic_App.sequence_number = 1;
             basic_App.spindle = Convert.ToInt32(Conversion.Val(spindleNumber));
             basic_App.timestamp = "";
-            //Number of Application, One based array
+
             basic_App.uid = 1;
             //0 = Nm
             basic_App.units = 0;
@@ -247,11 +255,20 @@ namespace DS7Cart
             if (obj.error == 97)
             {
                 obj.isValid = true;
-                obj.error = 0;
-                obj.tool_max_torque = 20;
-                obj.tool_serialnumber = "ToolDoesNotSupportRev3mid41";
+                //obj.tool_max_torque = 2000;
+                if(String.IsNullOrEmpty(obj.tool_serialnumber)) {
+                    obj.tool_serialnumber = "ToolDoesNotSupportRev3mid41";
+                }
+
+                var addr = CartConfig.FindAddressByIndex(producer_index);
+                doBeginInvoke((Action)delegate ()
+                {
+                    string msg = $"Controller {addr.IPAddress} does not support Mid 41 Rev.3 and higher"; 
+                    Console.WriteLine(msg);
+                    onChangeTcpStatus(msg, "Yellow"); 
+                });
             }
-            if (obj.isValid && obj.error == 0)
+            if (obj.isValid && (obj.error == 0 || obj.error == 79 || obj.error == 97))
             {
                 lock (ToolLib.ToolInfo)
                 {
@@ -269,7 +286,7 @@ namespace DS7Cart
                     for (x = ToolLib.ToolInfo.Length - 1; x > 0; --x)
                     {
                         var toolinfo = ToolLib.ToolInfo[x];
-                        if (toolinfo.strSpNumber == null)
+                        if (toolinfo.strSpNumber == null || (toolinfo.intToolDataError != 0 && obj.error == 0))
                         {
                             toolinfo.strSpNumber = producer_index.ToString();
                             string serialNo = obj.tool_serialnumber.TrimEnd();
@@ -277,12 +294,28 @@ namespace DS7Cart
                             {
                                 serialNo = "???";
                             }
-                            toolinfo.strToolName = "AtlasCopco_" + obj.tool_serialnumber.TrimEnd();
+                            toolinfo.intHostIndex = producer_index;
+
+                            var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+
+                            toolinfo.intToolDataError = obj.error; 
+
+                            toolinfo.strIPAddress = infoData.IPAddress;
+                            if(infoData.Options == null)
+                            {
+                                infoData.Options = "AtlasCopco"; 
+                            }
+                            toolinfo.strToolName = infoData.Options + "_" + obj.tool_serialnumber.TrimEnd();
+
                             toolinfo.intToolType = obj.tool_type;
                             toolinfo.sngMaxTorque = obj.tool_max_torque;
                             toolinfo.sngMaxTorque /= (float)100.0;
                             toolinfo.sngMinTorque = toolinfo.sngMaxTorque * 0.01f;
-                            //toolinfo.sngMaxSpeed = (float)(6000.0 * 600.0 / obj.gear_ratio);
+
+                            if(obj.gear_ratio == 0 && obj.error == 79)
+                            {
+                                obj.gear_ratio = 2000; 
+                            }
                             if(toolinfo.intToolType > 0)
                             {
                                 toolinfo.sngMaxSpeed = (float)(-1.9408 * (obj.gear_ratio / 100.0) - 0.5617 * toolinfo.sngMaxTorque + 27.5829 * toolinfo.intToolType + 495.1568);
@@ -291,8 +324,6 @@ namespace DS7Cart
                             {
                                 toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
                             }
-                            toolinfo.intHostIndex = producer_index;
-                            toolinfo.strIPAddress = (from k in CartConfig.listOPIPAddresses where k.index == producer_index select k.IPAddress).SingleOrDefault();
                             ToolLib.ToolInfo[x] = toolinfo;
                             toolinfo.intCurrentStepNumber = -1; 
                             break;
@@ -339,9 +370,11 @@ namespace DS7Cart
 
             myOP.Start();
 
+            CartConfig.listAddresses = CartConfig.listOPIPAddresses.Concat(CartConfig.listDSTR_IPAddresses).ToList(); 
+
             List<XSoftOpen.SoftOpenProducerAddress> addresses = new List<SoftOpenProducerAddress>();
             int producer_index = 0;
-            foreach (var addrEx in CartConfig.listOPIPAddresses)
+            foreach (var addrEx in CartConfig.listAddresses)
             {
                 producer_index += 1;
                 string addr = addrEx.IPAddress;
@@ -352,7 +385,7 @@ namespace DS7Cart
                     addr += ':' + addrOP.Port.ToString();
                 }
                 addrEx.index = producer_index; 
-                addresses.Add(new SoftOpenProducerAddress() { address = addr, index = producer_index });
+                addresses.Add(new SoftOpenProducerAddress() { address = addr, index = producer_index, options = addrOP.Options });
             }
             if (addresses.Count > 0)
             {
@@ -387,30 +420,36 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: OnChangeTcpStatus() {0} {1} {2}", connector, subscriber, status));
         }
 
-        public bool OnStartCommunications(int connector, int subscriber)
+        public bool OnStartCommunications(int conn, int subs)
         { // return defines ACK/NACK to send. 
-            modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
-            string text = null;
-            if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
-            {
-                DiscoverOPSpindlesMaxTorque(subscriber);
+            new Thread(delegate (object o) {
+                dynamic obj = Convert.ChangeType(o, o.GetType());
+                int connector = obj.conn;
+                int subscriber = obj.subs;
+                modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                string text = null;
+                if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
+                {
+                    DiscoverOPSpindlesMaxTorque(subscriber);
 
-                onMyAPI_evChangeConnectionStatus(true);
+                    onMyAPI_evChangeConnectionStatus(true);
 
-                int error = 0;
-                myOP.DisableTool(subscriber, ref error);
-                myOP.SubscribeResults(subscriber, 4, ref error);
-                text = "OP Tool " + subscriber.ToString() + " " + "started communication";
-            }
-            else
-            {
-                bolPINPointConnected = true;
-                text = "PINPoint " + connector.ToString() + "," + subscriber.ToString() + " " + "started communication";
-            }
+                    int error = 0;
+                    myOP.DisableTool(subscriber, ref error);
+                    myOP.SubscribeResults(subscriber, 4, ref error);
+                    text = "OP Tool " + subscriber.ToString() + " " + "started communication";
+                }
+                else
+                {
+                    bolPINPointConnected = true;
+                    text = "PINPoint " + connector.ToString() + "," + subscriber.ToString() + " " + "started communication";
+                }
 
-            onStartCommunicationsCallback(text);
+                onStartCommunicationsCallback(text);
 
-            modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+            }).Start(new { conn, subs });
+
             return true;
         }
 
@@ -594,6 +633,7 @@ namespace DS7Cart
             public int N;
             public bool isTTypeAny;
             public bool selectAnyway;
+            public XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS A; 
         };
 
 
@@ -651,9 +691,9 @@ namespace DS7Cart
             {
                 BasicAppSettings.eStrategy = 1;
 
-                Steps[Seq.Step_Renamed].Ang_H = 9999;
+                //Steps[Seq.Step_Renamed].Ang_H = 9999;
 
-                Steps[Seq.Step_Renamed].Ang_L = 0;
+                //Steps[Seq.Step_Renamed].Ang_L = 0;
 
                 Steps[Seq.Step_Renamed].TargetAng = 0;
             }
@@ -792,34 +832,33 @@ namespace DS7Cart
                         Para obj = (Para)j;
                         modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isTTypeAny, obj.selectAnyway));
                         string msg = "";
-                        if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed || obj.isTTypeAny)
+                        int err = 0;
+                        if (ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed || obj.isTTypeAny)
                         {
-                            msg = SendAppData(ref BasicAppSettings, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                            msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
                         }
-                        if (Conversion.Val(msg) == 0)
+                        err = (int)Conversion.Val(msg); 
+                        if (err == 0)
                         {
                             msg = "";
                             if (modCommunicationStatus.pboolOPToolEnabled)
                             {
                                 string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
-                                int err = 0;
-                                if (!String.IsNullOrEmpty(errstr))
-                                {
+                                if (!String.IsNullOrEmpty(errstr)) {
                                     err = (int)Conversion.Val(errstr);
-                                    if (err != 0)
-                                    {
+                                    if (err != 0) {
                                         msg = String.Format("{0}", err);
                                     }
                                 }
-                                if (obj.isTTypeAny || err == 0)
-                                {
+
+                                if (err == 0) {
                                     ToolLib.pstrMultiToolsString += String.Format("<{0}>", ToolLib.ToolInfo[obj.N].strToolName);
                                     ToolLib.ToolInfo[obj.N].intCurrentStepNumber = Seq.Step_Renamed;
                                 }
                             }
                         }
 
-                        if (Conversion.Val(msg) != 0)
+                        if (err != 0 && err != 3)
                         {
                             if (pstrSpindlesIsUsed[obj.N] == "888" || (!ToolLib.pBoolMultiToolsEnabled && !obj.selectAnyway))
                             {
@@ -847,7 +886,7 @@ namespace DS7Cart
 
                         --sendAppData_threadsStarted;
 
-                    })).Start(new Para { N = idxToolInfo, isTTypeAny = isTTypeAny, selectAnyway = selectAnyway });
+                    })).Start(new Para { N = idxToolInfo, isTTypeAny = isTTypeAny, selectAnyway = selectAnyway, A = BasicAppSettings });
                 }
 
                 if (Torque >= ToolLib.ToolInfo[i].sngMaxTorque)
@@ -866,7 +905,7 @@ namespace DS7Cart
             if (!bolPINPointConnected)
             {
                 double err = Conversion.Val(strMess); 
-                if (err == 0 || err == 999)
+                if (err == 0 || err == 3 || err == 999)
                 {
                     EnableOP();
                 }
@@ -972,16 +1011,20 @@ namespace DS7Cart
             for (short i = 1; i <= ToolLib.ToolsTot; i++)
             {
                 bool isOP = Strings.InStr(ToolLib.ToolInfo[i].strToolName, "AtlasCopco") != 0;
+                if(!isOP)
+                {
+                    isOP = Strings.InStr(ToolLib.ToolInfo[i].strToolName, "DSTR") != 0;
+                }
 
                 if (isOP && pstrSpindlesIsUsed[i] != "777")
                 {
                     int error = 0;
                     myOP.DisableTool(ToolLib.ToolInfo[i].intHostIndex, ref error);
-                    if (error != 0)
-                    {
+
+                    if (error != 0) {
                         functionReturnValue += String.Format("DisableTool OP error {0};", error);
+                        myOP.SelectPSet(ToolLib.ToolInfo[i].intHostIndex, 0, ref error);
                     }
-                    myOP.SelectPSet(ToolLib.ToolInfo[i].intHostIndex, 0, ref error);
                 }
 
             }
@@ -1012,7 +1055,7 @@ namespace DS7Cart
             myOP.SelectPSet(producerIndex, 1, ref error);
             if (error != 0)
             {
-                rv = "Open Protocol error " + error.ToString();
+                rv = error.ToString() + " :Open Protocol error";
             }
             modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
             return rv;

@@ -31,10 +31,11 @@ std::string g_dataFolder_path;
 
 
 XRemotingSettings g_remoting_settings;
-XChangeableAddress g_producer_settings;
+std::unordered_map<std::string, XChangeableAddress> g_producer_settings;
 
 
 FPMessageN2500 g_mid2500rootObj;
+FPMessageDSTRParameterSetData g_mid7413rootObj;
 
 
 
@@ -58,11 +59,12 @@ struct ASubscriptionStatus {
 	std::string _name; 
 	std::string _addr; 
 	int _resultsrevision;
+	int _tooldatarevision;
 	int _tlssubscriber;
 	int _tlsconnector;
 	long long _lastactivitytime; 
 	long long _lastsentkeepalivetime;
-	std::string _tlsname;	
+	std::string _tlsname; 
 	ASubscriptionStatus(bool connected = false): _connected(connected) {
 		_isvalid = false; 
 		_communicationStarted = false; 
@@ -77,12 +79,14 @@ struct ASubscriptionStatus {
 		_tooltype = 0; 
 		_toolMaxTrq = 0; 
 		_toolMaxSpeed = 0; 
+		_gearRatio = 0; 
+		_tooldatarevision = 5; 
 	}
 
 	unsigned int _tooltype; 
 	float _toolMaxTrq; 
 	size_t _toolMaxSpeed; 
-	float _gearRatio; 
+	float _gearRatio;
 };
 
 wsi_gate g_mapGate; 
@@ -368,11 +372,24 @@ void Process_QueryToolData(int producer, FPMessageToolDataResponse& obj, FPMessa
 	obj = *(FPMessageToolDataResponse*)GetRootSerializer((FPMessageToolDataResponse*)0).get_inner_ptr();
 	err = FPMessageError(); 
 	if(st._connected) {
-		FPMessageToolDataRequest req; 
+		int tooldatarevision = st._tooldatarevision;
+		FPMessageToolDataRequest req(0, tooldatarevision);
 		if(QueryObject(req, obj, err, st._subscriber, st._host_name.c_str())) {
+			if ((err._error == 97 || err._error == 79) && tooldatarevision > 2) {
+				tooldatarevision = 2;
+				req.SetSpindleAndRevision(0, tooldatarevision);
+				QueryObject(req, obj, err, st._subscriber, st._host_name.c_str()); 
+			}
 			Get_SubscriptionStatus(0, producer, st);
+			st._tooldatarevision = tooldatarevision;
 			st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
-			st._tooltype = 0; // obj._tool_type;
+			if (tooldatarevision < 3) {
+				obj._tool_max_torque = (obj._calvalue100 * 9) / 10;
+				st._tooltype = obj._tool_type; // Not AC tool
+			}
+			else {
+				st._tooltype = 0; // take tool type from MID 2500
+			}
 			st._toolMaxTrq = obj._tool_max_torque / 100.0f;
 			st._gearRatio = obj._gear_ratio / 100.0f; 
 			//double ratio = obj._gear_ratio / 6000.0; // 60 * 100
@@ -433,21 +450,108 @@ void Process_EnableTool(int producer, FPMessageError& err) {
 	Process_GenericRequest(producer, req, err);
 }
 void Process_SubscribeResults(int producer, int revision, FPMessageError& err) {
-	FPMessageLastPowerFocusResultSubscribe req(0, 4, 0);
-	Process_GenericRequest(producer, req, err);
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	if (st._name == "DSTR" && st._tooldatarevision > 2) {
+		FPMessageSubscribeData req(7402, 2); 
+		Process_GenericRequest(producer, req, err);
+	}
+	else {
+		FPMessageLastPowerFocusResultSubscribe req(0, 4, 0);
+		Process_GenericRequest(producer, req, err);
+	}
+}
+void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
+	//Process_DisableTool(producer, err); 
+	//if(err._error) {
+	//	return; 
+	//}
+
+	unsigned int tool_type = st._tooltype;
+
+	FPMessageDSTRParameterSetData* mid7413Obj = new FPMessageDSTRParameterSetData();
+
+	FPMessageDSTRParameterSetData& mid7413rootObj = *mid7413Obj;
+
+	FPMessageDSTRParametersRequest req;
+	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
+		req._CyclePsetnumber = 2;
+	}
+	Process_GenericRequest(producer, req, *mid7413Obj, err);
+	if (!err._error) {
+		Get_SubscriptionStatus(0, producer, st);
+		Put_Status(st);
+	}
+	err._error = 0;
+
+	g_mid7413rootObj._gate.lock();
+	g_mid7413rootObj = mid7413rootObj;
+	g_mid7413rootObj._gate.unlock();
+
+
+	{
+		FPMessageDSTRParameterSetDataChange* mid7414Obj = mid7413Obj;
+
+		mid7414Obj->_Maxangle = appl.iAngleHighLimit * 10;
+		mid7414Obj->_Minangle = appl.iAngleLowLimit * 10;
+
+		switch (appl.eStrategy) {
+		case CORE_BASIC_STRATEGY_UNKNOWN:
+		case CORE_BASIC_STRATEGY_11_30:
+			mid7414Obj->_Targettorque = appl.flTqTurnOffStage2 * 100;
+			mid7414Obj->_Tighteningstrategytype = "1";
+			mid7414Obj->_Maxtorque = std::min(appl.flTqHighLimit, appl.flTqTurnOffStage2 * 1.15f) * 100;
+			mid7414Obj->_Mintorque = std::max(appl.flTqLowLimit, appl.flTqTurnOffStage2 * 0.85f) * 100;
+			mid7414Obj->_SafetyAbortangle = (appl.iAngleHighLimit * 1.01f) * 10;
+			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqTurnOffStage2 * 0.6f), appl.flTqTurnOffStage2 * 0.3f) * 100;
+			break;
+		case CORE_BASIC_STRATEGY_11_50:
+			mid7414Obj->_Targetangle = appl.iShutOffAngle * 10;
+			mid7414Obj->_Tighteningstrategytype = "3";
+			mid7414Obj->_SafetyAborttorque = std::min(appl.flTqHighLimit * 1.01f, st._toolMaxTrq) * 100;
+			mid7414Obj->_Maxtorque = appl.flTqHighLimit * 100;
+			mid7414Obj->_Mintorque = appl.flTqLowLimit * 100;
+			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqLowLimit * 0.45f), appl.flTqLowLimit * 0.075f) * 100;
+			break;
+		}
+
+		float finalTrqMaxSpeed = 50.2632 - 0.2333 * st._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
+		if (finalTrqMaxSpeed < 10) {
+			finalTrqMaxSpeed = 10;
+		}
+
+		if (st._toolMaxSpeed > 10) {
+			mid7414Obj->_Speed = (finalTrqMaxSpeed / st._toolMaxSpeed) * 100;
+			if (mid7414Obj->_Speed < 10) {
+				mid7414Obj->_Speed = 10;
+			}
+		}
+
+		mid7414Obj->_mid = 7414;
+		Process_GenericRequest(producer, *mid7414Obj, err);
+		mid7413Obj->_mid = 7413;
+
+	}
+
+
+	delete mid7413Obj;
 }
 void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st); 
 	if(st._connected) {
-		FPMessageN2500* mid2500Obj = new FPMessageN2500();
-
+		if (st._name == "DSTR") {
+			Process_SendPSetLimitsDSTR(st, producer, appl, err); 
+			return; 
+		}
 		//Process_DisableTool(producer, err); 
 		//if(err._error) {
 		//	return; 
 		//}
 
 		unsigned int tool_type = st._tooltype;
+
+		FPMessageN2500* mid2500Obj = new FPMessageN2500();
 
 		FPMessageN2500 &mid2500rootObj = *mid2500Obj;
 

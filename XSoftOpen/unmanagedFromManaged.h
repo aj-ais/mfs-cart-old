@@ -15,7 +15,7 @@ extern bool g_shutdown;
 
 int _stdcall XStart(const char *szconfig = 0); 
 int _stdcall XStop(); 
-int _stdcall XChange_IpAddress(const std::string& ipaddress, int index, bool shutdown_if_same = true); 
+int _stdcall XChange_IpAddress(const std::string& group_name, const std::string& ipaddress, int index, bool shutdown_if_same = true);
 int _stdcall XSend_RundownResults(FPMessageLastPowerFocusResultData998& result, int connector_index, int subscriber_index);
 
 void _stdcall Start_ToolsNet(); 

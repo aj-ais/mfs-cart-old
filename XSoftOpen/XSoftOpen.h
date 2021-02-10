@@ -418,10 +418,12 @@ namespace XSoftOpen {
 	public:
 		int index;
 		String^ address;
+		String^ options; 
 
 		SoftOpenProducerAddress() {
 			index = 0;
 			address = nullptr;
+			options = nullptr; 
 		}
 	};
 

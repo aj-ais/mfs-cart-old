@@ -622,11 +622,6 @@ namespace DS7TrqCartWpf
 
                 case (short)EventCodes.EVCODE_NEW_CYCLECOUNT:
 
-                    if ((Strings.InStr(Steps[Seq.Step_Renamed].ToolName, "Sigma6") > 0))
-                    {
-                        return;
-                    }
-
                     short Sp = Steps[Seq.Step_Renamed].Sp;
 
                     GetRundownData(Sp);
@@ -1184,8 +1179,10 @@ namespace DS7TrqCartWpf
 
             strReturnString = SendCartStepParameters();
 
+            var valReturnString = Conversion.Val(Strings.Mid(strReturnString, 1, 1)); 
+
             string msg = "";
-            if (Conversion.Val(Strings.Mid(strReturnString, 1, 1)) == (double)VsMainErrors.VS_SUCCESS && Conversion.Val(strReturnString) != 999)
+            if (valReturnString == (double)0 && Conversion.Val(strReturnString) != 999)
             {
             }
             else
@@ -1195,33 +1192,32 @@ namespace DS7TrqCartWpf
             }
             else
             {
-                strReturnString = "Error = " + strReturnString;
-                msg = strReturnString;
-
+                msg = "Error = " + strReturnString;
                 Result = (int)VsMainErrors.VS_NO_DEVICE_AVAILABLE;
             }
 
             Dispatcher.BeginInvoke(new Action(() =>
             {
-                DS7TrqCartDataModel.GetInstance().SystemErrorDetails = msg;
+                //DS7TrqCartDataModel.GetInstance().SystemErrorDetails = msg;
                 if (msg.Length == 0)
                 {
                 }
                 else
                 {
-                    if (msg == strReturnString)
+                    if (Result == (int)VsMainErrors.VS_NO_DEVICE_AVAILABLE)
                     {
-                        DS7TrqCartDataModel.GetInstance().SystemErrorDetails = "**** Invalid parameters; Error = " + Conversion.Str(Result) + strReturnString;
-                        DS7TrqCartDataModel.GetInstance().SystemErrorColor = "Yellow";
+                        DS7TrqCartDataModel.GetInstance().SystemErrorDetails = $"**** Parameters Error = {strReturnString} ****";
+                        DS7TrqCartDataModel.GetInstance().SystemErrorColor = valReturnString == 3? "Yellow": "Red";
                     }
                     else
                     {
+                        DS7TrqCartDataModel.GetInstance().SystemErrorDetails = msg;
                         DS7TrqCartDataModel.GetInstance().SystemErrorColor = "Orange";
                     }
                 }
             }));
 
-            if (Result != (int)VsMainErrors.VS_SUCCESS)
+            if (Result != 0 && Result != 3)
             {
                 functionReturnValue = false;
             }
@@ -1862,7 +1858,7 @@ namespace DS7TrqCartWpf
                 dataTable.Columns.Add("IPAddress", typeof(string));
 
                 List<CartConfig.ControllerAddressBase> addresses = new List<CartConfig.ControllerAddressBase>();
-                foreach (var addr in CartConfig.listDSTRIPAddresses) addresses.Add(addr);
+                foreach (var addr in CartConfig.listDSTR_IPAddresses) addresses.Add(addr);
                 foreach (var addr in CartConfig.listOPIPAddresses) addresses.Add(addr);
 
                 dataGridView2_AddControllerAddresses(addresses, ref dataTable);

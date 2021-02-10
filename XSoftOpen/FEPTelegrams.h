@@ -221,9 +221,9 @@ AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageCommandAccepted)
 
 
 struct FPMessageRequestData: FPMessageHeader {
-	int _requested_mid; 
-	int _wanted_revision; 
-	int _extra_data_length; 
+	int _requested_mid = 0; 
+	int _wanted_revision = 0; 
+	int _extra_data_length = 0; 
 	std::string _extra_data; 
 	FPMessageRequestData() : FPMessageHeader() {
 		_mid = 6;
@@ -247,6 +247,35 @@ CONTAINS_FLAT_MEMBER(_extra_data, F10)
 END_WSI_SERIALIZATION_OBJECT()
 
 AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageRequestData)
+
+
+
+struct FPMessageSubscribeData : FPMessageHeader {
+	int _requested_mid = 0;
+	int _wanted_revision = 0;
+	int _extra_data_length = 0;
+	std::string _extra_data;
+	FPMessageSubscribeData() : FPMessageHeader() {
+		_mid = 8;
+	}
+	FPMessageSubscribeData(int mid, int rev, const std::string& extra_data = "") : FPMessageHeader() {
+		_mid = 8;
+		_requested_mid = mid;
+		_wanted_revision = rev;
+		_extra_data = extra_data;
+		_extra_data_length = _extra_data.size();
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageSubscribeData)
+SET_OBJECT_IDENTIFICATION(M008)
+CONTAINS_FLAT_MEMBER(_requested_mid, SMID)
+CONTAINS_FLAT_MEMBER(_wanted_revision, SREV)
+CONTAINS_FLAT_MEMBER(_extra_data_length, EXLEN)
+CONTAINS_FLAT_MEMBER(_extra_data, EXDATA)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageSubscribeData)
 
 
 
@@ -287,7 +316,7 @@ AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageParameterSetsUploadResponse)
 
 
 struct FPMessageSelectPSet: FPMessageHeader {
-	int _PSet;
+	int _PSet = 0;
 	FPMessageSelectPSet() {
 		_mid = 18;
 	}
@@ -1358,8 +1387,11 @@ struct FPMessageDSTRParametersRequest : FPMessageHeader {
 	int _CyclePsetnumber; // Cycle/Pset number 3 ASCII digits. Max 999
 	int _PhaseStepnumber; // Phase/Step number 2 ASCII digits. Max 99
 
-	FPMessageDSTRParametersRequest(int spindle = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageHeader(spindle, 0, 0, fepheader_is_open_protocol) {
+	FPMessageDSTRParametersRequest(int spindle = 0, int CyclePsetnumber = 1, int PhaseStepnumber = 1, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : 
+		FPMessageHeader(spindle, 0, 0, fepheader_is_open_protocol) {
 		_mid = 7412;
+		_CyclePsetnumber = CyclePsetnumber;
+		_PhaseStepnumber = PhaseStepnumber; 
 	}
 };
 
@@ -1384,7 +1416,7 @@ struct FPMessageDSTRParameterSetDataChange : FPMessageHeader {
 	int _CyclePsetnumber = 0; //001, 002, … to 250
 	int _PhaseStepnumber = 0; //01, 02, … to 40
 	std::string _PhaseSteptype;
-	int _Tighteningstrategytype = 0;
+	std::string _Tighteningstrategytype;
 	int _Mintorque = 0; //Min. torque (value * 100)
 	int _Maxtorque = 0; //Max. torque (value * 100)
 	int _SafetyAborttorque = 0; //Safety/Abort torque (value * 100)
@@ -1477,6 +1509,9 @@ struct FPMessageDSTRParameterSetData : FPMessageDSTRParameterSetDataChange {
 	FPMessageDSTRParameterSetData(int spindle = 0, int revision = 2, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageDSTRParameterSetDataChange(spindle, revision, fepheader_is_open_protocol) {
 		_mid = 7413;
 	}
+
+	wsi_reenterantgate _gate;
+
 };
 
 BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageDSTRParameterSetDataChange, FPMessageDSTRParameterSetData)

@@ -644,16 +644,15 @@ namespace DS7TrqCartWpf
         }
     }
 
-    public class DSTRControllers
-    {
-        public string IpAddress { get; set; }
-        public string Options { get; set; }
-    }
-
     public class OPControllers
     {
         public string IpAddress { get; set; }
         public string Port { get; set; }
+    }
+
+    public class DSTRControllers : OPControllers
+    {
+        public string Options { get; set; }
     }
 
     public class ATimerTracker : INotifyPropertyChanged // it is a static resource datamodel:ATimerTracker

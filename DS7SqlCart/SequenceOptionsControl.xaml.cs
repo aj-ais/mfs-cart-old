@@ -48,10 +48,10 @@ namespace DS7TrqCartWpf
 
             model.DSTRControllerCollection.Clear();
 
-            foreach (var addr in CartConfig.listDSTRIPAddresses)
+            foreach (var addr in CartConfig.listDSTR_IPAddresses)
             {
-                var addrXCore = (CartConfig.XCoreAddress)addr;
-                model.DSTRControllerCollection.Add(new DSTRControllers { IpAddress = addr.IPAddress, Options = addrXCore.Options });
+                var addrDSTR = (CartConfig.OPAddress)addr;
+                model.DSTRControllerCollection.Add(new DSTRControllers { IpAddress = addr.IPAddress, Port = addrDSTR.Port.ToString(), Options = addrDSTR.Options });
             }
 
             model.OPControllerCollection.Clear();
@@ -177,7 +177,7 @@ namespace DS7TrqCartWpf
             CartConfig.INI.WriteEntryKeyValue(CartConfig.MultiToolsSelectName, "", multiToolsSelect);
 
             StringBuilder addresses = new StringBuilder();
-            CartConfig.listDSTRIPAddresses.Clear();
+            CartConfig.listDSTR_IPAddresses.Clear();
             CartConfig.listOPIPAddresses.Clear();
 
             foreach (var arow in model.DSTRControllerCollection)
@@ -190,9 +190,25 @@ namespace DS7TrqCartWpf
                         arow.IpAddress = addr;
                     }
 
+                    string sport = arow.Port?.ToString();
+                    int port = 0;
+                    if (!string.IsNullOrEmpty(sport))
+                    {
+                        int.TryParse(sport, out port);
+                        if (port <= 0)
+                        {
+                            port = 4545;
+                        }
+                        arow.Port = port.ToString();
+                    }
+
                     if (!string.IsNullOrEmpty(addr))
                     {
-                        CartConfig.listDSTRIPAddresses.Add(new CartConfig.XCoreAddress() { IPAddress = addr });
+                        CartConfig.listDSTR_IPAddresses.Add(new CartConfig.OPAddress() { IPAddress = addr, Port = port, Options = arow.Options });
+                        if (port > 0)
+                        {
+                            addr += ':' + port.ToString();
+                        }
                         addresses.Append(addresses.Length > 0 ? (',' + addr) : addr);
                     }
                 }
