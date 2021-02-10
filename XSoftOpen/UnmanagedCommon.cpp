@@ -80,7 +80,7 @@ struct ASubscriptionStatus {
 		_toolMaxTrq = 0; 
 		_toolMaxSpeed = 0; 
 		_gearRatio = 0; 
-		_tooldatarevision = 3; 
+		_tooldatarevision = 5; 
 	}
 
 	unsigned int _tooltype; 
@@ -375,7 +375,7 @@ void Process_QueryToolData(int producer, FPMessageToolDataResponse& obj, FPMessa
 		int tooldatarevision = st._tooldatarevision;
 		FPMessageToolDataRequest req(0, tooldatarevision);
 		if(QueryObject(req, obj, err, st._subscriber, st._host_name.c_str())) {
-			if (err._error == 79 && tooldatarevision > 2) {
+			if ((err._error == 97 || err._error == 79) && tooldatarevision > 2) {
 				tooldatarevision = 2;
 				req.SetSpindleAndRevision(0, tooldatarevision);
 				QueryObject(req, obj, err, st._subscriber, st._host_name.c_str()); 
@@ -452,7 +452,7 @@ void Process_EnableTool(int producer, FPMessageError& err) {
 void Process_SubscribeResults(int producer, int revision, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st);
-	if (st._name == "DSTR") {
+	if (st._name == "DSTR" && st._tooldatarevision > 2) {
 		FPMessageSubscribeData req(7402, 2); 
 		Process_GenericRequest(producer, req, err);
 	}
@@ -474,6 +474,9 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 	FPMessageDSTRParameterSetData& mid7413rootObj = *mid7413Obj;
 
 	FPMessageDSTRParametersRequest req;
+	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
+		req._CyclePsetnumber = 2;
+	}
 	Process_GenericRequest(producer, req, *mid7413Obj, err);
 	if (!err._error) {
 		Get_SubscriptionStatus(0, producer, st);
@@ -485,35 +488,49 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 	g_mid7413rootObj = mid7413rootObj;
 	g_mid7413rootObj._gate.unlock();
 
+
 	{
 		FPMessageDSTRParameterSetDataChange* mid7414Obj = mid7413Obj;
 
 		mid7414Obj->_Maxangle = appl.iAngleHighLimit * 10;
 		mid7414Obj->_Minangle = appl.iAngleLowLimit * 10;
-		mid7414Obj->_Anglethreshold = appl.flTqThreshold * 100;
-		mid7414Obj->_Maxtorque = appl.flTqHighLimit * 100;
-		mid7414Obj->_Mintorque = appl.flTqLowLimit * 100;
 
-		if (appl.eStrategy == CORE_BASIC_STRATEGY_11_30) {
+		switch (appl.eStrategy) {
+		case CORE_BASIC_STRATEGY_UNKNOWN:
+		case CORE_BASIC_STRATEGY_11_30:
 			mid7414Obj->_Targettorque = appl.flTqTurnOffStage2 * 100;
-		}
-		else
-		if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
+			mid7414Obj->_Tighteningstrategytype = "1";
+			mid7414Obj->_Maxtorque = std::min(appl.flTqHighLimit, appl.flTqTurnOffStage2 * 1.15f) * 100;
+			mid7414Obj->_Mintorque = std::max(appl.flTqLowLimit, appl.flTqTurnOffStage2 * 0.85f) * 100;
+			mid7414Obj->_SafetyAbortangle = (appl.iAngleHighLimit * 1.01f) * 10;
+			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqTurnOffStage2 * 0.6f), appl.flTqTurnOffStage2 * 0.3f) * 100;
+			break;
+		case CORE_BASIC_STRATEGY_11_50:
 			mid7414Obj->_Targetangle = appl.iShutOffAngle * 10;
-		}
-		else {
+			mid7414Obj->_Tighteningstrategytype = "3";
+			mid7414Obj->_SafetyAborttorque = std::min(appl.flTqHighLimit * 1.01f, st._toolMaxTrq) * 100;
+			mid7414Obj->_Maxtorque = appl.flTqHighLimit * 100;
+			mid7414Obj->_Mintorque = appl.flTqLowLimit * 100;
+			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqLowLimit * 0.45f), appl.flTqLowLimit * 0.075f) * 100;
+			break;
 		}
 
-		unsigned int finalTrqMaxSpeed = 50.2632 - 0.2333 * st._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
+		float finalTrqMaxSpeed = 50.2632 - 0.2333 * st._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
 		if (finalTrqMaxSpeed < 10) {
 			finalTrqMaxSpeed = 10;
 		}
 
-		mid7414Obj->_Speed = finalTrqMaxSpeed;
+		if (st._toolMaxSpeed > 10) {
+			mid7414Obj->_Speed = (finalTrqMaxSpeed / st._toolMaxSpeed) * 100;
+			if (mid7414Obj->_Speed < 10) {
+				mid7414Obj->_Speed = 10;
+			}
+		}
 
 		mid7414Obj->_mid = 7414;
 		Process_GenericRequest(producer, *mid7414Obj, err);
 		mid7413Obj->_mid = 7413;
+
 	}
 
 

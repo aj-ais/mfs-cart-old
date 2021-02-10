@@ -147,7 +147,7 @@
                     </Border>
                     <Border Grid.Column="0" Background="{Binding TorqueValueColor}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5,24,5,1" Grid.RowSpan="2">
                         <Viewbox Stretch="Uniform">
-                            <TextBlock x:Name="tbTorqueValue" Text="{Binding TorqueValue}" Background="{Binding TorqueValueColor}" TextWrapping="Wrap" FontWeight="DemiBold" FontSize="50" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Padding="0,0,0,0" />
+                            <TextBlock x:Name="tbTorqueValue" Text="{Binding TorqueValue}" Background="{Binding TorqueValueColor}" TextWrapping="Wrap" FontWeight="DemiBold" FontSize="60" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Padding="0,0,0,0" />
                         </Viewbox>
                     </Border>
                 </Grid>
@@ -162,7 +162,7 @@
                     </Border>
                     <Border Grid.Column="0" Background="{Binding AngleValueColor}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5,23,5,2" Grid.RowSpan="2" >
                         <Viewbox Stretch="Uniform">
-                            <TextBlock x:Name="tbAngleValue" Text="{Binding AngleValue}" Background="{Binding AngleValueColor}" TextWrapping="Wrap" FontFamily="Consolas" FontWeight="DemiBold" FontSize="50" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0"/>
+                            <TextBlock x:Name="tbAngleValue" Text="{Binding AngleValue}" Background="{Binding AngleValueColor}" TextWrapping="Wrap" FontFamily="Consolas" FontWeight="DemiBold" FontSize="60" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0"/>
                         </Viewbox>
                     </Border>
                 </Grid>

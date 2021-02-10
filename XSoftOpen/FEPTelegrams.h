@@ -1416,7 +1416,7 @@ struct FPMessageDSTRParameterSetDataChange : FPMessageHeader {
 	int _CyclePsetnumber = 0; //001, 002, … to 250
 	int _PhaseStepnumber = 0; //01, 02, … to 40
 	std::string _PhaseSteptype;
-	int _Tighteningstrategytype = 0;
+	std::string _Tighteningstrategytype;
 	int _Mintorque = 0; //Min. torque (value * 100)
 	int _Maxtorque = 0; //Max. torque (value * 100)
 	int _SafetyAborttorque = 0; //Safety/Abort torque (value * 100)
