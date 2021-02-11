@@ -1052,7 +1052,7 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
             string rv = "";
             int error = 0;
-            myOP.SelectPSet(producerIndex, 1, ref error);
+            myOP.SelectPSet(producerIndex, -1, ref error); // -1 means use last updated PSet; is is because DSTR support may use PSet 2 for angle control. 
             if (error != 0)
             {
                 rv = error.ToString() + " :Open Protocol error";
