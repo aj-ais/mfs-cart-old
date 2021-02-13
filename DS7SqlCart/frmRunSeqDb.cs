@@ -96,13 +96,21 @@ namespace DS7TrqCartWpf
                                 sequence.Description
                             };
 
-                        var recSequence = seqIds.Take(1).SingleOrDefault();
+                        var recSequence = seqIds.SingleOrDefault();
 
-                        intseqId = recSequence.SeqID;
-                        SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
+                        if(recSequence != null)
+                        {
 
-                        CurrSeqId = recSequence.SeqID;
-                        CurrSeq = recSequence.Description;
+                            intseqId = recSequence.SeqID;
+                            SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
+
+                            CurrSeqId = recSequence.SeqID;
+                            CurrSeq = recSequence.Description;
+                        }
+                        else
+                        {
+                            intseqId = 0;
+                        }
                     }
                 }
                 catch (Exception) {
@@ -129,7 +137,7 @@ namespace DS7TrqCartWpf
                             sequence.Description
                         };
 
-                    var recSequence = seqIds.Take(1).SingleOrDefault(); 
+                    var recSequence = seqIds.SingleOrDefault(); 
 
                     intseqId = recSequence.SeqID;
                     SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
@@ -256,6 +264,8 @@ namespace DS7TrqCartWpf
                     Steps[st].DownShiftSpd_WasChanged = false;
                     Steps[st].TorqueFilter_WasChanged = false;
                     Steps[st].CtlRefTq_WasChanged = false;
+
+                    aStep.Description = Regex.Replace(aStep.Description, "[^a-zA-Z0-9_.%@#$-+ \"\']+", "", RegexOptions.Compiled);
 
                     string description = string.Format("{0} [{1}] {2}UPC:{3}; FNA:{4} {5}{6}", aStep.Description, aStep.TorqueUnits, Environment.NewLine, aStep.UPC, aStep.FNA, Environment.NewLine, aStep.FastenerPartNum);
 
@@ -497,15 +507,15 @@ namespace DS7TrqCartWpf
                     from step in ctx.Steps
                     where step.Step_ > 0 && step.SeqID == intCurrSeqId
                     orderby step.Step_
-                    select step.SeqID;
+                    select step.StepID;
 
-                foreach (var seqId in steps)
+                foreach (var Step in steps)
                 {
                     if (str.Length > 0)
                     {
                         str.Append(",");
                     }
-                    str.Append($"{seqId}");
+                    str.Append($"{Step}");
                 }
             }
 

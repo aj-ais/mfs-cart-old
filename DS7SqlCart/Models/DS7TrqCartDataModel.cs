@@ -29,6 +29,20 @@ namespace DS7TrqCartWpf
 
         ObservableCollection<IPAddresses> ipAddressList;
 
+        string fastenerImage;
+
+        public string FastenerImage
+        {
+            get
+            {
+                return fastenerImage;
+            }
+            set
+            {
+                fastenerImage = value;
+                OnPropertyChanged("FastenerImage");
+            }
+        }
         public StatusSymbolsModel StatusSymbols
         {
             get

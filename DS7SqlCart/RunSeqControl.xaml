@@ -191,6 +191,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
                 <ColumnDefinition/>
+                <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <!--<ScrollViewer  Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
             <DataGrid Name="stepTable" Grid.Row="0"   
@@ -233,12 +234,13 @@
                     </Style>
                 </DataGrid.RowStyle>
             </DataGrid>
+            <Image Grid.Row="0" Grid.Column="1" Source="{Binding Path=FastenerImage}"/>
             <!--</ScrollViewer>-->
             <!--<ScrollViewer   Grid.Row="0"  
                       Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,10,5"    >-->
             <DataGrid Name="fastTable" 
                 Grid.Row="0"  
-                Grid.Column="1"  
+                Grid.Column="2"  
                 AutoGenerateColumns="False"    
                 ItemsSource="{Binding Path=FastTable}"    
                 CanUserResizeRows="False"    

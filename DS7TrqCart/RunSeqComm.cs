@@ -698,7 +698,15 @@ namespace DS7Cart
                 Steps[Seq.Step_Renamed].TargetAng = 0;
             }
 
-            onSendCartStepParameters(); 
+            onSendCartStepParameters();
+
+            string trqUnits = "Nm";
+            if (Steps[Seq.Step_Renamed].TorqueUnits.Length > 0)
+            {
+                trqUnits = Steps[Seq.Step_Renamed].TorqueUnits;
+            }
+
+            ;
 
 
             //Remove fastner torque limit....If tool hits this torque value the tool is bad and needs to be replaced.  Controller will put up a message.
@@ -706,30 +714,22 @@ namespace DS7Cart
             BasicAppSettings.flRemFastTorqueLimit = 0;
 
             //High torque limit for current rundowm
-            BasicAppSettings.flTqHighLimit = float.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString());// (float)(Steps[Seq.Step_Renamed].HighTqLim);
+            BasicAppSettings.flTqHighLimit = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString()));// (float)(Steps[Seq.Step_Renamed].HighTqLim);
 
             //Low torque limit for current rundowm
-            BasicAppSettings.flTqLowLimit = float.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString());
+            BasicAppSettings.flTqLowLimit = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString()));
 
             //Torque from which angle mesurment starts
-            BasicAppSettings.flTqThreshold = float.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString());
+            BasicAppSettings.flTqThreshold = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString()));
 
             //Torque when data collection starts.  Must be lower than everything else but higher than noise from free run
-            BasicAppSettings.flTqTrigger = float.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString());
+            BasicAppSettings.flTqTrigger = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString()));
 
             //Torque to shut off first stage.  first stage is fast rundown to get bolt engauged.  Maybe same as threashold
-            BasicAppSettings.flTqTurnOffStage1 = float.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString());
+            BasicAppSettings.flTqTurnOffStage1 = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString()));
 
-            //Final Statge to stop tool motor.  Taget torque to achinve for staragy 1
-            BasicAppSettings.flTqTurnOffStage2 = float.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString());
-
-
-            //BasicAppSettings.flTqHighLimit = (float)7;
-            //BasicAppSettings.flTqLowLimit = (float)3;
-            //BasicAppSettings.flTqThreshold = (float)2;
-            //BasicAppSettings.flTqTrigger = (float)1;
-            //BasicAppSettings.flTqTurnOffStage1 = (float)2.5;
-            //BasicAppSettings.flTqTurnOffStage2 = (float)5.5;
+            //Final Stage to stop tool motor.  Taget torque to achinve for staragy 1
+            BasicAppSettings.flTqTurnOffStage2 = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString()));
 
 
             //Angle limit
@@ -777,12 +777,6 @@ namespace DS7Cart
             BasicAppSettings.iBackoffSpeed = 90 * intDir;
 
             double Torque = 0;
-
-            string trqUnits = "Nm";
-            if(Steps[Seq.Step_Renamed].TorqueUnits.Length > 0)
-            {
-                trqUnits = Steps[Seq.Step_Renamed].TorqueUnits; 
-            }
 
             for (i = 0; i <= ToolLib.ToolsTot; ++i)
             {
@@ -1159,7 +1153,7 @@ namespace DS7Cart
         public bool SelectSequenceByMID150(string identificator)
         {
             modDatabase.AppendLogString(string.Format("enter: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
-            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\]*)\%([\w\s\-/\\]*))|(^\d{1,6}$)");
+            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22]*)\%([\w\s\-/\\\x22]*))|(^\d{1,6}$)");
 
             //          PS> "%Program-name%Area51%111" -Match '(?:\%([\w\s\-]*)\%([\w\s\-]*))|(^\d{1,6}$)'
             //          True
