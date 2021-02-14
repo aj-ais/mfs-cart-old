@@ -59,6 +59,37 @@ namespace DS7Cart
         }
 
 
+        public double ConvertTorqueFromNm(double OrigVal, string OrigUnits)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) * 0.101972;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) * 10.1972;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) * 0.737562149;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) * 8.85074;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) * 141.612;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
         public double ConvertTorqueToNm(string OrigUnits, double OrigVal)
         {
             double functionReturnValue;
@@ -75,7 +106,7 @@ namespace DS7Cart
                     functionReturnValue = (OrigVal) / 10.1972;
                     break;
                 case "lb-ft":
-                    functionReturnValue = (OrigVal) / 0.737562;
+                    functionReturnValue = (OrigVal) / 0.737562149;
                     break;
                 case "lb-in":
                     functionReturnValue = (OrigVal) / 8.85074;
@@ -852,7 +883,7 @@ namespace DS7Cart
                             }
                         }
 
-                        if (err != 0 && err != 3)
+                        if (err != 0)
                         {
                             if (pstrSpindlesIsUsed[obj.N] == "888" || (!ToolLib.pBoolMultiToolsEnabled && !obj.selectAnyway))
                             {
@@ -899,7 +930,7 @@ namespace DS7Cart
             if (!bolPINPointConnected)
             {
                 double err = Conversion.Val(strMess); 
-                if (err == 0 || err == 3 || err == 999)
+                if (err == 0 || err == 999)
                 {
                     EnableOP();
                 }
@@ -1089,7 +1120,7 @@ namespace DS7Cart
 
             modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
 
-            float torq = sngTorque = (float)(res.rdresult.FINALTRQ);
+            float torq = sngTorque = (float)ConvertTorqueFromNm(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
             float angl = sngAngle = res.rdresult.FINALANGLE;
             string tmst = strTimeStamp = res.rdresult.CREATIONTIME;
 
