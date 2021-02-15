@@ -137,7 +137,7 @@ namespace DS7TrqCartWpf
                             sequence.Description
                         };
 
-                    var recSequence = seqIds.SingleOrDefault(); 
+                    var recSequence = seqIds.Take(1).SingleOrDefault();
 
                     intseqId = recSequence.SeqID;
                     SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
