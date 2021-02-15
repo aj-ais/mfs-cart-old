@@ -254,7 +254,6 @@
                     <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" IsReadOnly="True" Width="80"/>
                     <DataGridTextColumn Header="OK" Binding="{Binding Path=OK}" IsReadOnly="True" Width="50" Visibility="Collapsed"/>
                     <DataGridTextColumn Header="Graph" Binding="{Binding Path=Graph}" IsReadOnly="True" Width="80" Visibility="Collapsed"/>
-                    <!--<DataGridTextColumn Header="Done ?" Binding="{Binding Path=Done}" IsReadOnly="True" Width="*"/>-->
                     <DataGridTemplateColumn Header="Done ?">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
