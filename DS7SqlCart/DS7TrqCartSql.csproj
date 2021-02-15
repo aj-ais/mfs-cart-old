@@ -137,12 +137,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="QRCodeGeneratorForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="QRCodeGeneratorForm.Designer.cs">
-      <DependentUpon>QRCodeGeneratorForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="BuildNamesControl.xaml.cs">
       <DependentUpon>BuildNamesControl.xaml</DependentUpon>
     </Compile>
@@ -183,6 +177,9 @@
       <DependentUpon>ProgramNamesControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="..\DS7TrqCart\RunSeqComm.cs" />
+    <Compile Include="QRCodeGeneratorControl.xaml.cs">
+      <DependentUpon>QRCodeGeneratorControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="RunSeqControl.xaml.cs">
       <DependentUpon>RunSeqControl.xaml</DependentUpon>
     </Compile>
@@ -240,6 +237,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="QRCodeGeneratorControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="RunSeqControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -277,9 +278,6 @@
     </Compile>
     <EmbeddedResource Include="..\DS7TrqCart\fAdo.resX">
       <DependentUpon>..\DS7TrqCart\fAdo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="QRCodeGeneratorForm.resx">
-      <DependentUpon>QRCodeGeneratorForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
