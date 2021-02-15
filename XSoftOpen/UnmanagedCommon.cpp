@@ -81,12 +81,14 @@ struct ASubscriptionStatus {
 		_toolMaxSpeed = 0; 
 		_gearRatio = 0; 
 		_tooldatarevision = 5; 
+		_lastUpdatedPset = -1; 
 	}
 
 	unsigned int _tooltype; 
 	float _toolMaxTrq; 
 	size_t _toolMaxSpeed; 
 	float _gearRatio;
+	int _lastUpdatedPset; 
 };
 
 wsi_gate g_mapGate; 
@@ -438,6 +440,11 @@ void Process_GenericRequest(int producer, T& req, FPMessageError& err) {
 }
 
 void Process_SelectPSet(int producer, int pset, FPMessageError& err) {
+	if (pset < 0) {
+		ASubscriptionStatus st;
+		Get_SubscriptionStatus(0, producer, st);
+		pset = st._lastUpdatedPset;
+	}
 	FPMessageSelectPSet req(pset);
 	Process_GenericRequest(producer, req, err);
 }
@@ -531,6 +538,11 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 		Process_GenericRequest(producer, *mid7414Obj, err);
 		mid7413Obj->_mid = 7413;
 
+		Get_SubscriptionStatus(0, producer, st);
+		if (st._lastUpdatedPset != mid7413Obj->_CyclePsetnumber) {
+			st._lastUpdatedPset = mid7413Obj->_CyclePsetnumber;
+			Put_Status(st);
+		}
 	}
 
 
@@ -653,6 +665,12 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 		trqObj->setTightening_program_Number(1); 
 
 		Process_GenericRequest(producer, mid2500rootObj, err);
+
+		Get_SubscriptionStatus(0, producer, st);
+		if (st._lastUpdatedPset != 1) {
+			st._lastUpdatedPset = 1;
+			Put_Status(st);
+		}
 
 		delete mid2500Obj;
 	}

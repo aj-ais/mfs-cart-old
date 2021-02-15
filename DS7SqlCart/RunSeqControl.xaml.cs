@@ -318,6 +318,8 @@ namespace DS7TrqCartWpf
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
 
+            _ds7TrqCartDataModel.FastenerImage = AppDomain.CurrentDomain.BaseDirectory + $"{fastenerImageFolder}f{Seq.Fast}.png"; 
+
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
         }
 
@@ -1088,6 +1090,27 @@ namespace DS7TrqCartWpf
             UpdateDisplayForCurrentState();
             //UpdateRundownInfo(true);
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
+
+            Dispatcher.BeginInvoke((Action)delegate ()
+            {
+                if (IsWindowOpen<QRCodeGeneratorControl>())
+                {
+                    qrCodeGeneratorControlWindow.Close();
+                }
+                qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
+                qrCodeGeneratorControlWindow.Show();
+                var currentDateTime = DateTime.Now;
+                string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
+                var lastFastenerTorqueAndAngleArray = new object[Steps[Seq.StepsTot - 1].nFastenersReqd * 2];
+                for (short i = 0; i < lastFastenerTorqueAndAngleArray.Length; i += 2)
+                {
+                    short iFast = (short)(Steps[Seq.StepsTot - 1].iFast1st + (i / 2));
+                    lastFastenerTorqueAndAngleArray[i] = FastData[iFast].PeakTorque;
+                    lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
+                }
+                var qrCodeString = CurrBuild + " " + cmbAssemblyStations.Text + " " + dateTimeNumberString + " " + String.Join(" ", lastFastenerTorqueAndAngleArray);
+                qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q);
+            });
         }
 
         private bool DownloadParameters(bool bIsAudit, bool bAuxTrig)
@@ -1315,6 +1338,16 @@ namespace DS7TrqCartWpf
             Seq.Fast = Fast;
             Seq.iFastCurr = (short)(Steps[Step].iFast1st + Seq.Fast - 1);
             Seq.sRerunFastNo = Seq.iFastCurr;
+
+            Dispatcher.BeginInvoke((Action)delegate ()
+            {
+                string aPath = AppDomain.CurrentDomain.BaseDirectory + $"{fastenerImageFolder}f{Seq.Fast}.png";
+                if(_ds7TrqCartDataModel.FastenerImage != aPath)
+                {
+                    _ds7TrqCartDataModel.FastenerImage = AppDomain.CurrentDomain.BaseDirectory + $"{fastenerImageFolder}f{Seq.Fast}.png";
+                }
+            });
+
             modDatabase.AppendLogString(string.Format("exit: SetCurrFastFromProgram() {0} {1}", Fast, Step));
         }
 
@@ -1897,6 +1930,8 @@ namespace DS7TrqCartWpf
         }
         const string checkmarksmallimage = @"\Images\checkmarksmall.png";
         const string blankimage = @"\Images\blank.png";
+        const string fastenerImageFolder = @"Images\12inch_Flange_Torque_Display\";
+
         protected void dataGridView2_AddControllerAddresses(List<CartConfig.ControllerAddressBase> addresses, ref System.Data.DataTable dataTable)
         {
             string assemblyPath = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);

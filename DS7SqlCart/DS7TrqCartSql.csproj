@@ -8,7 +8,7 @@
     <OutputType>Exe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>DS7TrqCartSql</RootNamespace>
-    <AssemblyName>DS7TrqCartSql</AssemblyName>
+    <AssemblyName>FBCart</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -302,9 +302,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\logo.PNG" />
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Images\build.PNG" />
     <Resource Include="Images\Options.PNG" />
     <Resource Include="Images\Program.PNG" />
@@ -415,11 +412,6 @@
       <Project>{93d44b62-6b0e-4b7e-a447-45739415c98a}</Project>
       <Name>XSoftOpen</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Ashes_%281895%29.bmp" />
-    <Resource Include="Images\Ashes_%281895%29.jpg" />
-    <Resource Include="Images\Ashes_%281895%29.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\checkmark.bmp" />
@@ -561,12 +553,24 @@
   <ItemGroup>
     <Resource Include="yachtwheelrudder.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\12inch_Flange_Torque_Display\F1.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F2.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F3.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F4.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F5.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F6.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F7.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F8.PNG" />
+    <Resource Include="Images\12inch_Flange_Torque_Display\F9.PNG" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\XSoftOpen.* "$(ProjectDir)"$(OutDir)*.*
 copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*
-copy /Y "$(ProjectDir)"Config\*.* "$(ProjectDir)"$(OutDir)Config\*.*
-copy /Y "$(ProjectDir)"Images\*.* "$(ProjectDir)"$(OutDir)Images\*.*</PreBuildEvent>
+xcopy /Y /E "$(ProjectDir)"Config\*.* "$(ProjectDir)"$(OutDir)Config\*.*
+xcopy /Y /E "$(ProjectDir)"Images\*.* "$(ProjectDir)"$(OutDir)Images\*.*
+xcopy /Y /E "$(ProjectDir)"Images\12inch_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\12inch_Flange_Torque_Display\*.*</PreBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

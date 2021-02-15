@@ -277,6 +277,7 @@ namespace DS7Cart
         public const string SEQ_TOOL_LIB_PATH = "Seq_ToolLib_path";
         public const string SEQ_LIB_PATH = "Seq_Lib_Path";
         public const string SEQ_LIB_ConnectString = "Seq_Lib_ConnectString";
+        public const string SEQ_LIB_RemoteConnectString = "Seq_Lib_RemoteConnectString";
         // added 3-13-2013 GDS
         public const string SER_LIB_PATH = "Ser_Lib_Path";
         // added 3-13-2013 GDS
@@ -697,7 +698,7 @@ namespace DS7Cart
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, BUILD_DATA_PATH, ref GenCfg.BuildDataPath);
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, ToolsNetData_Path, ref GenCfg.ToolsNetDataPath);
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, SEQ_LIB_ConnectString, ref GenCfg.SeqLibconnectString);
-
+            INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, SEQ_LIB_RemoteConnectString, ref GenCfg.SeqLibRemoteconnectString);
 
 
             GenCfg.SeqLibSQLfile = @"Data Source=(LocalDB)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=5;AttachDbFilename=" + GenCfg.SeqLibPath + "DS7CARTSEQUENCES.MDF";

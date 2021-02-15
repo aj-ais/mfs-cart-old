@@ -191,6 +191,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
                 <ColumnDefinition/>
+                <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <!--<ScrollViewer  Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
             <DataGrid Name="stepTable" Grid.Row="0"   
@@ -233,12 +234,13 @@
                     </Style>
                 </DataGrid.RowStyle>
             </DataGrid>
+            <Image Grid.Row="0" Grid.Column="1" Source="{Binding Path=FastenerImage}"/>
             <!--</ScrollViewer>-->
             <!--<ScrollViewer   Grid.Row="0"  
                       Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,10,5"    >-->
             <DataGrid Name="fastTable" 
                 Grid.Row="0"  
-                Grid.Column="1"  
+                Grid.Column="2"  
                 AutoGenerateColumns="False"    
                 ItemsSource="{Binding Path=FastTable}"    
                 CanUserResizeRows="False"    
@@ -252,7 +254,6 @@
                     <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" IsReadOnly="True" Width="80"/>
                     <DataGridTextColumn Header="OK" Binding="{Binding Path=OK}" IsReadOnly="True" Width="50" Visibility="Collapsed"/>
                     <DataGridTextColumn Header="Graph" Binding="{Binding Path=Graph}" IsReadOnly="True" Width="80" Visibility="Collapsed"/>
-                    <!--<DataGridTextColumn Header="Done ?" Binding="{Binding Path=Done}" IsReadOnly="True" Width="*"/>-->
                     <DataGridTemplateColumn Header="Done ?">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
