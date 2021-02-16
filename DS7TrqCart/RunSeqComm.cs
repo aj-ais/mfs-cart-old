@@ -40,7 +40,7 @@ namespace DS7Cart
         public Action onIdentifierDownloadCallback;
         public Action onSendCartStepParameters;
         public Action<short> onSelectPsetByMID18;
-        public Action<float, float, string, string> synchrStoreRundownResults;
+        public Action<float, float, string, int, string> synchrStoreRundownResults;
         public Action<string, string, string> onActivateSeqId; 
 
         public Action<Delegate> doBeginInvoke;
@@ -1124,6 +1124,43 @@ namespace DS7Cart
             float angl = sngAngle = res.rdresult.FINALANGLE;
             string tmst = strTimeStamp = res.rdresult.CREATIONTIME;
 
+
+            int resBits = res.rdresult.ENDResultBits; 
+
+            //Bit 1 Rundown angle max shut off
+            //Bit 2 Rundown angle min shut off
+            //Bit 3 Torque max shut off
+            //Bit 4 Angle max shut off
+            //Bit 5 Self - tap torque max shut off
+            //Bit 6 Self - tap torque min shut off
+            //Bit 7 Prevail torque max shut off
+            //Bit 8 Prevail torque min shut off
+            //Bit 9 Prevail torque compensate overflow
+            //Bit 10 Current monitoring max shut off
+            //Bit 11 Post view torque min torque shut off
+            //Bit 12 Post view torque max torque shut off
+            //Bit 13 Post view torque Angle too small
+            //Bit 14 Trigger lost
+            //Bit 15 Torque less than target
+            //Bit 16 Tool hot
+            //Bit 17 Multistage abort
+            //Bit 18 Rehit
+            //Bit 19 DS measure failed
+            //Bit 20 Current limit reached
+            //Bit 21 End Time out shutoff
+            //Bit 22 Remove fastener limit exceeded
+            //Bit 23 Disable drive
+            //Bit 24 Transducer lost
+            //Bit 25 Transducer shorted
+            //Bit 26 Transducer corrupt
+            //Bit 27 Sync timeout
+            //Bit 28 Dynamic current monitoring min
+            //Bit 29 Dynamic current monitoring max
+            //Bit 30 Angle max monitor
+            //Bit 31 Yield nut off
+            //Bit 32 Yield too few samples
+
+
             onSet_pstrToolSerial(res.rdresult.Serialnumber);
 
 
@@ -1134,7 +1171,7 @@ namespace DS7Cart
 
                 modCommunicationStatus.pboolOPToolEnabled = true;
 
-                synchrStoreRundownResults(torq, angl, tmst, pstrToolModel_Spindle); 
+                synchrStoreRundownResults(torq, angl, tmst, resBits, pstrToolModel_Spindle); 
 
                 modCommunicationStatus.pboolOPToolEnabled = false; 
             }

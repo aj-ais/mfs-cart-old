@@ -208,10 +208,11 @@ namespace DS7TrqCartWpf
 
             short Fast = 1;
             short iFDat = Steps[Seq.Step_Renamed].iFast1st;
+            short nFasteners = Steps[Seq.Step_Renamed].nFastenersReqd;
 
             ObservableCollection<FastTableModel> newTable = new ObservableCollection<FastTableModel>(); 
 
-            for (int fastRowCount = 0; fastRowCount < Steps[Seq.Step_Renamed].nFastenersReqd; fastRowCount++)
+            for (int fastRowCount = 0; fastRowCount < nFasteners; fastRowCount++)
             {
                 FastTableModel fastData = new FastTableModel();
 
@@ -318,7 +319,8 @@ namespace DS7TrqCartWpf
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
 
-            _ds7TrqCartDataModel.FastenerImage = AppDomain.CurrentDomain.BaseDirectory + $"{fastenerImageFolder}f{Seq.Fast}.png"; 
+            _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\{nFasteners}Bolts_Flange_Torque_Display\\";
+            _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png"; 
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
         }
@@ -873,35 +875,32 @@ namespace DS7TrqCartWpf
             short NextStep = 0;
             short NextFast = 0;
             short FastAction = 0;
-            bool bNewStepProcessing = false;
-            bool bNewStep = false;
-            short iLocalReRunStep = 0;
-
-            iLocalReRunStep = Seq.Step_Renamed;
 
             SeqEx_SelectNextFastener(!Seq.SeqOpt.AutoStep, Seq.Step_Renamed, Seq.Fast, ref NextStep, ref NextFast, ref FastAction);
-            bNewStep = (Seq.Step_Renamed != NextStep);
-
-
-            bNewStepProcessing = Convert.ToBoolean(bForceNewStep) | bNewStep;
-
-
-            SetCurrFastFromProgram(NextFast, NextStep);
 
             if (Steps[NextStep].StepType != (short)CartConfig.StepTypeEnums.STEP_TYPE_STD_FASTENING)
             {
+                SetCurrFastFromProgram(NextFast, NextStep);
                 modDatabase.AppendLogString(string.Format("exit: SeqEx_GoToNextFastener() {0}", bForceNewStep));
                 return;
             }
 
-            Seq.Step_Renamed = NextStep;
+
+            bool bNewStep = (Seq.Step_Renamed != NextStep);
+
 
             if (bNewStep)
             {
-                stepTable.SelectedIndex = NextStep - 1;
+                Dispatcher.Invoke((Action)delegate () { stepTable.SelectedIndex = NextStep - 1; });
             }
             else
             {
+                bool bNewStepProcessing = Convert.ToBoolean(bForceNewStep) | bNewStep;
+
+                SetCurrFastFromProgram(NextFast, NextStep);
+
+                Seq.Step_Renamed = NextStep;
+
                 object[] input = new object[2];
                 input[0] = bNewStepProcessing;
                 input[1] = FastAction;
@@ -1320,10 +1319,10 @@ namespace DS7TrqCartWpf
 
             Dispatcher.BeginInvoke((Action)delegate ()
             {
-                string aPath = AppDomain.CurrentDomain.BaseDirectory + $"{fastenerImageFolder}f{Seq.Fast}.png";
+                string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
                 if(_ds7TrqCartDataModel.FastenerImage != aPath)
                 {
-                    _ds7TrqCartDataModel.FastenerImage = AppDomain.CurrentDomain.BaseDirectory + $"{fastenerImageFolder}f{Seq.Fast}.png";
+                    _ds7TrqCartDataModel.FastenerImage = aPath;
                 }
             });
 
@@ -1912,7 +1911,6 @@ namespace DS7TrqCartWpf
         }
         const string checkmarksmallimage = @"\Images\checkmarksmall.png";
         const string blankimage = @"\Images\blank.png";
-        const string fastenerImageFolder = @"Images\12inch_Flange_Torque_Display\";
 
         protected void dataGridView2_AddControllerAddresses(List<CartConfig.ControllerAddressBase> addresses, ref System.Data.DataTable dataTable)
         {
@@ -1949,7 +1947,7 @@ namespace DS7TrqCartWpf
             }
         }
 
-        private void StoreRundownResult2FastData(float sngTorque, float sngAngle, string strDateTime, string pstrToolModel_Spindle)
+        private void StoreRundownResult2FastData(float sngTorque, float sngAngle, string strDateTime, int resBits, string pstrToolModel_Spindle)
         {
             modDatabase.AppendLogString(string.Format("enter: StoreRundownResult2FastData() {0} {1}", strDateTime, pstrToolModel_Spindle));
             string ControllerDate = null;
@@ -1975,6 +1973,15 @@ namespace DS7TrqCartWpf
 
 
             GetCycleStatusFromResultValues(Seq.Step_Renamed, RunSeqData.SpData[Sp - 1].PeakTorque.Value, RunSeqData.SpData[Sp - 1].FinalAngle.Value, ref strTorqueStatus, ref bTorqueStatus);
+
+            if(resBits != 0)
+            {
+                if(bTorqueStatus != "False")
+                {
+                    strTorqueStatus = $"Err:{resBits}"; 
+                }
+                bTorqueStatus = "False";
+            }
 
 
 
