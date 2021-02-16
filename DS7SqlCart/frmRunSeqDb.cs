@@ -741,10 +741,10 @@ namespace DS7TrqCartWpf
                 SetCurrFastFromProgram(1, Seq.Step_Renamed);
 
 
-                LinqShowStepsData();
-
                 UpdateBuildList();
                 UpdateProgramsList();
+
+                LinqShowStepsData();
 
                 LoadConnectivityStatusView();
 

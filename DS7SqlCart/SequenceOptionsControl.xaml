@@ -42,7 +42,7 @@
             <CheckBox x:Name="chkMultipleToolsSelect" Grid.Row="1" Grid.Column="0" Content="Multiple Tools Select" IsChecked="{Binding SeqOptions.ISMultipleToolsSelect}" Click="Clicked"/>
             <CheckBox x:Name="chkDoLogTraces" Grid.Row="2" Grid.Column="0" Content="Log Traces" IsChecked="{Binding SeqOptions.IsDoLogTraces}" Click="Clicked"/>
             <CheckBox x:Name="chkAllowReruns" Grid.Row="0" Grid.Column="1" Content="Allow Reruns" IsChecked="{Binding SeqOptions.IsAllowreruns}" Click="Clicked"/>
-            <CheckBox x:Name="chkAutoRerun" Grid.Row="1" Grid.Column="1" Content="Auto Rerun" IsChecked="{Binding SeqOptions.IsAllowAutoRun}" IsEnabled="{Binding SeqOptions.CanEnableAllowAutoRerun}" Click="Clicked"/>
+            <CheckBox x:Name="chkAutoRerun" Grid.Row="1" Grid.Column="1" Content="Auto Rerun" IsChecked="{Binding SeqOptions.IsAllowAutoRun}" Click="Clicked"/>
             <RadioButton x:Name="radioRerun1" Grid.Row="2" Grid.Column="1" Content="Rerun button reruns 1 fastener" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerun1Faster}" Click="Clicked"/>
             <RadioButton x:Name="radioRerunAll" Grid.Row="3" Grid.Column="1" Content="Rerun button reruns all in Step" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerunAllInSteps}" Click="Clicked"/>
         </Grid>

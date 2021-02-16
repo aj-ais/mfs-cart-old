@@ -105,7 +105,7 @@ namespace DS7TrqCartWpf
                 isValid = false;
             }
             else
-            if (!Util.CheckForValidBuildName(_ds7TrqCartDataModel.NewBuildName))
+            if (_ds7TrqCartDataModel.NewBuildName != null && !Util.CheckForValidBuildName(_ds7TrqCartDataModel.NewBuildName))
             {
                 Interaction.MsgBox("**** Invalid characters in build number");
                 isValid = false;

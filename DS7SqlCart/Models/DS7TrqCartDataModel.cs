@@ -30,6 +30,7 @@ namespace DS7TrqCartWpf
         ObservableCollection<IPAddresses> ipAddressList;
 
         string fastenerImage;
+        string fastenerImageBase;
 
         public string FastenerImage
         {
@@ -41,6 +42,18 @@ namespace DS7TrqCartWpf
             {
                 fastenerImage = value;
                 OnPropertyChanged("FastenerImage");
+            }
+        }
+        public string FastenerImageBase
+        {
+            get
+            {
+                return fastenerImageBase;
+            }
+            set
+            {
+                fastenerImageBase = value;
+                OnPropertyChanged("FastenerImageBase");
             }
         }
         public StatusSymbolsModel StatusSymbols
@@ -460,6 +473,7 @@ namespace DS7TrqCartWpf
             {
                 selectedBuildName = value;
                 OnPropertyChanged("SelectedBuildName");
+                NewBuildName = value; 
 
             }
         }
@@ -566,6 +580,26 @@ namespace DS7TrqCartWpf
 
             return model;
         }
+
+        public void InitializeRunOptions()
+        {
+            DSTRControllerCollection.Clear();
+
+            foreach (var addr in DS7Cart.CartConfig.listDSTR_IPAddresses)
+            {
+                var addrDSTR = (DS7Cart.CartConfig.OPAddress)addr;
+                DSTRControllerCollection.Add(new DSTRControllers { IpAddress = addr.IPAddress, Port = addrDSTR.Port.ToString(), Options = addrDSTR.Options });
+            }
+
+            OPControllerCollection.Clear();
+            foreach (var addr in DS7Cart.CartConfig.listOPIPAddresses)
+            {
+                var addrOP = (DS7Cart.CartConfig.OPAddress)addr;
+                OPControllerCollection.Add(new OPControllers { IpAddress = addr.IPAddress, Port = addrOP.Port.ToString() });
+            }
+
+            SeqOptions.Initialize(); 
+        }
     }
 
     public class StatusSymbolsModel
@@ -640,12 +674,10 @@ namespace DS7TrqCartWpf
             set
             {
                 isAllowreruns = value;
-                CanEnableAllowAutoRerun = !isAllowreruns;
-                OnPropertyChanged("CanEnableAllowAutoRerun");
+                OnPropertyChanged("isAllowreruns");
             }
         }
         public bool IsAllowAutoRun { get; set; }
-        public bool CanEnableAllowAutoRerun { get; set; }
         public bool IsAllowRerun1Faster { get; set; }
         public bool IsAllowRerunAllInSteps { get; set; }
 
@@ -655,6 +687,29 @@ namespace DS7TrqCartWpf
         private void OnPropertyChanged(String propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public void Initialize() {
+            IsAutoStep = DS7Cart.CartConfig.SeqOpt.AutoStep;
+
+            IsAllowreruns = DS7Cart.CartConfig.SeqOpt.bAllowReruns;
+            IsAllowAutoRun = DS7Cart.CartConfig.SeqOpt.bAutoRerun;
+
+            IsDoLogTraces = DS7Cart.CartConfig.CurrCfg.DoLogTraces;
+
+            if (Convert.ToBoolean(DS7Cart.CartConfig.SeqOpt.RerunOption))
+            {
+                IsAllowRerun1Faster = false;
+                IsAllowRerunAllInSteps = true;
+            }
+            else
+            {
+                IsAllowRerun1Faster = true;
+                IsAllowRerunAllInSteps = false;
+            }
+
+            ISMultipleToolsSelect = DS7Cart.ToolLib.pBoolMultiToolsEnabled;
+
         }
     }
 

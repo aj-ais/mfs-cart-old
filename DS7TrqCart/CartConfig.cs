@@ -248,7 +248,7 @@ namespace DS7Cart
         //public const string Audit_Options = "Audit Options";
         //public const string Audit_Method = "Audit Method";
         //public const string AlternateRundownsAndAudits = "Alternate rundowns and audits";
-        public const string Rerun_Option = "Rerun Option";
+        public const string Rerun_Option = "RerunOption";
 
         public const string MultiToolsSelectName = "MultiToolsSelect"; 
 
