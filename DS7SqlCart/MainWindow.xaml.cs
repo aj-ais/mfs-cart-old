@@ -162,13 +162,16 @@ namespace DS7TrqCartWpf
                 Margin = new Thickness(10, 10, 10, 5)
             };
 
-            App.RunSeqModel.SplashHint = "Reading Config"; System.Windows.Forms.Application.DoEvents();
+            App.RunSeqModel.SplashHint = "Reading Config"; //System.Windows.Forms.Application.DoEvents();
 
             CartConfig.CartConfigInit(App.RunSeqCtrl.SeqExInit);
 
             ToolLib.ToolLib_Init();
 
             CartConfig.SetCurrentBuildAndSeq(ref App.RunSeqCtrl.CurrSeq, ref App.RunSeqCtrl.CurrSeqId, ref App.RunSeqCtrl.CurrBuild);
+
+
+            App.RunSeqModel.InitializeRunOptions();
 
 
             App.RunSeqCtrl.ClearRundownInfo();
@@ -430,6 +433,7 @@ namespace DS7TrqCartWpf
                                     App.Current.Dispatcher.Invoke(() => {
                                         me.mnuOptions.Visibility = Visibility.Visible;
                                         App.RunSeqCtrl.cmbBuildNames.IsEditable = true;
+                                        App.RunSeqCtrl.cmbBuildNames.IsEnabled = true;
                                     });
                                 });
                             }
@@ -460,6 +464,7 @@ namespace DS7TrqCartWpf
                             }
                             me.mnuOptions.Visibility = Visibility.Collapsed;
                             App.RunSeqCtrl.cmbBuildNames.IsEditable = false;
+                            App.RunSeqCtrl.cmbBuildNames.IsEnabled = false;
                         });
                     });
                 }

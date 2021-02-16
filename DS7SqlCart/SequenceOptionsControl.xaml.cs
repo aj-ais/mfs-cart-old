@@ -40,107 +40,34 @@ namespace DS7TrqCartWpf
         {
             btnApply.IsEnabled = false;
 
-            model.SeqOptions.IsAutoStep = CartConfig.SeqOpt.AutoStep;
-
-            model.SeqOptions.IsAllowreruns = CartConfig.SeqOpt.bAllowReruns;
-            model.SeqOptions.IsAllowAutoRun = CartConfig.SeqOpt.bAutoRerun;
-            UpdateForRerunParams();
-
-            model.DSTRControllerCollection.Clear();
-
-            foreach (var addr in CartConfig.listDSTR_IPAddresses)
-            {
-                var addrDSTR = (CartConfig.OPAddress)addr;
-                model.DSTRControllerCollection.Add(new DSTRControllers { IpAddress = addr.IPAddress, Port = addrDSTR.Port.ToString(), Options = addrDSTR.Options });
-            }
-
-            model.OPControllerCollection.Clear();
-            foreach (var addr in CartConfig.listOPIPAddresses)
-            {
-                var addrOP = (CartConfig.OPAddress)addr;
-                model.OPControllerCollection.Add(new OPControllers { IpAddress = addr.IPAddress, Port = addrOP.Port.ToString() });
-            }
-
-            model.SeqOptions.ISMultipleToolsSelect = ToolLib.pBoolMultiToolsEnabled;
-
-            model.SeqOptions.IsDoLogTraces = CartConfig.CurrCfg.DoLogTraces; 
-
-            if (Convert.ToBoolean(CartConfig.SeqOpt.RerunOption))
-            {
-                model.SeqOptions.IsAllowRerun1Faster = false;
-                model.SeqOptions.IsAllowRerunAllInSteps = true;
-            }
-            else
-            {
-                model.SeqOptions.IsAllowRerun1Faster = true;
-                model.SeqOptions.IsAllowRerunAllInSteps = false;
-            }
-
             model.SeqOptions = model.SeqOptions;
-        }
-
-        private void UpdateForRerunParams()
-        {
-            model.SeqOptions.CanEnableAllowAutoRerun = model.SeqOptions.IsAllowreruns;
         }
 
         private void btnApply_Click(object sender, RoutedEventArgs e)
         {
             btnApply.IsEnabled = false;
 
-            // Set values in memory and save to registry
-            //
-            //CartConfig.SeqOpt.bAllowTempChanges = Convert.ToBoolean(_chkSeqOpt_1.CheckState);
-            //CartConfig.SeqOpt.PrintGraphIfReject = Convert.ToBoolean(_chkSeqOpt_2.CheckState);
-            //CartConfig.SeqOpt.ProductionMode = Convert.ToBoolean(_chkSeqOpt_4.CheckState);
-            //CartConfig.SeqOpt.ProdModeAutoBuildName = Convert.ToBoolean(_chkSeqOpt_3.CheckState);
-            //CartConfig.SeqOpt.PromptForRejectReason = Convert.ToBoolean(_chkSeqOpt_5.CheckState);
-            //short chkseqopt = (short)_chkSeqOpt_7.CheckState;
-            //CartConfig.SeqOpt.bAutoPrintAfterStep = Util.CheckboxToBoolean(ref chkseqopt);
-            //CartConfig.SeqOpt.CollectGraphs = cboCollectGraphs11.Text;
-
             string settingsKey = CartConfig.GetSettingsKey();
 
-            CartConfig.SeqOpt.AutoStep = model.SeqOptions.IsAutoStep;//Convert.ToBoolean(_chkSeqOpt_0.CheckState);
+            CartConfig.SeqOpt.AutoStep = model.SeqOptions.IsAutoStep;
+            CartConfig.SeqOpt.bAllowReruns = model.SeqOptions.IsAllowreruns;
+            CartConfig.SeqOpt.bAutoRerun = model.SeqOptions.IsAllowAutoRun;
 
 
-            //short chkallowrerun =  (short)chkAllowReruns11.CheckState;
-            CartConfig.SeqOpt.bAllowReruns = model.SeqOptions.IsAllowreruns; //Util.CheckboxToBoolean(ref chkallowrerun);
+            string autoStep = Convert.ToString(model.SeqOptions.IsAutoStep);
+            Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.AutoStep, autoStep);
+            CartConfig.INI.WriteEntryKeyValue(CartConfig.AutoStep, "", autoStep);
 
 
-            //short chkautorerun1 = (short)chkAutoRerun11.CheckState;
-            CartConfig.SeqOpt.bAutoRerun = model.SeqOptions.IsAllowAutoRun;//Util.CheckboxToBoolean(ref chkautorerun1);
-
-
-            string autoRerun = Convert.ToString(model.SeqOptions.IsAllowreruns);
+            string autoRerun = Convert.ToString(model.SeqOptions.IsAllowAutoRun);
             Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.AutoRerun, autoRerun);
             CartConfig.INI.WriteEntryKeyValue(CartConfig.AutoRerun, "", autoRerun);
 
 
-            string allowReruns = Convert.ToString(model.SeqOptions.IsAllowRerun1Faster);
+            string allowReruns = Convert.ToString(model.SeqOptions.IsAllowreruns);
             Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.AllowReruns, allowReruns);
             CartConfig.INI.WriteEntryKeyValue(CartConfig.AllowReruns, "", allowReruns);
 
-
-            //CartConfig.SeqOpt.ManualStepStart = Convert.ToBoolean(_chkSeqOpt_6.CheckState);
-
-            //CartConfig.SeqOpt.DelayBetRunDwns = Convert.ToInt16(txtDelayBetRunDwns.Text);
-
-            //if (_AuditOption_0.Checked) {
-            //	CartConfig.SeqOpt.AuditOption = (short)CartConfig.AuditOptions.AUDIT_NONE;
-            //} else if (_AuditOption_1.Checked) {
-            //             CartConfig.SeqOpt.AuditOption = (short)CartConfig.AuditOptions.AUDIT_OPTIONAL;
-            //} else {
-            //             CartConfig.SeqOpt.AuditOption = (short)CartConfig.AuditOptions.AUDIT_REQUIRED;
-            //}
-
-            //if (_AuditMethodOption_0.Checked) {
-            //	//CartConfig.SeqOpt.AuditMethod = CartConfig.AuditMethod.AUDIT_USING_TCM;
-            //             CartConfig.SeqOpt.AuditMethod_Renamed = (short)CartConfig.AuditMethod.AUDIT_USING_TCM;
-            //} else {
-            //	//CartConfig.SeqOpt.AuditMethod = CartConfig.AuditMethod.AUDIT_USING_290;
-            //             CartConfig.SeqOpt.AuditMethod_Renamed = (short)CartConfig.AuditMethod.AUDIT_USING_290;
-            //}
 
             if (model.SeqOptions.IsAllowRerun1Faster)
             {
@@ -155,15 +82,6 @@ namespace DS7TrqCartWpf
             Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.Rerun_Option, rerun_Option);
             CartConfig.INI.WriteEntryKeyValue(CartConfig.Rerun_Option, "", rerun_Option);
 
-
-            //bool chkalt=Convert.ToBoolean(chkAltRundownAudit11.CheckState);
-            //CartConfig.SeqOpt.AlternateRundownAudit = Convert.ToBoolean(Util.BooleanToCheckbox(ref chkalt));
-
-
-
-            string autoStep = Convert.ToString(model.SeqOptions.IsAutoStep);
-            Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.AutoStep, autoStep);
-            CartConfig.INI.WriteEntryKeyValue(CartConfig.AutoStep, "", autoStep);
 
             CartConfig.CurrCfg.DoLogTraces = model.SeqOptions.IsDoLogTraces;
             CartConfig.GenCfg.DoLogTraces = Convert.ToString(CartConfig.CurrCfg.DoLogTraces); 

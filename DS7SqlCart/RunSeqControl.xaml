@@ -41,7 +41,7 @@
                         <Button x:Name="btnStart" Grid.Column="0" Template="{Binding Source={StaticResource RoundButtonWithImage}}" Margin="5,5,15,9" Click="btnStart_Click" ToolTip="{Binding RunButtonText}">
                         </Button>
                         <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="1" Text="Start/Stop" FontSize="9" VerticalAlignment="Bottom" Foreground="Navy"/>
-                        <Button x:Name="btnRerun" Grid.Column="1" Template="{Binding Source={StaticResource RerunButtonWithImage}}" Margin="5,5,15,9" Click="btnRerun_Click" ToolTip="Rerun">
+                        <Button x:Name="btnRerun" Grid.Column="1" Template="{Binding Source={StaticResource RerunButtonWithImage}}" IsEnabled="{Binding Path=SeqOptions.IsAllowreruns}" Margin="5,5,15,9" Click="btnRerun_Click" ToolTip="Rerun">
                         </Button>
                         <TextBlock Visibility="Visible" Grid.Column="1" Grid.Row="1" Text="Rerun" FontSize="9" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="Navy"/>
 
@@ -59,7 +59,7 @@
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Grid.Row="0" Text="Location" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4"/>
-                        <ComboBox x:Name="cmbBuildNames" Grid.Column="1" Grid.Row="0" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=BuildNames}" SelectedItem="{Binding Path=SelectedBuildName}" LostFocus="cmbBuildNames_LostFocus" KeyDown="cmbBuildNames_KeyDown" SelectionChanged="cmbBuildNames_SelectionChanged" IsEditable="False" Text="{Binding NewBuildName}"/>
+                        <ComboBox x:Name="cmbBuildNames" Grid.Column="1" Grid.Row="0" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=BuildNames}" SelectedItem="{Binding Path=SelectedBuildName}" LostFocus="cmbBuildNames_LostFocus" KeyDown="cmbBuildNames_KeyDown" SelectionChanged="cmbBuildNames_SelectionChanged" IsEnabled="False" IsEditable="False" Text="{Binding NewBuildName}"/>
                         <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Flange Torque Schedule"/>
                         <ComboBox Visibility="Visible" x:Name="cmbProgram" Grid.Column="1" Grid.Row="1" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=ProgramNames}" SelectedItem="{Binding Path=SelectedProgramName}" SelectionChanged="cmbProgram_SelectionChanged"/>
                         <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Torque Number"/>
