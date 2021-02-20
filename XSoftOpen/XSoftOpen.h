@@ -492,13 +492,15 @@ namespace XSoftOpen {
 
 		void Connect_ToolsNet(String^ addr);
 
-		void QueryToolDataMID40(int producer_index, SoftOpenToolData^ tool_data);
-		void SelectPSet(int producer_index, int pset, int% error);
-		void EnableTool(int producer_index, int% error);
-		void DisableTool(int producer_index, int% error);
-		void SubscribeResults(int producer_index, int revision, int% error);
-		void SendPSetLimits(int producer_index, XCOREAPI_BASIC_APPLICATION_SETTINGS^ appl, int% error);
-		void SignalRundownStored2Db(); 
+		void QueryToolDataMID40(int producer_index, int spindleNumber, SoftOpenToolData^ tool_data);
+		void SelectPSet(int producer_index, int spindleNumber, int pset, int% error);
+		void SendPSetLimits(int producer_index, int spindleNumber, XCOREAPI_BASIC_APPLICATION_SETTINGS^ appl, int% error);
+
+		void EnableTool(int producer_index, int spindleNumber, int% error);
+		void DisableTool(int producer_index, int spindleNumber, int% error);
+
+		void SubscribeResults(int producer_index, int spindleNumber, int revision, int% error);
+		void SignalRundownStored2Db();
 
 	internal:
 		static SoftOpen^ g_softopen_object = nullptr;

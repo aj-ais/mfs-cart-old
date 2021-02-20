@@ -1920,7 +1920,7 @@ namespace DS7TrqCartWpf
             foreach (var addr in addresses)
             {
                 int index = addr.index;
-                List<string> toolNames = (from t in ToolLib.ToolInfo where t.strIPAddress == addr.IPAddress select t.strToolName).ToList<string>();
+                List<string> toolNames = (from t in ToolLib.ToolInfo where t.strIPAddress == addr.IPAddress select t.strToolName + "=" + t.sngMaxTorque + "Nm").ToList<string>();
                 if (toolNames.Count > 0)
                 {
                     foreach (var toolName in toolNames)

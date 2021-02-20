@@ -47,6 +47,22 @@ XFunctionType<XIPCObjectException, int> g_xipcexception_handler(Handle_XIPCObjec
 
 // Note: MID0002, 0013, 0016, 0062 are implemented as responses in DS7, so QueryObject is needed. 
 
+struct ASubscriptionStatusToolData {
+	ASubscriptionStatusToolData() {
+		_tooltype = 0;
+		_toolMaxTrq = 0;
+		_toolMaxSpeed = 0;
+		_gearRatio = 0;
+		_lastUpdatedPset = -1;
+	}
+
+	unsigned int _tooltype;
+	float _toolMaxTrq;
+	size_t _toolMaxSpeed;
+	float _gearRatio;
+	int _lastUpdatedPset;
+
+};
 
 struct ASubscriptionStatus {
 	bool _isvalid; 
@@ -65,7 +81,7 @@ struct ASubscriptionStatus {
 	long long _lastactivitytime; 
 	long long _lastsentkeepalivetime;
 	std::string _tlsname; 
-	ASubscriptionStatus(bool connected = false): _connected(connected) {
+	ASubscriptionStatus(bool connected = false): _connected(connected), _toolsData(nullptr) {
 		_isvalid = false; 
 		_communicationStarted = false; 
 		_resultsSubscribed = false; 
@@ -74,30 +90,45 @@ struct ASubscriptionStatus {
 		_resultsrevision = 1; 
 		_tlssubscriber = 0;
 		_tlsconnector = 0;
+		_tooldatarevision = 5;
 		_lastactivitytime = GetDayTimeInMilliseconds();
 		_lastsentkeepalivetime = _lastactivitytime; 
-		_tooltype = 0; 
-		_toolMaxTrq = 0; 
-		_toolMaxSpeed = 0; 
-		_gearRatio = 0; 
-		_tooldatarevision = 5; 
-		_lastUpdatedPset = -1; 
+
+		_toolsData = new std::map<int, ASubscriptionStatusToolData>();
+	}
+	~ASubscriptionStatus() {
+		//delete _toolsData; 
 	}
 
-	unsigned int _tooltype; 
-	float _toolMaxTrq; 
-	size_t _toolMaxSpeed; 
-	float _gearRatio;
-	int _lastUpdatedPset; 
+	ASubscriptionStatusToolData& getToolData(int toolnumber) {
+		if (toolnumber <= 0) {
+			toolnumber = 1; 
+		}
+		std::map<int, ASubscriptionStatusToolData>::iterator iter = _toolsData->find(toolnumber);
+		if (iter != _toolsData->end()) {
+			return iter->second;
+		}
+		else {
+			_toolsData->insert(std::pair<int, ASubscriptionStatusToolData>(toolnumber, ASubscriptionStatusToolData()));
+		}
+		return (*_toolsData)[toolnumber];
+	}
+
+private: 
+	std::map<int, ASubscriptionStatusToolData>* _toolsData;
 };
 
 wsi_gate g_mapGate; 
 std::map<int, ASubscriptionStatus> g_connectedSubscribers; 
 
 
+inline int Get_SubscriptionStatusKey(int connector, int subscriber) {
+	int akey = connector * 500000 + subscriber * 100;
+	return akey; 
+}
 
 int Get_SubscriptionStatus(int connector, int subscriber, ASubscriptionStatus& astatus) {
-	int akey = connector * 1000 + subscriber;
+	int akey = Get_SubscriptionStatusKey(connector, subscriber);
 
 	g_mapGate.lock();
 	std::map<int, ASubscriptionStatus>::iterator iter = g_connectedSubscribers.find(akey); 
@@ -149,7 +180,7 @@ int Get_TlsSubscriptionStatus(ASubscriptionStatus& astatus, bool do_check = fals
 
 void Put_Status(const ASubscriptionStatus& astatus) {
 	g_mapGate.lock();
-	g_connectedSubscribers[astatus._connector * 1000 + astatus._subscriber] = astatus;
+	g_connectedSubscribers[Get_SubscriptionStatusKey(astatus._connector, astatus._subscriber)] = astatus;
 	g_mapGate.unlock();
 }
 
@@ -282,7 +313,7 @@ DWORD WINAPI Send_KeepAlive(LPVOID lpvoid) {
 					if((err._error == 0 || err._error == 96) && OnEvent_StartCommunications(st._connector, st._subscriber)) {
 						changeTime = true;
 						g_mapGate.lock();
-						g_connectedSubscribers[st._connector * 1000 + st._subscriber]._communicationStarted = true;
+						g_connectedSubscribers[Get_SubscriptionStatusKey(st._connector, st._subscriber)]._communicationStarted = true;
 						g_mapGate.unlock();
 					}
 				}
@@ -296,10 +327,10 @@ DWORD WINAPI Send_KeepAlive(LPVOID lpvoid) {
 			}
 			if(changeTime) {
 				g_mapGate.lock();
-				st = g_connectedSubscribers[st._connector * 1000 + st._subscriber];
+				st = g_connectedSubscribers[Get_SubscriptionStatusKey(st._connector, st._subscriber)];
 				st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
 				st._lastactivitytime = st._lastsentkeepalivetime;
-				g_connectedSubscribers[st._connector * 1000 + st._subscriber] = st;
+				g_connectedSubscribers[Get_SubscriptionStatusKey(st._connector, st._subscriber)] = st;
 				g_mapGate.unlock();
 			}
 			++iter2;
@@ -368,14 +399,14 @@ bool Send_RundownResults(FPMessageLastPowerFocusResultData998& result, int conne
 
 
 
-void Process_QueryToolData(int producer, FPMessageToolDataResponse& obj, FPMessageError& err) {
+void Process_QueryToolData(int producer, int spindleNumber, FPMessageToolDataResponse& obj, FPMessageError& err) {
 	ASubscriptionStatus st; 
 	Get_SubscriptionStatus(0, producer, st); 
 	obj = *(FPMessageToolDataResponse*)GetRootSerializer((FPMessageToolDataResponse*)0).get_inner_ptr();
 	err = FPMessageError(); 
 	if(st._connected) {
 		int tooldatarevision = st._tooldatarevision;
-		FPMessageToolDataRequest req(0, tooldatarevision);
+		FPMessageToolDataRequest req(spindleNumber, tooldatarevision);
 		if(QueryObject(req, obj, err, st._subscriber, st._host_name.c_str())) {
 			if ((err._error == 97 || err._error == 79) && tooldatarevision > 2) {
 				tooldatarevision = 2;
@@ -385,18 +416,23 @@ void Process_QueryToolData(int producer, FPMessageToolDataResponse& obj, FPMessa
 			Get_SubscriptionStatus(0, producer, st);
 			st._tooldatarevision = tooldatarevision;
 			st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
+			ASubscriptionStatusToolData& td = st.getToolData(spindleNumber);
 			if (tooldatarevision < 3) {
-				obj._tool_max_torque = (obj._calvalue100 * 9) / 10;
-				st._tooltype = obj._tool_type; // Not AC tool
+				td._tooltype = obj._tool_type; // Not AC tool
+				switch (td._tooltype) {
+				case 2: case 4: obj._tool_max_torque = (obj._calvalue100 * 9) / 10; break;
+				case 6: case 8: obj._tool_max_torque = (obj._calvalue100 * 95) / 100; break;
+				case 10: default: obj._tool_max_torque = (obj._calvalue100 * 98) / 100; break;
+				}
 			}
 			else {
-				st._tooltype = 0; // take tool type from MID 2500
+				td._tooltype = 0; // take tool type from MID 2500
 			}
-			st._toolMaxTrq = obj._tool_max_torque / 100.0f;
-			st._gearRatio = obj._gear_ratio / 100.0f; 
+			td._toolMaxTrq = obj._tool_max_torque / 100.0f;
+			td._gearRatio = obj._gear_ratio / 100.0f; 
 			//double ratio = obj._gear_ratio / 6000.0; // 60 * 100
 			//st._toolMaxSpeed = 600.0 / ratio; 
-			st._toolMaxSpeed = -1.9408 * (obj._gear_ratio / 100.0) - 0.5617 * st._toolMaxTrq + 27.5829 * obj._tool_type + 495.1568;
+			td._toolMaxSpeed = -1.9408 * (obj._gear_ratio / 100.0) - 0.5617 * td._toolMaxTrq + 27.5829 * obj._tool_type + 495.1568;
 			Put_Status(st);
 		}
 		else {
@@ -439,48 +475,50 @@ void Process_GenericRequest(int producer, T& req, FPMessageError& err) {
 	}
 }
 
-void Process_SelectPSet(int producer, int pset, FPMessageError& err) {
+void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageError& err) {
 	if (pset < 0) {
 		ASubscriptionStatus st;
 		Get_SubscriptionStatus(0, producer, st);
-		pset = st._lastUpdatedPset;
+		pset = st.getToolData(spindleNumber)._lastUpdatedPset;
 	}
-	FPMessageSelectPSet req(pset);
+	FPMessageSelectPSet req(spindleNumber, pset);
 	Process_GenericRequest(producer, req, err);
 }
-void Process_DisableTool(int producer, FPMessageError& err) {
-	FPMessageDisableTool req;
+void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err) {
+	FPMessageDisableTool req(spindleNumber);
 	Process_GenericRequest(producer, req, err);
 }
-void Process_EnableTool(int producer, FPMessageError& err) {
-	FPMessageEnableTool req;
+void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err) {
+	FPMessageEnableTool req(spindleNumber);
 	Process_GenericRequest(producer, req, err);
 }
-void Process_SubscribeResults(int producer, int revision, FPMessageError& err) {
+void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st);
 	if (st._name == "DSTR" && st._tooldatarevision > 2) {
-		FPMessageSubscribeData req(7402, 2); 
+		FPMessageSubscribeData req(7402, spindleNumber, 2);
 		Process_GenericRequest(producer, req, err);
 	}
 	else {
-		FPMessageLastPowerFocusResultSubscribe req(0, 4, 0);
+		FPMessageLastPowerFocusResultSubscribe req(spindleNumber, revision, 0);
 		Process_GenericRequest(producer, req, err);
 	}
 }
-void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
+void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spindleNumber, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
 	//Process_DisableTool(producer, err); 
 	//if(err._error) {
 	//	return; 
 	//}
 
-	unsigned int tool_type = st._tooltype;
+	ASubscriptionStatusToolData& td = st.getToolData(spindleNumber);
 
-	FPMessageDSTRParameterSetData* mid7413Obj = new FPMessageDSTRParameterSetData();
+	unsigned int tool_type = td._tooltype;
+
+	FPMessageDSTRParameterSetData* mid7413Obj = new FPMessageDSTRParameterSetData(spindleNumber);
 
 	FPMessageDSTRParameterSetData& mid7413rootObj = *mid7413Obj;
 
-	FPMessageDSTRParametersRequest req;
+	FPMessageDSTRParametersRequest req(spindleNumber);
 	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
 		req._CyclePsetnumber = 2;
 	}
@@ -499,6 +537,10 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 	{
 		FPMessageDSTRParameterSetDataChange* mid7414Obj = mid7413Obj;
 
+		mid7414Obj->SetSpindleAndRevision(spindleNumber, 2);
+
+		mid7414Obj->_SpindleToolnumber = spindleNumber;
+
 		mid7414Obj->_Maxangle = appl.iAngleHighLimit * 10;
 		mid7414Obj->_Minangle = appl.iAngleLowLimit * 10;
 
@@ -515,23 +557,23 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 		case CORE_BASIC_STRATEGY_11_50:
 			mid7414Obj->_Targetangle = appl.iShutOffAngle * 10;
 			mid7414Obj->_Tighteningstrategytype = "3";
-			mid7414Obj->_SafetyAborttorque = std::min(appl.flTqHighLimit * 1.01f, st._toolMaxTrq) * 100;
+			mid7414Obj->_SafetyAborttorque = std::min(appl.flTqHighLimit * 1.01f, td._toolMaxTrq) * 100;
 			mid7414Obj->_Maxtorque = appl.flTqHighLimit * 100;
 			mid7414Obj->_Mintorque = appl.flTqLowLimit * 100;
 			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqLowLimit * 0.45f), appl.flTqLowLimit * 0.075f) * 100;
 			break;
 		}
 
-		float finalTrqMaxSpeed = 50.2632 - 0.2333 * st._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
+		float finalTrqMaxSpeed = 50.2632 - 0.2333 * td._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
 		if (finalTrqMaxSpeed < 10) {
 			finalTrqMaxSpeed = 10;
 		}
 
-		if (st._toolMaxSpeed > 10) {
-			mid7414Obj->_Speed = (finalTrqMaxSpeed / st._toolMaxSpeed) * 100;
-			if (mid7414Obj->_Speed < 10) {
-				mid7414Obj->_Speed = 10;
-			}
+		if (td._toolMaxSpeed > 10) {
+			mid7414Obj->_Speed = (finalTrqMaxSpeed / td._toolMaxSpeed) * 100;
+			//if (mid7414Obj->_Speed < 10) {
+			//	mid7414Obj->_Speed = 10;
+			//}
 		}
 
 		mid7414Obj->_mid = 7414;
@@ -539,8 +581,8 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 		mid7413Obj->_mid = 7413;
 
 		Get_SubscriptionStatus(0, producer, st);
-		if (st._lastUpdatedPset != mid7413Obj->_CyclePsetnumber) {
-			st._lastUpdatedPset = mid7413Obj->_CyclePsetnumber;
+		if (td._lastUpdatedPset != mid7413Obj->_CyclePsetnumber) {
+			td._lastUpdatedPset = mid7413Obj->_CyclePsetnumber;
 			Put_Status(st);
 		}
 	}
@@ -548,12 +590,12 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, ST_XCORE_
 
 	delete mid7413Obj;
 }
-void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
+void Process_SendPSetLimits(int producer, int spindleNumber, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st); 
 	if(st._connected) {
 		if (st._name == "DSTR") {
-			Process_SendPSetLimitsDSTR(st, producer, appl, err); 
+			Process_SendPSetLimitsDSTR(st, producer, spindleNumber, appl, err);
 			return; 
 		}
 		//Process_DisableTool(producer, err); 
@@ -561,7 +603,9 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 		//	return; 
 		//}
 
-		unsigned int tool_type = st._tooltype;
+		ASubscriptionStatusToolData& td = st.getToolData(spindleNumber);
+
+		unsigned int tool_type = td._tooltype;
 
 		FPMessageN2500* mid2500Obj = new FPMessageN2500();
 
@@ -573,7 +617,7 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 			if(!err._error) {
 				tool_type = ((MID2500NTorqueControl&)mid2500Obj->root).getTool_type();
 				Get_SubscriptionStatus(0, producer, st);
-				st._tooltype = tool_type;
+				td._tooltype = tool_type;
 				//st._toolMaxSpeed = -2.2374 * (st._gearRatio) - 0.3066 * st._toolMaxTrq + 13.6802 * st._tooltype + 583.0809;
 				Put_Status(st);
 			}
@@ -615,10 +659,10 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 		unsigned int tightening_strategy = trqObj->getTightening_Strategy();
 		unsigned int control_strategy = trqObj->getControl_Tightening_program_Strategy(); 
 
-		trqObj->SetTorqueLimits(st._toolMaxTrq * 0.01f, appl.flTqThreshold, appl.flTqTurnOffStage1, appl.flTqLowLimit, appl.flTqTurnOffStage2, std::min(st._toolMaxTrq, appl.flTqHighLimit));
+		trqObj->SetTorqueLimits(td._toolMaxTrq * 0.01f, appl.flTqThreshold, appl.flTqTurnOffStage1, appl.flTqLowLimit, appl.flTqTurnOffStage2, std::min(td._toolMaxTrq, appl.flTqHighLimit));
 		trqObj->SetBatch(0);
 
-		unsigned int finalTrqMaxSpeed = 50.2632 - 0.2333 * st._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
+		unsigned int finalTrqMaxSpeed = 50.2632 - 0.2333 * td._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
 		if(finalTrqMaxSpeed < 10) {
 			finalTrqMaxSpeed = 10;
 		}
@@ -628,8 +672,8 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 			trqObj->setStep_Speed(0, 1);
 		}
 		else {
-			if(st._toolMaxSpeed > 0) {
-				int maxStage2Speed = (int)std::floor(0.35 * st._toolMaxSpeed);
+			if(td._toolMaxSpeed > 0) {
+				int maxStage2Speed = (int)std::floor(0.35 * td._toolMaxSpeed);
 				if(maxStage2Speed < appl.iStage2Speed) {
 					appl.iStage2Speed = maxStage2Speed;
 				}
@@ -656,7 +700,7 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 			trqObj->setTightening_program_Name("DS7TRQ"); 
 		}
 
-		trqObj->setZoom_Step_Speed((unsigned int)std::floor(0.05 * (double)st._toolMaxSpeed + 0.5)); 
+		trqObj->setZoom_Step_Speed((unsigned int)std::floor(0.05 * (double)td._toolMaxSpeed + 0.5));
 
 		trqObj->setTool_type(tool_type);
 		//trqObj->Time_of_last_change_in_tightening_program.Erase();
@@ -667,8 +711,8 @@ void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& a
 		Process_GenericRequest(producer, mid2500rootObj, err);
 
 		Get_SubscriptionStatus(0, producer, st);
-		if (st._lastUpdatedPset != 1) {
-			st._lastUpdatedPset = 1;
+		if (td._lastUpdatedPset != 1) {
+			td._lastUpdatedPset = 1;
 			Put_Status(st);
 		}
 

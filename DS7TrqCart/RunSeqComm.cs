@@ -178,7 +178,7 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("enter: SendAppDataOP() {0} {1}", producerIndex, spindleNumber));
             int error = 0;
 
-            myOP.SendPSetLimits(producerIndex, AppSettings, ref error);
+            myOP.SendPSetLimits(producerIndex, spindleNumber, AppSettings, ref error);
 
             modDatabase.AppendLogString(string.Format("exit: SendAppDataOP() {0} {1}", producerIndex, spindleNumber));
             return error + "    ";
@@ -278,16 +278,16 @@ namespace DS7Cart
             }
         }
 
-        private void DiscoverOPSpindlesMaxTorque(int producer_index)
+        private bool DiscoverOPSpindlesMaxTorque(int producer_index, int spindleNumber)
         {
+            bool rc = false; 
             modDatabase.AppendLogString(string.Format("enter: DiscoverOPSpindlesMaxTorque() {0} {1}", producer_index, "!"));
             SoftOpenToolData obj = new SoftOpenToolData();
-            myOP.QueryToolDataMID40(producer_index, obj);
+            myOP.QueryToolDataMID40(producer_index, spindleNumber, obj);
             if (obj.error == 97)
             {
                 obj.isValid = true;
-                //obj.tool_max_torque = 2000;
-                if(String.IsNullOrEmpty(obj.tool_serialnumber)) {
+                if (String.IsNullOrEmpty(obj.tool_serialnumber)) {
                     obj.tool_serialnumber = "ToolDoesNotSupportRev3mid41";
                 }
 
@@ -299,7 +299,19 @@ namespace DS7Cart
                     onChangeTcpStatus(msg, "Yellow"); 
                 });
             }
-            if (obj.isValid && (obj.error == 0 || obj.error == 79 || obj.error == 97))
+            if (obj.error == 79)
+            {
+                obj.isValid = false;
+
+                var addr = CartConfig.FindAddressByIndex(producer_index);
+                doBeginInvoke((Action)delegate ()
+                {
+                    string msg = $"Controller {addr.IPAddress} Spindle {spindleNumber} in error";
+                    Console.WriteLine(msg);
+                    onChangeTcpStatus(msg, "Yellow");
+                });
+            }
+            if (obj.isValid && (obj.error == 0 || obj.error == 97))
             {
                 lock (ToolLib.ToolInfo)
                 {
@@ -314,29 +326,32 @@ namespace DS7Cart
                             }
                         }
                     }
+
+                    var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+                    if (infoData.Options == null)
+                    {
+                        infoData.Options = "AtlasCopco";
+                    }
+                    string strToolName = obj.tool_serialnumber.TrimEnd();
+                    if (strToolName.Length == 0)
+                    {
+                        strToolName = "???";
+                    }
+                    strToolName = infoData.Options + "_" + strToolName;
+
                     for (x = ToolLib.ToolInfo.Length - 1; x > 0; --x)
                     {
                         var toolinfo = ToolLib.ToolInfo[x];
-                        if (toolinfo.strSpNumber == null || (toolinfo.intToolDataError != 0 && obj.error == 0))
+                        if (toolinfo.strSpNumber == null || (toolinfo.intToolDataError != 0 && toolinfo.intToolDataError != 97 && toolinfo.intToolDataError != 79 && obj.error == 0) || (toolinfo.strToolName == strToolName))
                         {
-                            toolinfo.strSpNumber = producer_index.ToString();
-                            string serialNo = obj.tool_serialnumber.TrimEnd();
-                            if(serialNo.Length == 0)
-                            {
-                                serialNo = "???";
-                            }
-                            toolinfo.intHostIndex = producer_index;
+                            toolinfo.strSpNumber = spindleNumber.ToString();
 
-                            var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+                            toolinfo.intHostIndex = producer_index;
 
                             toolinfo.intToolDataError = obj.error; 
 
                             toolinfo.strIPAddress = infoData.IPAddress;
-                            if(infoData.Options == null)
-                            {
-                                infoData.Options = "AtlasCopco"; 
-                            }
-                            toolinfo.strToolName = infoData.Options + "_" + obj.tool_serialnumber.TrimEnd();
+                            toolinfo.strToolName = strToolName;
 
                             toolinfo.intToolType = obj.tool_type;
                             toolinfo.sngMaxTorque = obj.tool_max_torque;
@@ -356,7 +371,9 @@ namespace DS7Cart
                                 toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
                             }
                             ToolLib.ToolInfo[x] = toolinfo;
-                            toolinfo.intCurrentStepNumber = -1; 
+                            toolinfo.intCurrentStepNumber = -1;
+
+                            rc = true; 
                             break;
                         }
                     }
@@ -366,6 +383,8 @@ namespace DS7Cart
 
             }
             modDatabase.AppendLogString(string.Format("exit: DiscoverOPSpindlesMaxTorque() {0} {1}", producer_index, "!"));
+
+            return rc; 
         }
 
 
@@ -459,16 +478,32 @@ namespace DS7Cart
                 int subscriber = obj.subs;
                 modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                 string text = null;
+                int error = 0;
                 if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
                 {
-                    DiscoverOPSpindlesMaxTorque(subscriber);
+                    int producer_index = subscriber; 
+                    var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+                    int spNumber = 0;
+                    if (infoData.Options == "DSTR")
+                    {
+                        switch (infoData.Port)
+                        {
+                            case 4545: spNumber = 1; break;
+                            case 4546: spNumber = 51; break;
+                            case 4547: spNumber = 52; break;
+                            case 4548: spNumber = 53; break;
+                        }
+                    }
+
+                    if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
+                    {
+                        myOP.DisableTool(producer_index, spNumber, ref error);
+                        myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
+                    }
 
                     onMyAPI_evChangeConnectionStatus(true);
 
-                    int error = 0;
-                    myOP.DisableTool(subscriber, ref error);
-                    myOP.SubscribeResults(subscriber, 4, ref error);
-                    text = "OP Tool " + subscriber.ToString() + " " + "started communication";
+                    text = "OP Tool " + producer_index.ToString() + " " + "started communication";
                 }
                 else
                 {
@@ -877,7 +912,7 @@ namespace DS7Cart
                                 }
 
                                 if (err == 0) {
-                                    ToolLib.pstrMultiToolsString += String.Format("<{0}>", ToolLib.ToolInfo[obj.N].strToolName);
+                                    ToolLib.pstrMultiToolsString += String.Format("<{0}={1}Nm>", ToolLib.ToolInfo[obj.N].strToolName, ToolLib.ToolInfo[obj.N].sngMaxTorque);
                                     ToolLib.ToolInfo[obj.N].intCurrentStepNumber = Seq.Step_Renamed;
                                 }
                             }
@@ -985,14 +1020,14 @@ namespace DS7Cart
                 if (pstrSpindlesIsUsed[i] == "888")
                 {
                     int error = 0;
-                    myOP.EnableTool(ToolLib.ToolInfo[i].intHostIndex, ref error);
+                    myOP.EnableTool(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)), ref error);
                     if (error != 0)
                     {
                         rv += String.Format("EnableTool OP error {0};", error);
                     }
                     else
                     {
-                        rv += SelectApplicationCurrentOP(ToolLib.ToolInfo[i].intHostIndex);
+                        rv += SelectApplicationCurrentOP(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)));
 
                         pstrSelectedToolModel[i] = ToolLib.ToolInfo[i].strToolName;
                     }
@@ -1044,11 +1079,11 @@ namespace DS7Cart
                 if (isOP && pstrSpindlesIsUsed[i] != "777")
                 {
                     int error = 0;
-                    myOP.DisableTool(ToolLib.ToolInfo[i].intHostIndex, ref error);
+                    myOP.DisableTool(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)), ref error);
 
                     if (error != 0) {
                         functionReturnValue += String.Format("DisableTool OP error {0};", error);
-                        myOP.SelectPSet(ToolLib.ToolInfo[i].intHostIndex, 0, ref error);
+                        myOP.SelectPSet(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)), 0, ref error);
                     }
                 }
 
@@ -1068,16 +1103,16 @@ namespace DS7Cart
             }
             else
             {
-                rv = SelectApplicationCurrentOP(producerIndex);
+                rv = SelectApplicationCurrentOP(producerIndex, spindleNumber);
             }
             return rv;
         }
-        private string SelectApplicationCurrentOP(int producerIndex)
+        private string SelectApplicationCurrentOP(int producerIndex, int spindleNumber)
         {
             modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
             string rv = "";
             int error = 0;
-            myOP.SelectPSet(producerIndex, -1, ref error); // -1 means use last updated PSet; is is because DSTR support may use PSet 2 for angle control. 
+            myOP.SelectPSet(producerIndex, spindleNumber, -1, ref error); // -1 means use last updated PSet; is is because DSTR support may use PSet 2 for angle control. 
             if (error != 0)
             {
                 rv = error.ToString() + " :Open Protocol error";

@@ -64,6 +64,11 @@ struct FPMessageHeader {
 			_spindle = revision / 10;
 			_revision = (revision % 10) * 100 + (noack? 10: 0);
 			_noack = 0; 
+			if (spindle) {
+				_reserved = "00";
+				_reserved.reserve(8); 
+				sprintf((char*)_reserved.data(), "%02d", spindle);
+			}
 		}
 	}
 
@@ -258,7 +263,7 @@ struct FPMessageSubscribeData : FPMessageHeader {
 	FPMessageSubscribeData() : FPMessageHeader() {
 		_mid = 8;
 	}
-	FPMessageSubscribeData(int mid, int rev, const std::string& extra_data = "") : FPMessageHeader() {
+	FPMessageSubscribeData(int mid, int spindleNumber, int rev, const std::string& extra_data = "") : FPMessageHeader(spindleNumber) {
 		_mid = 8;
 		_requested_mid = mid;
 		_wanted_revision = rev;
@@ -320,8 +325,9 @@ struct FPMessageSelectPSet: FPMessageHeader {
 	FPMessageSelectPSet() {
 		_mid = 18;
 	}
-	FPMessageSelectPSet(int pset) : FPMessageSelectPSet() {
+	FPMessageSelectPSet(int spindleNumber, int pset) : FPMessageHeader(spindleNumber) {
 		_PSet = pset;
+		_mid = 18;
 	}
 };
 
