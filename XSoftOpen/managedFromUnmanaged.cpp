@@ -56,6 +56,26 @@ bool __stdcall OnEvent_FasteningDataSubscribe(int connector, int subscriber_inde
 	return rc;
 }
 
+bool __stdcall OnEvent_ApplicationAlarm(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, const std::string& error) {
+	bool rc = false;
+	if (SoftOpen::g_softopen_object != nullptr) {
+		String^ error_m = nullptr;
+		CopyUnmanagedString2Managed(error, error_m);
+		rc = SoftOpen::g_softopen_object->onApplicationAlarm(connector, connection_index, spindle, ctrl_status, tool_status, error_m);
+	}
+	return rc;
+}
+bool __stdcall OnEvent_ApplicationAlarmStatus(int connector, int connection_index, int spindle, int status, int ctrl_status, int tool_status, const std::string& error) {
+	bool rc = false;
+	if (SoftOpen::g_softopen_object != nullptr) {
+		String^ error_m = nullptr;
+		CopyUnmanagedString2Managed(error, error_m);
+		rc = SoftOpen::g_softopen_object->onApplicationAlarmStatus(connector, connection_index, spindle, status, ctrl_status, tool_status, error_m);
+	}
+	return rc;
+}
+
+
 bool __stdcall OnEvent_IdentifierDownload(int connector, int subscriber_index, const std::string& id) {
 	bool rc = false;
 	if (SoftOpen::g_softopen_object != nullptr) {

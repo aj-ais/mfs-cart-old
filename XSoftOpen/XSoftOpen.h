@@ -401,6 +401,9 @@ namespace XSoftOpen {
 
 	public delegate bool OnFasteningDataSubscribeDelegate(int connector_index, int subscriber_index, int request);
 
+	public delegate bool OnApplicationAlarmDelegate(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, String^ error);
+	public delegate bool OnApplicationAlarmStatusDelegate(int connector, int connection_index, int spindle, int status, int ctrl_status, int tool_status, String^ error);
+
 	public delegate bool OnIdentifierDownloadDelegate(int connector_index, int subscriber_index, String^ id);
 
 	public delegate bool OnEnableToolDelegate(int connector_index, int subscriber_index, int tool_index /*for open protocol it is zero*/);
@@ -490,15 +493,22 @@ namespace XSoftOpen {
 		void Set_OnRundownResults(OnRundownResultsDelegate^ onRundownResults);
 		void Set_OnGetDbDataDelegate(OnGetDbDataDelegate^ onGetDbData); 
 
+		void Set_OnApplicationAlarmDelegate(OnApplicationAlarmDelegate^ onApplicationAlarm);
+		void Set_OnApplicationAlarmStatusDelegate(OnApplicationAlarmStatusDelegate^ onApplicationAlarmStatus);
+
 		void Connect_ToolsNet(String^ addr);
 
-		void QueryToolDataMID40(int producer_index, SoftOpenToolData^ tool_data);
-		void SelectPSet(int producer_index, int pset, int% error);
-		void EnableTool(int producer_index, int% error);
-		void DisableTool(int producer_index, int% error);
-		void SubscribeResults(int producer_index, int revision, int% error);
-		void SendPSetLimits(int producer_index, XCOREAPI_BASIC_APPLICATION_SETTINGS^ appl, int% error);
-		void SignalRundownStored2Db(); 
+		void QueryToolDataMID40(int producer_index, int spindleNumber, SoftOpenToolData^ tool_data);
+		void SelectPSet(int producer_index, int spindleNumber, int pset, int% error);
+		void SendPSetLimits(int producer_index, int spindleNumber, XCOREAPI_BASIC_APPLICATION_SETTINGS^ appl, int% error);
+
+		void EnableTool(int producer_index, int spindleNumber, int% error);
+		void DisableTool(int producer_index, int spindleNumber, int% error);
+
+		void SubscribeResults(int producer_index, int spindleNumber, int revision, int% error);
+		void SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, int% error);
+
+		void SignalRundownStored2Db();
 
 	internal:
 		static SoftOpen^ g_softopen_object = nullptr;
@@ -512,6 +522,9 @@ namespace XSoftOpen {
 		OnDisableToolDelegate^ onDisableTool;
 		OnSelectPSetDelegate^ onSelectPSet;
 		OnRequest2SendPSetNumbersDelegate^ onRequest2SendPSetNumbers; 
+
+		OnApplicationAlarmDelegate^ onApplicationAlarm;
+		OnApplicationAlarmStatusDelegate^ onApplicationAlarmStatus;
 
 		OnLogEventDelegate^ onLogEvent; 
 
