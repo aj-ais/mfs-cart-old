@@ -131,7 +131,7 @@ namespace DS7Cart
         {
             doBeginInvoke((Action)delegate ()
             {
-                Console.WriteLine("~~op~~");
+                Console.WriteLine($"~~op~~{DateTime.Now.Minute}:{DateTime.Now.Second}:{DateTime.Now.Millisecond}");
                 Console.WriteLine($"S{subscriber}: {msg}");
                 Console.WriteLine("--op--");
             });
@@ -303,6 +303,10 @@ namespace DS7Cart
             {
                 obj.isValid = false;
 
+                var toolInfo = (from k in ToolLib.ToolInfo where k.intHostIndex == producer_index && k.strSpNumber == spindleNumber.ToString() select k).SingleOrDefault();
+                toolInfo.intHostIndex = 0;
+                toolInfo.strSpNumber = null; 
+
                 var addr = CartConfig.FindAddressByIndex(producer_index);
                 doBeginInvoke((Action)delegate ()
                 {
@@ -414,6 +418,8 @@ namespace DS7Cart
             myOP.Set_OnStartCommunicationsDelegate(OnStartCommunications);
             myOP.Set_OnStopCommunicationsDelegate(OnStopCommunications);
             myOP.Set_OnRundownResults(OnRundownResult);
+            myOP.Set_OnApplicationAlarmDelegate(OnApplicationAlarm);
+            myOP.Set_OnApplicationAlarmStatusDelegate(OnApplicationAlarmStatus);
             myOP.Set_OnGetDbDataDelegate(OnGetDbData); 
 
             myOP.Set_ControllerName(CartConfig.GenCfg.CartName, CartConfig.GenCfg.ToolsNetDataPath);
@@ -470,6 +476,23 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: OnChangeTcpStatus() {0} {1} {2}", connector, subscriber, status));
         }
 
+        public int OP_ToolNumber_FromProducerIndex(int producer_index)
+        {
+            var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+            int spNumber = 0;
+            if (infoData.Options == "DSTR")
+            {
+                switch (infoData.Port)
+                {
+                    case 4545: spNumber = 1; break;
+                    case 4546: spNumber = 51; break;
+                    case 4547: spNumber = 52; break;
+                    case 4548: spNumber = 53; break;
+                }
+            }
+            return spNumber; 
+        }
+
         public bool OnStartCommunications(int conn, int subs)
         { // return defines ACK/NACK to send. 
             new Thread(delegate (object o) {
@@ -482,24 +505,15 @@ namespace DS7Cart
                 if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
                 {
                     int producer_index = subscriber; 
-                    var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
-                    int spNumber = 0;
-                    if (infoData.Options == "DSTR")
-                    {
-                        switch (infoData.Port)
-                        {
-                            case 4545: spNumber = 1; break;
-                            case 4546: spNumber = 51; break;
-                            case 4547: spNumber = 52; break;
-                            case 4548: spNumber = 53; break;
-                        }
-                    }
+                    int spNumber = OP_ToolNumber_FromProducerIndex(producer_index);
 
                     if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
                     {
                         myOP.DisableTool(producer_index, spNumber, ref error);
                         myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
                     }
+
+                    myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
 
                     onMyAPI_evChangeConnectionStatus(true);
 
@@ -686,6 +700,67 @@ namespace DS7Cart
 
             modDatabase.AppendLogString(string.Format("exit: OnRundownResult() {0} {1} {2}", connector, subscriber, "!"));
             return !obj.IsCanceled;
+        }
+
+        public bool OnApplicationAlarm(int connector, int connection_index, int spNumber, int ctrl_status, int tool_status, string error)
+        {
+            new Thread(delegate () {
+                modDatabase.AppendLogString(string.Format("enter: OnApplicationAlarm() {0} {1} {2} {3} {4} {5}", connector, connection_index, spNumber, ctrl_status, tool_status, error));
+                if (spNumber == 0)
+                {
+                    spNumber = OP_ToolNumber_FromProducerIndex(connection_index);
+
+                }
+                bool anError = false; 
+                if(error != null)
+                {
+                    switch(error[0])
+                    {
+                        case 'E':
+                            anError = error != "E000";
+                            break;
+                        case 'I':
+                            anError = error == "I003";
+                            break;
+                    }
+                }
+                //var toolInfo = (from k in ToolLib.ToolInfo where k.intHostIndex == connection_index && k.strSpNumber == spNumber.ToString() select k).SingleOrDefault();
+                List<int> result = ToolLib.ToolInfo.Select((k, i) => new { i, k })
+                    .Where(t => t.k.intHostIndex == connection_index && t.k.strSpNumber == spNumber.ToString())
+                    .Select(t => t.i).ToList();
+                if(result.Count > 0)
+                {
+                    if (tool_status != 1 && anError)
+                    {
+                        ToolLib.ToolInfo[result[0]].intHostIndex = 0;
+                        ToolLib.ToolInfo[result[0]].strSpNumber = null;
+                        ToolLib.ToolInfo[result[0]].strIPAddress = null;
+                        ToolLib.ToolInfo[result[0]].strToolName = null;
+                        onMyAPI_evChangeConnectionStatus(false);
+                    }
+                }
+                else
+                if (tool_status == 1 || error == "I002")
+                {
+                    doBeginInvoke((Action)delegate ()
+                    {
+                        if (DiscoverOPSpindlesMaxTorque(connection_index, spNumber))
+                        {
+                            onMyAPI_evChangeConnectionStatus(false);
+                        }
+                    });
+                }
+                modDatabase.AppendLogString(string.Format("exit: OnApplicationAlarm() {0} {1} {2} {3} {4} {5}", connector, connection_index, spNumber, ctrl_status, tool_status, error));
+            }).Start();
+
+            return true;
+        }
+
+        public bool OnApplicationAlarmStatus(int connector, int connection_index, int spNumber, int status, int ctrl_status, int tool_status, string error)
+        {
+            modDatabase.AppendLogString(string.Format("enter: OnApplicationAlarmStatus() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, status, ctrl_status, tool_status, error));
+            modDatabase.AppendLogString(string.Format("exit: OnApplicationAlarmStatus() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, status, ctrl_status, tool_status, error));
+            return true;
         }
 
         public bool OnGetDbData(ref XCOREAPI_SPINDLE_FCRDRESULT result, double aDateTime)

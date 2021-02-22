@@ -186,6 +186,11 @@ namespace DS7TrqCartWpf
                 Dispatcher.BeginInvoke(func);
             };
 
+            modDatabase.doBeginInvoke = delegate (Delegate func)
+            {
+                Dispatcher.BeginInvoke(func);
+            };
+
             myComm.doInvoke = delegate (Delegate func)
             {
                 Dispatcher.Invoke(func);

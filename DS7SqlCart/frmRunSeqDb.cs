@@ -203,7 +203,7 @@ namespace DS7TrqCartWpf
                     Steps[st].UPC = aStep.UPC;
                     Steps[st].FNA = aStep.FNA;
                     Steps[st].TorqueUnits = aStep.TorqueUnits;
-                    Steps[st].nFastenersReqd = (short)aStep.NumberOfFasteners;
+                    Steps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners??0);
 
                     Steps[st].graph_trace = null; //new bool[Steps[st].nFastenersReqd];
 

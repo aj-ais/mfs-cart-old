@@ -64,6 +64,12 @@ void Process_FPMessageLastPowerFocusResultSubscribe(FPMessageLastPowerFocusResul
 
 void Process_FPMessageLastPowerFocusResultData(FPMessageLastPowerFocusResultData *obj); //0061
 
+void Process_FPMessageApplicationAlarm(FPMessageApplicationAlarm* obj); // 0071 r1
+
+void Process_FPMessageApplicationAlarmAcknowledged(FPMessageApplicationAlarmAcknowledged* obj); // 0074 r1
+
+void Process_FPMessageApplicationAlarmStatus(FPMessageApplicationAlarmStatus* obj); // 0076 r1
+
 void Process_FPMessageLastPowerFocusResultData998(FPMessageLastPowerFocusResultData998 *obj); //0061 r998
 
 void Process_FPMessageLastPowerFocusResultAcknowledge(FPMessageLastPowerFocusResultAcknowledge *obj); //0062
@@ -96,7 +102,7 @@ void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err);
 
 
 void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err);
-
+void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err);
 
 
 void Process_QueryToolData(int producer, int spindleNumber, FPMessageToolDataResponse& obj, FPMessageError& err); //0040, 0041

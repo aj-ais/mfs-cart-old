@@ -54,16 +54,16 @@ struct FPMessageHeader {
 	int _noack;
 	std::string _reserved;
 
-	void SetSpindleAndRevision(int spindle = 0, int revision = 1, int noack = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) {
+	void SetSpindleAndRevision(int spindle = 0, int revision = 1, int noack = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol, int station = 0) {
 		if(!fepheader_is_open_protocol) {
 			_spindle = spindle;
-			_revision = 0;
+			_revision = revision % 1000;
 			_noack = noack? 1: 0; 
 		}
 		else {
 			_spindle = revision / 10;
-			_revision = (revision % 10) * 100 + (noack? 10: 0);
-			_noack = 0; 
+			_revision = (revision % 10) * 100 + (noack? 10: 0) + (station % 100) / 10;
+			_noack = station % 10;
 			if (spindle) {
 				_reserved = "00";
 				_reserved.reserve(8); 
@@ -72,10 +72,10 @@ struct FPMessageHeader {
 		}
 	}
 
-	FPMessageHeader(int spindle = 0, int revision = 1, int noack = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) {
+	FPMessageHeader(int spindle = 0, int revision = 1, int noack = 0, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol, int station = 0) {
 		_length = 0;
 		_mid = 0;
-		SetSpindleAndRevision(spindle, revision, noack, fepheader_is_open_protocol);
+		SetSpindleAndRevision(spindle, revision, noack, fepheader_is_open_protocol, station);
 	}
 
 	int Noack() {
@@ -92,6 +92,13 @@ struct FPMessageHeader {
 		return _revision;
 	}
 
+	int Station() {
+		if (!_g_fepheader_is_open_protocol) {
+			return 0; 
+		}
+		return (_revision % 10) * 10 + _noack % 10; 
+	}
+
 	void GetSpindleAndRevision(int& spindle, int& revision, int& noack) {
 		if(!_g_fepheader_is_open_protocol) {
 			spindle = _spindle;
@@ -101,7 +108,7 @@ struct FPMessageHeader {
 		else {
 			noack = Get_OP_Noack();
 			revision = Get_OP_Revision();
-			spindle = 0;
+			spindle = atoi(_reserved.substr(0, 2).c_str());
 		}
 	}
 private: 
@@ -974,6 +981,136 @@ END_WSI_SERIALIZATION_OBJECT()
 AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageOldPowerFocusResultRev6)
 
 
+
+
+
+
+
+struct FPMessageMID070 : FPMessageHeader {
+	FPMessageMID070(int spindle = 0) : FPMessageHeader(spindle) {
+		_mid = 70;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID070)
+SET_OBJECT_IDENTIFICATION(M070)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID070)
+
+
+struct FPMessageApplicationAlarm : FPMessageHeader {
+	FPMessageApplicationAlarm(int spindle = 0) : FPMessageHeader(spindle, 0) { // incoming object is checked to have rev > 0.
+		_mid = 71;
+	}
+	std::string _errorCode; 
+	int _controllerReadyStatus = 0; 
+	int _toolReadyStatus = 0;
+	std::string _time;
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationAlarm)
+SET_OBJECT_IDENTIFICATION(M071)
+CONTAINS_FLAT_MEMBER(_errorCode, 01)
+CONTAINS_FLAT_MEMBER(_controllerReadyStatus, 02)
+CONTAINS_FLAT_MEMBER(_toolReadyStatus, 03)
+CONTAINS_FLAT_MEMBER(_time, 04)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationAlarm)
+
+struct FPMessageMID072 : FPMessageHeader {
+	FPMessageMID072(int spindle = 0, int revision = 0, int noack = 0, int station = 0) :
+		FPMessageHeader(spindle, revision, noack, _g_fepheader_is_open_protocol, station) {
+		_mid = 72;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID072)
+SET_OBJECT_IDENTIFICATION(M072)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID072)
+
+
+struct FPMessageMID073 : FPMessageHeader {
+	FPMessageMID073(int spindle = 0) : FPMessageHeader(spindle) {
+		_mid = 73;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID073)
+SET_OBJECT_IDENTIFICATION(M073)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID073)
+
+
+struct FPMessageApplicationAlarmAcknowledged : FPMessageHeader {
+	FPMessageApplicationAlarmAcknowledged(int spindle = 0) : FPMessageHeader(spindle, 1) {
+		_mid = 74;
+	}
+	std::string _errorCode;
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationAlarmAcknowledged)
+SET_OBJECT_IDENTIFICATION(M074)
+CONTAINS_FLAT_MEMBER(_errorCode, 01)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationAlarmAcknowledged)
+
+
+
+struct FPMessageMID075 : FPMessageHeader {
+	FPMessageMID075(int spindle = 0, int revision = 0, int noack = 0, int station = 0) :
+		FPMessageHeader(spindle, revision, noack, _g_fepheader_is_open_protocol, station) {
+		_mid = 75;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID075)
+SET_OBJECT_IDENTIFICATION(M075)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID075)
+
+
+
+
+
+
+struct FPMessageApplicationAlarmStatus : FPMessageApplicationAlarm {
+	FPMessageApplicationAlarmStatus(int spindle = 0) : FPMessageApplicationAlarm(spindle) {
+		_mid = 76;
+	}
+	int _alarmIsActive = 0; 
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageApplicationAlarm, FPMessageApplicationAlarmStatus)
+SET_OBJECT_IDENTIFICATION(M076)
+CONTAINS_FLAT_MEMBER(_alarmIsActive, 01)
+CONTAINS_FLAT_MEMBER(_errorCode, 02)
+CONTAINS_FLAT_MEMBER(_controllerReadyStatus, 03)
+CONTAINS_FLAT_MEMBER(_toolReadyStatus, 04)
+CONTAINS_FLAT_MEMBER(_time, 05)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationAlarmStatus)
+
+
+struct FPMessageMID077 : FPMessageHeader {
+	FPMessageMID077(int spindle = 0, int revision = 1, int noack = 0, int station = 0) : 
+		FPMessageHeader(spindle, revision, noack, _g_fepheader_is_open_protocol, station) {
+		_mid = 77;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID077)
+SET_OBJECT_IDENTIFICATION(M077)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID077)
 
 
 

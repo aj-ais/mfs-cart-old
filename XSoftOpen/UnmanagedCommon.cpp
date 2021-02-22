@@ -69,6 +69,7 @@ struct ASubscriptionStatus {
 	bool _communicationStarted; 
 	bool _resultsSubscribed; 
 	bool _connected; 
+	bool _eventsActive; 
 	int _subscriber;
 	int _connector;
 	std::string _host_name;
@@ -83,6 +84,7 @@ struct ASubscriptionStatus {
 	std::string _tlsname; 
 	ASubscriptionStatus(bool connected = false): _connected(connected), _toolsData(nullptr) {
 		_isvalid = false; 
+		_eventsActive = false; 
 		_communicationStarted = false; 
 		_resultsSubscribed = false; 
 		_subscriber = 0; 
@@ -475,6 +477,69 @@ void Process_GenericRequest(int producer, T& req, FPMessageError& err) {
 	}
 }
 
+template<typename T, typename ST>
+void Process_SpecificRequest(ASubscriptionStatus& st, int spindleNumber, T& req, ST& sreq, FPMessageError& err) {
+	FPMessageCommandAccepted ok;
+	err = FPMessageError();
+	if (st._connected) {
+		if (QueryObject(req, sreq, ok, err, st._subscriber, st._host_name.c_str())) {
+			Get_SubscriptionStatus(0, st._subscriber, st);
+			st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
+			st._eventsActive = true;
+			Put_Status(st);
+		}
+		else {
+			err._error = 1;
+		}
+		int spn;
+		int rev;
+		int ack;
+		sreq.GetSpindleAndRevision(spn, rev, ack);
+		int station = sreq.Station();
+		if (rev > 0 || spn == spindleNumber || station > 0) {
+			AlarmGroupResponse(st, sreq);
+			err._error = 0;
+		}
+		else
+		if (ok._cmd_mid != req._mid) {
+			if (err._error == 0) {
+				err._error = 1;
+			}
+		}
+	}
+	else {
+		err._error = 1;
+	}
+}
+
+void AlarmGroupResponse(ASubscriptionStatus& st, FPMessageHeader& original) {
+	int spn;
+	int rev;
+	int ack;
+	original.GetSpindleAndRevision(spn, rev, ack);
+	int station = original.Station();
+	switch (original._mid) {
+	case 71: {
+		FPMessageMID072 response(spn, rev, ack, station);
+		PostObject(response, st._subscriber, st._host_name.c_str());
+		break;
+	}
+	case 74: {
+		FPMessageMID075 response(spn, rev, ack, station);
+		PostObject(response, st._subscriber, st._host_name.c_str());
+		break;
+	}
+	case 76: {
+		FPMessageMID077 response(spn, rev, ack, station);
+		PostObject(response, st._subscriber, st._host_name.c_str());
+		break;
+	}
+	}
+	Get_SubscriptionStatus(0, st._subscriber, st);
+	st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
+	Put_Status(st);
+}
+
 void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageError& err) {
 	if (pset < 0) {
 		ASubscriptionStatus st;
@@ -577,7 +642,8 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 		}
 
 		mid7414Obj->_mid = 7414;
-		Process_GenericRequest(producer, *mid7414Obj, err);
+		FPMessageApplicationAlarm m071;
+		Process_SpecificRequest(st, spindleNumber, *mid7414Obj, m071, err);
 		mid7413Obj->_mid = 7413;
 
 		Get_SubscriptionStatus(0, producer, st);
@@ -708,7 +774,8 @@ void Process_SendPSetLimits(int producer, int spindleNumber, ST_XCORE_BASIC_APPL
 
 		trqObj->setTightening_program_Number(1); 
 
-		Process_GenericRequest(producer, mid2500rootObj, err);
+		FPMessageApplicationAlarm m071;
+		Process_SpecificRequest(st, spindleNumber, mid2500rootObj, m071, err);
 
 		Get_SubscriptionStatus(0, producer, st);
 		if (td._lastUpdatedPset != 1) {
@@ -780,7 +847,7 @@ void Process_FPMessageParameterSetsUploadRequest(FPMessageParameterSetsUploadReq
 				resp._parameter_sets = spsets; 
 				resp._number = psets.size(); 
 				PostObject(resp, astatus._subscriber, astatus._host_name.c_str());
-				delete spsets;
+				delete[] spsets;
 			}
 			else {
 				PostObject(FPMessageError(0, 10), astatus._subscriber, astatus._host_name.c_str());
@@ -896,6 +963,100 @@ void Process_FPMessageOldPowerFocusResultRev6(FPMessageOldPowerFocusResultRev6 *
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 	});
 }
+
+void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err) {
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	if (doSubsribe) {
+		FPMessageMID070 req(spindleNumber);
+		FPMessageApplicationAlarmStatus m076; 
+		FPMessageCommandAccepted ok;
+		err = FPMessageError();
+		if (st._connected) {
+			if (QueryObject(req, m076, ok, err, st._subscriber, st._host_name.c_str())) {
+				Get_SubscriptionStatus(0, producer, st);
+				st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
+				st._eventsActive = true; 
+				Put_Status(st);
+			}
+			else {
+				err._error = 1;
+			}
+			if (ok._cmd_mid != req._mid) {
+				if (err._error == 0) {
+					err._error = 1;
+				}
+			}
+			int spn;
+			int rev; 
+			int ack; 
+			m076.GetSpindleAndRevision(spn, rev, ack);
+			int station = m076.Station();
+			if (rev > 0 || spn == spindleNumber || station > 0) {
+				AlarmGroupResponse(st, m076);
+			}
+		}
+		else {
+			err._error = 1;
+		}
+	}
+	else {
+		FPMessageMID073 req(spindleNumber);
+		Process_GenericRequest(producer, req, err);
+		Get_SubscriptionStatus(0, producer, st);
+		st._eventsActive = false;
+		Put_Status(st);
+	}
+}
+
+void Process_FPMessageApplicationAlarm(FPMessageApplicationAlarm* obj) { // 0071 r1
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		int spindle;
+		int revision;
+		int noack;
+		obj->GetSpindleAndRevision(spindle, revision, noack);
+		int station = obj->Station(); 
+		if (!noack) {
+			AlarmGroupResponse(astatus, *obj);
+		}
+		if (spindle == 0) {
+			spindle = station; 
+		}
+		OnEvent_ApplicationAlarm(astatus._connector, astatus._subscriber, spindle, obj->_controllerReadyStatus, obj->_toolReadyStatus, obj->_errorCode);
+	});
+}
+
+void Process_FPMessageApplicationAlarmAcknowledged(FPMessageApplicationAlarmAcknowledged* obj) { // 0074 r1
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		int spindle;
+		int revision;
+		int noack;
+		obj->GetSpindleAndRevision(spindle, revision, noack);
+		if (!noack) {
+			AlarmGroupResponse(astatus, *obj);
+		}
+	});
+}
+
+void Process_FPMessageApplicationAlarmStatus(FPMessageApplicationAlarmStatus* obj) { // 0076 r1
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		int spindle;
+		int revision;
+		int noack;
+		obj->GetSpindleAndRevision(spindle, revision, noack);
+		int station = obj->Station();
+		if (!noack) {
+			AlarmGroupResponse(astatus, *obj);
+		}
+		if (spindle == 0) {
+			spindle = station;
+		}
+		OnEvent_ApplicationAlarmStatus(astatus._connector, astatus._subscriber, spindle, obj->_alarmIsActive, obj->_controllerReadyStatus, obj->_toolReadyStatus, obj->_errorCode);
+	});
+}
+
+
+
 void Process_FPMessageLastPowerMACSResultSubscribe(FPMessageLastPowerMACSResultSubscribe *obj) { // 0105
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 		if (!obj->Noack()) {
