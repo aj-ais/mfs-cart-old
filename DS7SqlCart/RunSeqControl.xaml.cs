@@ -1052,13 +1052,20 @@ namespace DS7TrqCartWpf
         private string GetReadyString()
         {
             string functionReturnValue = null;
-            if (FastData[Seq.iFastCurr].bFastHasRundowns)
+            if(FastData.Length > Seq.iFastCurr)
             {
-                functionReturnValue = "Ready (Rerun)";
+                if (FastData[Seq.iFastCurr].bFastHasRundowns)
+                {
+                    functionReturnValue = "Ready (Rerun)";
+                }
+                else
+                {
+                    functionReturnValue = "Ready";
+                }
             }
             else
             {
-                functionReturnValue = "Ready";
+                functionReturnValue = "Done";
             }
             return functionReturnValue;
         }
@@ -1910,9 +1917,7 @@ namespace DS7TrqCartWpf
                 dataTable.Columns.Add("Status", typeof(string));
                 dataTable.Columns.Add("IPAddress", typeof(string));
 
-                List<CartConfig.ControllerAddressBase> addresses = new List<CartConfig.ControllerAddressBase>();
-                foreach (var addr in CartConfig.listDSTR_IPAddresses) addresses.Add(addr);
-                foreach (var addr in CartConfig.listOPIPAddresses) addresses.Add(addr);
+                List<string> addresses = (from k in CartConfig.listAddresses select k.IPAddress).Distinct().ToList();
 
                 dataGridView2_AddControllerAddresses(addresses, ref dataTable);
 
@@ -1925,7 +1930,6 @@ namespace DS7TrqCartWpf
                         IpAddress = x["IPAddress"].ToString()
                     });
                 }
-
             }
             catch (Exception ex)
             {
@@ -1937,22 +1941,21 @@ namespace DS7TrqCartWpf
         const string checkmarksmallimage = @"\Images\checkmarksmall.png";
         const string blankimage = @"\Images\blank.png";
 
-        protected void dataGridView2_AddControllerAddresses(List<CartConfig.ControllerAddressBase> addresses, ref System.Data.DataTable dataTable)
+        protected void dataGridView2_AddControllerAddresses(List<string> addresses, ref System.Data.DataTable dataTable)
         {
             string assemblyPath = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
-            List<CartConfig.ControllerAddressBase> notConnected = new List<CartConfig.ControllerAddressBase>();
+            List<string> notConnected = new List<string>();
             foreach (var addr in addresses)
             {
-                int index = addr.index;
-                List<string> toolNames = (from t in ToolLib.ToolInfo where t.strIPAddress == addr.IPAddress select t.strToolName).ToList<string>();
+                List<string> toolNames = (from t in ToolLib.ToolInfo where t.strIPAddress == addr select t.strToolName + "=" + t.sngMaxTorque + "Nm").ToList<string>();
                 if (toolNames.Count > 0)
                 {
                     foreach (var toolName in toolNames)
                     {
                         DataRow dataRow = dataTable.NewRow();
                         dataRow["Status"] = assemblyPath + checkmarksmallimage;
-                        dataRow["IPAddress"] = toolName + ":" + addr.IPAddress;
+                        dataRow["IPAddress"] = toolName + ":" + addr;
 
                         dataTable.Rows.Add(dataRow);
                     }
@@ -1966,7 +1969,7 @@ namespace DS7TrqCartWpf
             {
                 DataRow dataRow = dataTable.NewRow();
                 dataRow["Status"] = assemblyPath + blankimage;
-                dataRow["IPAddress"] = addr.IPAddress;
+                dataRow["IPAddress"] = addr;
 
                 dataTable.Rows.Add(dataRow);
             }

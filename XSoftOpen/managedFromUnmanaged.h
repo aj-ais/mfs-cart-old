@@ -16,6 +16,9 @@ bool __stdcall OnEvent_StopCommunications(int connector, int connection_index); 
 
 bool __stdcall OnEvent_FasteningDataSubscribe(int connector, int connection_index, int request);
 
+bool __stdcall OnEvent_ApplicationAlarm(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, const std::string& error);
+bool __stdcall OnEvent_ApplicationAlarmStatus(int connector, int connection_index, int spindle, int status, int ctrl_status, int tool_status, const std::string& error);
+
 bool __stdcall OnEvent_IdentifierDownload(int connector, int connection_index, const std::string& id);
 
 bool __stdcall OnEvent_EnableTool(int connector, int connection_index, int tool_index = 0 /*for open protocol it is zero*/);

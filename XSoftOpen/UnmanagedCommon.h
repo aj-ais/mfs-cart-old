@@ -64,6 +64,12 @@ void Process_FPMessageLastPowerFocusResultSubscribe(FPMessageLastPowerFocusResul
 
 void Process_FPMessageLastPowerFocusResultData(FPMessageLastPowerFocusResultData *obj); //0061
 
+void Process_FPMessageApplicationAlarm(FPMessageApplicationAlarm* obj); // 0071 r1
+
+void Process_FPMessageApplicationAlarmAcknowledged(FPMessageApplicationAlarmAcknowledged* obj); // 0074 r1
+
+void Process_FPMessageApplicationAlarmStatus(FPMessageApplicationAlarmStatus* obj); // 0076 r1
+
 void Process_FPMessageLastPowerFocusResultData998(FPMessageLastPowerFocusResultData998 *obj); //0061 r998
 
 void Process_FPMessageLastPowerFocusResultAcknowledge(FPMessageLastPowerFocusResultAcknowledge *obj); //0062
@@ -91,11 +97,18 @@ void Process_FPMessageKeepAlive(FPMessageKeepAlive *obj); //9999
 void Process_FPMessageGeneric(FPMessageGeneric *obj); 
 
 
-void Process_QueryToolData(int producer, FPMessageToolDataResponse& obj, FPMessageError& err); //0040, 0041
-void Process_SelectPSet(int producer, int pset, FPMessageError& err); // 0018
-void Process_DisableTool(int producer, FPMessageError& err);
-void Process_EnableTool(int producer, FPMessageError& err); 
-void Process_SubscribeResults(int producer, int revision, FPMessageError& err); 
+void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err);
+void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err);
+
+
+void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err);
+void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err);
+
+
+void Process_QueryToolData(int producer, int spindleNumber, FPMessageToolDataResponse& obj, FPMessageError& err); //0040, 0041
+void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageError& err); // 0018
+
+
 
 void Process_FPMessage2500(FPMessageN2500 *obj); // 2500
 
@@ -151,5 +164,5 @@ struct ST_XCORE_BASIC_APPLICATION_SETTINGS: public ST_CORE_BASIC_APPLICATION_SET
 extern FPMessageN2500 g_mid2500rootObj; // template object to set default values at startup time. 
 
 
-void Process_SendPSetLimits(int producer, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err);
+void Process_SendPSetLimits(int producer, int spindleNumber, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err);
 

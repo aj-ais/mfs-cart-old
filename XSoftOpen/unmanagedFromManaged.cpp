@@ -522,6 +522,9 @@ int _stdcall XStart(const char *szconfig) {
 			g_api_handles.push_back(SetCallback(Process_FPMessageEnableTool));
 			g_api_handles.push_back(SetCallback(Process_FPMessageLastPowerFocusResultSubscribe));
 			g_api_handles.push_back(SetCallback(Process_FPMessageLastPowerFocusResultData)); 
+			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationAlarm));
+			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationAlarmAcknowledged));
+			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationAlarmStatus));
 			g_api_handles.push_back(SetCallback(Process_FPMessageLastPowerFocusResultData998));
 			g_api_handles.push_back(SetCallback(Process_FPMessageLastPowerFocusResultAcknowledge));
 			g_api_handles.push_back(SetCallback(Process_FPMessageLastPowerFocusResultUnSubscribe));

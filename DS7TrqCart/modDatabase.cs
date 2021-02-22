@@ -12,8 +12,7 @@ namespace DS7Cart
 	static class modDatabase
 	{
         public static System.IO.StreamWriter logFile = null;
-        private static readonly object logFileLock = new object();
-        private static DateTime logFileLastAccess;
+        public static Action<Delegate> doBeginInvoke;
 
         public static void CreateNewLogFile(string eventName = "")
         {
@@ -50,6 +49,14 @@ namespace DS7Cart
 
         public static void AppendLogString(string str)
         {
+            if(doBeginInvoke != null)
+            {
+                doBeginInvoke((Action)delegate ()
+                {
+                    Console.WriteLine($"++app++{DateTime.Now.Minute}:{DateTime.Now.Second}:{DateTime.Now.Millisecond}:{str}");
+                });
+            }
+
             if (CartConfig.CurrCfg.DoLogTraces == false)
             {
                 return;
@@ -57,9 +64,9 @@ namespace DS7Cart
 
             lock (logFileLock)
             {
-                if(logFile == null)
+                if (logFile == null)
                 {
-                    CreateNewLogFile(); 
+                    CreateNewLogFile();
                 }
 
                 DateTime dt = DateTime.Now;
@@ -97,5 +104,9 @@ namespace DS7Cart
                 }
             }
         }
+
+        private static readonly object logFileLock = new object();
+        private static DateTime logFileLastAccess;
+
     }
 }

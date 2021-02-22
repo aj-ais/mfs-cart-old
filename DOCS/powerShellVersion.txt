@@ -1,0 +1,10 @@
+
+
+To find the PowerShell version in Windows,
+Open PowerShell. ...
+Type or copy-paste the following command: Get-Host | Select-Object Version .
+In the output, you will see the version of PowerShell.
+Alternatively, type $PSVersionTable and hit the Enter key.
+See the PSVersion line.
+
+

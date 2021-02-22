@@ -67,7 +67,7 @@
 
                     </Grid>
                 </Border>
-                <Border x:Name="toolsNetPlaceholder" Grid.Column="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" Margin="10" CornerRadius="3" MinWidth="230" MaxWidth="300">
+                <Border x:Name="toolsNetPlaceholder" Grid.Column="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="0" Margin="0" CornerRadius="3" MinWidth="230" MaxWidth="350">
                     <!--<Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition/>
