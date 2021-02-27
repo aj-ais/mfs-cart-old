@@ -716,12 +716,73 @@ namespace DS7TrqCartWpf
     public class OPControllers
     {
         public string IpAddress { get; set; }
-        public string Port { get; set; }
+        string _port; 
+        public string Port
+        {
+            get { return _port; }
+            set
+            {
+                _port = value;
+                updateDependencies(); 
+            }
+        }
+        protected Action updateDependencies = (Action)delegate () {}; 
     }
 
     public class DSTRControllers : OPControllers
     {
-        public string Options { get; set; }
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void OnPropertyChanged(String propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+        public DSTRControllers()
+        {
+            updateDependencies = (Action)delegate ()
+            {
+                ToolNumber = _toolNumber;
+            };
+        }
+        string _options = "DSTR";
+        public string Options {
+            get { return _options; }
+            set {
+                if (value == null || value == "")
+                {
+                    value = "DSTR";
+                }
+                _options = value; 
+            }
+        }
+        int _toolNumber = 0;
+        public int ToolNumber
+        {
+            get { return _toolNumber; }
+            set
+            {
+                if ((from v in new List<int>() { 0, 1, 51, 52, 53} where v == value select v).ToList().Count == 1)
+                {
+                    int port;
+                    try
+                    {
+                        port = Int32.Parse(Port);
+                    }
+                    catch (FormatException)
+                    {
+                        port = 0;
+                    }
+                    switch (port)
+                    {
+                        case 4545: value = 1; break;
+                        case 4546: value = 51; break;
+                        case 4547: value = 52; break;
+                        case 4548: value = 53; break;
+                    }
+                }
+                _toolNumber = value;
+                OnPropertyChanged("ToolNumber");
+            }
+        }
     }
 
     public class ATimerTracker : INotifyPropertyChanged // it is a static resource datamodel:ATimerTracker

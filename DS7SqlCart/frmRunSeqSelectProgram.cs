@@ -291,6 +291,11 @@ namespace DS7TrqCartWpf
 
             modCommunicationStatus.pboolOPToolEnabled = oldOPToolEnabled;
 
+            Dispatcher.Invoke((Action)delegate () {
+                App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
+                App.RunSeqCtrl.stepTable.Focus();
+            });
+
             modDatabase.AppendLogString("exit: InvokeSelectSequenceByMID150()");
         }
     }
