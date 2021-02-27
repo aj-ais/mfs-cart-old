@@ -229,18 +229,19 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("enter: ClearToolInfoByHostIndex() {0} {1}", hostindex, mfr));
             lock (ToolLib.ToolInfo)
             {
-                int x;
-                for (x = 1; x < ToolLib.ToolInfo.Length; ++x)
+                if (string.IsNullOrEmpty(mfr))
                 {
-                    if (Strings.InStr(ToolLib.ToolInfo[x].strToolName, mfr) != 0)
-                    {
-                        if (ToolLib.ToolInfo[x].intHostIndex == hostindex)
-                        {
-                            ToolLib.ToolInfo[x] = new ToolLib.ToolInfoType();
-                            pstrSpindlesIsUsed[x] = "777";
-                        }
-                    }
+                    mfr = "AtlasCopco";
                 }
+                List<int> result = ToolLib.ToolInfo.Select((k, i) => new { i, k })
+                    .Where(t => t.k.intHostIndex == hostindex && Strings.InStr(t.k.strToolName, mfr) != 0)
+                    .Select(t => t.i).ToList();
+
+                result.ForEach(x => {
+                    ToolLib.ToolInfo[x] = new ToolLib.ToolInfoType();
+                    pstrSpindlesIsUsed[x] = "777";
+                }); 
+
                 ToolLib.ToolInfo = ToolLib.ToolInfo.OrderBy(inf => inf.sngMaxTorque).ToArray();
             }
             modDatabase.AppendLogString(string.Format("exit: ClearToolInfoByHostIndex() {0} {1}", hostindex, mfr));
@@ -476,9 +477,15 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: OnChangeTcpStatus() {0} {1} {2}", connector, subscriber, status));
         }
 
-        public int OP_ToolNumber_FromProducerIndex(int producer_index)
+        public CartConfig.OPAddress OPAddress_FromProducerIndex(int producer_index)
         {
             var infoData = (CartConfig.OPAddress)(from k in CartConfig.listAddresses where k.index == producer_index select k).SingleOrDefault();
+            return infoData; 
+        }
+
+        public int OP_ToolNumber_FromProducerIndex(int producer_index)
+        {
+            var infoData = OPAddress_FromProducerIndex(producer_index);
             int spNumber = 0;
             if (infoData.Options == "DSTR")
             {
@@ -510,9 +517,9 @@ namespace DS7Cart
                     if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
                     {
                         myOP.DisableTool(producer_index, spNumber, ref error);
-                        myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
                     }
 
+                    myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
                     myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
 
                     onMyAPI_evChangeConnectionStatus(true);
@@ -542,13 +549,18 @@ namespace DS7Cart
                 Thread.Sleep(10);
             }
 
+            //the Interlocked.Decrement is deffered to onStopCommunicationsCallback() which is executed in main thread. 
+
             modDatabase.AppendLogString(string.Format("enter: OnStopCommunications() {0} {1} {2}", connector, subscriber, "!"));
 
             bool lock_GUI = false; 
 
             if (connector == 0) // OP controller, i.e. subscriber is producer
             {
-                ClearToolInfoByHostIndex(subscriber, "AtlasCopco");
+                int producer_index = subscriber;
+                var infoData = OPAddress_FromProducerIndex(producer_index);
+
+                ClearToolInfoByHostIndex(subscriber, infoData.Options);
                 onMyAPI_evChangeConnectionStatus(false);
             }
             else // PINPoint
@@ -1184,7 +1196,7 @@ namespace DS7Cart
         }
         private string SelectApplicationCurrentOP(int producerIndex, int spindleNumber)
         {
-            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
+            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, "!"));
             string rv = "";
             int error = 0;
             myOP.SelectPSet(producerIndex, spindleNumber, -1, ref error); // -1 means use last updated PSet; is is because DSTR support may use PSet 2 for angle control. 
@@ -1192,7 +1204,7 @@ namespace DS7Cart
             {
                 rv = error.ToString() + " :Open Protocol error";
             }
-            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, "!"));
             return rv;
         }
         private string SelectApplicationCurrentTTypeAny(int producerIndex, int spindleNumber)

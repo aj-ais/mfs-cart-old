@@ -477,12 +477,13 @@ void Process_GenericRequest(int producer, T& req, FPMessageError& err) {
 	}
 }
 
-template<typename T, typename ST>
-void Process_SpecificRequest(ASubscriptionStatus& st, int spindleNumber, T& req, ST& sreq, FPMessageError& err) {
-	FPMessageCommandAccepted ok;
+template<typename T, typename R>
+void Process_SpecificRequest(ASubscriptionStatus& st, int spindleNumber, T& req, R& rsp, FPMessageError& err) {
+	FPMessageApplicationAlarmAcknowledged m074;
+	FPMessageApplicationAlarm m071;
 	err = FPMessageError();
 	if (st._connected) {
-		if (QueryObject(req, sreq, ok, err, st._subscriber, st._host_name.c_str())) {
+		if (QueryObject(req, m071, m074, rsp, err, st._subscriber, st._host_name.c_str())) {
 			Get_SubscriptionStatus(0, st._subscriber, st);
 			st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
 			st._eventsActive = true;
@@ -491,25 +492,56 @@ void Process_SpecificRequest(ASubscriptionStatus& st, int spindleNumber, T& req,
 		else {
 			err._error = 1;
 		}
-		int spn;
-		int rev;
-		int ack;
-		sreq.GetSpindleAndRevision(spn, rev, ack);
-		int station = sreq.Station();
-		if (rev > 0 || spn == spindleNumber || station > 0) {
-			AlarmGroupResponse(st, sreq);
-			err._error = 0;
+		int spn[2];
+		int rev[2];
+		int ack[2];
+		m071.GetSpindleAndRevision(spn[0], rev[0], ack[0]);
+		m074.GetSpindleAndRevision(spn[1], rev[1], ack[1]);
+		int station[2];
+		station[0] = m071.Station();
+		station[1] = m074.Station();
+		if (rev[0] > 0 || spn[0] == spindleNumber || station[0] > 0) {
+			AlarmGroupResponse(st, m071);
+			err._error = -1;
+			OSSleep(200);
 		}
 		else
-		if (ok._cmd_mid != req._mid) {
-			if (err._error == 0) {
-				err._error = 1;
-			}
+		if (rev[1] > 0 || spn[1] == spindleNumber || station[1] > 0) {
+			AlarmGroupResponse(st, m074);
+			err._error = -1;
+			OSSleep(200);
 		}
 	}
 	else {
 		err._error = 1;
 	}
+}
+
+template<typename T>
+void Process_SpecificRequest(int producer, int spindleNumber, T& req, FPMessageError& err) {
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	FPMessageCommandAccepted ok;
+	Process_SpecificRequest(st, spindleNumber, req, ok, err);
+	if (err._error == -1) {
+		err._error = 0; 
+	}
+	else
+	if (ok._cmd_mid && ok._cmd_mid != req._mid) {
+		if (err._error == 0) {
+			err._error = 1;
+			std::ostringstream ostr; 
+			ostr << "proto???expected: ACK for MID" << req._mid << ", received: ACK for MID" << ok._cmd_mid;
+			OnEvent_LogEvent(st._connector, st._subscriber, ostr.str());
+		}
+	}
+}
+
+template<typename T, typename R>
+void Process_SpecificRequest(int producer, int spindleNumber, T& req, R& rsp, FPMessageError& err) {
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	Process_SpecificRequest(st, spindleNumber, req, rsp, err);
 }
 
 void AlarmGroupResponse(ASubscriptionStatus& st, FPMessageHeader& original) {
@@ -541,21 +573,21 @@ void AlarmGroupResponse(ASubscriptionStatus& st, FPMessageHeader& original) {
 }
 
 void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageError& err) {
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
 	if (pset < 0) {
-		ASubscriptionStatus st;
-		Get_SubscriptionStatus(0, producer, st);
 		pset = st.getToolData(spindleNumber)._lastUpdatedPset;
 	}
 	FPMessageSelectPSet req(spindleNumber, pset);
-	Process_GenericRequest(producer, req, err);
+	Process_SpecificRequest(producer, spindleNumber, req, err);
 }
 void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err) {
 	FPMessageDisableTool req(spindleNumber);
-	Process_GenericRequest(producer, req, err);
+	Process_SpecificRequest(producer, spindleNumber, req, err);
 }
 void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err) {
 	FPMessageEnableTool req(spindleNumber);
-	Process_GenericRequest(producer, req, err);
+	Process_SpecificRequest(producer, spindleNumber, req, err);
 }
 void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err) {
 	ASubscriptionStatus st;
@@ -587,7 +619,10 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
 		req._CyclePsetnumber = 2;
 	}
-	Process_GenericRequest(producer, req, *mid7413Obj, err);
+	Process_SpecificRequest(producer, spindleNumber, req, *mid7413Obj, err);
+	if (err._error == -1) {
+		Process_SpecificRequest(producer, spindleNumber, req, *mid7413Obj, err);
+	} 
 	if (!err._error) {
 		Get_SubscriptionStatus(0, producer, st);
 		Put_Status(st);
@@ -615,7 +650,7 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 			mid7414Obj->_Targettorque = appl.flTqTurnOffStage2 * 100;
 			mid7414Obj->_Tighteningstrategytype = "1";
 			mid7414Obj->_Maxtorque = std::min(appl.flTqHighLimit, appl.flTqTurnOffStage2 * 1.15f) * 100;
-			mid7414Obj->_Mintorque = std::max(appl.flTqLowLimit, appl.flTqTurnOffStage2 * 0.85f) * 100;
+			mid7414Obj->_Mintorque = std::max(appl.flTqLowLimit, appl.flTqTurnOffStage2 * 0.88f) * 100;
 			mid7414Obj->_SafetyAbortangle = (appl.iAngleHighLimit * 1.01f) * 10;
 			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqTurnOffStage2 * 0.6f), appl.flTqTurnOffStage2 * 0.3f) * 100;
 			break;
@@ -642,8 +677,7 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 		}
 
 		mid7414Obj->_mid = 7414;
-		FPMessageApplicationAlarm m071;
-		Process_SpecificRequest(st, spindleNumber, *mid7414Obj, m071, err);
+		Process_SpecificRequest(producer, spindleNumber, *mid7414Obj, err);
 		mid7413Obj->_mid = 7413;
 
 		Get_SubscriptionStatus(0, producer, st);
@@ -679,7 +713,10 @@ void Process_SendPSetLimits(int producer, int spindleNumber, ST_XCORE_BASIC_APPL
 
 		if(tool_type == 0) {
 			FPMessageRequestData req(2501, 1, 2);
-			Process_GenericRequest(producer, req, *mid2500Obj, err);
+			Process_SpecificRequest(producer, spindleNumber, req, *mid2500Obj, err);
+			if (err._error == -1) {
+				Process_SpecificRequest(producer, spindleNumber, req, *mid2500Obj, err);
+			}
 			if(!err._error) {
 				tool_type = ((MID2500NTorqueControl&)mid2500Obj->root).getTool_type();
 				Get_SubscriptionStatus(0, producer, st);
@@ -774,8 +811,7 @@ void Process_SendPSetLimits(int producer, int spindleNumber, ST_XCORE_BASIC_APPL
 
 		trqObj->setTightening_program_Number(1); 
 
-		FPMessageApplicationAlarm m071;
-		Process_SpecificRequest(st, spindleNumber, mid2500rootObj, m071, err);
+		Process_SpecificRequest(producer, spindleNumber, mid2500rootObj, err);
 
 		Get_SubscriptionStatus(0, producer, st);
 		if (td._lastUpdatedPset != 1) {

@@ -58,6 +58,7 @@
                 <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="120"/>
                 <DataGridTextColumn Header="Port(4545 def)" Binding="{Binding Path=Port}" Width="*"/>
                 <DataGridTextColumn Header="Options" Binding="{Binding Path=Options}" Width="*"/>
+                <DataGridTextColumn Header="ToolNumber" Binding="{Binding Path=ToolNumber, Mode=TwoWay, NotifyOnSourceUpdated=True}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--</ScrollViewer>-->

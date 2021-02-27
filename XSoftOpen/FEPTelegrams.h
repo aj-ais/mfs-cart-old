@@ -1047,7 +1047,7 @@ AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID073)
 
 
 struct FPMessageApplicationAlarmAcknowledged : FPMessageHeader {
-	FPMessageApplicationAlarmAcknowledged(int spindle = 0) : FPMessageHeader(spindle, 1) {
+	FPMessageApplicationAlarmAcknowledged(int spindle = 0) : FPMessageHeader(spindle, 0) {
 		_mid = 74;
 	}
 	std::string _errorCode;
