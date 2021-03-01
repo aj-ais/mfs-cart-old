@@ -1116,7 +1116,8 @@ namespace DS7TrqCartWpf
                         lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
                     }
                     var qrCodeString = CurrBuild + " " + cmbAssemblyStations.Text + " " + dateTimeNumberString + " " + String.Join(" ", lastFastenerTorqueAndAngleArray);
-                    qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q);
+                    var qrCodeFilename = String.Join(" ", CurrBuild, cmbAssemblyStations.Text, dateTimeNumberString);
+                    qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 });
             }
 
@@ -1480,7 +1481,8 @@ namespace DS7TrqCartWpf
                         lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
                     }
                     var qrCodeString = CurrBuild + " " + cmbAssemblyStations.Text + " " + dateTimeNumberString + " " + String.Join(" ", lastFastenerTorqueAndAngleArray);
-                    qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q);
+                    var qrCodeFilename = String.Join(" ", CurrBuild, cmbAssemblyStations.Text, dateTimeNumberString);
+                    qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 });
             }
 
