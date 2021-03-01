@@ -770,9 +770,7 @@ namespace DS7TrqCartWpf
 
             }
 
-            if(HighlightCurrentStep(_ds7TrqCartDataModel.StepTable))
-            {
-            }
+            StepTableAdjustDoneFlag(_ds7TrqCartDataModel.StepTable);
 
             modDatabase.AppendLogString(string.Format("exit: SeqEx_Main() {0} {1}", Seq.State.ToString(), ((EventCodes)EventCode).ToString()));
 
@@ -891,7 +889,9 @@ namespace DS7TrqCartWpf
 
             if (bNewStep)
             {
-                Dispatcher.Invoke((Action)delegate () { stepTable.SelectedIndex = NextStep - 1; });
+                Dispatcher.Invoke((Action)delegate () { 
+                    stepTable.SelectedIndex = NextStep - 1; 
+                });
             }
             else
             {
@@ -1226,9 +1226,9 @@ namespace DS7TrqCartWpf
 
             Dispatcher.BeginInvoke(new Action(() =>
             {
-                //DS7TrqCartDataModel.GetInstance().SystemErrorDetails = msg;
                 if (msg.Length == 0)
                 {
+                    DS7TrqCartDataModel.GetInstance().SystemErrorDetails = "";
                 }
                 else
                 {
@@ -1306,9 +1306,8 @@ namespace DS7TrqCartWpf
 
         }
 
-        private bool HighlightCurrentStep(ObservableCollection<StepTableModel> stepTable)
+        private void StepTableAdjustDoneFlag(ObservableCollection<StepTableModel> stepTable)
         {
-            bool changed = false; 
             for (int stepCount = 1; stepCount <= stepTable.Count; stepCount++)
             {
                 if(Steps[stepCount].nFastenersDone > 0)
@@ -1317,14 +1316,12 @@ namespace DS7TrqCartWpf
                     if(!nmbrDone.Equals(stepTable[stepCount - 1].Done))
                     {
                         stepTable[stepCount - 1].Done = nmbrDone;
-                        changed = true;
-                    }
+                   }
                 }
                 else 
                 if(stepTable[stepCount - 1].Done != null)
                 {
                     stepTable[stepCount - 1].Done = null;
-                    changed = true; 
                 }
 
                 string stepDoneImage = null;
@@ -1336,10 +1333,8 @@ namespace DS7TrqCartWpf
                 if (stepTable[stepCount - 1].StepDone != stepDoneImage)
                 {
                     stepTable[stepCount - 1].StepDone = stepDoneImage;
-                    changed = true; 
                 }
             }
-            return changed; 
         }
 
         public void SetCurrFastFromProgram(short Fast, short Step)
@@ -2236,6 +2231,8 @@ namespace DS7TrqCartWpf
                 SeqEx_Main((short)EventCodes.EVCODE_DOWNLOAD_COMPLETE);
                 //UpdateRundownInfo(true); 
                 Start_Programmatically_inProgress = false;
+
+                stepTable.Focus(); 
             }
             modDatabase.AppendLogString(string.Format("exit: Start_Programmatically() {0} {1}", "!", "!"));
         }

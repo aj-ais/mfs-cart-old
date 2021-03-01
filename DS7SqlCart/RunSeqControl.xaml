@@ -92,8 +92,8 @@
         <Border Margin="10,0,10,0" Grid.Row="1" Background="WhiteSmoke" BorderThickness="1" BorderBrush="WhiteSmoke" CornerRadius="10" Grid.ColumnSpan="2">
             <Grid Margin="5">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="60"/>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
@@ -199,10 +199,9 @@
                 ItemsSource="{Binding Path=StepTable}"    
                 CanUserResizeRows="False"
                 CanUserSortColumns="False"
-                      
                 SelectionMode="Single"
-
-                CanUserAddRows="False" SelectionChanged="stepTable_SelectionChanged">
+                CanUserAddRows="False" 
+                SelectionChanged="stepTable_SelectionChanged">
 
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="50"/>

@@ -267,7 +267,7 @@ namespace DS7TrqCartWpf
 
                     aStep.Description = Regex.Replace(aStep.Description, "[^a-zA-Z0-9_.%@#$-+ \"\']+", "", RegexOptions.Compiled);
 
-                    string description = string.Format("{0} [{1}] {2}UPC:{3}; FNA:{4} {5}{6}", aStep.Description, aStep.TorqueUnits, Environment.NewLine, aStep.UPC, aStep.FNA, Environment.NewLine, aStep.FastenerPartNum);
+                    string description = string.Format("{0} [{1}] {2}{3}UPC:{4}; FNA:{5} {6}{7}", aStep.Description, aStep.TorqueUnits, aStep.TargetTorque, Environment.NewLine, aStep.UPC, aStep.FNA, Environment.NewLine, aStep.FastenerPartNum);
 
                     StepTable.Add(new StepTableModel
                     {
@@ -304,7 +304,7 @@ namespace DS7TrqCartWpf
                     rc = true;
                 }
 
-                HighlightCurrentStep(StepTable);
+                StepTableAdjustDoneFlag(StepTable);
 
                 _ds7TrqCartDataModel.StepTable = StepTable;
             }
@@ -740,6 +740,7 @@ namespace DS7TrqCartWpf
 
                 SetCurrFastFromProgram(1, Seq.Step_Renamed);
 
+                App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
 
                 UpdateBuildList();
                 UpdateProgramsList();
