@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DS7TrqCartWpf"
         mc:Ignorable="d"
-        Title="FB CART" Height="700" MinWidth="800" MinHeight="600" Width="1024" WindowStyle="ThreeDBorderWindow" WindowState="Maximized" Background="#1B4F72" Loaded="Window_Loaded" Closed="Window_Closed">
+        Title="MFS CART" Height="700" MinWidth="800" MinHeight="600" Width="1024" WindowStyle="ThreeDBorderWindow" WindowState="Maximized" Background="#1B4F72" Loaded="Window_Loaded" Closed="Window_Closed">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -60,10 +60,10 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="title" Text="FB CART" Grid.Row="0" Grid.Column="0" Foreground="#FFFFFF" FontWeight="DemiBold" FontSize="20" Margin="35,10,0,0"/>
-            <Image x:Name="imgLogo" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="40,0,0,0.0" Width="60" Height="60" HorizontalAlignment="Left"/>
+            <TextBlock x:Name="title" Text="MFS CART" Grid.Row="0" Grid.Column="0" Foreground="#FFFFFF" FontWeight="DemiBold" FontSize="20" Margin="35,10,0,0"/>
+            <!--<Image x:Name="imgLogo" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="40,0,0,0.0" Width="60" Height="60" HorizontalAlignment="Left"/>-->
             <Button x:Name="securedAccess" Grid.Row="0" Grid.Column="1" Content="{Binding Source={StaticResource timerTracker}}" ContentTemplate="{StaticResource TimerTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}"/>
-            <Image x:Name="imgLogo_Copy" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="39,0,0,0" Width="60" Height="60" HorizontalAlignment="Left"/>
+            <!--<Image x:Name="imgLogo_Copy" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="39,0,0,0" Width="60" Height="60" HorizontalAlignment="Left"/>-->
             <!--<Button x:Name="btnCollapseSideMenu"  Foreground="#FFFFFF" Grid.Row="1" Grid.Column="0" Style="{StaticResource TransparentStyle}" HorizontalAlignment="Right" Width="80" Click="btnCollapseSideMenu_Click">
                 <Button.Content>
                     <Path Stretch="Fill" Fill="#FFFFFF" 

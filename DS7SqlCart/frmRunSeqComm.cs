@@ -180,6 +180,17 @@ namespace DS7TrqCartWpf
                 LinqActivateSeqID(seqId, cat1Label, cat4Label);
             };
 
+            myComm.onGet_SeqIdFromCategory3Label = (string cat3Label) => { 
+                int seqId = LingGetSeqIdFromCategory3Label(cat3Label);
+                if(seqId != -1)
+                {
+                    Dispatcher.BeginInvoke((Action)delegate () {
+                        LinqOpenCurrBuildAndSeq(-1, seqId);
+                    });
+                }
+                return seqId; 
+            };
+
 
             myComm.doBeginInvoke = delegate (Delegate func)
             {

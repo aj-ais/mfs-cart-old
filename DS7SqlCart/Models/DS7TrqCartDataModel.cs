@@ -762,7 +762,8 @@ namespace DS7TrqCartWpf
             {
                 if ((from v in new List<int>() { 0, 1, 51, 52, 53} where v == value select v).ToList().Count == 1)
                 {
-                    int port;
+                    int port = 0;
+                    if(Port != null)
                     try
                     {
                         port = Int32.Parse(Port);

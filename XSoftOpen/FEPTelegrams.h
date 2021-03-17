@@ -985,6 +985,74 @@ AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageOldPowerFocusResultRev6)
 
 
 
+struct FPMessageMID051 : FPMessageHeader {
+	FPMessageMID051(int spindle = 0) : FPMessageHeader(spindle) {
+		_mid = 51;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID051)
+SET_OBJECT_IDENTIFICATION(M051)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID051)
+
+
+struct FPMessageMID052 : FPMessageHeader {
+	FPMessageMID052(int spindle = 0, int revision = 1, int noack = 0, int station = 0) :
+		FPMessageHeader(spindle, revision, noack, _g_fepheader_is_open_protocol, station) {
+		_mid = 52;
+	}
+	std::string _VINnumber; 
+	std::string _IdentifierResultPart2;
+	std::string _IdentifierResultPart3;
+	std::string _IdentifierResultPart4;
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID052)
+SET_OBJECT_IDENTIFICATION(M052)
+CONTAINS_FLAT_MEMBER(_VINnumber, F7)
+CONTAINS_FLAT_MEMBER(_IdentifierResultPart2, F8)
+CONTAINS_FLAT_MEMBER(_IdentifierResultPart3, F9)
+CONTAINS_FLAT_MEMBER(_IdentifierResultPart4, F10)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID052)
+
+
+struct FPMessageMID053 : FPMessageHeader {
+	FPMessageMID053(int spindle = 0, int revision = 0, int noack = 0, int station = 0) :
+		FPMessageHeader(spindle, revision, noack, _g_fepheader_is_open_protocol, station) {
+		_mid = 53;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID053)
+SET_OBJECT_IDENTIFICATION(M053)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID053)
+
+
+struct FPMessageMID054 : FPMessageHeader {
+	FPMessageMID054(int spindle = 0) : FPMessageHeader(spindle) {
+		_mid = 54;
+	}
+};
+
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageMID054)
+SET_OBJECT_IDENTIFICATION(M054)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID054)
+
+
+
+
+
+
+
+
 
 struct FPMessageMID070 : FPMessageHeader {
 	FPMessageMID070(int spindle = 0) : FPMessageHeader(spindle) {
@@ -1047,7 +1115,7 @@ AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageMID073)
 
 
 struct FPMessageApplicationAlarmAcknowledged : FPMessageHeader {
-	FPMessageApplicationAlarmAcknowledged(int spindle = 0) : FPMessageHeader(spindle, 0) {
+	FPMessageApplicationAlarmAcknowledged(int spindle = 0) : FPMessageHeader(spindle, 0) { // incoming object is checked to have rev > 0.
 		_mid = 74;
 	}
 	std::string _errorCode;

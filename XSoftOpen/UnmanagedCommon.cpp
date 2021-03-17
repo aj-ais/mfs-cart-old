@@ -619,22 +619,23 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 	if (appl.eStrategy == CORE_BASIC_STRATEGY_11_50) {
 		req._CyclePsetnumber = 2;
 	}
-	Process_SpecificRequest(producer, spindleNumber, req, *mid7413Obj, err);
-	if (err._error == -1) {
+
+	if(appl.iStage2Speed > 0 || tool_type != 0) {
+
 		Process_SpecificRequest(producer, spindleNumber, req, *mid7413Obj, err);
-	} 
-	if (!err._error) {
-		Get_SubscriptionStatus(0, producer, st);
-		Put_Status(st);
-	}
-	err._error = 0;
+		if (err._error == -1) {
+			Process_SpecificRequest(producer, spindleNumber, req, *mid7413Obj, err);
+		}
+		if (!err._error) {
+			Get_SubscriptionStatus(0, producer, st);
+			Put_Status(st);
+		}
+		err._error = 0;
 
-	g_mid7413rootObj._gate.lock();
-	g_mid7413rootObj = mid7413rootObj;
-	g_mid7413rootObj._gate.unlock();
+		g_mid7413rootObj._gate.lock();
+		g_mid7413rootObj = mid7413rootObj;
+		g_mid7413rootObj._gate.unlock();
 
-
-	{
 		FPMessageDSTRParameterSetDataChange* mid7414Obj = mid7413Obj;
 
 		mid7414Obj->SetSpindleAndRevision(spindleNumber, 2);
@@ -679,14 +680,14 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 		mid7414Obj->_mid = 7414;
 		Process_SpecificRequest(producer, spindleNumber, *mid7414Obj, err);
 		mid7413Obj->_mid = 7413;
-
-		Get_SubscriptionStatus(0, producer, st);
-		if (td._lastUpdatedPset != mid7413Obj->_CyclePsetnumber) {
-			td._lastUpdatedPset = mid7413Obj->_CyclePsetnumber;
-			Put_Status(st);
-		}
 	}
 
+
+	Get_SubscriptionStatus(0, producer, st);
+	if (td._lastUpdatedPset != req._CyclePsetnumber) {
+		td._lastUpdatedPset = req._CyclePsetnumber;
+		Put_Status(st);
+	}
 
 	delete mid7413Obj;
 }
@@ -1000,6 +1001,72 @@ void Process_FPMessageOldPowerFocusResultRev6(FPMessageOldPowerFocusResultRev6 *
 	});
 }
 
+void Process_SubscribeVehicleIDNumber(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err) {
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	if (doSubsribe) {
+		FPMessageMID051 req(spindleNumber);
+		FPMessageApplicationAlarmStatus m076;
+		FPMessageCommandAccepted ok;
+		err = FPMessageError();
+		if (st._connected) {
+			if (QueryObject(req, m076, ok, err, st._subscriber, st._host_name.c_str())) {
+				Get_SubscriptionStatus(0, producer, st);
+				st._lastactivitytime = st._lastsentkeepalivetime = GetDayTimeInMilliseconds();
+				st._eventsActive = true;
+				Put_Status(st);
+			}
+			else {
+				err._error = 1;
+			}
+			int spn;
+			int rev;
+			int ack;
+			m076.GetSpindleAndRevision(spn, rev, ack);
+			int station = m076.Station();
+			if (rev > 0 || spn == spindleNumber || station > 0) {
+				AlarmGroupResponse(st, m076);
+			}
+			else
+			if (ok._cmd_mid != req._mid) {
+				if (err._error == 0) {
+					err._error = 1;
+				}
+			}
+		}
+		else {
+			err._error = 1;
+		}
+	}
+	else {
+		FPMessageMID054 req(spindleNumber);
+		Process_GenericRequest(producer, req, err);
+		Get_SubscriptionStatus(0, producer, st);
+		st._eventsActive = false;
+		Put_Status(st);
+	}
+}
+
+void Process_FPMessageVehicleIDNumber(FPMessageMID052* obj) { // 0052 r1
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		int spindle;
+		int revision;
+		int noack;
+		obj->GetSpindleAndRevision(spindle, revision, noack);
+		int station = obj->Station();
+		if (!noack) {
+			FPMessageMID053 response(spindle, revision, noack, station);
+			PostObject(response, astatus._subscriber, astatus._host_name.c_str());
+		}
+		if (spindle == 0) {
+			spindle = station;
+		}
+		OnEvent_VehicleIDNumber(astatus._connector, astatus._subscriber, spindle, obj->_VINnumber, obj->_IdentifierResultPart2, obj->_IdentifierResultPart3, obj->_IdentifierResultPart4);
+	});
+}
+
+
+
 void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st);
@@ -1018,11 +1085,6 @@ void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindl
 			else {
 				err._error = 1;
 			}
-			if (ok._cmd_mid != req._mid) {
-				if (err._error == 0) {
-					err._error = 1;
-				}
-			}
 			int spn;
 			int rev; 
 			int ack; 
@@ -1030,6 +1092,12 @@ void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindl
 			int station = m076.Station();
 			if (rev > 0 || spn == spindleNumber || station > 0) {
 				AlarmGroupResponse(st, m076);
+			}
+			else
+			if (ok._cmd_mid != req._mid) {
+				if (err._error == 0) {
+					err._error = 1;
+				}
 			}
 		}
 		else {
