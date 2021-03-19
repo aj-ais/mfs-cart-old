@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29519.87
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "vscartInstaller", "vscartInstaller\vscartInstaller.vdproj", "{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}"
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "XSoftOpen", "XSoftOpen\XSoftOpen.vcxproj", "{93D44B62-6B0E-4B7E-A447-45739415C98A}"
 	ProjectSection(ProjectDependencies) = postProject
 		{E1742AA1-6E33-4E90-8F50-F121D0897850} = {E1742AA1-6E33-4E90-8F50-F121D0897850}
@@ -33,16 +31,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Debug|Any CPU.ActiveCfg = Debug
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Debug|x64.ActiveCfg = Debug
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Debug|x64.Build.0 = Debug
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Debug|x86.ActiveCfg = Debug
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Debug|x86.Build.0 = Debug
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Release|Any CPU.ActiveCfg = Release
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Release|x64.ActiveCfg = Release
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Release|x64.Build.0 = Release
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Release|x86.ActiveCfg = Release
-		{B21B1DFF-85D9-4B6B-A57D-3E1489EDD27E}.Release|x86.Build.0 = Release
 		{93D44B62-6B0E-4B7E-A447-45739415C98A}.Debug|Any CPU.ActiveCfg = Debug|x64
 		{93D44B62-6B0E-4B7E-A447-45739415C98A}.Debug|Any CPU.Build.0 = Debug|x64
 		{93D44B62-6B0E-4B7E-A447-45739415C98A}.Debug|x64.ActiveCfg = Debug|x64

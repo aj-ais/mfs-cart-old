@@ -2081,7 +2081,9 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
             var obj = Task.Run(() =>
             {
-                OnSequencesSelectedIndexChanged();
+                Dispatcher.Invoke((Action)delegate () {
+                    OnSequencesSelectedIndexChanged();
+                });
             });
             modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
         }
@@ -2097,7 +2099,9 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
             var obj = Task.Run(() =>
             {
-                OnStationsSelectedIndexChanged();
+                Dispatcher.Invoke((Action)delegate() { 
+                    OnStationsSelectedIndexChanged(); 
+                });
             });
             modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
         }

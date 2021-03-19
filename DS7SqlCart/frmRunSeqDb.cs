@@ -202,7 +202,7 @@ namespace DS7TrqCartWpf
                 intseqId = CurrSeqId;
             }
 
-            bool rc;
+            bool rc = false;
             using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
             {
                 ctx.Log = Console.Out;

@@ -24,27 +24,22 @@ namespace DS7TrqCartWpf
     /// </summary>
     public partial class SequenceOptionsControl : UserControl
     {
-        DS7TrqCartDataModel model;
-
         public event CloseControlEventHandler OnCloseControl;
 
         public SequenceOptionsControl()
         {
             InitializeComponent();
-
-            model = App.RunSeqModel;
-            DataContext = model;
         }
 
         public void Initialize()
         {
             btnApply.IsEnabled = false;
-
-            model.SeqOptions = model.SeqOptions;
         }
 
         private void btnApply_Click(object sender, RoutedEventArgs e)
         {
+            DS7TrqCartDataModel model = App.RunSeqModel;
+
             btnApply.IsEnabled = false;
 
             string settingsKey = CartConfig.GetSettingsKey();
