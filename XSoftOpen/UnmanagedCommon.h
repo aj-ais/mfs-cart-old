@@ -103,6 +103,7 @@ void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err);
 
 void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err);
 void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err);
+void Process_SubscribeVehicleIDNumber(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err);
 
 
 void Process_QueryToolData(int producer, int spindleNumber, FPMessageToolDataResponse& obj, FPMessageError& err); //0040, 0041

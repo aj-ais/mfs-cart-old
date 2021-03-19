@@ -19,6 +19,8 @@ bool __stdcall OnEvent_FasteningDataSubscribe(int connector, int connection_inde
 bool __stdcall OnEvent_ApplicationAlarm(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, const std::string& error);
 bool __stdcall OnEvent_ApplicationAlarmStatus(int connector, int connection_index, int spindle, int status, int ctrl_status, int tool_status, const std::string& error);
 
+bool __stdcall OnEvent_VehicleIDNumber(int connector, int connection_index, int spindle, const std::string& vin, const std::string& ident2, const std::string& ident3, const std::string& ident4);
+
 bool __stdcall OnEvent_IdentifierDownload(int connector, int connection_index, const std::string& id);
 
 bool __stdcall OnEvent_EnableTool(int connector, int connection_index, int tool_index = 0 /*for open protocol it is zero*/);

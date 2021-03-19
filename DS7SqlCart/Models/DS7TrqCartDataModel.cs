@@ -155,6 +155,31 @@ namespace DS7TrqCartWpf
             }
         }
 
+        //public class DSTRControllersCollection : ObservableCollection<DSTRControllers>
+        //{
+        //    public event PropertyChangedEventHandler ItemPropertyChanged;
+
+        //    protected override void InsertItem(int index, DSTRControllers item)
+        //    {
+        //        base.InsertItem(index, item);
+        //        item.PropertyChanged -= Item_PropertyChanged;
+        //        item.PropertyChanged += Item_PropertyChanged;
+        //    }
+        //    protected override void RemoveItem(int index)
+        //    {
+        //        base[index].PropertyChanged -= Item_PropertyChanged;
+        //        base.RemoveItem(index);
+        //    }
+
+        //    private void Item_PropertyChanged(Object sender, PropertyChangedEventArgs args)
+        //    {
+        //        if (ItemPropertyChanged != null)
+        //        {
+        //            Dispatcher.CurrentDispatcher.BeginInvoke((Action)delegate () { ItemPropertyChanged(sender, args); });
+        //        }
+        //    }
+        //}
+
         public ObservableCollection<DSTRControllers> DSTRControllerCollection
         {
             get
@@ -660,7 +685,7 @@ namespace DS7TrqCartWpf
         public string IpAddress { get; set; }
     }
 
-    public class SequenceOptions
+    public class SequenceOptions : INotifyPropertyChanged
     {
         bool isAllowreruns;
         public bool IsAutoStep { get; set; }
@@ -713,8 +738,13 @@ namespace DS7TrqCartWpf
         }
     }
 
-    public class OPControllers
+    public class OPControllers : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(String propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
         public string IpAddress { get; set; }
         string _port; 
         public string Port
@@ -723,7 +753,7 @@ namespace DS7TrqCartWpf
             set
             {
                 _port = value;
-                updateDependencies(); 
+                Dispatcher.CurrentDispatcher.BeginInvoke(updateDependencies);
             }
         }
         protected Action updateDependencies = (Action)delegate () {}; 
@@ -731,11 +761,6 @@ namespace DS7TrqCartWpf
 
     public class DSTRControllers : OPControllers
     {
-        public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged(String propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
         public DSTRControllers()
         {
             updateDependencies = (Action)delegate ()
@@ -751,7 +776,8 @@ namespace DS7TrqCartWpf
                 {
                     value = "DSTR";
                 }
-                _options = value; 
+                _options = value;
+                Dispatcher.CurrentDispatcher.BeginInvoke((Action)delegate () { OnPropertyChanged("Options"); });
             }
         }
         int _toolNumber = 0;
@@ -762,7 +788,8 @@ namespace DS7TrqCartWpf
             {
                 if ((from v in new List<int>() { 0, 1, 51, 52, 53} where v == value select v).ToList().Count == 1)
                 {
-                    int port;
+                    int port = 0;
+                    if(Port != null)
                     try
                     {
                         port = Int32.Parse(Port);
@@ -780,7 +807,7 @@ namespace DS7TrqCartWpf
                     }
                 }
                 _toolNumber = value;
-                OnPropertyChanged("ToolNumber");
+                Dispatcher.CurrentDispatcher.BeginInvoke((Action)delegate () { OnPropertyChanged("ToolNumber"); });
             }
         }
     }
