@@ -19,7 +19,7 @@ namespace DS7Cart
 
         private StepInfoType[] Steps => onGet_Steps(); 
         private SeqExecInfoType Seq => onGet_Seq();
-        private int SeqIdFromCategory3Label(string cat3Label) => onGet_SeqIdFromCategory3Label(cat3Label);
+        public int SeqIdFromCategory3Label(string cat3Label) => onGet_SeqIdFromCategory3Label(cat3Label);
 
 
         public Func<StepInfoType[]> onGet_Steps;

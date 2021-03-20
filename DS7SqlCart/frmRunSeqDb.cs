@@ -771,9 +771,11 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: LinqShowStepsData() {0} {1} {2}", "!", "!", "!"));
         }
 
-        public bool LinqOpenCurrBuildAndSeq(short step_number = -1, int seqId = -1)
+        public bool LinqOpenCurrBuildAndSeq(short step_number = -1, int sequence_number = -1)
         {
-            modDatabase.AppendLogString(string.Format("enter: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, seqId));
+            bool intialLoad = sequence_number == -1;
+
+            modDatabase.AppendLogString(string.Format("enter: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, sequence_number));
             Seq.bBuildAndSeqIsOpen = false;
 
             _ds7TrqCartDataModel.StepTable.Clear();
@@ -788,11 +790,13 @@ namespace DS7TrqCartWpf
 
             try
             {
-                if(seqId == -1)
+                if (sequence_number == -1)
                 {
-                    seqId = CurrSeqId; 
+                    sequence_number = CurrSeqId; 
                 }
-                LinqActivateSeqID($"{seqId:D}");
+
+
+                LinqActivateSeqID($"{sequence_number:D}");
 
                 Seq.Step_Renamed = (step_number > 0 && step_number <= Seq.StepsTot) ? step_number : (short)1;
 
@@ -800,23 +804,31 @@ namespace DS7TrqCartWpf
 
                 App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
 
-                UpdateBuildList();
-                UpdateProgramsList();
-
-                LinqShowStepsData();
-
-                LoadConnectivityStatusView();
+                if(intialLoad)
+                {
+                    UpdateBuildList();
+                    UpdateProgramsList();
+                    LoadConnectivityStatusView();
+                }
 
                 Seq.bBuildAndSeqIsOpen = true;
+
+
+                OnSequencesSelectedIndexChanged(CurrSeqCat1);
+
+
+                Dispatcher.BeginInvoke((Action)delegate () {
+                    App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
+                    App.RunSeqCtrl.stepTable.Focus();
+                });
 
             }
             catch (Exception ex)
             {
                 DisplayException(ex);
-                return false;
             }
 
-            modDatabase.AppendLogString(string.Format("exit: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, seqId));
+            modDatabase.AppendLogString(string.Format("exit: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, sequence_number));
             return true;
         }
 

@@ -202,15 +202,25 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString("exit: UpdateProgramsList()");
         }
 
-        public void OnSequencesSelectedIndexChanged()
+        public void OnSequencesSelectedIndexChanged(string aNewSelection = "")
         {
             modDatabase.AppendLogString("enter: OnSequencesSelectedIndexChanged()");
-            SelProgram = _ds7TrqCartDataModel.SelectedProgramName;
+            if(String.IsNullOrEmpty(aNewSelection))
+            {
+                SelProgram = _ds7TrqCartDataModel.SelectedProgramName;
+            }
+            else
+            {
+                SelProgram = aNewSelection; 
+            }
 
-            if(SelProgram != null && SelProgram != CurrSeqCat1 || SelStation == null)
+            if ((SelProgram != null && SelProgram != CurrSeqCat1) || SelStation == null || SelStation != CurrSeqCat4 || !String.IsNullOrEmpty(aNewSelection))
             {
                 cmbAssemblyStations_RebuildInProgress = true;
                 SelStation = CurrSeqCat4;
+
+                _ds7TrqCartDataModel.SelectedProgramName = SelProgram; 
+
 
                 var AssemblyStations = new ObservableCollection<string>();
                 
@@ -248,7 +258,7 @@ namespace DS7TrqCartWpf
                 _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
 
                 Dispatcher.Invoke((Action)delegate () {
-                    if (CurrSeqCat1 != SelProgram)
+                    if (CurrSeqCat1 != SelProgram || !String.IsNullOrEmpty(aNewSelection))
                     {
                         InvokeSelectSequenceByMID150(); // it should make CurrSeqCat1 = SelProgram
                     }
@@ -297,6 +307,15 @@ namespace DS7TrqCartWpf
             });
 
             modDatabase.AppendLogString("exit: InvokeSelectSequenceByMID150()");
+
+            //if(CurrSeqCat3 != "ABC")
+            //{
+            //    new Thread((delegate ()
+            //    {
+            //        Thread.Sleep(3000);
+            //        int seqId = myComm.SeqIdFromCategory3Label("ABC");
+            //    })).Start();
+            //}
         }
     }
 }
