@@ -97,7 +97,7 @@ namespace DS7TrqCartWpf
 
         public void Initialize()
         {
-            modDatabase.AppendLogString("RunSeqControl.Initialize()"); 
+            modDatabase.AppendLogString("RunSeqControl.Initialize()");
 
             InitializeMyComm();
 
@@ -424,7 +424,7 @@ namespace DS7TrqCartWpf
 
                     RunSeqData.ToolCalWarningInit();
 
-                    DisableAllSpindles();
+                    DisableTool();
 
                     SetSequenceOptions();
                     UpdateRundownInfo(false);
@@ -477,22 +477,7 @@ namespace DS7TrqCartWpf
             switch (EventCode)
             {
                 case (short)EventCodes.EVCODE_RUN_STEP_PRESSED:
-                    UpdateStatusAndInstr("", "Downloading parameters for step", "Yellow");
-
-                    Seq.bDownloadInProcess = true;
-
-                    if (!DownloadParameters(NOT_AUDIT, false))
-                    {
-                        Seq.bDownloadInProcess = false;
-                        UpdateStatusAndInstr("Paused: Invalid parameters for step.", "");
-                        Seq.State = (short)(short)States.STATE_PAUSED_ON_INVALID_PARAMETERS;
-                    }
-                    else
-                    {
-                        // StartDelayTimer((Module1.pintTimeoutDelay));
-                        Seq.State = (short)States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
-                    }
-                    UpdateDisplayForCurrentState();
+                    SeqEx_HandleStartOfNewStep();
                     break;
 
                 case (short)EventCodes.EVCODE_TOOL_MODEL_CHANGE:
@@ -673,17 +658,17 @@ namespace DS7TrqCartWpf
 
 
                 case (short)EventCodes.EVCODE_TOOL_MODEL_CHANGE:
-                    DisableAllSpindles();
+                    DisableTool();
                     SeqEx_HandleStartOfNewStep();
                     break;
 
                 case (short)EventCodes.EVCODE_NEW_STEP_SELECTED:
-                    DisableAllSpindles();
+                    DisableTool();
                     SeqEx_HandleNewStepSelection();
                     break;
 
                 case (short)EventCodes.EVCODE_NEW_FASTENER_SELECTED_FROM_GRID:
-                    DisableAllSpindles();
+                    DisableTool();
                     SeqEx_EVCODE_NEW_FASTENER_SELECTED_FROM_GRID(); 
                     break;
 
@@ -997,6 +982,11 @@ namespace DS7TrqCartWpf
                 FastAction = (short)FastActionCodes.FAST_ACTION_DO_RUNDOWN;
             }
 
+            if(FastAction == (short)FastActionCodes.FAST_ACTION_DONE)
+            {
+                DisableTool();
+            }
+
             switch (FastAction)
             {
                 case (short)FastActionCodes.FAST_ACTION_DO_RUNDOWN:
@@ -1016,15 +1006,6 @@ namespace DS7TrqCartWpf
                     break;
 
                 case (short)FastActionCodes.FAST_ACTION_DONE:
-                    DisableAllSpindles();
-                    UpdateStatusAndInstr("Paused on complete fastener", "Paused", "Green");
-                    UpdateWarningMessage();
-                    DS7TrqCartDataModel.GetInstance().SystemErrorDetails = "";
-                    Seq.State = (short)States.STATE_PAUSED_ON_COMPLETE_FASTENER;
-                    UpdateDisplayForCurrentState();
-                    DisableTool();
-                    break;
-
                 case (short)FastActionCodes.FAST_ACTION_PAUSE_ON_REJECT:
                     UpdateStatusAndInstr("Paused on reject", "Paused", "Green");
                     UpdateWarningMessage();
@@ -1075,21 +1056,24 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
             UpdateStatusAndInstr("", "Downloading parameters for step", "Yellow");
 
-            Seq.State = (short)States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
-
-            Seq.bDownloadInProcess = true;
-
-            if (!DownloadParameters(NOT_AUDIT, false))
+            lock (Seq) // Lock(Seq)
             {
-                Seq.bDownloadInProcess = false;
-                UpdateStatusAndInstr("Paused: Invalid parameters for step.", "");
-                Seq.State = (short)States.STATE_PAUSED_ON_INVALID_PARAMETERS;
-            }
-            else
-            {
-                if (Seq.State != (short)States.STATE_WAITING_FOR_RUNDOWN)
+                Seq.State = (short)States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+
+                Seq.bDownloadInProcess = true;
+
+                if (!DownloadParameters(NOT_AUDIT, false))
                 {
-                    Seq.State = (short)States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+                    Seq.bDownloadInProcess = false;
+                    UpdateStatusAndInstr("Paused: Invalid parameters for step.", "");
+                    Seq.State = (short)States.STATE_PAUSED_ON_INVALID_PARAMETERS;
+                }
+                else
+                {
+                    if (Seq.State != (short)States.STATE_WAITING_FOR_RUNDOWN)
+                    {
+                        Seq.State = (short)States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+                    }
                 }
             }
 
@@ -1104,7 +1088,7 @@ namespace DS7TrqCartWpf
             bool functionReturnValue = false;
             int Result = (int)VsMainErrors.VS_SUCCESS;
 
-            //DisableAllSpindles();
+            //DisableTool();
 
 
             SetupParams[(int)VsCartParmIds.CARTID_SPINDLE_NAME] = "MFS II Spindle#" + Conversion.Str(Steps[Seq.Step_Renamed].Sp);
@@ -1252,7 +1236,7 @@ namespace DS7TrqCartWpf
 
 
             Seq.State = (short)States.STATE_STOPPED;
-            DisableAllSpindles();
+            DisableTool();
             UpdateRunningIndicator();
 
             UpdateDisplayForCurrentState();
@@ -1623,14 +1607,6 @@ namespace DS7TrqCartWpf
 
         }
 
-        private void DisableAllSpindles()
-        {
-
-            DisableTool();
-
-        }
-
-
         public void UpdateDisplayForCurrentState()
         {
             if (!CheckAccess())
@@ -1665,7 +1641,6 @@ namespace DS7TrqCartWpf
                 myArray[0] = Status;
                 myArray[1] = Instructions;
                 myArray[2] = StatusBackground;
-                //Dispatcher.BeginInvoke(new UpdateStatusAndStrDelegate(UpdateStatus), myArray);
                 Dispatcher.Invoke(() => UpdateStatus(Status, Instructions, StatusBackground));
             }
             else

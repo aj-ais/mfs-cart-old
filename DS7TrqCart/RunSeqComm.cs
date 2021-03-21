@@ -515,24 +515,37 @@ namespace DS7Cart
                 dynamic obj = Convert.ChangeType(o, o.GetType());
                 int connector = obj.conn;
                 int subscriber = obj.subs;
-                modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                modDatabase.AppendLogString(string.Format("enter: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                 string text = null;
                 int error = 0;
                 if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
                 {
-                    int producer_index = subscriber; 
-                    int spNumber = OP_ToolNumber_FromProducerIndex(producer_index);
-
-                    if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
+                    while(!Seq.bBuildAndSeqIsOpen)
                     {
-                        myOP.DisableTool(producer_index, spNumber, ref error);
+                        Thread.Sleep(10); 
+                        if(Seq.State == (short)States.STATE_CLOSED)
+                        {
+                            modDatabase.AppendLogString(string.Format("quit: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                            return; 
+                        }
                     }
 
-                    myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
-                    myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
-                    myOP.SubscribeVehicleIDNumber(true, producer_index, spNumber, ref error);
+                    int producer_index = subscriber;
+                    int spNumber = OP_ToolNumber_FromProducerIndex(producer_index);
 
-                    onMyAPI_evChangeConnectionStatus(true);
+                    lock (Seq) // Lock(Seq)
+                    {
+                        if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
+                        {
+                            myOP.DisableTool(producer_index, spNumber, ref error);
+                        }
+
+                        myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
+                        myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
+                        myOP.SubscribeVehicleIDNumber(true, producer_index, spNumber, ref error);
+
+                        onMyAPI_evChangeConnectionStatus(true);
+                    }
 
                     text = "OP Tool " + producer_index.ToString() + " " + "started communication";
                 }
@@ -544,7 +557,7 @@ namespace DS7Cart
 
                 onStartCommunicationsCallback(text);
 
-                modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                modDatabase.AppendLogString(string.Format("exit: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
             }).Start(new { conn, subs });
 
             return true;
@@ -766,9 +779,12 @@ namespace DS7Cart
                 {
                     doBeginInvoke((Action)delegate ()
                     {
-                        if (DiscoverOPSpindlesMaxTorque(connection_index, spNumber))
+                        lock (Seq) // Lock(Seq)
                         {
-                            onMyAPI_evChangeConnectionStatus(false);
+                            if (DiscoverOPSpindlesMaxTorque(connection_index, spNumber))
+                            {
+                                onMyAPI_evChangeConnectionStatus(Seq.State != (short)States.STATE_STOPPED);
+                            }
                         }
                     });
                 }
@@ -1047,7 +1063,11 @@ namespace DS7Cart
                                 }
 
                                 if (err == 0) {
-                                    ToolLib.pstrMultiToolsString += String.Format("<{0}={1}Nm>", ToolLib.ToolInfo[obj.N].strToolName, ToolLib.ToolInfo[obj.N].sngMaxTorque);
+                                    string strToolindication = String.Format("<{0}={1}Nm>", ToolLib.ToolInfo[obj.N].strToolName, ToolLib.ToolInfo[obj.N].sngMaxTorque);
+                                    if(!ToolLib.pstrMultiToolsString.Contains(strToolindication))
+                                    {
+                                        ToolLib.pstrMultiToolsString += strToolindication;
+                                    }
                                     ToolLib.ToolInfo[obj.N].intCurrentStepNumber = Seq.Step_Renamed;
                                 }
                             }
