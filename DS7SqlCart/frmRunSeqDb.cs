@@ -44,7 +44,7 @@ namespace DS7TrqCartWpf
 
                 Seq.bBuildAndSeqIsOpen = false;
 
-                Seq.State = (short)States.STATE_INITIAL;
+                Seq.State = (short)States.STATE_CLOSED;
 
                 UpdateAvailableUserFunctions();
 
@@ -778,43 +778,46 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, sequence_number));
             Seq.bBuildAndSeqIsOpen = false;
 
-            _ds7TrqCartDataModel.StepTable.Clear();
-
-            for (int x = 0; x < ToolLib.ToolInfo.Length; ++x)
-            {
-                ToolLib.ToolInfo[x].intCurrentStepNumber = -1;
-            }
-
             Seq.State = (short)States.STATE_INITIAL;
             UpdateAvailableUserFunctions();
 
             try
             {
-                if (sequence_number == -1)
+                lock (Seq) // Lock(Seq)
                 {
-                    sequence_number = CurrSeqId; 
+                    _ds7TrqCartDataModel.StepTable.Clear();
+
+                    for (int x = 0; x < ToolLib.ToolInfo.Length; ++x)
+                    {
+                        ToolLib.ToolInfo[x].intCurrentStepNumber = -1;
+                    }
+
+                    if (sequence_number == -1)
+                    {
+                        sequence_number = CurrSeqId;
+                    }
+
+
+                    LinqActivateSeqID($"{sequence_number:D}");
+
+                    Seq.Step_Renamed = (step_number > 0 && step_number <= Seq.StepsTot) ? step_number : (short)1;
+
+                    SetCurrFastFromProgram(1, Seq.Step_Renamed);
+
+                    App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
+
+                    if (intialLoad)
+                    {
+                        UpdateBuildList();
+                        UpdateProgramsList();
+                        LoadConnectivityStatusView();
+                    }
+
+                    OnSequencesSelectedIndexChanged(CurrSeqCat1);
                 }
 
-
-                LinqActivateSeqID($"{sequence_number:D}");
-
-                Seq.Step_Renamed = (step_number > 0 && step_number <= Seq.StepsTot) ? step_number : (short)1;
-
-                SetCurrFastFromProgram(1, Seq.Step_Renamed);
-
-                App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
-
-                if(intialLoad)
-                {
-                    UpdateBuildList();
-                    UpdateProgramsList();
-                    LoadConnectivityStatusView();
-                }
 
                 Seq.bBuildAndSeqIsOpen = true;
-
-
-                OnSequencesSelectedIndexChanged(CurrSeqCat1);
 
 
                 Dispatcher.BeginInvoke((Action)delegate () {

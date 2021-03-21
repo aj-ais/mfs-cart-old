@@ -19,11 +19,6 @@ namespace DS7TrqCartWpf
             return myComm.SendCartStepParameters();
         }
 
-        private string EnableTool()
-        {
-            return myComm.EnableTool();
-        }
-
         public string DisableTool()
         {
             return myComm.DisableTool();
