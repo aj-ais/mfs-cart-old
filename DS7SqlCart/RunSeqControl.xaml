@@ -246,13 +246,11 @@
                 CanUserAddRows="False"
                 SelectionChanged="FastTable_SelectionChanged">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Fast #" Binding="{Binding Path=Fast}" IsReadOnly="True" Width="50"/>
-                    <DataGridTextColumn Header="Params" Binding="{Binding Path=Params}" IsReadOnly="True" Width="120"/>
-                    <DataGridTextColumn Header="Peak Trq" Binding="{Binding Path=PeakTorque}" IsReadOnly="True" Width="80"/>
-                    <DataGridTextColumn Header="Angle" Binding="{Binding Path=Angle}" IsReadOnly="True" Width="80"/>
-                    <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" IsReadOnly="True" Width="80"/>
-                    <DataGridTextColumn Header="OK" Binding="{Binding Path=OK}" IsReadOnly="True" Width="50" Visibility="Collapsed"/>
-                    <DataGridTextColumn Header="Graph" Binding="{Binding Path=Graph}" IsReadOnly="True" Width="80" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Fast #" Binding="{Binding Path=Fast}" IsReadOnly="True" Width="40*"/>
+                    <DataGridTextColumn Header="Params" Binding="{Binding Path=Params}" IsReadOnly="True" Width="120*"/>
+                    <DataGridTextColumn Header="Peak Trq" Binding="{Binding Path=PeakTorque}" IsReadOnly="True" Width="60*"/>
+                    <DataGridTextColumn Header="Angle" Binding="{Binding Path=Angle}" IsReadOnly="True" Width="40*"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" IsReadOnly="True" Width="80*"/>
                     <DataGridTemplateColumn Header="Done ?">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -260,6 +258,8 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="OK" Binding="{Binding Path=OK}" IsReadOnly="True" Width="50" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Graph" Binding="{Binding Path=Graph}" IsReadOnly="True" Width="80" Visibility="Collapsed"/>
                 </DataGrid.Columns>
                 <DataGrid.RowStyle>
                     <Style TargetType="{x:Type DataGridRow}">

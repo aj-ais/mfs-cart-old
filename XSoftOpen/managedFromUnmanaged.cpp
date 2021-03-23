@@ -74,6 +74,21 @@ bool __stdcall OnEvent_ApplicationAlarmStatus(int connector, int connection_inde
 	}
 	return rc;
 }
+bool __stdcall OnEvent_VehicleIDNumber(int connector, int connection_index, int spindle, const std::string& vin, const std::string& ident2, const std::string& ident3, const std::string& ident4) {
+	bool rc = false;
+	if (SoftOpen::g_softopen_object != nullptr) {
+		String^ vin_m = nullptr;
+		String^ ident2_m = nullptr;
+		String^ ident3_m = nullptr;
+		String^ ident4_m = nullptr;
+		CopyUnmanagedString2Managed(vin, vin_m);
+		CopyUnmanagedString2Managed(ident2, ident2_m);
+		CopyUnmanagedString2Managed(ident3, ident3_m);
+		CopyUnmanagedString2Managed(ident4, ident4_m);
+		rc = SoftOpen::g_softopen_object->onVehicleIDNumber(connector, connection_index, spindle, vin_m, ident2_m, ident3_m, ident4_m);
+	}
+	return rc;
+}
 
 
 bool __stdcall OnEvent_IdentifierDownload(int connector, int subscriber_index, const std::string& id) {

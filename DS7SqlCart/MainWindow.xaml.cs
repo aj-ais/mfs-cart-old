@@ -96,6 +96,9 @@ namespace DS7TrqCartWpf
                 runSeqCtrl.Initialize();
 
                 tabItemSequences.Content = App.SequenceOptionsCtrl;
+
+                App.SequenceOptionsCtrl.DataContext = App.RunSeqModel;
+
                 tabItemPermanentSequences.Content = App.EditSequenceCtrl;
                 tabItemShowRundowns.Content = App.ShowRundownCtrl;
             }

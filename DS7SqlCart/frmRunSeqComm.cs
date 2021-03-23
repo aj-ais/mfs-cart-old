@@ -19,11 +19,6 @@ namespace DS7TrqCartWpf
             return myComm.SendCartStepParameters();
         }
 
-        private string EnableTool()
-        {
-            return myComm.EnableTool();
-        }
-
         public string DisableTool()
         {
             return myComm.DisableTool();
@@ -178,6 +173,17 @@ namespace DS7TrqCartWpf
             myComm.onActivateSeqId = delegate (string seqId, string cat1Label, string cat4Label)
             {
                 LinqActivateSeqID(seqId, cat1Label, cat4Label);
+            };
+
+            myComm.onGet_SeqIdFromCategory3Label = (string cat3Label) => { 
+                int seqId = LingGetSeqIdFromCategory3Label(cat3Label);
+                if(seqId != -1)
+                {
+                    Dispatcher.BeginInvoke((Action)delegate () {
+                        LinqOpenCurrBuildAndSeq(-1, seqId);
+                    });
+                }
+                return seqId; 
             };
 
 

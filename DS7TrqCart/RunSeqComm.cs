@@ -19,10 +19,12 @@ namespace DS7Cart
 
         private StepInfoType[] Steps => onGet_Steps(); 
         private SeqExecInfoType Seq => onGet_Seq();
+        public int SeqIdFromCategory3Label(string cat3Label) => onGet_SeqIdFromCategory3Label(cat3Label);
 
 
         public Func<StepInfoType[]> onGet_Steps;
         public Func<SeqExecInfoType> onGet_Seq;
+        public Func<string, int> onGet_SeqIdFromCategory3Label;
         public Func<String> onGet_CurrentBuildNumber;
         public Func<String> onGet_CurrentStationName;
 
@@ -340,6 +342,10 @@ namespace DS7Cart
                     string strToolName = obj.tool_serialnumber.TrimEnd();
                     if (strToolName.Length == 0)
                     {
+                        strToolName = obj.tool_model.TrimEnd();
+                    }
+                    if (strToolName.Length == 0)
+                    {
                         strToolName = "???";
                     }
                     strToolName = infoData.Options + "_" + strToolName;
@@ -372,9 +378,11 @@ namespace DS7Cart
                                 toolinfo.sngMaxSpeed = (float)(-1.9408 * (obj.gear_ratio / 100.0) - 0.5617 * toolinfo.sngMaxTorque + 27.5829 * toolinfo.intToolType + 495.1568);
                             }
                             else
+                            if(obj.motor_size != 0 || obj.gear_ratio != 0)
                             {
                                 toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
                             }
+
                             ToolLib.ToolInfo[x] = toolinfo;
                             toolinfo.intCurrentStepNumber = -1;
 
@@ -421,6 +429,7 @@ namespace DS7Cart
             myOP.Set_OnRundownResults(OnRundownResult);
             myOP.Set_OnApplicationAlarmDelegate(OnApplicationAlarm);
             myOP.Set_OnApplicationAlarmStatusDelegate(OnApplicationAlarmStatus);
+            myOP.Set_OnVehicleIDNumberDelegate(OnVehicleIDNumber); 
             myOP.Set_OnGetDbDataDelegate(OnGetDbData); 
 
             myOP.Set_ControllerName(CartConfig.GenCfg.CartName, CartConfig.GenCfg.ToolsNetDataPath);
@@ -506,23 +515,37 @@ namespace DS7Cart
                 dynamic obj = Convert.ChangeType(o, o.GetType());
                 int connector = obj.conn;
                 int subscriber = obj.subs;
-                modDatabase.AppendLogString(string.Format("enter: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                modDatabase.AppendLogString(string.Format("enter: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                 string text = null;
                 int error = 0;
                 if (connector == 0) // i.e. subscriber is producer, i.e. OP Tool
                 {
-                    int producer_index = subscriber; 
-                    int spNumber = OP_ToolNumber_FromProducerIndex(producer_index);
-
-                    if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
+                    while(!Seq.bBuildAndSeqIsOpen)
                     {
-                        myOP.DisableTool(producer_index, spNumber, ref error);
+                        Thread.Sleep(10); 
+                        if(Seq.State == (short)States.STATE_CLOSED)
+                        {
+                            modDatabase.AppendLogString(string.Format("quit: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                            return; 
+                        }
                     }
 
-                    myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
-                    myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
+                    int producer_index = subscriber;
+                    int spNumber = OP_ToolNumber_FromProducerIndex(producer_index);
 
-                    onMyAPI_evChangeConnectionStatus(true);
+                    lock (Seq) // Lock(Seq)
+                    {
+                        if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
+                        {
+                            myOP.DisableTool(producer_index, spNumber, ref error);
+                        }
+
+                        myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
+                        myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
+                        myOP.SubscribeVehicleIDNumber(true, producer_index, spNumber, ref error);
+
+                        onMyAPI_evChangeConnectionStatus(true);
+                    }
 
                     text = "OP Tool " + producer_index.ToString() + " " + "started communication";
                 }
@@ -534,7 +557,7 @@ namespace DS7Cart
 
                 onStartCommunicationsCallback(text);
 
-                modDatabase.AppendLogString(string.Format("exit: OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                modDatabase.AppendLogString(string.Format("exit: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
             }).Start(new { conn, subs });
 
             return true;
@@ -756,9 +779,12 @@ namespace DS7Cart
                 {
                     doBeginInvoke((Action)delegate ()
                     {
-                        if (DiscoverOPSpindlesMaxTorque(connection_index, spNumber))
+                        lock (Seq) // Lock(Seq)
                         {
-                            onMyAPI_evChangeConnectionStatus(false);
+                            if (DiscoverOPSpindlesMaxTorque(connection_index, spNumber))
+                            {
+                                onMyAPI_evChangeConnectionStatus(Seq.State != (short)States.STATE_STOPPED);
+                            }
                         }
                     });
                 }
@@ -774,6 +800,23 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: OnApplicationAlarmStatus() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, status, ctrl_status, tool_status, error));
             return true;
         }
+
+        public bool OnVehicleIDNumber(int connector, int connection_index, int spNumber, string vin, string ident2, string ident3, string ident4)
+        {
+            modDatabase.AppendLogString(string.Format("enter: OnVehicleIDNumber() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, vin, ident2, ident3, ident4));
+            try
+            {
+                int seqId = SeqIdFromCategory3Label(vin);
+            }
+            catch (Exception)
+            {
+            }
+            modDatabase.AppendLogString(string.Format("exit: OnVehicleIDNumber() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, vin, ident2, ident3, ident4));
+            return true;
+        }
+
+
+
 
         public bool OnGetDbData(ref XCOREAPI_SPINDLE_FCRDRESULT result, double aDateTime)
         {
@@ -947,6 +990,15 @@ namespace DS7Cart
 
                 bool selectAnyway = false/*isTTypeAny && i == ToolLib.ToolsTot*/;
 
+                if(ToolLib.ToolInfo[i].sngMaxSpeed == 0 && BasicAppSettings.iStage2Speed > 0)
+                {
+                    continue; 
+                }
+                if (ToolLib.ToolInfo[i].sngMaxSpeed > 0 && BasicAppSettings.iStage2Speed == 0)
+                {
+                    continue;
+                }
+
                 Torque = GetTargetTorque4Fastener(isTTypeAny, trqUnits);
 
                 if (Torque >= ToolLib.ToolInfo[i].sngMinTorque && (selectAnyway || Torque < ToolLib.ToolInfo[i].sngMaxTorque))
@@ -969,6 +1021,14 @@ namespace DS7Cart
                     sendNow = idxToolInfo > 0 && !ToolLib.pBoolMultiToolsEnabled;
                 }
 
+                if(ToolLib.ToolInfo[i].sngMaxSpeed == 0)
+                {
+                    if(Strings.InStr(ToolLib.ToolInfo[i].strToolName, "DeltaWrench") != 0)
+                    {
+                        ToolLib.ToolInfo[i].intCurrentStepNumber = Seq.Step_Renamed; // do not download, the PSet is preprogrammed on Desoutter wrench. 
+                    }
+                }
+
                 if (sendNow)
                 {
                     ++sendAppData_threadsStarted;
@@ -980,7 +1040,7 @@ namespace DS7Cart
                         modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isTTypeAny, obj.selectAnyway));
                         string msg = "";
                         int err = 0;
-                        if (ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed || obj.isTTypeAny)
+                        if (ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed)
                         {
                             msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
                         }
@@ -990,16 +1050,24 @@ namespace DS7Cart
                             msg = "";
                             if (modCommunicationStatus.pboolOPToolEnabled)
                             {
-                                string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
-                                if (!String.IsNullOrEmpty(errstr)) {
-                                    err = (int)Conversion.Val(errstr);
-                                    if (err != 0) {
-                                        msg = String.Format("{0}", err);
+                                if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed) {
+                                    string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                                    if (!String.IsNullOrEmpty(errstr))
+                                    {
+                                        err = (int)Conversion.Val(errstr);
+                                        if (err != 0)
+                                        {
+                                            msg = errstr; // String.Format("{0}", err);
+                                        }
                                     }
                                 }
 
                                 if (err == 0) {
-                                    ToolLib.pstrMultiToolsString += String.Format("<{0}={1}Nm>", ToolLib.ToolInfo[obj.N].strToolName, ToolLib.ToolInfo[obj.N].sngMaxTorque);
+                                    string strToolindication = String.Format("<{0}={1}Nm>", ToolLib.ToolInfo[obj.N].strToolName, ToolLib.ToolInfo[obj.N].sngMaxTorque);
+                                    if(!ToolLib.pstrMultiToolsString.Contains(strToolindication))
+                                    {
+                                        ToolLib.pstrMultiToolsString += strToolindication;
+                                    }
                                     ToolLib.ToolInfo[obj.N].intCurrentStepNumber = Seq.Step_Renamed;
                                 }
                             }
@@ -1199,7 +1267,7 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, "!"));
             string rv = "";
             int error = 0;
-            myOP.SelectPSet(producerIndex, spindleNumber, -1, ref error); // -1 means use last updated PSet; is is because DSTR support may use PSet 2 for angle control. 
+            myOP.SelectPSet(producerIndex, spindleNumber, -1, ref error); // -1 means use last updated PSet; it is because DSTR support may use PSet 2 for angle control. 
             if (error != 0)
             {
                 rv = error.ToString() + " :Open Protocol error";
@@ -1343,7 +1411,7 @@ namespace DS7Cart
         public bool SelectSequenceByMID150(string identificator)
         {
             modDatabase.AppendLogString(string.Format("enter: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
-            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22]*)\%([\w\s\-/\\\x22]*))|(^\d{1,6}$)");
+            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22\.]*)\%([\w\s\-/\\\x22\.]*))|(^\d{1,6}$)");
 
             //          PS> "%Program-name%Area51%111" -Match '(?:\%([\w\s\-]*)\%([\w\s\-]*))|(^\d{1,6}$)'
             //          True

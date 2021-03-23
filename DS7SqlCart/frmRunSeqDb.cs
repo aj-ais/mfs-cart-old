@@ -44,7 +44,7 @@ namespace DS7TrqCartWpf
 
                 Seq.bBuildAndSeqIsOpen = false;
 
-                Seq.State = (short)States.STATE_INITIAL;
+                Seq.State = (short)States.STATE_CLOSED;
 
                 UpdateAvailableUserFunctions();
 
@@ -67,6 +67,31 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: CloseDbFiles() {0} {1} {2}", "!", "!", "!"));
         }
 
+        public int LingGetSeqIdFromCategory3Label(string cat3Label)
+        {
+            int seqId = -1;
+            try
+            {
+                using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+                {
+                    ctx.Log = Console.Out;
+                    var seqIds =
+                        from sequence in ctx.Sequences
+                        where (sequence.Category3Label == cat3Label)
+                        select sequence.SeqID;
+
+                    var arrSequences = seqIds.ToArray();
+                    if(arrSequences.Length > 0)
+                    {
+                        seqId = arrSequences[0];
+                    }
+                }
+            }
+            catch (Exception)
+            {
+            }
+            return seqId;
+        }
 
         public bool LinqActivateSeqID(string seqId, string cat1Label = "", string cat4Label ="")
         {
@@ -138,17 +163,30 @@ namespace DS7TrqCartWpf
                         };
 
                     var recSequence = seqIds.Take(1).SingleOrDefault();
+                    if(recSequence != null)
+                    {
+                        intseqId = recSequence.SeqID;
+                        SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
 
-                    intseqId = recSequence.SeqID;
-                    SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
-
-                    CurrSeqId = recSequence.SeqID;
-                    CurrSeq = recSequence.Description;
+                        CurrSeqId = recSequence.SeqID;
+                        CurrSeq = recSequence.Description;
+                    }
+                    else
+                    {
+                        MessageBox.Show($"Impossible to select {cat1Label}:{cat4Label}\r\nDisregard current selection");
+                    }
                 }
             }
 
-            bool rc;
-            rc = LinqBuildStepsAndDataArray(intseqId); 
+            bool rc = false;
+            try
+            {
+                rc = LinqBuildStepsAndDataArray(intseqId);
+            }
+            catch (Exception ex)
+            {
+                DisplayException(ex);
+            }
 
             modDatabase.AppendLogString(string.Format("exit: LinqActivateSeqID() {0} {1} {2}", seqId, cat1Label, cat4Label));
 
@@ -164,7 +202,7 @@ namespace DS7TrqCartWpf
                 intseqId = CurrSeqId;
             }
 
-            bool rc;
+            bool rc = false;
             using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
             {
                 ctx.Log = Console.Out;
@@ -286,22 +324,29 @@ namespace DS7TrqCartWpf
                     ++st;
                 }
 
-                if (!ActivateRundownsDatabase(CartConfig.GenCfg.BuildDataPath + CurrBuild + ".DS7BuildData.accdb"))
+                try
                 {
-                    rc = false;
-                }
-                else
-                {
-                    BuildFastDataArray(DS7Cart.MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset, iFastData);
-
-                    modCommunicationStatus.pintOPSequenceSelected = CurrSeqId;
-
-                    for (st = 1; st <= Seq.StepsTot; st++)
+                    if (!ActivateRundownsDatabase(CartConfig.GenCfg.BuildDataPath + CurrBuild + ".DS7BuildData.accdb"))
                     {
-                        Steps[st].nFastenersDone = GetNumFastenersDone(st);
+                        rc = false;
                     }
+                    else
+                    {
+                        BuildFastDataArray(DS7Cart.MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset, iFastData);
 
-                    rc = true;
+                        modCommunicationStatus.pintOPSequenceSelected = CurrSeqId;
+
+                        for (st = 1; st <= Seq.StepsTot; st++)
+                        {
+                            Steps[st].nFastenersDone = GetNumFastenersDone(st);
+                        }
+
+                        rc = true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    DisplayException(ex);
                 }
 
                 StepTableAdjustDoneFlag(StepTable);
@@ -335,8 +380,9 @@ namespace DS7TrqCartWpf
                 if (recordsetCreated)
                     _with8.Recordset.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                DisplayException(ex);
             }
             recordsetCreated = _with9.Recordset.ActiveConnection != null;
             try
@@ -344,41 +390,49 @@ namespace DS7TrqCartWpf
                 if (recordsetCreated)
                     _with9.Recordset.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                DisplayException(ex);
             }
 
             string stepIDList = SELECTStepIDFROMSteps(CurrSeqId);
+            try
+            {
+                string sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " ORDER BY Timestamp DESC;";
+
+                _with8.CommandType = ADODB.CommandTypeEnum.adCmdText;
+                _with8.ConnectionString = sConnect;
+                _with8.RecordSource = sRecSrc;
+                if (_with8.Recordset.State != 0)
+                    _with8.Recordset.Close();
+                _with8.Refresh();
 
 
-            string sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " ORDER BY Timestamp DESC;";
+                sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY [Step#] ASC, StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
-            _with8.CommandType = ADODB.CommandTypeEnum.adCmdText;
-            _with8.ConnectionString = sConnect;
-            _with8.RecordSource = sRecSrc;
-            if (_with8.Recordset.State != 0)
-                _with8.Recordset.Close();
-            _with8.Refresh();
+                _with9.CommandType = ADODB.CommandTypeEnum.adCmdText;
+                _with9.ConnectionString = sConnect;
+                _with9.RecordSource = sRecSrc;
+                _with9.CacheSize = 4096;
+                if (_with9.Recordset.State != 0)
+                    _with9.Recordset.Close();
+                _with9.Refresh();
 
+                sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
-            sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY [Step#] ASC, StepID ASC, FastenerNum ASC, Timestamp DESC;";
+                _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
+                _with10.ConnectionString = sConnect;
+                _with10.RecordSource = sRecSrc;
+                if (_with10.Recordset.State != 0)
+                    _with10.Recordset.Close();
+                _with10.Refresh();
 
-            _with9.CommandType = ADODB.CommandTypeEnum.adCmdText;
-            _with9.ConnectionString = sConnect;
-            _with9.RecordSource = sRecSrc;
-            _with9.CacheSize = 4096;
-            if (_with9.Recordset.State != 0)
-                _with9.Recordset.Close();
-            _with9.Refresh();
+            }
+            catch (Exception ex)
+            {
+                DisplayException(ex);
+            }
 
-            sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
-
-            _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
-            _with10.ConnectionString = sConnect;
-            _with10.RecordSource = sRecSrc;
-            if (_with10.Recordset.State != 0)
-                _with10.Recordset.Close();
-            _with10.Refresh();
 
             modDatabase.AppendLogString(string.Format("exit: ActivateRundownsDatabase() {0}", sBuildDataFile));
             return true;
@@ -717,48 +771,67 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: LinqShowStepsData() {0} {1} {2}", "!", "!", "!"));
         }
 
-        public bool LinqOpenCurrBuildAndSeq(short step_number = -1)
+        public bool LinqOpenCurrBuildAndSeq(short step_number = -1, int sequence_number = -1)
         {
-            modDatabase.AppendLogString(string.Format("enter: LinqOpenCurrBuildAndSeq() {0}", step_number));
+            bool intialLoad = sequence_number == -1;
+
+            modDatabase.AppendLogString(string.Format("enter: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, sequence_number));
             Seq.bBuildAndSeqIsOpen = false;
-
-            _ds7TrqCartDataModel.StepTable.Clear();
-
-            for (int x = 0; x < ToolLib.ToolInfo.Length; ++x)
-            {
-                ToolLib.ToolInfo[x].intCurrentStepNumber = -1;
-            }
 
             Seq.State = (short)States.STATE_INITIAL;
             UpdateAvailableUserFunctions();
 
             try
             {
-                LinqActivateSeqID($"{CurrSeqId:D}");
+                lock (Seq) // Lock(Seq)
+                {
+                    _ds7TrqCartDataModel.StepTable.Clear();
 
-                Seq.Step_Renamed = (step_number > 0 && step_number <= Seq.StepsTot) ? step_number : (short)1;
+                    for (int x = 0; x < ToolLib.ToolInfo.Length; ++x)
+                    {
+                        ToolLib.ToolInfo[x].intCurrentStepNumber = -1;
+                    }
 
-                SetCurrFastFromProgram(1, Seq.Step_Renamed);
+                    if (sequence_number == -1)
+                    {
+                        sequence_number = CurrSeqId;
+                    }
 
-                App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
 
-                UpdateBuildList();
-                UpdateProgramsList();
+                    LinqActivateSeqID($"{sequence_number:D}");
 
-                LinqShowStepsData();
+                    Seq.Step_Renamed = (step_number > 0 && step_number <= Seq.StepsTot) ? step_number : (short)1;
 
-                LoadConnectivityStatusView();
+                    SetCurrFastFromProgram(1, Seq.Step_Renamed);
+
+                    App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
+
+                    if (intialLoad)
+                    {
+                        UpdateBuildList();
+                        UpdateProgramsList();
+                        LoadConnectivityStatusView();
+                    }
+
+                    OnSequencesSelectedIndexChanged(CurrSeqCat1);
+                }
+
 
                 Seq.bBuildAndSeqIsOpen = true;
+
+
+                Dispatcher.BeginInvoke((Action)delegate () {
+                    App.RunSeqCtrl.stepTable.SelectedIndex = Seq.Step_Renamed - 1;
+                    App.RunSeqCtrl.stepTable.Focus();
+                });
 
             }
             catch (Exception ex)
             {
                 DisplayException(ex);
-                return false;
             }
 
-            modDatabase.AppendLogString(string.Format("exit: LinqOpenCurrBuildAndSeq() {0}", step_number));
+            modDatabase.AppendLogString(string.Format("exit: LinqOpenCurrBuildAndSeq() {0} {1}", step_number, sequence_number));
             return true;
         }
 

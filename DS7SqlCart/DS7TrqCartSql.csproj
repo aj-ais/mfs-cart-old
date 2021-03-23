@@ -45,13 +45,14 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
+    <PlatformTarget>x64</PlatformTarget>
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject />
@@ -69,6 +70,11 @@
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Microsoft.VisualBasic.Compatibility" />
     <Reference Include="Microsoft.VisualBasic.Compatibility.Data" />
+    <Reference Include="MSDATASRC, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <HintPath>..\..\..\..\..\..\..\Windows\assembly\GAC\MSDATASRC\7.0.3300.0__b03f5f7f11d50a3a\MSDATASRC.dll</HintPath>
+    </Reference>
     <Reference Include="NetBarcode, Version=1.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\NetBarcode.1.4.0\lib\netstandard2.0\NetBarcode.dll</HintPath>
     </Reference>
@@ -566,8 +572,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\XSoftOpen.* "$(ProjectDir)"$(OutDir)*.*
-copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*
+    <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*
 xcopy /Y /E "$(ProjectDir)"Config\*.* "$(ProjectDir)"$(OutDir)Config\*.*
 xcopy /Y /E "$(ProjectDir)"Images\*.* "$(ProjectDir)"$(OutDir)Images\*.*
 xcopy /Y /E "$(ProjectDir)"Images\4Bolts_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\4Bolts_Flange_Torque_Display\*.*
