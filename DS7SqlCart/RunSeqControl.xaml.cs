@@ -1080,30 +1080,27 @@ namespace DS7TrqCartWpf
             UpdateDisplayForCurrentState();
             //UpdateRundownInfo(true);
 
-            if (CurrSeqCat1.ToLower().Contains("panel"))
+            Dispatcher.BeginInvoke((Action)delegate ()
             {
-                Dispatcher.BeginInvoke((Action)delegate ()
+                if (IsWindowOpen<QRCodeGeneratorControl>())
                 {
-                    if (IsWindowOpen<QRCodeGeneratorControl>())
-                    {
-                        qrCodeGeneratorControlWindow.Close();
-                    }
-                    qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
-                    qrCodeGeneratorControlWindow.Show();
-                    var currentDateTime = DateTime.Now;
-                    string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
-                    var lastFastenerTorqueAndAngleArray = new object[Steps[Seq.StepsTot - 1].nFastenersReqd * 2];
-                    for (short i = 0; i < lastFastenerTorqueAndAngleArray.Length; i += 2)
-                    {
-                        short iFast = (short)(Steps[Seq.StepsTot - 1].iFast1st + (i / 2));
-                        lastFastenerTorqueAndAngleArray[i] = FastData[iFast].PeakTorque;
-                        lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
-                    }
-                    var qrCodeString = CurrBuild + " " + cmbAssemblyStations.Text + " " + dateTimeNumberString + " " + String.Join(" ", lastFastenerTorqueAndAngleArray);
-                    var qrCodeFilename = String.Join(" ", CurrBuild, cmbAssemblyStations.Text, dateTimeNumberString);
-                    qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
-                });
-            }
+                    qrCodeGeneratorControlWindow.Close();
+                }
+                qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
+                qrCodeGeneratorControlWindow.Show();
+                var currentDateTime = DateTime.Now;
+                string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
+                var lastFastenerTorqueAndAngleArray = new object[Steps[Seq.StepsTot - 1].nFastenersReqd * 2];
+                for (short i = 0; i < lastFastenerTorqueAndAngleArray.Length; i += 2)
+                {
+                    short iFast = (short)(Steps[Seq.StepsTot - 1].iFast1st + (i / 2));
+                    lastFastenerTorqueAndAngleArray[i] = FastData[iFast].PeakTorque;
+                    lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
+                }
+                var qrCodeString = CurrBuild + " " + cmbProgram.Text + " " + cmbAssemblyStations.Text;
+                var qrCodeFilename = String.Join(" ", CurrBuild, cmbProgram.Text, cmbAssemblyStations.Text);
+                qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
+            });
 
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
         }
@@ -1443,31 +1440,6 @@ namespace DS7TrqCartWpf
                         NextSt = 1;
                     NextFast = 1;
                 }
-            }
-
-            if (nS == Seq.StepsTot && nF == Steps[Seq.StepsTot - 1].nFastenersReqd && !CurrSeqCat1.ToLower().Contains("panel"))
-            {
-                Dispatcher.BeginInvoke((Action)delegate ()
-                {
-                    if (IsWindowOpen<QRCodeGeneratorControl>())
-                    {
-                        qrCodeGeneratorControlWindow.Close();
-                    }
-                    qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
-                    qrCodeGeneratorControlWindow.Show();
-                    var currentDateTime = DateTime.Now;
-                    string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
-                    var lastFastenerTorqueAndAngleArray = new object[Steps[Seq.StepsTot - 1].nFastenersReqd * 2];
-                    for (short i = 0; i < lastFastenerTorqueAndAngleArray.Length; i += 2)
-                    {
-                        short iFast = (short)(Steps[Seq.StepsTot - 1].iFast1st + (i / 2));
-                        lastFastenerTorqueAndAngleArray[i] = FastData[iFast].PeakTorque;
-                        lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
-                    }
-                    var qrCodeString = CurrBuild + " " + cmbAssemblyStations.Text + " " + dateTimeNumberString + " " + String.Join(" ", lastFastenerTorqueAndAngleArray);
-                    var qrCodeFilename = String.Join(" ", CurrBuild, cmbAssemblyStations.Text, dateTimeNumberString);
-                    qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
-                });
             }
 
             modDatabase.AppendLogString(string.Format("exit: SeqEx_SelectNextFastener() {0} {1}", st, Fast));
