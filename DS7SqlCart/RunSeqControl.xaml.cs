@@ -80,6 +80,9 @@ namespace DS7TrqCartWpf
         string[] StatesDesc = new string[(int)States.TOTAL_STATES + 1];
         string[] EventCodesDesc = new string[(int)EventCodes.TOTAL_EVCODES + 1];
 
+        private bool readFromScanner = false;
+        private bool selectedHeaderTextBox = false;
+
         //XCoreNetExtension xcoreNet = null;
         //XSoftOpenExtension xsoftOpenExtension = null;
 
@@ -146,6 +149,144 @@ namespace DS7TrqCartWpf
             ReopenCurrBuildAndSeq();
 
             toolsNetPlaceholder.Child = App.iPAddressListCtrl;
+        }
+
+        private void runSeqControlLoaded(object sender, RoutedEventArgs e)
+        {
+            var window = Window.GetWindow(this);
+            window.KeyDown += new System.Windows.Input.KeyEventHandler(runSeqControl_KeyDown);
+            readFromScanner = true;
+        }
+
+        private void cmbBuildNames_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            readFromScanner = false;
+            if (e.Key == Key.Enter)
+            {
+                if (cboBuildNamesValidating())
+                {
+                    cboBuildNamesLeave();
+                }
+                e.Handled = true;
+            }
+        }
+
+        private void Description_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            readFromScanner = false;
+            if (selectedHeaderTextBox)
+            {
+                switch (e.Key)
+                {
+                    case Key.RightShift:
+                    case Key.RightCtrl:
+                    case Key.RightAlt:
+                    case Key.Right:
+                    case Key.Left:
+                    case Key.LeftAlt:
+                    case Key.LeftCtrl:
+                    case Key.LeftShift:
+                        return;
+                }
+
+                bool isHandled = false;
+
+                char s = KeyEventUtility.GetCharFromKey(e.Key);
+                if (s != '\r')
+                {
+                    ObservableCollection<StepTableModel> StepTable = DS7TrqCartDataModel.GetInstance().StepTable;
+
+                    string text = ((TextBox)sender).Text + s;
+
+                    int j;
+
+                    if (text[0] >= '0' && text[0] <= '9')
+                    {
+                        j = (from aStep in StepTable
+                             where aStep.PartNumber.StartsWith(text)
+                             select Convert.ToInt32(aStep.Step)).FirstOrDefault();
+                    }
+                    else
+                    {
+                        j = (from aStep in StepTable
+                             where aStep.Description.StartsWith(text)
+                             select Convert.ToInt32(aStep.Step)).FirstOrDefault();
+                    }
+
+                    if (j > 0)
+                    {
+                        int n = j - 1;
+                        if (stepTable.SelectedIndex != n)
+                        {
+                            var obj = Task.Run(async () =>
+                            {
+                                await Task.Delay(10);
+                                await Dispatcher.BeginInvoke((Action)delegate ()
+                                {
+                                    stepTable.SelectedIndex = n;
+                                });
+                            });
+                        }
+                    }
+                    //isHandled = j <= 0;
+                }
+                e.Handled = isHandled;
+            }
+        }
+
+        private void runSeqControl_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (readFromScanner)
+            {
+                int keyValue = (int) e.Key;
+
+                switch (keyValue)
+                {
+                    case int key when ((key >= 34 && key <= 43) || (key >= 74 && key <= 83)):
+                        int digit = -1;
+                        if (key >= 34 && key <= 43)
+                        {
+                            digit = key - 34;
+                        } else
+                        {
+                            digit = key - 74;
+                        }
+                        qrCodeScanTextBox.Text += digit.ToString();
+                        break;
+                    case int key when (key >= 44 && key <= 69):
+                        qrCodeScanTextBox.Text += e.Key;
+                        break;
+                    case int key when (key == 6):
+                        e.Handled = true;
+                        generateQRCodeWindow();
+                        break;
+                    default:
+                        e.Handled = true;
+                        break;
+                }
+            }
+        }
+
+        private void generateQRCodeWindow()
+        {
+            Dispatcher.BeginInvoke((Action)delegate ()
+            {
+                if (IsWindowOpen<QRCodeGeneratorControl>())
+                {
+                    qrCodeGeneratorControlWindow.Close();
+                }
+                qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
+                qrCodeGeneratorControlWindow.Show();
+                var qrCodeString = qrCodeScanTextBox.Text;
+                var qrCodeFilename = qrCodeScanTextBox.Text;
+                qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
+                resetQRCodeText();
+            });
+        }
+
+        public void resetQRCodeText()
+        {
+            qrCodeScanTextBox.Text = "";
         }
 
         public delegate void UpdateToolRuntimeInfoDelegate();
@@ -1079,28 +1220,6 @@ namespace DS7TrqCartWpf
 
             UpdateDisplayForCurrentState();
             //UpdateRundownInfo(true);
-
-            Dispatcher.BeginInvoke((Action)delegate ()
-            {
-                if (IsWindowOpen<QRCodeGeneratorControl>())
-                {
-                    qrCodeGeneratorControlWindow.Close();
-                }
-                qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
-                qrCodeGeneratorControlWindow.Show();
-                var currentDateTime = DateTime.Now;
-                string dateTimeNumberString = String.Format($"{currentDateTime:MMddyyyyHHmm}", currentDateTime);
-                var lastFastenerTorqueAndAngleArray = new object[Steps[Seq.StepsTot - 1].nFastenersReqd * 2];
-                for (short i = 0; i < lastFastenerTorqueAndAngleArray.Length; i += 2)
-                {
-                    short iFast = (short)(Steps[Seq.StepsTot - 1].iFast1st + (i / 2));
-                    lastFastenerTorqueAndAngleArray[i] = FastData[iFast].PeakTorque;
-                    lastFastenerTorqueAndAngleArray[i + 1] = FastData[iFast].FinalAngle;
-                }
-                var qrCodeString = CurrBuild + " " + cmbProgram.Text + " " + cmbAssemblyStations.Text;
-                var qrCodeFilename = String.Join(" ", CurrBuild, cmbProgram.Text, cmbAssemblyStations.Text);
-                qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
-            });
 
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
         }
@@ -2222,6 +2341,7 @@ namespace DS7TrqCartWpf
 
         private void cmbBuildNames_LostFocus(object sender, RoutedEventArgs e)
         {
+            readFromScanner = !stepTable.IsFocused && !selectedHeaderTextBox;
             modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_LostFocus() {0} {1}", "!", "!"));
             if (cboBuildNamesValidating())
             {
@@ -2230,17 +2350,28 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: cmbBuildNames_LostFocus() {0} {1}", "!", "!"));
         }
 
-        private void cmbBuildNames_KeyDown(object sender, KeyEventArgs e)
+        public void stepTable_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (e.Key == Key.Enter)
-            {
-                if (cboBuildNamesValidating())
-                {
-                    cboBuildNamesLeave();
-                }
-                e.Handled = true;
-            }
+            readFromScanner = !cmbBuildNames.IsFocused && !selectedHeaderTextBox;
+            modDatabase.AppendLogString(string.Format("enter: stepTable_LostFocus() {0} {1}", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: stepTable_LostFocus() {0} {1}", "!", "!"));
         }
+
+        private void Description_MouseUp(object sender, RoutedEventArgs e)
+        {
+            readFromScanner = false;
+            modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {1} {0}", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {1} {0}", "!", "!"));
+        }
+
+        private void Description_LostFocus(object sender, RoutedEventArgs e)
+        {
+            selectedHeaderTextBox = false;
+            readFromScanner = !cmbBuildNames.IsFocused && !stepTable.IsFocused;
+            modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
+        }
+
         private void UpdateControls_evNewRundown(float sngTorque, float sngAngle, string strTimeStamp)
         {
             if (CartConfig.pbolDisplayData2Grid == false)
@@ -2298,63 +2429,6 @@ namespace DS7TrqCartWpf
                 inner = inner.InnerException;
             }
             Util.DisplayErrorMessage(ref err);
-        }
-
-        private void Description_KeyDown(object sender, KeyEventArgs e)
-        {
-            switch(e.Key)
-            {
-                case Key.RightShift:
-                case Key.RightCtrl:
-                case Key.RightAlt:
-                case Key.Right:
-                case Key.Left:
-                case Key.LeftAlt:
-                case Key.LeftCtrl:
-                case Key.LeftShift:
-                    return; 
-            }
-
-            bool isHandled = false; 
-
-            char s = KeyEventUtility.GetCharFromKey(e.Key); 
-            if (s != '\r')
-            {
-                ObservableCollection<StepTableModel> StepTable = DS7TrqCartDataModel.GetInstance().StepTable;
-
-                string text = ((TextBox)sender).Text + s;
-
-                int j;
-
-                if (text[0] >= '0' && text[0] <= '9')
-                {
-                    j = (from aStep in StepTable
-                         where aStep.PartNumber.StartsWith(text) select Convert.ToInt32(aStep.Step)).FirstOrDefault();
-                }
-                else
-                {
-                    j = (from aStep in StepTable
-                         where aStep.Description.StartsWith(text) select Convert.ToInt32(aStep.Step)).FirstOrDefault();
-                }
-
-                if (j > 0)
-                {
-                    int n = j - 1;
-                    if (stepTable.SelectedIndex != n)
-                    {
-                        var obj = Task.Run(async () =>
-                        {
-                            await Task.Delay(10);
-                            await Dispatcher.BeginInvoke((Action)delegate ()
-                            {
-                                stepTable.SelectedIndex = n;
-                            });
-                        });
-                    }
-                }
-                //isHandled = j <= 0;
-            }
-            e.Handled = isHandled; 
         }
 
         private void FastTable_SelectionChanged(object sender, SelectionChangedEventArgs e)

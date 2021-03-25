@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:DS7TrqCartWpf"
              mc:Ignorable="d" 
-             d:DesignHeight="400" d:DesignWidth="900" Background="#55a8e0">
+             d:DesignHeight="400" d:DesignWidth="900" Background="#55a8e0" Loaded="runSeqControlLoaded">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -64,7 +64,7 @@
                         <ComboBox Visibility="Visible" x:Name="cmbProgram" Grid.Column="1" Grid.Row="1" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=ProgramNames}" SelectedItem="{Binding Path=SelectedProgramName}" SelectionChanged="cmbProgram_SelectionChanged"/>
                         <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Torque Number"/>
                         <ComboBox Visibility="Visible" x:Name="cmbAssemblyStations" Grid.Column="1" Grid.Row="2" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=AssemblyStations}" SelectedItem="{Binding Path=SelectedAssemblyStationName}" SelectionChanged="cmbAssemblyStations_SelectionChanged"/>
-
+                        <TextBox Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,0,0,0" x:Name="qrCodeScanTextBox"/>
                     </Grid>
                 </Border>
                 <Border x:Name="toolsNetPlaceholder" Grid.Column="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="0" Margin="0" CornerRadius="3" MinWidth="230" MaxWidth="350">
@@ -201,6 +201,7 @@
                 CanUserSortColumns="False"
                 SelectionMode="Single"
                 CanUserAddRows="False" 
+                LostFocus="stepTable_LostFocus"
                 SelectionChanged="stepTable_SelectionChanged">
 
                 <DataGrid.Columns>
@@ -208,7 +209,7 @@
                     <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="*">
                         <DataGridTextColumn.HeaderTemplate>
                             <DataTemplate>
-                                <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
+                                <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" LostFocus="Description_LostFocus" MouseUp="Description_MouseUp" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
                             </DataTemplate>
                         </DataGridTextColumn.HeaderTemplate>
                     </DataGridTextColumn>
