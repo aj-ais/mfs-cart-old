@@ -161,12 +161,12 @@ namespace DS7Cart
 
 
 
-        private string SendAppData(ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings, int producerIndex, int spindleNumber, bool isTTypeAny)
+        private string SendAppData(ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings, int producerIndex, int spindleNumber, bool isNOProt)
         {
             string rv;
-            if (isTTypeAny)
+            if (isNOProt)
             {
-                rv = SendAppDataTTypeAny(producerIndex, spindleNumber, ref AppSettings);
+                rv = SendAppDataNOProt(producerIndex, spindleNumber, ref AppSettings);
             }
             else
             {
@@ -185,9 +185,9 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: SendAppDataOP() {0} {1}", producerIndex, spindleNumber));
             return error + "    ";
         }
-        private string SendAppDataTTypeAny(int producerIndex, int spindleNumber, ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings)
+        private string SendAppDataNOProt(int producerIndex, int spindleNumber, ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings)
         {
-            modDatabase.AppendLogString(string.Format("enter: SendAppDataTTypeAny() {0} {1}", producerIndex, spindleNumber));
+            modDatabase.AppendLogString(string.Format("enter: SendAppDataNOProt() {0} {1}", producerIndex, spindleNumber));
 
 
             XCoreNet.XCOREAPI_CREATE_BASIC_APPLICATION CreateBasicApp = new XCoreNet.XCOREAPI_CREATE_BASIC_APPLICATION();
@@ -218,7 +218,7 @@ namespace DS7Cart
             CreateBasicApp.no_duplicates = 1;
 
 
-            modDatabase.AppendLogString(string.Format("exit: SendAppDataTTypeAny() {0} {1}", producerIndex, spindleNumber));
+            modDatabase.AppendLogString(string.Format("exit: SendAppDataNOProt() {0} {1}", producerIndex, spindleNumber));
 
             //Place error mesage for call to controller.  0 = no error
             return basic_App.errorcode + "    " + basic_App.errorstr;
@@ -537,12 +537,30 @@ namespace DS7Cart
                     {
                         if (DiscoverOPSpindlesMaxTorque(producer_index, spNumber))
                         {
+                            modDatabase.AppendLogString(string.Format("sending disable: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                             myOP.DisableTool(producer_index, spNumber, ref error);
                         }
 
+                        modDatabase.AppendLogString(string.Format("subscribing results: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                         myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
+                        if (error != 0)
+                        {
+                            modDatabase.AppendLogString(string.Format("subscribing results: error {0}", error));
+                        }
+
+                        modDatabase.AppendLogString(string.Format("subscribing alarms: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                         myOP.SubscribeApplicationAlarm(true, producer_index, spNumber, ref error);
+                        if (error != 0)
+                        {
+                            modDatabase.AppendLogString(string.Format("subscribing alarms: error {0}", error));
+                        }
+
+                        modDatabase.AppendLogString(string.Format("subscribing scans: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                         myOP.SubscribeVehicleIDNumber(true, producer_index, spNumber, ref error);
+                        if(error != 0)
+                        {
+                            modDatabase.AppendLogString(string.Format("subscribing scans: error {0}", error));
+                        }
 
                         onMyAPI_evChangeConnectionStatus(true);
                     }
@@ -752,7 +770,7 @@ namespace DS7Cart
                     switch(error[0])
                     {
                         case 'E':
-                            anError = error != "E000";
+                            anError = error != "E000" && error != "E017";
                             break;
                         case 'I':
                             anError = error == "I003";
@@ -827,7 +845,7 @@ namespace DS7Cart
         class Para
         {
             public int N;
-            public bool isTTypeAny;
+            public bool isNOProt;
             public bool selectAnyway;
             public XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS A; 
         };
@@ -839,10 +857,10 @@ namespace DS7Cart
             IntializeConnectionToXSoftOpen();
         }
 
-        private double GetTargetTorque4Fastener(bool isTTypeAny, string trqUnits)
+        private double GetTargetTorque4Fastener(bool isNOProt, string trqUnits)
         {
             double Torque; 
-            if (isTTypeAny)
+            if (isNOProt)
             {
                 Torque = float.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString());
             }
@@ -986,9 +1004,9 @@ namespace DS7Cart
             for (i = ToolLib.ToolsTot; i >= 0; i--) // sorted ASC by max. torque 
             {
                 bool sendNow = false;
-                bool isTTypeAny = Strings.InStr(ToolLib.ToolInfo[i].strToolName, "TTypeAny") != 0;
+                bool isNOProt = Strings.InStr(ToolLib.ToolInfo[i].strToolName, "NOProt") != 0;
 
-                bool selectAnyway = false/*isTTypeAny && i == ToolLib.ToolsTot*/;
+                bool selectAnyway = false/*isNOProt && i == ToolLib.ToolsTot*/;
 
                 if(ToolLib.ToolInfo[i].sngMaxSpeed == 0 && BasicAppSettings.iStage2Speed > 0)
                 {
@@ -999,13 +1017,13 @@ namespace DS7Cart
                     continue;
                 }
 
-                Torque = GetTargetTorque4Fastener(isTTypeAny, trqUnits);
+                Torque = GetTargetTorque4Fastener(isNOProt, trqUnits);
 
                 if (Torque >= ToolLib.ToolInfo[i].sngMinTorque && (selectAnyway || Torque < ToolLib.ToolInfo[i].sngMaxTorque))
                 {
                     sendNow = ToolLib.pBoolMultiToolsEnabled;
 
-                    if (isTTypeAny)
+                    if (isNOProt)
                     {
                         pstrSpindlesIsUsed[i] = ToolLib.ToolInfo[i].strSpNumber;
                     }
@@ -1037,12 +1055,12 @@ namespace DS7Cart
 
                     new Thread((delegate (object j) {
                         Para obj = (Para)j;
-                        modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isTTypeAny, obj.selectAnyway));
+                        modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isNOProt, obj.selectAnyway));
                         string msg = "";
                         int err = 0;
                         if (ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed)
                         {
-                            msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                            msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt);
                         }
                         err = (int)Conversion.Val(msg); 
                         if (err == 0)
@@ -1051,7 +1069,7 @@ namespace DS7Cart
                             if (modCommunicationStatus.pboolOPToolEnabled)
                             {
                                 if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed) {
-                                    string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isTTypeAny);
+                                    string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt);
                                     if (!String.IsNullOrEmpty(errstr))
                                     {
                                         err = (int)Conversion.Val(errstr);
@@ -1097,11 +1115,11 @@ namespace DS7Cart
                             }
                             strMess += msg;
                         }
-                        modDatabase.AppendLogString(string.Format("exit: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isTTypeAny, msg));
+                        modDatabase.AppendLogString(string.Format("exit: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isNOProt, msg));
 
                         --sendAppData_threadsStarted;
 
-                    })).Start(new Para { N = idxToolInfo, isTTypeAny = isTTypeAny, selectAnyway = selectAnyway, A = BasicAppSettings });
+                    })).Start(new Para { N = idxToolInfo, isNOProt = isNOProt, selectAnyway = selectAnyway, A = BasicAppSettings });
                 }
 
                 if (Torque >= ToolLib.ToolInfo[i].sngMaxTorque)
@@ -1134,15 +1152,15 @@ namespace DS7Cart
         public string EnableTool()
         {
             string str;
-            str = EnableTTypeAny();
+            str = EnableNOProt();
             str += EnableOP();
 
             return str;
         }
 
-        private string EnableTTypeAny()
+        private string EnableNOProt()
         {
-            modDatabase.AppendLogString(string.Format("enter: EnableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+            modDatabase.AppendLogString(string.Format("enter: EnableNOProt() {0} {1} {2}", "!", "!", "!"));
             string rv = "";
             XCoreNet.XCOREAPI_SELECT_APPLICATION SelectApp = new XCoreNet.XCOREAPI_SELECT_APPLICATION();
             short i = 0;
@@ -1153,14 +1171,14 @@ namespace DS7Cart
             {
                 if (pstrSpindlesIsUsed[i] != "888" & pstrSpindlesIsUsed[i] != "777" & !string.IsNullOrEmpty(pstrSpindlesIsUsed[i]))
                 {
-                    rv += SelectApplicationCurrentTTypeAny(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)));
+                    rv += SelectApplicationCurrentNOProt(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)));
 
                     pstrSelectedToolModel[i] = ToolLib.ToolInfo[i].strToolName;
                 }
 
             }
 
-            modDatabase.AppendLogString(string.Format("exit: EnableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: EnableNOProt() {0} {1} {2}", "!", "!", "!"));
             return rv;
 
         }
@@ -1189,14 +1207,14 @@ namespace DS7Cart
                 }
             }
 
-            modDatabase.AppendLogString(string.Format("exit: EnableOP() {0} {1} {2}", "!", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: EnableOP() {0} {1} {2}", "!", "!", rv.Length > 0? rv: "!"));
             return rv;
         }
 
         public string DisableTool()
         {
             string str;
-            str = DisableTTypeAny();
+            str = DisableNOProt();
             str += DisableOP();
 
             for (int x = 0; x < pstrSelectedToolModel.Length; ++x)
@@ -1208,11 +1226,11 @@ namespace DS7Cart
             return str;
         }
 
-        private string DisableTTypeAny()
+        private string DisableNOProt()
         {
-            modDatabase.AppendLogString(string.Format("enter: DisableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+            modDatabase.AppendLogString(string.Format("enter: DisableNOProt() {0} {1} {2}", "!", "!", "!"));
 
-            modDatabase.AppendLogString(string.Format("exit: DisableTTypeAny() {0} {1} {2}", "!", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: DisableNOProt() {0} {1} {2}", "!", "!", "!"));
 
             return "";
 
@@ -1249,12 +1267,12 @@ namespace DS7Cart
 
         }
 
-        private string SelectApplicationCurrent(int producerIndex, int spindleNumber, bool isTTypeAny)
+        private string SelectApplicationCurrent(int producerIndex, int spindleNumber, bool isNOProt)
         {
             string rv = "";
-            if (isTTypeAny)
+            if (isNOProt)
             {
-                rv = SelectApplicationCurrentTTypeAny(producerIndex, spindleNumber);
+                rv = SelectApplicationCurrentNOProt(producerIndex, spindleNumber);
             }
             else
             {
@@ -1275,11 +1293,11 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, "!"));
             return rv;
         }
-        private string SelectApplicationCurrentTTypeAny(int producerIndex, int spindleNumber)
+        private string SelectApplicationCurrentNOProt(int producerIndex, int spindleNumber)
         {
-            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentTTypeAny() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentNOProt() {0} {1} {2}", producerIndex, spindleNumber, "!"));
 
-            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentTTypeAny() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentNOProt() {0} {1} {2}", producerIndex, spindleNumber, "!"));
 
             return "";
 

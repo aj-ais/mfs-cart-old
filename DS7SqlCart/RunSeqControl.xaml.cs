@@ -2248,8 +2248,8 @@ namespace DS7TrqCartWpf
             {
                 string text = "Torque = " + string.Format("{0:0.00}", sngTorque) + "   Angle = " + string.Format("{0:0.00}", sngAngle) + "   Time Stamp = " + strTimeStamp;
 
-                App.RunSeqModel.RunTTypeAnyData = text;
-                App.RunSeqModel.RunDownDataTTypeAny = text;
+                App.RunSeqModel.RunNOProtData = text;
+                App.RunSeqModel.RunDownDataNOProt = text;
 
             }
         }
