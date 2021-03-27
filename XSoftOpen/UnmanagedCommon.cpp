@@ -225,6 +225,9 @@ int Handle_XIPCObjectException(XIPCObjectException& excpt) {
 			astatus._name = excpt._name;
 			astatus._addr = excpt._addr;
 			astatus._connected = excpt._is_connected ? true : false;
+			if (!astatus._connected) {
+				astatus._communicationStarted = false; 
+			}
 
 			Put_Status(astatus);
 
@@ -578,8 +581,14 @@ void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageErro
 	if (pset < 0) {
 		pset = st.getToolData(spindleNumber)._lastUpdatedPset;
 	}
-	FPMessageSelectPSet req(spindleNumber, pset);
-	Process_SpecificRequest(producer, spindleNumber, req, err);
+	if (pset >= 0) {
+		FPMessageSelectPSet req(spindleNumber, pset);
+		Process_SpecificRequest(producer, spindleNumber, req, err);
+	}
+	else {
+		err._error = 1;
+		OnEvent_LogEvent(0, producer, "an attempt to send a negative pset");
+	}
 }
 void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err) {
 	FPMessageDisableTool req(spindleNumber);
@@ -592,7 +601,7 @@ void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err) {
 void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err) {
 	ASubscriptionStatus st;
 	Get_SubscriptionStatus(0, producer, st);
-	if (st._name == "DSTR" && st._tooldatarevision > 2) {
+	if (st._name == "DSTR" && st._tooldatarevision > 2 && st.getToolData(spindleNumber)._tooltype == 99) {
 		FPMessageSubscribeData req(7402, spindleNumber, 2);
 		Process_GenericRequest(producer, req, err);
 	}

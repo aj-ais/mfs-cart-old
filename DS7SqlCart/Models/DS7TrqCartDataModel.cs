@@ -220,8 +220,8 @@ namespace DS7TrqCartWpf
         private string systemErrorDetails;
         private string systemErrorColor; 
 
-        private string runDataTTypeAny;
-        private string runDownDataTTypeAny;
+        private string runDataNOProt;
+        private string runDownDataNOProt;
 
         private string selectedBuildName;
         private string newBuildName;
@@ -248,28 +248,28 @@ namespace DS7TrqCartWpf
             }
         }
 
-        public string RunDownDataTTypeAny
+        public string RunDownDataNOProt
         {
             get
             {
-                return runDownDataTTypeAny;
+                return runDownDataNOProt;
             }
             set
             {
-                runDownDataTTypeAny = value;
-                OnPropertyChanged("RunDownDataTTypeAny");
+                runDownDataNOProt = value;
+                OnPropertyChanged("RunDownDataNOProt");
             }
         }
-        public string RunTTypeAnyData
+        public string RunNOProtData
         {
             get
             {
-                return runDataTTypeAny;
+                return runDataNOProt;
             }
             set
             {
-                runDataTTypeAny = value;
-                OnPropertyChanged("RunTTypeAnyData");
+                runDataNOProt = value;
+                OnPropertyChanged("RunNOProtData");
             }
         }
         public string Tay
