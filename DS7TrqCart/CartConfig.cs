@@ -138,6 +138,9 @@ namespace DS7Cart
             // Current path for BuildData files
             public string BuildDataPath;
 
+            // Current path for Barcode files
+            public string BarcodeDataPath;
+
             public string ConfigDataPath;
             // Current path for Tool Library files   Added 3-11-2003 TH.
             public string ToolsNetDataPath;
@@ -286,6 +289,7 @@ namespace DS7Cart
         public const string DAYS_OF_LIB_BACKUP = "Days_Of_Lib_Backup";
         public const string CONFIG_DATA_PATH = "ConfigData_Path";
         public const string BUILD_DATA_PATH = "BuildData_Path";
+        public const string BARCODE_DATA_PATH = "BarcodeData_Path";
         public const string ToolsNetData_Path = "ToolsNetData_Path";
         public const string CURRENTSEQLIB = "CurrSeqLib";
         public const string PASSWORDS = "Passwords";
@@ -668,6 +672,7 @@ namespace DS7Cart
 
             GenCfg.SeqLibPath = appDataFolderPath + "\\Sequence\\";
             GenCfg.BuildDataPath = appDataFolderPath + "\\History\\";
+            GenCfg.BarcodeDataPath = appDataFolderPath + "\\Barcodes\\";
             GenCfg.ToolsNetDataPath = appDataFolderPath + "\\";
             GenCfg.ConfigDataPath = appDataFolderPath + "\\";
 
@@ -696,6 +701,7 @@ namespace DS7Cart
 
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, SEQ_LIB_PATH, ref GenCfg.SeqLibPath);
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, BUILD_DATA_PATH, ref GenCfg.BuildDataPath);
+            INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, BARCODE_DATA_PATH, ref GenCfg.BarcodeDataPath);
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, ToolsNetData_Path, ref GenCfg.ToolsNetDataPath);
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, SEQ_LIB_ConnectString, ref GenCfg.SeqLibconnectString);
             INI.SynchronizeKeyValue(settingsKey, ConfigSECTION, SEQ_LIB_RemoteConnectString, ref GenCfg.SeqLibRemoteconnectString);
