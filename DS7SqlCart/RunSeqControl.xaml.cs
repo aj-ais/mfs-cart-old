@@ -82,6 +82,7 @@ namespace DS7TrqCartWpf
 
         private bool readFromScanner = false;
         private bool selectedHeaderTextBox = false;
+        private bool scanningInput = false;
 
         //XCoreNetExtension xcoreNet = null;
         //XSoftOpenExtension xsoftOpenExtension = null;
@@ -171,6 +172,17 @@ namespace DS7TrqCartWpf
             }
         }
 
+        private void table_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                if (scanningInput)
+                {
+                    runSeqControl_KeyDown(sender, e);
+                }
+            }
+        }
+
         private void Description_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
             readFromScanner = false;
@@ -252,16 +264,25 @@ namespace DS7TrqCartWpf
                             digit = key - 74;
                         }
                         qrCodeScanTextBox.Text += digit.ToString();
+                        e.Handled = true;
+                        scanningInput = true;
                         break;
                     case int key when (key >= 44 && key <= 69):
                         qrCodeScanTextBox.Text += e.Key;
+                        e.Handled = true;
+                        scanningInput = true;
                         break;
                     case int key when (key == 6):
-                        e.Handled = true;
-                        generateQRCodeWindow();
+                        if (scanningInput)
+                        {
+                            generateQRCodeWindow();
+                            scanningInput = false;
+                            e.Handled = true;
+                        }
                         break;
                     default:
                         e.Handled = true;
+                        scanningInput = true;
                         break;
                 }
             }
@@ -2341,7 +2362,7 @@ namespace DS7TrqCartWpf
 
         private void cmbBuildNames_LostFocus(object sender, RoutedEventArgs e)
         {
-            readFromScanner = !stepTable.IsFocused && !selectedHeaderTextBox;
+            readFromScanner = !selectedHeaderTextBox;
             modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_LostFocus() {0} {1}", "!", "!"));
             if (cboBuildNamesValidating())
             {
@@ -2357,6 +2378,13 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: stepTable_LostFocus() {0} {1}", "!", "!"));
         }
 
+        public void fastTable_LostFocus(object sender, RoutedEventArgs e)
+        {
+            readFromScanner = !cmbBuildNames.IsFocused && !selectedHeaderTextBox;
+            modDatabase.AppendLogString(string.Format("enter: fastTable_LostFocus() {0} {1}", "!", "!"));
+            modDatabase.AppendLogString(string.Format("exit: fastTable_LostFocus() {0} {1}", "!", "!"));
+        }
+
         private void Description_MouseUp(object sender, RoutedEventArgs e)
         {
             readFromScanner = false;
@@ -2367,7 +2395,7 @@ namespace DS7TrqCartWpf
         private void Description_LostFocus(object sender, RoutedEventArgs e)
         {
             selectedHeaderTextBox = false;
-            readFromScanner = !cmbBuildNames.IsFocused && !stepTable.IsFocused;
+            readFromScanner = !cmbBuildNames.IsFocused;
             modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
             modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
         }
