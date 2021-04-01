@@ -828,6 +828,15 @@ namespace DS7Cart
                 {
                     vin = vin.Split('\r')[0];
                     int seqId = SeqIdFromCategory3Label(vin);
+                    doBeginInvoke((Action)delegate ()
+                    {
+                        if (!DS7TrqCartWpf.RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
+                        {
+                            DS7TrqCartSql.QRCodeGeneratorControl qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
+                            qrCodeGeneratorControlWindow.Show();
+                            qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
+                        }
+                    });
                 }
             }
             catch (Exception)
