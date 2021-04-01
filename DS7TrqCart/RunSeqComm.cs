@@ -824,7 +824,11 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("enter: OnVehicleIDNumber() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, vin, ident2, ident3, ident4));
             try
             {
-                int seqId = SeqIdFromCategory3Label(vin);
+                if(vin != null && vin.Length > 0)
+                {
+                    vin = vin.Split('\r')[0];
+                    int seqId = SeqIdFromCategory3Label(vin);
+                }
             }
             catch (Exception)
             {
@@ -1429,7 +1433,7 @@ namespace DS7Cart
         public bool SelectSequenceByMID150(string identificator)
         {
             modDatabase.AppendLogString(string.Format("enter: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
-            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22\.]*)\%([\w\s\-/\\\x22\.]*))|(^\d{1,6}$)");
+            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*)\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*))|(^\d{1,6}$)");
 
             //          PS> "%Program-name%Area51%111" -Match '(?:\%([\w\s\-]*)\%([\w\s\-]*))|(^\d{1,6}$)'
             //          True

@@ -537,6 +537,9 @@ namespace XSoftOpen {
 
 		OnRundownResultsDelegate^ onRundownResults = nullptr;
 		OnGetDbDataDelegate^ onGetDbData = nullptr;
+
+		System::IO::Ports::SerialPort^ barCodePort = nullptr; 
+		void OnSerialDataReceived(System::Object^ sender, System::IO::Ports::SerialDataReceivedEventArgs^ e);
 	};
 };
 
