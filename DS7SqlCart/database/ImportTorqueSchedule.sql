@@ -1,8 +1,26 @@
 
+USE [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF]
+GO
 
 
-set IDENTITY_INSERT [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Sequences] ON
-insert into [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Sequences]
+delete from [dbo].[Steps] where [SeqID] < 2000
+delete from [dbo].[Sequences] where [SeqID] < 2000
+
+
+set IDENTITY_INSERT [dbo].[Sequences] ON; 
+
+
+DECLARE @scheduleType TABLE (prefix varchar(10), idOffset int, speedSuppressor int )
+insert @scheduleType values('', 0, 1)
+--insert @scheduleType values('AUDIT:', 500, 0)
+
+DECLARE @stepType TABLE (prefix varchar(10), idOffset int, speedSuppressor int, [step#] int )
+insert @stepType values('', 0, 1, 1)
+--insert @scheduleType values('AUDIT:', 500, 0, 2)
+insert @stepType values('AUDIT:', 0, 0, 2)
+
+
+insert into [dbo].[Sequences]
 (
 	[SeqID]
 	,[Description]
@@ -10,19 +28,19 @@ insert into [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[
 	,[Category4Label]
 	,[TorqueUnits]
 )
-select [Torque Number] as [SeqID], 
+select [Torque Number] + idOffset as [SeqID], 
 [Family] as [Description], 
-[Flange Torque Schedule] as [Category1Label], 
+CONCAT([prefix], [Flange Torque Schedule]) as [Category1Label], 
 cast([Torque Number] as nvarchar(10)) + ' ' + [System Abbreviation] + ' ' + [Size] as [Category4Label],
 'lb-ft' as [TorqueUnits]
 
-FROM [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Sheet1$]
+FROM [dbo].[Sheet1$], @scheduleType
 
 
 
 
 
-insert into [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Steps] 
+insert into [dbo].[Steps] 
 (
 	[SeqID]
 	,[Step#]
@@ -64,8 +82,8 @@ select [Torque Number] as [SeqID],
 SUBSTRING('PreTrq. ' + [Size] + ' ' + [Family], 1, 50) as [Description], 
 [Bolt Quantity] as [NumberOfFasteners],
 1 as '5', 2 as '10', 3 as '15', 4 as '20', 5 as '25', 6 as '30', 7 as '35', 8 as '40', 9 as '45', 10 as '50', 11 as '55', 12 as '60', 
-[Torque (Ft/Lbs)] as [Torque]
-FROM [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Sheet1$] 
+[Torque (Ft/Lbs)] as [Torque] 
+FROM [dbo].[Sheet1$] 
 
 ) as p UNPIVOT (
 [Step#] for [PreTorque] in ([5], [10], [15], [20], [25], [30], [35], [40], [45], [50], [55], [60])
@@ -78,9 +96,7 @@ where [PreTorque] < ([Torque] * 0.9)
 
 
 
-
-
-insert into [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Steps] 
+insert into [dbo].[Steps] 
 (
 	[SeqID]
 	,[Step#]
@@ -101,7 +117,7 @@ insert into [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[
 
 select 
 [SeqID], 
-[Step#] = (select MAX([Step#]) + 1 from [Steps] where p.SeqID = SeqID),
+[Step#] = ROW_NUMBER() over (PARTITION BY [SeqID] order by [SeqID], [step#]) + ISNULL((select MAX([Step#]) from [Steps] where p.SeqID = SeqID), 0),
 [Description], 
 [NumberOfFasteners],
 cast([Torque] as float) as [TargetTorque],
@@ -109,8 +125,8 @@ cast([Torque] as float)*1.15 AS [HighTqLim],
 cast([Torque] as float)*0.85 AS [LowTqLim], 
 cast([Torque] as float)*0.45 AS [ThresholdTk], 
 cast([Torque] as float)*0.65 AS [DownShiftTk], 
-40 as [DownShiftSpd],
-200 as [RunDownSpd], 
+40 * speedSuppressor as [DownShiftSpd],
+200 * speedSuppressor as [RunDownSpd], 
 0 as [AngleEnable],
 9999 as [Ang_H], 
 0 as [Ang_L],
@@ -118,20 +134,15 @@ cast([Torque] as float)*0.65 AS [DownShiftTk],
 
 
 from (
-select [Torque Number] as [SeqID], 
-SUBSTRING('FinalTrq. ' + [Size] + ' ' + [Family], 1, 50) as [Description], 
+select [Torque Number] + idOffset as [SeqID], 
+CONCAT([prefix], SUBSTRING('FinalTrq. ' + [Size] + ' ' + [Family], 1, 50)) as [Description], 
 [Bolt Quantity] as [NumberOfFasteners],
-[Torque (Ft/Lbs)] as [Torque]
-FROM [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].[Sheet1$] 
+[Torque (Ft/Lbs)] as [Torque],
+speedSuppressor,
+[step#]
+FROM [dbo].[Sheet1$], @stepType 
 
 ) as p
-
-delete from [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].Steps where SeqID > 300
-delete from [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].Sequences where SeqID > 300
-
-
-delete from [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].Steps
-delete from [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF].[dbo].Sequences
 
 
 

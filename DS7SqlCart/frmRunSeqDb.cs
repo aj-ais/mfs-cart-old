@@ -303,9 +303,9 @@ namespace DS7TrqCartWpf
                     Steps[st].TorqueFilter_WasChanged = false;
                     Steps[st].CtlRefTq_WasChanged = false;
 
-                    aStep.Description = Regex.Replace(aStep.Description, "[^a-zA-Z0-9_.%@#$-+ \"\']+", "", RegexOptions.Compiled);
+                    //aStep.Description = Regex.Replace(aStep.Description, "[^a-zA-Z0-9_.%@#$!-+ \"\']+", "", RegexOptions.Compiled);
 
-                    string description = string.Format("{0} [{1}] {2}{3}UPC:{4}; FNA:{5} {6}{7}", aStep.Description, aStep.TorqueUnits, aStep.TargetTorque, Environment.NewLine, aStep.UPC, aStep.FNA, Environment.NewLine, aStep.FastenerPartNum);
+                    string description = string.Format("{0}{1}{2} {3} {4} {5}{6}{7}", aStep.Description, Environment.NewLine, aStep.UPC, aStep.FNA, aStep.TargetTorque, aStep.TorqueUnits, Environment.NewLine, aStep.FastenerPartNum);
 
                     StepTable.Add(new StepTableModel
                     {
