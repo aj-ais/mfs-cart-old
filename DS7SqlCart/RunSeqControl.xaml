@@ -200,7 +200,8 @@
                 CanUserResizeRows="False"
                 CanUserSortColumns="False"
                 SelectionMode="Single"
-                CanUserAddRows="False" 
+                CanUserAddRows="False"
+                PreviewKeyDown="table_PreviewKeyDown"
                 LostFocus="stepTable_LostFocus"
                 SelectionChanged="stepTable_SelectionChanged">
 
@@ -245,6 +246,8 @@
                 ItemsSource="{Binding Path=FastTable}"    
                 CanUserResizeRows="False"    
                 CanUserAddRows="False"
+                PreviewKeyDown="table_PreviewKeyDown"
+                LostFocus="fastTable_LostFocus"
                 SelectionChanged="FastTable_SelectionChanged">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Fast #" Binding="{Binding Path=Fast}" IsReadOnly="True" Width="40*"/>
