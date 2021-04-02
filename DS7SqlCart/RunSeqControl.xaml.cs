@@ -290,19 +290,25 @@ namespace DS7TrqCartWpf
 
         private void generateQRCodeWindow()
         {
+            modDatabase.AppendLogString(string.Format("enter: generateQRCodeWindow() {0}", qrCodeScanTextBox.Text));
             Dispatcher.BeginInvoke((Action)delegate ()
             {
-                if (IsWindowOpen<QRCodeGeneratorControl>())
+                if (!IsWindowOpen<QRCodeGeneratorControl>())
                 {
-                    qrCodeGeneratorControlWindow.Close();
+                    qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
+                    qrCodeGeneratorControlWindow.Show();
+                    var vin = qrCodeScanTextBox.Text;
+                    var qrCodeFilename = qrCodeScanTextBox.Text;
+                    int seqId = LingGetSeqIdFromCategory3Label(vin);
+                    if (seqId != -1)
+                    {
+                        LinqOpenCurrBuildAndSeq(-1, seqId);
+                    }
+                    qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 }
-                qrCodeGeneratorControlWindow = new QRCodeGeneratorControl();
-                qrCodeGeneratorControlWindow.Show();
-                var qrCodeString = qrCodeScanTextBox.Text;
-                var qrCodeFilename = qrCodeScanTextBox.Text;
-                qrCodeGeneratorControlWindow.ShowQRCode(qrCodeString, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 resetQRCodeText();
             });
+            modDatabase.AppendLogString(string.Format("exit: generateQRCodeWindow() {0}", qrCodeScanTextBox.Text));
         }
 
         public void resetQRCodeText()
