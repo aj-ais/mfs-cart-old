@@ -31,8 +31,9 @@ namespace DS7Cart
         public Func<string> onGet_pstrToolSerial;
         public Action<string> onSet_pstrToolSerial;
 
-
         public static Action<string> onSplashHint;
+
+        public Action<string> onGuiBarCodeRead;
 
         public Action<bool> onMyAPI_evChangeConnectionStatus;
         public Action<float, float, string> onUpdateControls_evNewRundown;
@@ -821,28 +822,25 @@ namespace DS7Cart
 
         public bool OnVehicleIDNumber(int connector, int connection_index, int spNumber, string vin, string ident2, string ident3, string ident4)
         {
+            if (vin != null && vin.Length > 0)
+            {
+                vin = vin.Split('\r')[0];
+            }
+            int seqId = -1; 
             modDatabase.AppendLogString(string.Format("enter: OnVehicleIDNumber() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, vin, ident2, ident3, ident4));
             try
             {
                 if(vin != null && vin.Length > 0)
                 {
-                    vin = vin.Split('\r')[0];
-                    int seqId = SeqIdFromCategory3Label(vin);
-                    doBeginInvoke((Action)delegate ()
-                    {
-                        if (!DS7TrqCartWpf.RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
-                        {
-                            DS7TrqCartSql.QRCodeGeneratorControl qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
-                            qrCodeGeneratorControlWindow.Show();
-                            qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
-                        }
-                    });
+                    seqId = SeqIdFromCategory3Label(vin);
+
+                    onGuiBarCodeRead(vin);
                 }
             }
             catch (Exception)
             {
             }
-            modDatabase.AppendLogString(string.Format("exit: OnVehicleIDNumber() {0} {1} {2} {3} {4} {5} {6}", connector, connection_index, spNumber, vin, ident2, ident3, ident4));
+            modDatabase.AppendLogString(string.Format("exit: OnVehicleIDNumber() {0} {1} {2} {3} {4} {5} {6} seq.id={7}", connector, connection_index, spNumber, vin, ident2, ident3, ident4, seqId));
             return true;
         }
 

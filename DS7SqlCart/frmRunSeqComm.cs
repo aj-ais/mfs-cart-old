@@ -186,6 +186,17 @@ namespace DS7TrqCartWpf
                 return seqId; 
             };
 
+            myComm.onGuiBarCodeRead = (string barCode) => {
+                Dispatcher.BeginInvoke((Action)delegate () {
+                    if (!DS7TrqCartWpf.RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
+                    {
+                        DS7TrqCartSql.QRCodeGeneratorControl qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
+                        qrCodeGeneratorControlWindow.Show();
+                        qrCodeGeneratorControlWindow.ShowQRCode(barCode, QRCoder.QRCodeGenerator.ECCLevel.Q, barCode);
+                    }
+                });
+            };
+
 
             myComm.doBeginInvoke = delegate (Delegate func)
             {
