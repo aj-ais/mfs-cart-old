@@ -540,6 +540,7 @@ namespace XSoftOpen {
 
 		System::IO::Ports::SerialPort^ barCodePort = nullptr; 
 		void OnSerialDataReceived(System::Object^ sender, System::IO::Ports::SerialDataReceivedEventArgs^ e);
+		void Try2OpenPort(Object^ obj); 
 	};
 };
 
