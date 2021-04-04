@@ -188,12 +188,13 @@ namespace DS7TrqCartWpf
 
             myComm.onGuiBarCodeRead = (string barCode) => {
                 Dispatcher.BeginInvoke((Action)delegate () {
-                    if (!DS7TrqCartWpf.RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
+                    if (DS7TrqCartWpf.RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
                     {
-                        DS7TrqCartSql.QRCodeGeneratorControl qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
-                        qrCodeGeneratorControlWindow.Show();
-                        qrCodeGeneratorControlWindow.ShowQRCode(barCode, QRCoder.QRCodeGenerator.ECCLevel.Q, barCode);
+                        qrCodeGeneratorControlWindow.Close();
                     }
+                    qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
+                    qrCodeGeneratorControlWindow.Show();
+                    qrCodeGeneratorControlWindow.ShowQRCode(barCode, QRCoder.QRCodeGenerator.ECCLevel.Q, barCode);
                 });
             };
 
