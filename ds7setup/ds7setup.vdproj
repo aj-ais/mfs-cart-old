@@ -2584,7 +2584,7 @@
                 {
                 "Name" = "8:.NET Framework"
                 "Message" = "8:[VSDNETMSG]"
-                "FrameworkVersion" = "8:.NETFramework,Version=v4.7.2"
+                "FrameworkVersion" = "8:.NETFramework,Version=v4.6.1"
                 "AllowLaterVersions" = "11:FALSE"
                 "InstallUrl" = "8:http://go.microsoft.com/fwlink/?LinkId=863262"
                 }
@@ -9248,7 +9248,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:ds7cart"
         "ProductCode" = "8:{F2ABFF17-A643-432E-9D3F-082B5AB9BF66}"
-        "PackageCode" = "8:{8DB943D0-F613-4273-A47E-119AF371AA9A}"
+        "PackageCode" = "8:{14D7E74B-26AF-452A-9AF0-46187B8C001F}"
         "UpgradeCode" = "8:{CFA947A2-734F-4D56-9A5E-06EB30977955}"
         "AspNetVersion" = "8:"
         "RestartWWWService" = "11:FALSE"
