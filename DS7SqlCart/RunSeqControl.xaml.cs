@@ -300,7 +300,6 @@ namespace DS7TrqCartWpf
                 myComm.onGet_SeqIdFromCategory3Label(vin);
                 qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 resetQRCodeText();
-                App.MainWindow.qRCodeWindowTracker.IsTriggered = true;
             });
             modDatabase.AppendLogString(string.Format("exit: generateQRCodeWindow() {0}", qrCodeScanTextBox.Text));
         }

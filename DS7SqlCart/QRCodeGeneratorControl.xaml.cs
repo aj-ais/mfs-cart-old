@@ -23,6 +23,7 @@ namespace DS7TrqCartSql
         public QRCodeGeneratorControl()
         {
             InitializeComponent();
+            DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = true;
         }
 
         // Print the file.
