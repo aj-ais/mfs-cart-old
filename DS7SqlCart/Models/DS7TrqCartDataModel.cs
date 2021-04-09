@@ -849,6 +849,29 @@ namespace DS7TrqCartWpf
         }
     }
 
+    public class AQRCodeWindowTracker : INotifyPropertyChanged // it is a static resource datamodel:AQRCodeWindowTracker
+    {
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void NotifyPropertyChanged(String propertyName)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        private bool _isTriggered;
+        public bool IsTriggered { get { return _isTriggered; } set { _isTriggered = value; NotifyPropertyChanged("IsTriggered"); ; NotifyPropertyChanged("AColor"); } }
+
+        public string AColor
+        {
+            get
+            {
+                return _isTriggered ? "LawnGreen" : "Yellow";
+            }
+        }
+    }
+
     public class ADispatcher // A wrapper around Dispatcher object to simplify various checks.
     {
         public static Dispatcher dispatcher = null;

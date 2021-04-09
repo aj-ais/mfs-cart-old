@@ -42,7 +42,7 @@ namespace DS7TrqCartWpf
 
         private DS7TrqCartDataModel _ds7TrqCartDataModel;
 
-        private QRCodeGeneratorControl qrCodeGeneratorControlWindow;
+        internal QRCodeGeneratorControl qrCodeGeneratorControlWindow;
 
         public string pstrToolSerial;
 
@@ -80,7 +80,7 @@ namespace DS7TrqCartWpf
         string[] StatesDesc = new string[(int)States.TOTAL_STATES + 1];
         string[] EventCodesDesc = new string[(int)EventCodes.TOTAL_EVCODES + 1];
 
-        private bool readFromScanner = false;
+        internal bool readFromScanner = false;
         private bool selectedHeaderTextBox = false;
         private bool scanningInput = false;
 
@@ -279,7 +279,6 @@ namespace DS7TrqCartWpf
                         break;
                     default:
                         e.Handled = true;
-                        scanningInput = true;
                         break;
                 }
             }
@@ -298,13 +297,10 @@ namespace DS7TrqCartWpf
                 qrCodeGeneratorControlWindow.Show();
                 var vin = qrCodeScanTextBox.Text;
                 var qrCodeFilename = qrCodeScanTextBox.Text;
-                int seqId = LingGetSeqIdFromCategory3Label(vin);
-                if (seqId != -1)
-                {
-                    LinqOpenCurrBuildAndSeq(-1, seqId);
-                }
+                myComm.onGet_SeqIdFromCategory3Label(vin);
                 qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 resetQRCodeText();
+                App.MainWindow.qRCodeWindowTracker.IsTriggered = true;
             });
             modDatabase.AppendLogString(string.Format("exit: generateQRCodeWindow() {0}", qrCodeScanTextBox.Text));
         }

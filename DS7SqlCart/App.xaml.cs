@@ -19,6 +19,7 @@ namespace DS7TrqCartWpf
     /// </summary>
     public partial class App : Application
     {
+        public static MainWindow MainWindow { get; set; }
         public static RunSeqControl RunSeqCtrl { get; set; }
         public static IpAddressListControl iPAddressListCtrl { get; set; }
         public static ShowRundownsControl ShowRundownCtrl { get; set; }
