@@ -156,12 +156,10 @@ namespace DS7TrqCartWpf
         {
             var window = Window.GetWindow(this);
             window.KeyDown += new System.Windows.Input.KeyEventHandler(runSeqControl_KeyDown);
-            readFromScanner = true;
         }
 
         private void cmbBuildNames_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
-            readFromScanner = false;
             if (e.Key == Key.Enter)
             {
                 if (cboBuildNamesValidating())
@@ -185,7 +183,6 @@ namespace DS7TrqCartWpf
 
         private void Description_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
-            readFromScanner = false;
             if (selectedHeaderTextBox)
             {
                 switch (e.Key)
@@ -2366,7 +2363,6 @@ namespace DS7TrqCartWpf
 
         private void cmbBuildNames_LostFocus(object sender, RoutedEventArgs e)
         {
-            readFromScanner = !selectedHeaderTextBox;
             modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_LostFocus() {0} {1}", "!", "!"));
             if (cboBuildNamesValidating())
             {
@@ -2377,21 +2373,18 @@ namespace DS7TrqCartWpf
 
         public void stepTable_LostFocus(object sender, RoutedEventArgs e)
         {
-            readFromScanner = !cmbBuildNames.IsFocused && !selectedHeaderTextBox;
             modDatabase.AppendLogString(string.Format("enter: stepTable_LostFocus() {0} {1}", "!", "!"));
             modDatabase.AppendLogString(string.Format("exit: stepTable_LostFocus() {0} {1}", "!", "!"));
         }
 
         public void fastTable_LostFocus(object sender, RoutedEventArgs e)
         {
-            readFromScanner = !cmbBuildNames.IsFocused && !selectedHeaderTextBox;
             modDatabase.AppendLogString(string.Format("enter: fastTable_LostFocus() {0} {1}", "!", "!"));
             modDatabase.AppendLogString(string.Format("exit: fastTable_LostFocus() {0} {1}", "!", "!"));
         }
 
         private void Description_MouseUp(object sender, RoutedEventArgs e)
         {
-            readFromScanner = false;
             modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {1} {0}", "!", "!"));
             modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {1} {0}", "!", "!"));
         }
@@ -2399,7 +2392,6 @@ namespace DS7TrqCartWpf
         private void Description_LostFocus(object sender, RoutedEventArgs e)
         {
             selectedHeaderTextBox = false;
-            readFromScanner = !cmbBuildNames.IsFocused;
             modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
             modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
         }
@@ -2431,15 +2423,32 @@ namespace DS7TrqCartWpf
         {
         }
 
+        static private int cmbBuildNames_counter = 0;
         private void cmbBuildNames_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_SelectionChanged() {0} {1}", "!", "!"));
             if (_ds7TrqCartDataModel.BuildNames.Count > 0 && _ds7TrqCartDataModel.SelectedBuildName != null)
             {
-                var obj = Task.Run(() =>
+                if(++cmbBuildNames_counter == 1)
                 {
-                    cboBuildNamesSelectedIndexChanged();
-                });
+                    var obj = Task.Run(async () =>
+                    {
+                        int j = 0;
+                        while (j++ < 15)
+                        {
+                            await Task.Delay(100);
+                            if(cmbBuildNames_counter > 1)
+                            {
+                                j = 0;
+                                cmbBuildNames_counter = 1; 
+                            }
+                        }
+                        await Dispatcher.BeginInvoke((Action)delegate ()
+                        {
+                            cboBuildNamesSelectedIndexChanged();
+                        });
+                    });
+                }
             }
             modDatabase.AppendLogString(string.Format("exit: cmbBuildNames_SelectionChanged() {0} {1}", "!", "!"));
         }

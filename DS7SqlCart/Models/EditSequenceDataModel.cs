@@ -523,9 +523,9 @@ namespace DS7TrqCartWpf
         private EditSequenceDataModel()
         {
             vehicleLabel = "Vehicle";
-            modelYearLabel = "Model Year";
-            buildTypeLabel = "Build Type";
-            areaLabel = "Area";
+            modelYearLabel = "";
+            buildTypeLabel = "SELECTION";
+            areaLabel = "Location";
             descriptionLabel = "Description";
 
             editStepTable = new ObservableCollection<DS7TrqCartWpf.TableModel>();
