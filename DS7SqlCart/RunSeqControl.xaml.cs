@@ -2349,15 +2349,32 @@ namespace DS7TrqCartWpf
         {
         }
 
+        static private int cmbBuildNames_counter = 0;
         private void cmbBuildNames_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_SelectionChanged() {0} {1}", "!", "!"));
             if (_ds7TrqCartDataModel.BuildNames.Count > 0 && _ds7TrqCartDataModel.SelectedBuildName != null)
             {
-                var obj = Task.Run(() =>
+                if(++cmbBuildNames_counter == 1)
                 {
-                    cboBuildNamesSelectedIndexChanged();
-                });
+                    var obj = Task.Run(async () =>
+                    {
+                        int j = 0;
+                        while (j++ < 15)
+                        {
+                            await Task.Delay(100);
+                            if(cmbBuildNames_counter > 1)
+                            {
+                                j = 0;
+                                cmbBuildNames_counter = 1; 
+                            }
+                        }
+                        await Dispatcher.BeginInvoke((Action)delegate ()
+                        {
+                            cboBuildNamesSelectedIndexChanged();
+                        });
+                    });
+                }
             }
             modDatabase.AppendLogString(string.Format("exit: cmbBuildNames_SelectionChanged() {0} {1}", "!", "!"));
         }

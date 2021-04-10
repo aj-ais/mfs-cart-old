@@ -383,10 +383,15 @@ namespace DS7Cart
                             {
                                 toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
                             }
+                            else
+                            {
+                                toolinfo.sngMaxSpeed = 0; 
+                            }
 
                             ToolLib.ToolInfo[x] = toolinfo;
                             toolinfo.intCurrentStepNumber = -1;
 
+                            modDatabase.AppendLogString(string.Format("tool: DiscoverOPSpindlesMaxTorque() {0} {1} {2} {3}", producer_index, toolinfo.strSpNumber, toolinfo.strToolName, toolinfo.sngMaxSpeed));
                             rc = true; 
                             break;
                         }
@@ -1019,7 +1024,11 @@ namespace DS7Cart
 
                 bool selectAnyway = false/*isNOProt && i == ToolLib.ToolsTot*/;
 
-                if(ToolLib.ToolInfo[i].sngMaxSpeed == 0 && BasicAppSettings.iStage2Speed > 0)
+                if (ToolLib.ToolInfo[i].strSpNumber == null)
+                {
+                    continue;
+                }
+                if (ToolLib.ToolInfo[i].sngMaxSpeed == 0 && BasicAppSettings.iStage2Speed > 0)
                 {
                     continue; 
                 }
