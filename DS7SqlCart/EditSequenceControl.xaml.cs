@@ -43,6 +43,7 @@ namespace DS7TrqCartWpf
         {
             InitializeComponent();
 
+            model.PropertyChanged += OnModelChanges;
             DataContext = model;
         }
 
@@ -67,7 +68,8 @@ namespace DS7TrqCartWpf
 
         public void OnCloseEditSequenceControl(object sender, CloseEventArgs e)
         {
-            btnClose_Click(sender, null); 
+            btnClose_Click(sender, null);
+            model.PropertyChanged -= OnModelChanges;
         }
 
         public void Initialize()
@@ -145,8 +147,6 @@ namespace DS7TrqCartWpf
                         }
                     }
                 }
-
-                return;
             }
             catch (Exception ex)
             {
@@ -154,6 +154,7 @@ namespace DS7TrqCartWpf
             }
 
             model.PropertyChanged += OnModelChanges;
+            bSeqOpen = true;
         }
 
         private void OnModelChanges(object sender, PropertyChangedEventArgs e)
@@ -204,7 +205,7 @@ namespace DS7TrqCartWpf
         void LoadData(System.Linq.IQueryable<Step> steps)
         {
             maxStepNumber = 0; 
-            model.PropertyChanged -= OnModelChanges;
+            //model.PropertyChanged -= OnModelChanges;
             try
             {
                 model.EditStepTable.Clear(); 
@@ -226,7 +227,7 @@ namespace DS7TrqCartWpf
             {
                 App.RunSeqCtrl.DisplayException(ex);
             }
-            model.PropertyChanged += OnModelChanges;
+            //model.PropertyChanged += OnModelChanges;
 
             model.ChangedExternally = false;
         }
@@ -237,7 +238,7 @@ namespace DS7TrqCartWpf
 
             //fRunSeqForm.fastTable.SelectedIndex = 0;
 
-            model.PropertyChanged -= OnModelChanges;
+            //model.PropertyChanged -= OnModelChanges;
 
             if (bSeqHasSteps)
             {
@@ -309,7 +310,7 @@ namespace DS7TrqCartWpf
 
             }
 
-            model.PropertyChanged += OnModelChanges;
+            //model.PropertyChanged += OnModelChanges;
 
             model.ChangedExternally = false;
         }
@@ -448,6 +449,22 @@ namespace DS7TrqCartWpf
 
             try
             {
+                using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+                {
+                    ctx.Log = Console.Out;
+                    var aCont =
+                        from sequence in ctx.Sequences
+                        where sequence.SeqID == App.CurrEdit_SeqId
+                        orderby sequence.SeqID
+                        select sequence;
+
+                    Sequence aSequence = aCont.SingleOrDefault();
+
+                    aSequence.Category3Label = model.BuildType; 
+                    ctx.SubmitChanges();
+                }
+
+
                 btnApply.IsEnabled = false;
                 model.ChangedExternally = false;
             }
@@ -568,7 +585,7 @@ namespace DS7TrqCartWpf
 
         private void ResetModelData()
         {
-            model.PropertyChanged -= OnModelChanges;
+            //model.PropertyChanged -= OnModelChanges;
 
             model.NumFastenersRequired = "1";
             if(string.IsNullOrEmpty(model.FastPartNumber)) {
@@ -591,7 +608,7 @@ namespace DS7TrqCartWpf
             model.LowAngle = "0";
             model.PreFastThresholdTq = "0.5";
 
-            model.PropertyChanged += OnModelChanges;
+            //model.PropertyChanged += OnModelChanges;
 
             model.ChangedExternally = false;
         }
@@ -737,7 +754,7 @@ namespace DS7TrqCartWpf
 
         private void CopyStepFromClipboard()
         {
-            model.PropertyChanged -= OnModelChanges;
+            //model.PropertyChanged -= OnModelChanges;
 
             model.CtldStepDescription = ClipBoard.Desc.ToString();
             model.NumFastenersRequired = ClipBoard.NumFastReqd.ToString();
@@ -761,7 +778,7 @@ namespace DS7TrqCartWpf
             model.TargetAngle = ClipBoard.TargetAng.ToString();
             model.LowAngle = ClipBoard.LowAngLim.ToString();
 
-            model.PropertyChanged += OnModelChanges;
+            //model.PropertyChanged += OnModelChanges;
         }
 
         private void UpdateEditButtons()
@@ -942,7 +959,7 @@ namespace DS7TrqCartWpf
 
         private void InitComboBoxWithTorqueUnits()
         {
-            model.PropertyChanged -= OnModelChanges;
+            //model.PropertyChanged -= OnModelChanges;
             model.TorqueUnits.Clear();
             model.TorqueUnits.Add("Nm");
             model.TorqueUnits.Add("kgm");
@@ -950,8 +967,12 @@ namespace DS7TrqCartWpf
             model.TorqueUnits.Add("lb-ft");
             model.TorqueUnits.Add("lb-in");
             model.TorqueUnits.Add("oz-in");
-            model.PropertyChanged += OnModelChanges;
+            //model.PropertyChanged += OnModelChanges;
         }
 
+        private void txtUPC_KeyDown(object sender, KeyEventArgs e)
+        {
+
+        }
     }
 }
