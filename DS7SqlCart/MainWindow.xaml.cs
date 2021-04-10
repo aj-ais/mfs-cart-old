@@ -24,7 +24,8 @@ namespace DS7TrqCartWpf
     public partial class MainWindow : Window
     {
         RunSeqControl runSeqCtrl;
-        static MainWindow me; 
+        static MainWindow me;
+        internal AQRCodeWindowTracker qRCodeWindowTracker;
         public MainWindow()
         {
             App.AppInit(); 
@@ -83,6 +84,9 @@ namespace DS7TrqCartWpf
                 ATimerTracker tracker = (ATimerTracker)FindResource("timerTracker");
                 tracker.PropertyChanged += ActivateTimer_PropertyChanged;
 
+                qRCodeWindowTracker = (AQRCodeWindowTracker)FindResource("qrCodeWindowTracker");
+                qRCodeWindowTracker.PropertyChanged += ActivateQRCodeWindow_PropertyChanged;
+
                 mnuOptions.Visibility = Visibility.Collapsed; 
 
                 InitializeControls();
@@ -120,6 +124,8 @@ namespace DS7TrqCartWpf
 
         private void InitializeControls()
         {
+            App.MainWindow = this;
+
             App.RunSeqCtrl = new RunSeqControl
             {
                 Margin = new Thickness(10, 10, 10, 5)
@@ -392,87 +398,115 @@ namespace DS7TrqCartWpf
             }
         }
 
-        private static void ActivateTimer_PropertyChanged(Object sender, PropertyChangedEventArgs args)
+        private static void ActivateQRCodeWindow_PropertyChanged(Object sender, PropertyChangedEventArgs args)
         {
+            AQRCodeWindowTracker aQRCodeWindowTracker = (AQRCodeWindowTracker)sender;
             if (args.PropertyName == "IsTriggered")
             {
-                ATimerTracker item = (ATimerTracker)sender;
-                if (item.IsTriggered)
+                if (!aQRCodeWindowTracker.IsTriggered && RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
                 {
-                    if(item.ATimer != null)
+                    if (!App.RunSeqCtrl.qrCodeGeneratorControlWindow.isClosing)
                     {
-                        item.ATimer.Change(5 * 60000, 0); 
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.Close();
                     }
-                    else
-                    {
-                        try
-                        {
-                            WarningForm warning = new DS7TrqCartWpf.WarningForm()
-                            {
-                                Title = "Security: Enter Password",
-                                WarningText = "",
-                                WindowStartupLocation = WindowStartupLocation.CenterScreen
-                            };
-                            warning.txtCaution.Visibility = Visibility.Collapsed;
-                            warning.boxPassword.Visibility = Visibility.Visible;
-                            warning.boxPassword.Width = warning.Width * 0.95;
-                            warning.boxPassword.Focus(); 
-                            warning.ShowDialog();
-
-                            string passw = warning.boxPassword.Password;
-
-                            int j = (from aPassw in CartConfig.GenCfgType.Passw where aPassw == passw select aPassw).Count();
-                            if(j > 0)
-                            {
-                                item.ATimer = new Timer((object state) =>
-                                {
-                                    ATimerTracker tracker = (ATimerTracker)me.FindResource("timerTracker");
-                                    tracker.IsTriggered = false;
-
-                                }, null, 5 * 60000, 0);
-
-                                Task.Delay(10).ContinueWith(p =>
-                                {
-                                    App.Current.Dispatcher.Invoke(() => {
-                                        me.mnuOptions.Visibility = Visibility.Visible;
-                                        App.RunSeqCtrl.cmbBuildNames.IsEditable = true;
-                                        App.RunSeqCtrl.cmbBuildNames.IsEnabled = true;
-                                    });
-                                });
-                            }
-                            else
-                            {
-                                item.IsTriggered = false; 
-                            }
-                        }
-                        catch (Exception)
-                        {
-                            item.IsTriggered = false;
-                        }
-                    }
-                }
-                else
+                } else if (aQRCodeWindowTracker.IsTriggered && !RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
                 {
-                    item.ATimer = null;
-                    Task.Delay(10).ContinueWith(p =>
-                    {
-                        App.Current.Dispatcher.Invoke(() => {
-                            if (me.tabItemPermanentSequences.Visibility == Visibility.Visible)
-                            {
-                                me.btnPermanentSequencesClose_Click(null, null);
-                            }
-                            if (me.tabItemSequences.Visibility == Visibility.Visible)
-                            {
-                                me.btnSequencesClose_Click(null, null);
-                            }
-                            me.mnuOptions.Visibility = Visibility.Collapsed;
-                            App.RunSeqCtrl.cmbBuildNames.IsEditable = false;
-                            App.RunSeqCtrl.cmbBuildNames.IsEnabled = false;
-                        });
-                    });
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Show();
+                    var vin = App.RunSeqCtrl.qrCodeScanTextBox.Text;
+                    var qrCodeFilename = App.RunSeqCtrl.qrCodeScanTextBox.Text;
+                    App.RunSeqCtrl.myComm.onGet_SeqIdFromCategory3Label(vin);
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
+                    App.RunSeqCtrl.readFromScanner = false;
+                    App.RunSeqCtrl.resetQRCodeText();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Activate();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Focus();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Focus();
                 }
             }
         }
 
-    }
+        private static void ActivateTimer_PropertyChanged(Object sender, PropertyChangedEventArgs args)
+            {
+                if (args.PropertyName == "IsTriggered")
+                {
+                    ATimerTracker item = (ATimerTracker)sender;
+                    if (item.IsTriggered)
+                    {
+                        if(item.ATimer != null)
+                        {
+                            item.ATimer.Change(5 * 60000, 0); 
+                        }
+                        else
+                        {
+                            try
+                            {
+                                WarningForm warning = new DS7TrqCartWpf.WarningForm()
+                                {
+                                    Title = "Security: Enter Password",
+                                    WarningText = "",
+                                    WindowStartupLocation = WindowStartupLocation.CenterScreen
+                                };
+                                warning.txtCaution.Visibility = Visibility.Collapsed;
+                                warning.boxPassword.Visibility = Visibility.Visible;
+                                warning.boxPassword.Width = warning.Width * 0.95;
+                                warning.boxPassword.Focus(); 
+                                warning.ShowDialog();
+
+                                string passw = warning.boxPassword.Password;
+
+                                int j = (from aPassw in CartConfig.GenCfgType.Passw where aPassw == passw select aPassw).Count();
+                                if(j > 0)
+                                {
+                                    item.ATimer = new Timer((object state) =>
+                                    {
+                                        ATimerTracker tracker = (ATimerTracker)me.FindResource("timerTracker");
+                                        tracker.IsTriggered = false;
+
+                                    }, null, 5 * 60000, 0);
+
+                                    Task.Delay(10).ContinueWith(p =>
+                                    {
+                                        App.Current.Dispatcher.Invoke(() => {
+                                            me.mnuOptions.Visibility = Visibility.Visible;
+                                            App.RunSeqCtrl.cmbBuildNames.IsEditable = true;
+                                            App.RunSeqCtrl.cmbBuildNames.IsEnabled = true;
+                                        });
+                                    });
+                                }
+                                else
+                                {
+                                    item.IsTriggered = false; 
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                item.IsTriggered = false;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        item.ATimer = null;
+                        Task.Delay(10).ContinueWith(p =>
+                        {
+                            App.Current.Dispatcher.Invoke(() => {
+                                if (me.tabItemPermanentSequences.Visibility == Visibility.Visible)
+                                {
+                                    me.btnPermanentSequencesClose_Click(null, null);
+                                }
+                                if (me.tabItemSequences.Visibility == Visibility.Visible)
+                                {
+                                    me.btnSequencesClose_Click(null, null);
+                                }
+                                me.mnuOptions.Visibility = Visibility.Collapsed;
+                                App.RunSeqCtrl.cmbBuildNames.IsEditable = false;
+                                App.RunSeqCtrl.cmbBuildNames.IsEnabled = false;
+                            });
+                        });
+                    }
+                }
+            }
+
+        }
 }

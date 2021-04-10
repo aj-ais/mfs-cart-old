@@ -17,11 +17,13 @@ namespace DS7TrqCartSql
     /// </summary>
     public partial class QRCodeGeneratorControl : Window
     {
+        internal bool isClosing = false;
         private string qrCodeFilename = null;
         private Bitmap qrCodeImageBitmap = null;
         public QRCodeGeneratorControl()
         {
             InitializeComponent();
+            DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = true;
         }
 
         // Print the file.
@@ -102,6 +104,16 @@ namespace DS7TrqCartSql
             }
         }
 
+        private void qrCodeTextBox_TextChanged(object sender, EventArgs e)
+        {
+            ShowQRCode(qrCodeTextBox.Text, QRCodeGenerator.ECCLevel.Q, qrCodeTextBox.Text);
+            var vin = qrCodeTextBox.Text;
+            if (qrCodeTextBox.Text.Length > 0)
+            {
+                DS7TrqCartWpf.App.RunSeqCtrl.myComm.onGet_SeqIdFromCategory3Label(vin);
+            }
+        }
+
         public void ShowQRCode(String qrCodeText, String qrCodeFilename)
         {
             qrCodeFilename = qrCodeFilename.Replace(@"""", " in");
@@ -123,21 +135,7 @@ namespace DS7TrqCartSql
 
             qrCodeImage.Source = BitmapToImageSource(qrCodeImageBitmap);
 
-            qrCodeImage.Width = Convert.ToInt32(qrCodeImageBitmap.Width * 0.25);
-            qrCodeImage.Height = Convert.ToInt32(qrCodeImageBitmap.Height * 0.25);
-
-            qrCodeTextBox.Text = qrCodeText;
-            System.Windows.Size textFieldSize = MeasureString(qrCodeText);
-            qrCodeTextBox.Width = textFieldSize.Width + Convert.ToInt32(qrCodeTextBox.Margin.Left);
-
-            Width = Convert.ToInt32(qrCodeImage.Width * 0.25) + (qrCodeImage.Margin.Left * 4);
-            Height = Convert.ToInt32(qrCodeImage.Margin.Top * 2 + qrCodeImage.Height +
-                qrCodeTextBox.Margin.Top + qrCodeTextBox.Height + qrCodePrintButton.Margin.Top + qrCodePrintButton.Height);
-
-            if (qrCodeTextBox.Width + (qrCodeTextBox.Margin.Left * 4) > Width)
-            {
-                Width = Convert.ToInt32(qrCodeTextBox.Width + qrCodeTextBox.Margin.Left * 4);
-            }
+            Width = Convert.ToInt32(qrCodeImage.Width) + (qrCodeImage.Margin.Left * 2.5);
 
             // Stretches the image to fit the pictureBox.
             qrCodeTextBox.Text = qrCodeText;
@@ -168,6 +166,12 @@ namespace DS7TrqCartSql
 
             // Stretches the image to fit the pictureBox.
             qrCodeTextBox.Text = qrCodeText;
+        }
+
+        void QRCodeGeneratorControl_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            isClosing = true;
+            DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = false;
         }
 
         private System.Windows.Size MeasureString(string candidate)
