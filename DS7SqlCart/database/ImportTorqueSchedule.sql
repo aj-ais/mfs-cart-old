@@ -1,6 +1,6 @@
 
-USE [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF]
-GO
+--USE [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF]
+--GO
 
 
 delete from [dbo].[Steps] where [SeqID] < 2000
@@ -36,6 +36,19 @@ cast([Torque Number] as nvarchar(10)) + ' ' + [System Abbreviation] + ' ' + [Siz
 
 FROM [dbo].[Sheet1$], @scheduleType
 
+
+
+DECLARE @BarCodeDetails TABLE (
+	[Category1Label] varchar(50), 
+	[Category4Label] varchar(50), 
+	BarCode	varchar(40)
+)
+
+INSERT INTO @BarCodeDetails
+select CONCAT([prefix], [Flange Torque Schedule]) as [Category1Label], cast([Torque Number] as nvarchar(10)) + ' ' + [System Abbreviation] + ' ' + [Size] as [Category4Label], BarCode
+FROM [dbo].[Sheet1$], @scheduleType where BarCode is not NULL
+
+update s set s.Category3Label = b.BarCode from dbo.Sequences s join @BarCodeDetails b on s.Category1Label = b.Category1Label and s.Category4Label = b.Category4Label
 
 
 
