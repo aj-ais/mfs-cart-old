@@ -80,10 +80,6 @@ namespace DS7TrqCartWpf
         string[] StatesDesc = new string[(int)States.TOTAL_STATES + 1];
         string[] EventCodesDesc = new string[(int)EventCodes.TOTAL_EVCODES + 1];
 
-        internal bool readFromScanner = false;
-        private bool selectedHeaderTextBox = false;
-        private bool scanningInput = false;
-
         //XCoreNetExtension xcoreNet = null;
         //XSoftOpenExtension xsoftOpenExtension = null;
 
@@ -152,12 +148,6 @@ namespace DS7TrqCartWpf
             toolsNetPlaceholder.Child = App.iPAddressListCtrl;
         }
 
-        private void runSeqControlLoaded(object sender, RoutedEventArgs e)
-        {
-            var window = Window.GetWindow(this);
-            window.KeyDown += new System.Windows.Input.KeyEventHandler(runSeqControl_KeyDown);
-        }
-
         private void cmbBuildNames_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
@@ -170,115 +160,63 @@ namespace DS7TrqCartWpf
             }
         }
 
-        private void table_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter)
-            {
-                if (scanningInput)
-                {
-                    runSeqControl_KeyDown(sender, e);
-                }
-            }
-        }
-
         private void Description_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
-            if (selectedHeaderTextBox)
+            switch (e.Key)
             {
-                switch (e.Key)
+                case Key.RightShift:
+                case Key.RightCtrl:
+                case Key.RightAlt:
+                case Key.Right:
+                case Key.Left:
+                case Key.LeftAlt:
+                case Key.LeftCtrl:
+                case Key.LeftShift:
+                    return;
+            }
+
+            bool isHandled = false;
+
+            char s = KeyEventUtility.GetCharFromKey(e.Key);
+            if (s != '\r')
+            {
+                ObservableCollection<StepTableModel> StepTable = DS7TrqCartDataModel.GetInstance().StepTable;
+
+                string text = ((TextBox)sender).Text + s;
+
+                int j;
+
+                if (text[0] >= '0' && text[0] <= '9')
                 {
-                    case Key.RightShift:
-                    case Key.RightCtrl:
-                    case Key.RightAlt:
-                    case Key.Right:
-                    case Key.Left:
-                    case Key.LeftAlt:
-                    case Key.LeftCtrl:
-                    case Key.LeftShift:
-                        return;
+                    j = (from aStep in StepTable
+                         where aStep.PartNumber.StartsWith(text)
+                         select Convert.ToInt32(aStep.Step)).FirstOrDefault();
+                }
+                else
+                {
+                    j = (from aStep in StepTable
+                         where aStep.Description.StartsWith(text)
+                         select Convert.ToInt32(aStep.Step)).FirstOrDefault();
                 }
 
-                bool isHandled = false;
-
-                char s = KeyEventUtility.GetCharFromKey(e.Key);
-                if (s != '\r')
+                if (j > 0)
                 {
-                    ObservableCollection<StepTableModel> StepTable = DS7TrqCartDataModel.GetInstance().StepTable;
-
-                    string text = ((TextBox)sender).Text + s;
-
-                    int j;
-
-                    if (text[0] >= '0' && text[0] <= '9')
+                    int n = j - 1;
+                    if (stepTable.SelectedIndex != n)
                     {
-                        j = (from aStep in StepTable
-                             where aStep.PartNumber.StartsWith(text)
-                             select Convert.ToInt32(aStep.Step)).FirstOrDefault();
-                    }
-                    else
-                    {
-                        j = (from aStep in StepTable
-                             where aStep.Description.StartsWith(text)
-                             select Convert.ToInt32(aStep.Step)).FirstOrDefault();
-                    }
-
-                    if (j > 0)
-                    {
-                        int n = j - 1;
-                        if (stepTable.SelectedIndex != n)
+                        var obj = Task.Run(async () =>
                         {
-                            var obj = Task.Run(async () =>
+                            await Task.Delay(10);
+                            await Dispatcher.BeginInvoke((Action)delegate ()
                             {
-                                await Task.Delay(10);
-                                await Dispatcher.BeginInvoke((Action)delegate ()
-                                {
-                                    stepTable.SelectedIndex = n;
-                                });
+                                stepTable.SelectedIndex = n;
                             });
-                        }
+                        });
                     }
-                    //isHandled = j <= 0;
                 }
-                e.Handled = isHandled;
+                //isHandled = j <= 0;
             }
-        }
-
-        private void runSeqControl_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
-        {
-            if (readFromScanner)
-            {
-                int keyValue = (int) e.Key;
-
-                switch (keyValue)
-                {
-                    case int key when ((key >= 34 && key <= 43) || (key >= 74 && key <= 83)):
-                        int digit = -1;
-                        if (key >= 34 && key <= 43)
-                        {
-                            digit = key - 34;
-                        } else
-                        {
-                            digit = key - 74;
-                        }
-                        qrCodeScanTextBox.Text += digit.ToString();
-                        e.Handled = true;
-                        scanningInput = true;
-                        break;
-                    case int key when (key >= 44 && key <= 69):
-                        qrCodeScanTextBox.Text += e.Key;
-                        e.Handled = true;
-                        scanningInput = true;
-                        break;
-                    case int key when (key == 6):
-                        generateQRCodeWindow();
-                        scanningInput = false;
-                        e.Handled = true;
-                        break;
-                    default:
-                        e.Handled = true;
-                        break;
-                }
-            }
+            e.Handled = isHandled;
         }
 
         private void generateQRCodeWindow()
@@ -2378,15 +2316,8 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: fastTable_LostFocus() {0} {1}", "!", "!"));
         }
 
-        private void Description_MouseUp(object sender, RoutedEventArgs e)
-        {
-            modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {1} {0}", "!", "!"));
-            modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {1} {0}", "!", "!"));
-        }
-
         private void Description_LostFocus(object sender, RoutedEventArgs e)
         {
-            selectedHeaderTextBox = false;
             modDatabase.AppendLogString(string.Format("enter: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
             modDatabase.AppendLogString(string.Format("exit: descriptionHeader_LostFocus() {0} {1}", "!", "!"));
         }
