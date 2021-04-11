@@ -1,6 +1,34 @@
 
 function prompt{'>'}
 
+$currentLocation = (get-location).Path
+write-host $currentLocation
+
+
+$doInstallSqlServer=$false
+$x=$error.count
+try {
+	import-module -ErrorAction stop -name sqlserver
+}
+catch {
+	$doInstallSqlServer=$true
+}
+if(-not $doInstallSqlSErver) {
+	$doInstallSqlServer = $x -ne $error.count
+}
+
+if($doInstallSqlServer) {
+	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls -bor [Net.SecurityProtocolType]::Tls11 -bor [Net.SecurityProtocolType]::Tls12
+	Install-PackageProvider -Name NuGet
+	install-module -Name SqlServer -AllowClobber
+	install-module -Name ImportExcel -AllowClobber
+	import-module sqlserver
+}
+
+
+
+
+
 # $sqlparams = @{'server'='(LocalDB)\MSSQLLocalDB';'Database'='C:\DS7CART\SEQUENCE\DS7CARTSEQUENCES.MDF'}
 $sqlparams = @{'server'='(LocalDB)\MSSQLLocalDB';'Database'='C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES.MDF'}
 
@@ -19,7 +47,16 @@ function logSqlExceptionString {
 }
 
 
-$fileName = join-path (get-location).Path 'FBTorques.xlsx'
+try {
+    invoke-sqlcmd -ErrorAction stop -server '(LocalDB)\MSSQLLocalDB' -inputfile ".\importFBDatabaseWorkFiles\SQLAttachDS7CartSequences.sql"
+}
+catch {
+	logSqlExceptionString($_)
+}
+
+
+
+$fileName = join-path (get-location).Path 'importFBDatabaseWorkFiles\FBTorques.xlsx'
 $workSheets = @('Sheet1', 'Sheet2', 'Sheet3')
 $workSheets.foreach({
     try {
@@ -43,7 +80,7 @@ $workSheets.foreach({
 
 
 try {
-    invoke-sqlcmd @sqlparams -inputfile ".\ImportTorqueSchedule.sql"
+    invoke-sqlcmd @sqlparams -inputfile ".\importFBDatabaseWorkFiles\SQLImportTorqueSchedule.sql"
 }
 catch {
 	logSqlExceptionString($_)
@@ -51,7 +88,7 @@ catch {
 
 
 try {
-    invoke-sqlcmd @sqlparams -inputfile ".\ImportTorqueElectricRoomV2.sql"
+    invoke-sqlcmd @sqlparams -inputfile ".\importFBDatabaseWorkFiles\SQLImportTorqueElectricRoomV2.sql"
 }
 catch {
 	logSqlExceptionString($_)
@@ -77,6 +114,9 @@ $sequencesCnt = $sequencesCnt['cnt']
 
 write-host ($sequencesCnt | ConvertTo-Json)
 
+
+Write-Host "Press any key to exit..."
+$Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
 
 
 
