@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:DS7TrqCartWpf"
              mc:Ignorable="d" 
-             d:DesignHeight="400" d:DesignWidth="900" Background="#55a8e0" Loaded="runSeqControlLoaded">
+             d:DesignHeight="400" d:DesignWidth="900" Background="#55a8e0">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -201,7 +201,6 @@
                 CanUserSortColumns="False"
                 SelectionMode="Single"
                 CanUserAddRows="False"
-                PreviewKeyDown="table_PreviewKeyDown"
                 LostFocus="stepTable_LostFocus"
                 SelectionChanged="stepTable_SelectionChanged">
 
@@ -210,7 +209,7 @@
                     <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="*">
                         <DataGridTextColumn.HeaderTemplate>
                             <DataTemplate>
-                                <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" LostFocus="Description_LostFocus" MouseUp="Description_MouseUp" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
+                                <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" LostFocus="Description_LostFocus" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
                             </DataTemplate>
                         </DataGridTextColumn.HeaderTemplate>
                     </DataGridTextColumn>
@@ -246,7 +245,6 @@
                 ItemsSource="{Binding Path=FastTable}"    
                 CanUserResizeRows="False"    
                 CanUserAddRows="False"
-                PreviewKeyDown="table_PreviewKeyDown"
                 LostFocus="fastTable_LostFocus"
                 SelectionChanged="FastTable_SelectionChanged">
                 <DataGrid.Columns>
