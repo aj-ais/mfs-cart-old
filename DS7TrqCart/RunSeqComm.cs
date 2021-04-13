@@ -1028,10 +1028,10 @@ namespace DS7Cart
                 {
                     continue;
                 }
-                if (ToolLib.ToolInfo[i].sngMaxSpeed == 0 && BasicAppSettings.iStage2Speed > 0)
-                {
-                    continue; 
-                }
+                //if (ToolLib.ToolInfo[i].sngMaxSpeed == 0 && BasicAppSettings.iStage2Speed > 0)
+                //{
+                //    continue; 
+                //}
                 if (ToolLib.ToolInfo[i].sngMaxSpeed > 0 && BasicAppSettings.iStage2Speed == 0)
                 {
                     continue;
