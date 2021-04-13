@@ -16,8 +16,7 @@ insert @scheduleType values('', 0, 1)
 
 DECLARE @stepType TABLE (prefix varchar(10), idOffset int, speedSuppressor int, [step#] int )
 insert @stepType values('', 0, 1, 1)
---insert @scheduleType values('AUDIT:', 500, 0, 2)
-insert @stepType values('AUDIT:', 0, 0, 2)
+--insert @stepType values('AUDIT:', 0, 0, 2)
 
 
 insert into [dbo].[Sequences]
