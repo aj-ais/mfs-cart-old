@@ -232,7 +232,6 @@ namespace DS7TrqCartWpf
                 qrCodeGeneratorControlWindow.Show();
                 var vin = qrCodeScanTextBox.Text;
                 var qrCodeFilename = qrCodeScanTextBox.Text;
-                myComm.onGet_SeqIdFromCategory3Label(vin);
                 qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
                 resetQRCodeText();
             });
