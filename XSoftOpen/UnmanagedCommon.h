@@ -163,6 +163,7 @@ struct ST_XCORE_BASIC_APPLICATION_SETTINGS: public ST_CORE_BASIC_APPLICATION_SET
 };
 
 extern FPMessageN2500 g_mid2500rootObj; // template object to set default values at startup time. 
+extern FPMessageDSTRParameterSetData g_mid7413rootObj;
 
 
 void Process_SendPSetLimits(int producer, int spindleNumber, ST_XCORE_BASIC_APPLICATION_SETTINGS& appl, FPMessageError& err);

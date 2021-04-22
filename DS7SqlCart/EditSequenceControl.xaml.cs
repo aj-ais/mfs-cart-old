@@ -180,7 +180,7 @@ namespace DS7TrqCartWpf
                 }
                 else
                 {
-                    model.ChangedExternally = true;
+                    model.HasChanged = true;
                     UpdateEditButtons(); 
                 }
             }
@@ -229,7 +229,7 @@ namespace DS7TrqCartWpf
             }
             //model.PropertyChanged += OnModelChanges;
 
-            model.ChangedExternally = false;
+            model.HasChanged = false;
         }
 
         private void LoadStep(Step aStep)
@@ -312,7 +312,7 @@ namespace DS7TrqCartWpf
 
             //model.PropertyChanged += OnModelChanges;
 
-            model.ChangedExternally = false;
+            model.HasChanged = false;
         }
 
         private void adjustRundownsStepNumber(short threshold)
@@ -353,7 +353,7 @@ namespace DS7TrqCartWpf
 
                     if (stepTable.SelectedIndex >= 0)
                     {
-                        if (model.ChangedExternally)
+                        if (model.HasChanged)
                         {
                             WriteStepToRecord();
                         }
@@ -411,7 +411,7 @@ namespace DS7TrqCartWpf
                 App.RunSeqCtrl.DisplayException(ex);
             }
 
-            model.ChangedExternally = false;
+            model.HasChanged = false;
         }
 
         private void DeleteCutStep()
@@ -464,9 +464,13 @@ namespace DS7TrqCartWpf
                     ctx.SubmitChanges();
                 }
 
+                if(model.HasChanged)
+                {
+                    WriteStepToRecord();
+                }
+
 
                 btnApply.IsEnabled = false;
-                model.ChangedExternally = false;
             }
             catch (Exception ex)
             {
@@ -525,7 +529,7 @@ namespace DS7TrqCartWpf
 
                 UpdatedStepNumber = aStep.Step_.ToString(); 
 
-                model.ChangedExternally = false; 
+                model.HasChanged = false; 
             }
             catch (Exception ex)
             {
@@ -610,7 +614,7 @@ namespace DS7TrqCartWpf
 
             //model.PropertyChanged += OnModelChanges;
 
-            model.ChangedExternally = false;
+            model.HasChanged = false;
         }
 
         private void InsertStepAndReload(DS7CartSequencesDataContext ctx, Step aStep)
@@ -638,7 +642,7 @@ namespace DS7TrqCartWpf
             int NewStepNum = ++maxStepNumber;
             try
             {
-                if (model.ChangedExternally)
+                if (model.HasChanged)
                 {
                     WriteStepToRecord();
                 }
@@ -675,7 +679,7 @@ namespace DS7TrqCartWpf
 
             try
             {
-                if (model.ChangedExternally)
+                if (model.HasChanged)
                 {
                     WriteStepToRecord();
                 }
@@ -827,7 +831,7 @@ namespace DS7TrqCartWpf
                     return;
                 }
 
-                if (model.ChangedExternally)
+                if (model.HasChanged)
                 {
                     WriteStepToRecord();
                 }
@@ -907,7 +911,7 @@ namespace DS7TrqCartWpf
                 {
                     // If record wasn't "Cut", we insert a new one for pasting into
                     //
-                    if (model.ChangedExternally)
+                    if (model.HasChanged)
                     {
                         WriteStepToRecord();
                     }

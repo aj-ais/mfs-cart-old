@@ -1719,7 +1719,28 @@ struct FPMessageDSTRParameterSetData : FPMessageDSTRParameterSetDataChange {
 
 	FPMessageDSTRParameterSetData(int spindle = 0, int revision = 2, BOOL fepheader_is_open_protocol = _g_fepheader_is_open_protocol) : FPMessageDSTRParameterSetDataChange(spindle, revision, fepheader_is_open_protocol) {
 		_mid = 7413;
+		_isLoaded = false; 
 	}
+
+	bool _isLoaded;
+	static void check(FPMessageDSTRParameterSetData* obj) {
+		obj->_isLoaded = true;
+	}
+	void loadTorqueControl() {
+		const char* initstr = "02837413001   51    015102001030104F 051 0600059607000779080000000900030510000677110000001200000013099990141009891500000016000000170000001800000019000000200000002100000722000000230000002400250000002600000027000028000029000000300000003100000032CW33 3400035036Nm  372021-04-09:23:16:34";
+		loadTemplate(initstr);
+	}
+	void loadTemplate(const char* initstr) {
+		CWsiSerializer<FPMessageDSTRParameterSetData> serializer(this, "M7413");
+		IWsiConsumerBase* callback = CreateAPICallback(check);
+		_isLoaded = false;
+		_gate.lock();
+		CFepParser::test(initstr, callback, &serializer);
+		_gate.unlock();
+		delete callback;
+	}
+
+
 
 	wsi_reenterantgate _gate;
 

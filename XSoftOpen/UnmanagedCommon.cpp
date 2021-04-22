@@ -638,12 +638,27 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 		if (!err._error) {
 			Get_SubscriptionStatus(0, producer, st);
 			Put_Status(st);
+			g_mid7413rootObj._gate.lock();
+			g_mid7413rootObj = mid7413rootObj;
+			g_mid7413rootObj._gate.unlock();
 		}
-		err._error = 0;
+		else {
+			g_mid7413rootObj._gate.lock();
+			mid7413rootObj = g_mid7413rootObj;
+			g_mid7413rootObj._gate.unlock();
+		}
 
 		g_mid7413rootObj._gate.lock();
-		g_mid7413rootObj = mid7413rootObj;
+		if (!err._error) {
+			g_mid7413rootObj = mid7413rootObj;
+		}
+		else {
+			mid7413rootObj = g_mid7413rootObj;
+		}
 		g_mid7413rootObj._gate.unlock();
+
+		err._error = 0;
+
 
 		FPMessageDSTRParameterSetDataChange* mid7414Obj = mid7413Obj;
 
@@ -675,6 +690,9 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 		}
 
 		float finalTrqMaxSpeed = 50.2632 - 0.2333 * td._toolMaxTrq + 1.5921 * appl.flTqTurnOffStage2;
+		if (finalTrqMaxSpeed > appl.iStage2Speed) {
+			finalTrqMaxSpeed = appl.iStage2Speed; 
+		}
 		if (finalTrqMaxSpeed < 10) {
 			finalTrqMaxSpeed = 10;
 		}
