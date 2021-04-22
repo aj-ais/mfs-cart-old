@@ -65,16 +65,16 @@ namespace DS7TrqCartWpf
         private bool angleEnabled;
         private bool leftHandTightening;
 
-        private bool changedExternally;
-        public bool ChangedExternally
+        private bool hasChanged;
+        public bool HasChanged
         {
             get
             {
-                return changedExternally;
+                return hasChanged;
             }
             set
             {
-                changedExternally = value;
+                hasChanged = value;
             }
         }
 

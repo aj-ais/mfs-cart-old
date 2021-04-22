@@ -913,7 +913,7 @@ namespace DS7Cart
 
             XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS BasicAppSettings = new XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS();
 
-            if (Steps[Seq.Step_Renamed].bAngleEnabled)
+            if (Steps[Seq.Step_Renamed].bAngleEnabled && Convert.ToInt32(Steps[Seq.Step_Renamed].TargetAng) != 0)
             {
                 BasicAppSettings.eStrategy = 2;
             }
