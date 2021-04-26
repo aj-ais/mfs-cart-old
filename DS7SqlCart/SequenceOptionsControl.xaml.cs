@@ -218,5 +218,11 @@ namespace DS7TrqCartWpf
             btnApply.IsEnabled = true;
             MainWindow.UpdateSecurityTimer();
         }
+
+        private void grdOPControllers_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
+        {
+            btnApply.IsEnabled = true;
+            MainWindow.UpdateSecurityTimer();
+        }
     }
 }

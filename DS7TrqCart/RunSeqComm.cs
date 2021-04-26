@@ -510,6 +510,12 @@ namespace DS7Cart
                     case 4546: spNumber = 51; break;
                     case 4547: spNumber = 52; break;
                     case 4548: spNumber = 53; break;
+                    case 4549: spNumber = 54; break;
+                    case 4550: spNumber = 55; break;
+                    case 4551: spNumber = 56; break;
+                    case 4552: spNumber = 57; break;
+                    case 4553: spNumber = 58; break;
+                    case 4554: spNumber = 59; break;
                 }
             }
             return spNumber; 
