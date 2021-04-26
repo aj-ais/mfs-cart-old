@@ -786,7 +786,7 @@ namespace DS7TrqCartWpf
             get { return _toolNumber; }
             set
             {
-                if ((from v in new List<int>() { 0, 1, 51, 52, 53} where v == value select v).ToList().Count == 1)
+                if ((from v in new List<int>() { 0, 1, 51, 52, 53, 54, 55, 56, 57, 58, 59} where v == value select v).ToList().Count == 1)
                 {
                     int port = 0;
                     if(Port != null)
@@ -804,6 +804,20 @@ namespace DS7TrqCartWpf
                         case 4546: value = 51; break;
                         case 4547: value = 52; break;
                         case 4548: value = 53; break;
+                        case 4549: value = 54; break;
+                        case 4550: value = 55; break;
+                        case 4551: value = 56; break;
+                        case 4552: value = 57; break;
+                        case 4553: value = 58; break;
+                        case 4554: value = 59; break;
+                    }
+                    if(value == 0)
+                    {
+                        value = port - 4554 + 1;
+                    }
+                    if (value < 0)
+                    {
+                        value = 0;
                     }
                 }
                 _toolNumber = value;

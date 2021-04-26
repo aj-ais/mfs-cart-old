@@ -11,6 +11,10 @@ insert @stepType values('', 0, 1)
 --insert @stepType values('AUDIT:', 0, 0)
 
 
+update [dbo].[Sheet2$] set Equipment = 'N' where Equipment = 'Y'
+update [dbo].[Sheet3$] set Equipment = 'N' where Equipment = 'Y'
+
+
 set IDENTITY_INSERT [dbo].[Sequences] ON; 
 
 insert into [dbo].[Sequences]

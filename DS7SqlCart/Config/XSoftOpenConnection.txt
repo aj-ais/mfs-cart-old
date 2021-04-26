@@ -6,7 +6,7 @@
 
 >< ChangeableAddress Name=OPServer Address='0.0.0.0:4545' Description='OP Server'
 >< ChangeableAddress Name=DSTR Address='0.0.0.0:4545' Description='DSTR Server'
->< ChangeableAddress Name=COMPort Address='' Description='Barcode Scanner'
+>< ChangeableAddress Name=COMPort Address='COM7' Description='Barcode Scanner'
 
 
 
