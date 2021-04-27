@@ -464,6 +464,7 @@ int _stdcall XStart(const char *szconfig) {
 	//obj.loadTorqueControl(); 
 
 	g_mid2500rootObj.loadTorqueControl();
+	g_mid7413rootObj.loadTorqueControl();
 
 	std::string config_name = "Config\\XSoftOpenConnection.txt";
 	std::string config; 

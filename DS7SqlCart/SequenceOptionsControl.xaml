@@ -58,7 +58,7 @@
                 <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="120"/>
                 <DataGridTextColumn Header="Port(4545 def)" Binding="{Binding Path=Port}" Width="*"/>
                 <DataGridTextColumn Header="Options" Binding="{Binding Path=Options}" Width="*"/>
-                <DataGridTextColumn Header="ToolNumber" Binding="{Binding Path=ToolNumber, Mode=TwoWay, NotifyOnSourceUpdated=True}" Width="*"/>
+                <DataGridTextColumn Header="ToolNumber" Binding="{Binding Path=ToolNumber, Mode=TwoWay, NotifyOnSourceUpdated=True}" IsReadOnly="True" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <!--</ScrollViewer>-->
@@ -69,7 +69,7 @@
                 AutoGenerateColumns="False"    
                 ItemsSource="{Binding Path=OPControllerCollection}"    
                 CanUserResizeRows="False"    
-                CanUserAddRows="True" CellEditEnding="GrdDSTRControllers_CellEditEnding" >
+                CanUserAddRows="True" CellEditEnding="GrdDSTRControllers_CellEditEnding" BeginningEdit="grdOPControllers_BeginningEdit">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="150"/>
                 <DataGridTextColumn Header="Port(Optional, 4545 def)" Binding="{Binding Path=Port}" Width="*"/>

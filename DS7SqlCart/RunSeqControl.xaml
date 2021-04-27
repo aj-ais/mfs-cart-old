@@ -205,18 +205,18 @@
                 SelectionChanged="stepTable_SelectionChanged">
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="50"/>
-                    <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="*">
+                    <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="10*"/>
+                    <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="70*">
                         <DataGridTextColumn.HeaderTemplate>
                             <DataTemplate>
                                 <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" LostFocus="Description_LostFocus" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
                             </DataTemplate>
                         </DataGridTextColumn.HeaderTemplate>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Header="Reqd #" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="100"/>
-                    <DataGridTextColumn Header="Done #" Binding="{Binding Path=Done}" IsReadOnly="True" Width="100"/>
+                    <DataGridTextColumn Header="Reqd #" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="15*"/>
+                    <DataGridTextColumn Header="Done #" Binding="{Binding Path=Done}" IsReadOnly="True" Width="15*"/>
                     <!--<DataGridTextColumn Header="Step Done" Binding="{Binding Path=StepDone}" IsReadOnly="True" Width="120"/>-->
-                    <DataGridTemplateColumn Header="Step Done">
+                    <DataGridTemplateColumn Header="Step Done" Width="15*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Image Source="{Binding Path=StepDone}"/>
