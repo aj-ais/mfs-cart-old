@@ -29,22 +29,21 @@ namespace DS7TrqCartSql
         // Print the file.
         private void printButton_Click(object sender, EventArgs e)
         {
-            //PrintBitmapSource(BitmapToImageSource(BitmapSourceToBitmap2((BitmapSource)qrCodeImage.Source)));
-            PrintDialog dlg = new PrintDialog();
-            if (dlg.ShowDialog() != true) return;
-            dlg.PrintVisual(qrCodeImage, "My QR Code");
             if (qrCodeFilename != null)
             {
                 SaveImageToPNG(qrCodeImage, Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
-                this.Close();
+                var qrCodePNGImage = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
+                PrintDocument pd = new PrintDocument();
+                pd.DocumentName = "My QR Code";
+                pd.PrintPage += Doc_PrintPage;
+                pd.Print();
+                DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = false;
             }
         }
 
         private void SaveImageToPNG(System.Windows.Controls.Image ImageToSave, string Location)
         {
-            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)Convert.ToInt32((qrCodeImageBitmap.Width * 0.25) + (qrCodeImage.Margin.Left * 2)),
-                                                                           (int)Convert.ToInt32((qrCodeImageBitmap.Height * 0.25) + (qrCodeImage.Margin.Top * 2)),
-                                                                           ((BitmapSource)qrCodeImage.Source).DpiX, ((BitmapSource)qrCodeImage.Source).DpiY, PixelFormats.Default);
+            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(245,230,((BitmapSource)ImageToSave.Source).DpiX, ((BitmapSource)ImageToSave.Source).DpiY, PixelFormats.Default);
             renderTargetBitmap.Render(ImageToSave);
             PngBitmapEncoder pngBitmapEncoder = new PngBitmapEncoder();
             pngBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
@@ -56,12 +55,18 @@ namespace DS7TrqCartSql
             }
         }
 
+        private void Doc_PrintDocument(object sender)
+        {
+            PrintDocument pd = new PrintDocument();
+            pd.PrintPage += Doc_PrintPage;
+        }
+
         private void Doc_PrintPage(object sender, PrintPageEventArgs e)
         {
             //Print image
-            Bitmap bm = BitmapSourceToBitmap2((BitmapSource)qrCodeImage.Source);
-            e.Graphics.DrawImage(bm, 0, 0);
-            bm.Dispose();
+            System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
+            System.Drawing.Point loc = new System.Drawing.Point(-24, -20);
+            e.Graphics.DrawImage(img, loc);
         }
 
         public static System.Drawing.Bitmap BitmapSourceToBitmap2(BitmapSource srs)
