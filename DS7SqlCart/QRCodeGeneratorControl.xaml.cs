@@ -32,19 +32,17 @@ namespace DS7TrqCartSql
             //PrintBitmapSource(BitmapToImageSource(BitmapSourceToBitmap2((BitmapSource)qrCodeImage.Source)));
             PrintDialog dlg = new PrintDialog();
             if (dlg.ShowDialog() != true) return;
-            dlg.PrintVisual(qrCodeImage, "My QR Code");
             if (qrCodeFilename != null)
             {
                 SaveImageToPNG(qrCodeImage, Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
-                this.Close();
+                dlg.PrintVisual(qrCodeImage, "My QR Code");
+                DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = false;
             }
         }
 
         private void SaveImageToPNG(System.Windows.Controls.Image ImageToSave, string Location)
         {
-            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap((int)Convert.ToInt32((qrCodeImageBitmap.Width * 0.25) + (qrCodeImage.Margin.Left * 2)),
-                                                                           (int)Convert.ToInt32((qrCodeImageBitmap.Height * 0.25) + (qrCodeImage.Margin.Top * 2)),
-                                                                           ((BitmapSource)qrCodeImage.Source).DpiX, ((BitmapSource)qrCodeImage.Source).DpiY, PixelFormats.Default);
+            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(245,230,((BitmapSource)ImageToSave.Source).DpiX, ((BitmapSource)ImageToSave.Source).DpiY, PixelFormats.Default);
             renderTargetBitmap.Render(ImageToSave);
             PngBitmapEncoder pngBitmapEncoder = new PngBitmapEncoder();
             pngBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
