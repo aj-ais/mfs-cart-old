@@ -303,11 +303,12 @@ namespace DS7Cart
                     onChangeTcpStatus(msg, "Yellow"); 
                 });
             }
+            string strSpindleNumber = spindleNumber.ToString();
             if (obj.error == 79)
             {
                 obj.isValid = false;
 
-                var toolInfo = (from k in ToolLib.ToolInfo where k.intHostIndex == producer_index && k.strSpNumber == spindleNumber.ToString() select k).SingleOrDefault();
+                var toolInfo = (from k in ToolLib.ToolInfo where k.intHostIndex == producer_index && k.strSpNumber == strSpindleNumber select k).SingleOrDefault();
                 toolInfo.intHostIndex = 0;
                 toolInfo.strSpNumber = null; 
 
@@ -351,51 +352,64 @@ namespace DS7Cart
                     }
                     strToolName = infoData.Options + "_" + strToolName;
 
+                    var toolinfo = ToolLib.ToolInfo[ToolLib.ToolInfo.Length - 1];
                     for (x = ToolLib.ToolInfo.Length - 1; x > 0; --x)
                     {
-                        var toolinfo = ToolLib.ToolInfo[x];
-                        if (toolinfo.strSpNumber == null || (toolinfo.intToolDataError != 0 && toolinfo.intToolDataError != 97 && toolinfo.intToolDataError != 79 && obj.error == 0) || (toolinfo.strToolName == strToolName))
+                        if(toolinfo.strSpNumber == strSpindleNumber && toolinfo.strToolName == strToolName && toolinfo.intHostIndex == producer_index)
                         {
-                            toolinfo.strSpNumber = spindleNumber.ToString();
-
-                            toolinfo.intHostIndex = producer_index;
-
-                            toolinfo.intToolDataError = obj.error; 
-
-                            toolinfo.strIPAddress = infoData.IPAddress;
-                            toolinfo.strToolName = strToolName;
-
-                            toolinfo.intToolType = obj.tool_type;
-                            toolinfo.sngMaxTorque = obj.tool_max_torque;
-                            toolinfo.sngMaxTorque /= (float)100.0;
-                            toolinfo.sngMinTorque = toolinfo.sngMaxTorque * 0.01f;
-
-                            if(obj.gear_ratio == 0 && obj.error == 79)
-                            {
-                                obj.gear_ratio = 2000; 
-                            }
-                            if(toolinfo.intToolType > 0)
-                            {
-                                toolinfo.sngMaxSpeed = (float)(-1.9408 * (obj.gear_ratio / 100.0) - 0.5617 * toolinfo.sngMaxTorque + 27.5829 * toolinfo.intToolType + 495.1568);
-                            }
-                            else
-                            if(obj.motor_size != 0 || obj.gear_ratio != 0)
-                            {
-                                toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815); 
-                            }
-                            else
-                            {
-                                toolinfo.sngMaxSpeed = 0; 
-                            }
-
-                            ToolLib.ToolInfo[x] = toolinfo;
-                            toolinfo.intCurrentStepNumber = -1;
-
-                            modDatabase.AppendLogString(string.Format("tool: DiscoverOPSpindlesMaxTorque() {0} {1} {2} {3}", producer_index, toolinfo.strSpNumber, toolinfo.strToolName, toolinfo.sngMaxSpeed));
-                            rc = true; 
-                            break;
+                            toolinfo = ToolLib.ToolInfo[x];
+                            break; 
                         }
                     }
+                    if (toolinfo.strSpNumber == null || toolinfo.strSpNumber != strSpindleNumber || toolinfo.strToolName != strToolName || toolinfo.intHostIndex != producer_index)
+                    {
+                        for (x = ToolLib.ToolInfo.Length - 1; x > 0; --x)
+                        {
+                            if (toolinfo.strSpNumber == null)
+                            {
+                                toolinfo = ToolLib.ToolInfo[x];
+                                break;
+                            }
+                        }
+                    }
+
+                    toolinfo.strSpNumber = strSpindleNumber;
+
+                    toolinfo.intHostIndex = producer_index;
+
+                    toolinfo.intToolDataError = obj.error;
+
+                    toolinfo.strIPAddress = infoData.IPAddress;
+                    toolinfo.strToolName = strToolName;
+
+                    toolinfo.intToolType = obj.tool_type;
+                    toolinfo.sngMaxTorque = obj.tool_max_torque;
+                    toolinfo.sngMaxTorque /= (float)100.0;
+                    toolinfo.sngMinTorque = toolinfo.sngMaxTorque * 0.01f;
+
+                    if (obj.gear_ratio == 0 && obj.error == 79)
+                    {
+                        obj.gear_ratio = 2000;
+                    }
+                    if (toolinfo.intToolType > 0)
+                    {
+                        toolinfo.sngMaxSpeed = (float)(-1.9408 * (obj.gear_ratio / 100.0) - 0.5617 * toolinfo.sngMaxTorque + 27.5829 * toolinfo.intToolType + 495.1568);
+                    }
+                    else
+                    if (obj.motor_size != 0 || obj.gear_ratio != 0)
+                    {
+                        toolinfo.sngMaxSpeed = (float)(-2.52923 * (obj.gear_ratio / 100.0) - 0.05563 * toolinfo.sngMaxTorque + 669.59815);
+                    }
+                    else
+                    {
+                        toolinfo.sngMaxSpeed = 0;
+                    }
+
+                    ToolLib.ToolInfo[x] = toolinfo;
+                    toolinfo.intCurrentStepNumber = -1;
+
+                    modDatabase.AppendLogString(string.Format("tool: DiscoverOPSpindlesMaxTorque() {0} {1} {2} {3}", producer_index, toolinfo.strSpNumber, toolinfo.strToolName, toolinfo.sngMaxSpeed));
+                    rc = true;
 
                     ToolLib.ToolInfo = ToolLib.ToolInfo.OrderBy(inf => inf.sngMaxTorque).ToArray();
                 }
