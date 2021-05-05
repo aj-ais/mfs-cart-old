@@ -306,7 +306,16 @@ namespace DS7TrqCartWpf
                     //aStep.Description = Regex.Replace(aStep.Description, "[^a-zA-Z0-9_.%@#$!-+ \"\']+", "", RegexOptions.Compiled);
                     aStep.Description = Regex.Replace(aStep.Description, "[\r\n]+", "", RegexOptions.Compiled);
 
-                    string description = string.Format("{0}{1}{2} {3} {4} {5}{6}{7}", aStep.Description, Environment.NewLine, aStep.UPC, aStep.FNA, aStep.TargetTorque, aStep.TorqueUnits, Environment.NewLine, aStep.FastenerPartNum);
+                    string fastenerSpec = aStep.FastenerPartNum; 
+
+                    Regex parseRegex = new Regex(@"^PSET-\d{1,3}$");
+                    MatchCollection matches = parseRegex.Matches(fastenerSpec);
+                    if (matches.Count == 1)
+                    {
+                        fastenerSpec = "Torque Wrench " + fastenerSpec;
+                    }
+
+                    string description = string.Format("{0}{1}{2} {3} {4} {5}{6}{7}", aStep.Description, Environment.NewLine, aStep.UPC, aStep.FNA, aStep.TargetTorque, aStep.TorqueUnits, Environment.NewLine, fastenerSpec);
 
                     StepTable.Add(new StepTableModel
                     {

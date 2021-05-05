@@ -17,6 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Microsoft.VisualBasic.Compatibility.VB6;
 using System.ComponentModel;
+using System.Text.RegularExpressions;
 
 namespace DS7TrqCartWpf
 {
@@ -32,7 +33,7 @@ namespace DS7TrqCartWpf
         EditSequenceDataModel model = EditSequenceDataModel.GetInstance();
         ClipBoardType ClipBoard;
 
-        const string copyOfSeqDecription = "Special Type";
+        const string defaultSeqDescription = "Special Type";
 
         // Base string for form's caption
         const string sTitle = "Edit Sequence";
@@ -111,7 +112,8 @@ namespace DS7TrqCartWpf
                     model.ModelYear = recSequence.Category2Label;
                     model.BuildType = recSequence.Category3Label;
                     model.Area = recSequence.Category4Label;
-                    model.Description = recSequence.Description;
+                    model.Description = Regex.Replace(recSequence.Description, "[\r\n]+", "", RegexOptions.Compiled); 
+
 
                     var aStep =
                         from step in ctx.Steps
@@ -217,7 +219,7 @@ namespace DS7TrqCartWpf
                         Step = step.Step_.ToString(),
                         StepId = step.StepID.ToString(), 
                         Fastener = step.FastenerPartNum.ToString(),
-                        Description = step.Description.ToString()
+                        Description = Regex.Replace(step.Description.ToString(), "[\r\n]+", "", RegexOptions.Compiled)
                     });
 
                     maxStepNumber = Math.Max(maxStepNumber, step.Step_); 
@@ -242,7 +244,7 @@ namespace DS7TrqCartWpf
 
             if (bSeqHasSteps)
             {
-                model.CtldStepDescription = aStep.Description.ToString();
+                model.CtldStepDescription = Regex.Replace(aStep.Description.ToString(), "[\r\n]+", "", RegexOptions.Compiled);
 
                 model.CurrentStep = aStep.Step_.ToString();
 
@@ -497,7 +499,7 @@ namespace DS7TrqCartWpf
             {
                 if (this.tabCtrl.SelectedIndex == (short)TabEnums.TAB_SPECIAL_STEP_TYPE)
                 {
-                    aStep.Description = copyOfSeqDecription;
+                    aStep.Description = defaultSeqDescription;
                 }
                 else
                 {
