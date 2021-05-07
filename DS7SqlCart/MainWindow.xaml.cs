@@ -243,7 +243,7 @@ namespace DS7TrqCartWpf
             }
         }
 
-        private void mnuPermanentChanges_Click(object sender, RoutedEventArgs e)
+        private void mnuParameterChanges_Click(object sender, RoutedEventArgs e)
         {
             placeholder.Children.Clear();
 
@@ -356,7 +356,7 @@ namespace DS7TrqCartWpf
             TabItemUpdateFocus();
         }
 
-        private void btnPermanentSequencesClose_Click(object sender, RoutedEventArgs e)
+        private void btnParameterSequencesClose_Click(object sender, RoutedEventArgs e)
         {
             App.EditSequenceCtrl.btnClose_Click(null, null); 
 
@@ -491,7 +491,7 @@ namespace DS7TrqCartWpf
                             App.Current.Dispatcher.Invoke(() => {
                                 if (me.tabItemPermanentSequences.Visibility == Visibility.Visible)
                                 {
-                                    me.btnPermanentSequencesClose_Click(null, null);
+                                    me.btnParameterSequencesClose_Click(null, null);
                                 }
                                 if (me.tabItemSequences.Visibility == Visibility.Visible)
                                 {

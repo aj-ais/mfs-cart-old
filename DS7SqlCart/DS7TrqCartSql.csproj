@@ -559,17 +559,6 @@
   <ItemGroup>
     <Resource Include="yachtwheelrudder.ico" />
   </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\12inch_Flange_Torque_Display\F1.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F2.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F3.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F4.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F5.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F6.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F7.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F8.PNG" />
-    <Resource Include="Images\12inch_Flange_Torque_Display\F9.PNG" />
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*
