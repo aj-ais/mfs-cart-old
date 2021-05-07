@@ -1,6 +1,7 @@
 ﻿using QRCoder;
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.Globalization;
 using System.IO;
@@ -43,7 +44,7 @@ namespace DS7TrqCartSql
 
         private void SaveImageToPNG(System.Windows.Controls.Image ImageToSave, string Location)
         {
-            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(245,230,((BitmapSource)ImageToSave.Source).DpiX, ((BitmapSource)ImageToSave.Source).DpiY, PixelFormats.Default);
+            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(250,230,((BitmapSource)ImageToSave.Source).DpiX, ((BitmapSource)ImageToSave.Source).DpiY, PixelFormats.Default);
             renderTargetBitmap.Render(ImageToSave);
             PngBitmapEncoder pngBitmapEncoder = new PngBitmapEncoder();
             pngBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
@@ -65,8 +66,20 @@ namespace DS7TrqCartSql
         {
             //Print image
             System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
-            System.Drawing.Point loc = new System.Drawing.Point(-24, -20);
+            System.Drawing.Point loc = new System.Drawing.Point(-27, -20);
             e.Graphics.DrawImage(img, loc);
+            string currentBuildingText = DS7TrqCartWpf.App.RunSeqCtrl.CurrBuild;
+            RectangleF buildingLabelBoundary = new RectangleF(25, 180, 155, 20);
+            StringFormat centerStringAlignment = new StringFormat();
+            centerStringAlignment.LineAlignment = StringAlignment.Center;
+            centerStringAlignment.Alignment = StringAlignment.Center;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            e.Graphics.DrawString(currentBuildingText, new Font("Times New Roman", 12), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+
+            e.Graphics.Flush();
         }
 
         public static System.Drawing.Bitmap BitmapSourceToBitmap2(BitmapSource srs)
