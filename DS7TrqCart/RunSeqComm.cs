@@ -130,6 +130,36 @@ namespace DS7Cart
 
         }
 
+
+        public int GetPSetNumberFromStepSpec(int nstep)
+        {
+            string fastenerSpec = Steps[nstep].FastenerPartNum;
+            return GetPSetNumberFromStepSpec(fastenerSpec); 
+        }
+        public int GetPSetNumberFromStepSpec(string fastenerSpec)
+        {
+            int pset = -1;
+            if(fastenerSpec != null)
+            {
+                Regex parseRegex = new Regex(@"^PSET-(\d{1,3})$");
+                MatchCollection matches = parseRegex.Matches(fastenerSpec);
+                if (matches.Count == 1)
+                {
+                    GroupCollection groups = matches[0].Groups;
+                    if (groups.Count == 2)
+                    {
+                        if (groups[1].Value.Length > 0)
+                        {
+                            pset = Int16.Parse(groups[1].Value);
+                        }
+                    }
+                }
+            }
+            return pset;
+        }
+
+
+
         public bool OnLogEvent(int connector, int subscriber, String msg)
         {
             doBeginInvoke((Action)delegate ()
@@ -883,7 +913,8 @@ namespace DS7Cart
             public int N;
             public bool isNOProt;
             public bool selectAnyway;
-            public XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS A; 
+            public XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS A;
+            public int pset; 
         };
 
 
@@ -1079,13 +1110,23 @@ namespace DS7Cart
                     sendNow = idxToolInfo > 0 && !ToolLib.pBoolMultiToolsEnabled;
                 }
 
-                if(ToolLib.ToolInfo[i].sngMaxSpeed == 0)
+                int pset = -1;
+
+                if (ToolLib.ToolInfo[i].sngMaxSpeed == 0)
                 {
                     if(Strings.InStr(ToolLib.ToolInfo[i].strToolName, "DeltaWrench") != 0)
                     {
                         ToolLib.ToolInfo[i].intCurrentStepNumber = Seq.Step_Renamed; // do not download, the PSet is preprogrammed on Desoutter wrench. 
                     }
+
+                    pset = GetPSetNumberFromStepSpec(Seq.Step_Renamed);
+                    
+                    if (pset == -1)
+                    {
+                        pset = Seq.Step_Renamed;
+                    }
                 }
+
 
                 if (sendNow)
                 {
@@ -1095,7 +1136,7 @@ namespace DS7Cart
 
                     new Thread((delegate (object j) {
                         Para obj = (Para)j;
-                        modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isNOProt, obj.selectAnyway));
+                        modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2} {3}", obj.N, obj.isNOProt, obj.selectAnyway, obj.pset));
                         string msg = "";
                         int err = 0;
                         if (ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed)
@@ -1108,8 +1149,8 @@ namespace DS7Cart
                             msg = "";
                             if (modCommunicationStatus.pboolOPToolEnabled)
                             {
-                                if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed) {
-                                    string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt);
+                                if(ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed || pset >= 0) {
+                                    string errstr = SelectApplicationCurrent(ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt, obj.pset);
                                     if (!String.IsNullOrEmpty(errstr))
                                     {
                                         err = (int)Conversion.Val(errstr);
@@ -1155,11 +1196,11 @@ namespace DS7Cart
                             }
                             strMess += msg;
                         }
-                        modDatabase.AppendLogString(string.Format("exit: Thread((delegate (object j)) {0} {1} {2}", obj.N, obj.isNOProt, msg));
+                        modDatabase.AppendLogString(string.Format("exit: Thread((delegate (object j)) {0} {1} {2} {3}", obj.N, obj.isNOProt, obj.selectAnyway, obj.pset));
 
                         --sendAppData_threadsStarted;
 
-                    })).Start(new Para { N = idxToolInfo, isNOProt = isNOProt, selectAnyway = selectAnyway, A = BasicAppSettings });
+                    })).Start(new Para { N = idxToolInfo, isNOProt = isNOProt, selectAnyway = selectAnyway, A = BasicAppSettings, pset = pset });
                 }
 
                 if (Torque >= ToolLib.ToolInfo[i].sngMaxTorque)
@@ -1211,7 +1252,7 @@ namespace DS7Cart
             {
                 if (pstrSpindlesIsUsed[i] != "888" & pstrSpindlesIsUsed[i] != "777" & !string.IsNullOrEmpty(pstrSpindlesIsUsed[i]))
                 {
-                    rv += SelectApplicationCurrentNOProt(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)));
+                    rv += SelectApplicationCurrentNOProt(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)), SelectApp.appsel.uidApplication);
 
                     pstrSelectedToolModel[i] = ToolLib.ToolInfo[i].strToolName;
                 }
@@ -1240,7 +1281,7 @@ namespace DS7Cart
                     }
                     else
                     {
-                        rv += SelectApplicationCurrentOP(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)));
+                        rv += SelectApplicationCurrentOP(ToolLib.ToolInfo[i].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[i].strSpNumber)), -1);
 
                         pstrSelectedToolModel[i] = ToolLib.ToolInfo[i].strToolName;
                     }
@@ -1307,37 +1348,37 @@ namespace DS7Cart
 
         }
 
-        private string SelectApplicationCurrent(int producerIndex, int spindleNumber, bool isNOProt)
+        private string SelectApplicationCurrent(int producerIndex, int spindleNumber, bool isNOProt, int pset = -1)
         {
             string rv = "";
             if (isNOProt)
             {
-                rv = SelectApplicationCurrentNOProt(producerIndex, spindleNumber);
+                rv = SelectApplicationCurrentNOProt(producerIndex, spindleNumber, pset);
             }
             else
             {
-                rv = SelectApplicationCurrentOP(producerIndex, spindleNumber);
+                rv = SelectApplicationCurrentOP(producerIndex, spindleNumber, pset);
             }
             return rv;
         }
-        private string SelectApplicationCurrentOP(int producerIndex, int spindleNumber)
+        private string SelectApplicationCurrentOP(int producerIndex, int spindleNumber, int pset)
         {
-            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, pset));
             string rv = "";
             int error = 0;
-            myOP.SelectPSet(producerIndex, spindleNumber, -1, ref error); // -1 means use last updated PSet; it is because DSTR support may use PSet 2 for angle control. 
+            myOP.SelectPSet(producerIndex, spindleNumber, pset, ref error); // -1 means use last updated PSet; it is because DSTR support may use PSet 2 for angle control. 
             if (error != 0)
             {
                 rv = error.ToString() + " :Open Protocol error";
             }
-            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentOP() {0} {1} {2}", producerIndex, spindleNumber, pset));
             return rv;
         }
-        private string SelectApplicationCurrentNOProt(int producerIndex, int spindleNumber)
+        private string SelectApplicationCurrentNOProt(int producerIndex, int spindleNumber, int pset)
         {
-            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentNOProt() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+            modDatabase.AppendLogString(string.Format("enter: SelectApplicationCurrentNOProt() {0} {1} {2}", producerIndex, spindleNumber, pset));
 
-            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentNOProt() {0} {1} {2}", producerIndex, spindleNumber, "!"));
+            modDatabase.AppendLogString(string.Format("exit: SelectApplicationCurrentNOProt() {0} {1} {2}", producerIndex, spindleNumber, pset));
 
             return "";
 

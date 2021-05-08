@@ -584,6 +584,11 @@ void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageErro
 	if (pset >= 0) {
 		FPMessageSelectPSet req(spindleNumber, pset);
 		Process_SpecificRequest(producer, spindleNumber, req, err);
+		if (err._error == 0) {
+			Get_SubscriptionStatus(0, producer, st);
+			st.getToolData(spindleNumber)._lastUpdatedPset = pset;
+			Put_Status(st);
+		}
 	}
 	else {
 		err._error = 1;

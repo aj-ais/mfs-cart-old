@@ -139,7 +139,7 @@
                         <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="# of Fasteners" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="2" Grid.Column="2" x:Name="txtFasteners" Text="{Binding NumFastenersRequired}"/>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Fast Part Number" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Specification" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="3" Grid.Column="2" x:Name="txtFastPasrtNumber" Text="{Binding FastPartNumber}"/>
 
                         <TextBlock Grid.Row="3" Grid.Column="3"  Text="UPC" VerticalAlignment="Center" Margin="5,0"/>

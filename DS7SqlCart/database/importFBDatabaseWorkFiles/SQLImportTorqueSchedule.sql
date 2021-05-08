@@ -3,10 +3,6 @@
 --GO
 
 
-delete from [dbo].[Steps] where [SeqID] < 2000
-delete from [dbo].[Sequences] where [SeqID] < 2000
-
-
 set IDENTITY_INSERT [dbo].[Sequences] ON; 
 
 
@@ -17,6 +13,10 @@ insert @scheduleType values('', 0, 1)
 DECLARE @stepType TABLE (prefix varchar(10), idOffset int, speedSuppressor int, [step#] int )
 insert @stepType values('', 0, 1, 1)
 --insert @stepType values('AUDIT:', 0, 0, 2)
+
+DELETE t1 
+FROM dbo.Sheet1$ t1
+JOIN dbo.Sequences t2 ON t1.[Torque Number] = t2.SeqID;
 
 
 insert into [dbo].[Sequences]
@@ -44,7 +44,7 @@ DECLARE @BarCodeDetails TABLE (
 )
 
 INSERT INTO @BarCodeDetails
-select CONCAT([prefix], [Flange Torque Schedule]) as [Category1Label], cast([Torque Number] as nvarchar(10)) + ' ' + [System Abbreviation] + ' ' + [Size] as [Category4Label], BarCode
+select CONCAT([prefix], [Flange Torque Schedule]) as [Category1Label], cast([Torque Number] as nvarchar(10)) + ' ' + [System Abbreviation] + ' ' + [Size] as [Category4Label], convert(nvarchar(50), BarCode)
 FROM [dbo].[Sheet1$], @scheduleType where BarCode is not NULL
 
 update s set s.Category3Label = b.BarCode from dbo.Sequences s join @BarCodeDetails b on s.Category1Label = b.Category1Label and s.Category4Label = b.Category4Label

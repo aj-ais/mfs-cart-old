@@ -1,18 +1,39 @@
 
+
 --USE [C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES.MDF]
 --GO
-
-
-delete from [dbo].[Steps] where ([SeqID] BETWEEN 3000 and 4000) or ([SeqID] BETWEEN 5000 and 6000)
-delete from [dbo].[Sequences] where ([SeqID] BETWEEN 3000 and 4000) or ([SeqID] BETWEEN 5000 and 6000)
 
 DECLARE @stepType TABLE (prefix varchar(10), idOffset int, speedSuppressor int )
 insert @stepType values('', 0, 1)
 --insert @stepType values('AUDIT:', 0, 0)
 
-
 update [dbo].[Sheet2$] set Equipment = 'N' where Equipment = 'Y'
 update [dbo].[Sheet3$] set Equipment = 'N' where Equipment = 'Y'
+
+update [dbo].Sheet2$ set [Units] = 'lb-ft' where [Units] LIKE('F.P%')
+update [dbo].Sheet3$ set [Units] = 'lb-ft' where [Units] LIKE('F.P%')
+update [dbo].Sheet2$ set [Units] = 'lb-in' where [Units] LIKE('I.P%')
+update [dbo].Sheet3$ set [Units] = 'lb-in' where [Units] LIKE('I.P%')
+
+
+DELETE t2
+FROM dbo.Sheet2$ t2
+JOIN dbo.Sequences s on
+CONCAT(CASE t2.Equipment WHEN 'Y' THEN 'Equipment' ELSE 'Feeder' END, ' Bolt ', t2.Bolt) = s.[Description]
+AND 
+t2.Building = s.Category1Label
+AND 
+CONCAT(t2.Station, ' ', CASE t2.Equipment WHEN 'Y' THEN 'Equipment' ELSE 'Feeder' END, ' ', t2.Bolt) = s.[Category4Label]
+AND 
+t2.Units = s.TorqueUnits;
+
+DELETE t3
+FROM dbo.Sheet3$ t3
+JOIN dbo.Sequences s 
+ON CONCAT(CASE t3.Equipment WHEN 'Y' THEN 'Equipment' ELSE 'Feeder' END, ' Bolt ', t3.Bolt) = s.[Description]
+AND t3.Building = s.Category1Label
+AND CONCAT(t3.Station, ' ', CASE t3.Equipment WHEN 'Y' THEN 'Equipment' ELSE 'Feeder' END, ' ', t3.Bolt) = s.[Category4Label]
+AND t3.Units = s.TorqueUnits;
 
 
 set IDENTITY_INSERT [dbo].[Sequences] ON; 
@@ -38,9 +59,6 @@ select [Torque Number 2], Bolt, Station, Building, [Feeder-Equipment], [Source],
 ) x
 
 group by Station, Building, Bolt, Units, Equipment
-
-update [dbo].[Sequences] set [TorqueUnits] = 'lb-ft' where [TorqueUnits] LIKE('F.P%')
-update [dbo].[Sequences] set [TorqueUnits] = 'lb-in' where [TorqueUnits] LIKE('I.P%')
 
 
 DECLARE @BarCodeDetails TABLE (
@@ -121,9 +139,6 @@ on [Category4Label]=CONCAT(Station, ' ', CASE Equipment WHEN 'Y' THEN 'Equipment
 
 ) as p, @stepType
 
-
-update [dbo].[Steps] set [TorqueUnits] = 'lb-ft' where [TorqueUnits] LIKE('F.P%')
-update [dbo].[Steps] set [TorqueUnits] = 'lb-in' where [TorqueUnits] LIKE('I.P%')
 
 
 
