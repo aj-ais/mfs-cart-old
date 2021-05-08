@@ -130,6 +130,36 @@ namespace DS7Cart
 
         }
 
+
+        public int GetPSetNumberFromStepSpec(int nstep)
+        {
+            string fastenerSpec = Steps[nstep].FastenerPartNum;
+            return GetPSetNumberFromStepSpec(fastenerSpec); 
+        }
+        public int GetPSetNumberFromStepSpec(string fastenerSpec)
+        {
+            int pset = -1;
+            if(fastenerSpec != null)
+            {
+                Regex parseRegex = new Regex(@"^PSET-(\d{1,3})$");
+                MatchCollection matches = parseRegex.Matches(fastenerSpec);
+                if (matches.Count == 1)
+                {
+                    GroupCollection groups = matches[0].Groups;
+                    if (groups.Count == 2)
+                    {
+                        if (groups[1].Value.Length > 0)
+                        {
+                            pset = Int16.Parse(groups[1].Value);
+                        }
+                    }
+                }
+            }
+            return pset;
+        }
+
+
+
         public bool OnLogEvent(int connector, int subscriber, String msg)
         {
             doBeginInvoke((Action)delegate ()
@@ -1089,19 +1119,7 @@ namespace DS7Cart
                         ToolLib.ToolInfo[i].intCurrentStepNumber = Seq.Step_Renamed; // do not download, the PSet is preprogrammed on Desoutter wrench. 
                     }
 
-                    Regex parseRegex = new Regex(@"^PSET-\d{1,3}$");
-                    MatchCollection matches = parseRegex.Matches(Steps[Seq.Step_Renamed].FastenerPartNum);
-                    if (matches.Count == 1)
-                    {
-                        GroupCollection groups = matches[0].Groups;
-                        if (groups.Count == 1)
-                        {
-                            if (groups[0].Value.Length > 0)
-                            {
-                                pset = Int16.Parse(groups[0].Value);
-                            }
-                        }
-                    }
+                    pset = GetPSetNumberFromStepSpec(Seq.Step_Renamed); 
                 }
 
 
