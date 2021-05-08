@@ -68,7 +68,7 @@ namespace DS7TrqCartSql
             System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
             System.Drawing.Point loc = new System.Drawing.Point(-27, -20);
             e.Graphics.DrawImage(img, loc);
-            string currentBuildingText = DS7TrqCartWpf.App.RunSeqCtrl.CurrBuild;
+            string currentBuildingText = DS7TrqCartWpf.App.RunSeqCtrl.myComm.onGet_CurrentBuildNumber();
             RectangleF buildingLabelBoundary = new RectangleF(25, 180, 155, 20);
             StringFormat centerStringAlignment = new StringFormat();
             centerStringAlignment.LineAlignment = StringAlignment.Center;
