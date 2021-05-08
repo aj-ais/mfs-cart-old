@@ -1119,7 +1119,12 @@ namespace DS7Cart
                         ToolLib.ToolInfo[i].intCurrentStepNumber = Seq.Step_Renamed; // do not download, the PSet is preprogrammed on Desoutter wrench. 
                     }
 
-                    pset = GetPSetNumberFromStepSpec(Seq.Step_Renamed); 
+                    pset = GetPSetNumberFromStepSpec(Seq.Step_Renamed);
+                    
+                    if (pset == -1)
+                    {
+                        pset = Seq.Step_Renamed;
+                    }
                 }
 
 

@@ -310,7 +310,10 @@ namespace DS7TrqCartWpf
 
                     if (myComm.GetPSetNumberFromStepSpec(fastenerSpec) > -1)
                     {
-                        fastenerSpec = "Torque Wrench " + fastenerSpec;
+                        fastenerSpec = $"Torque Wrench {fastenerSpec}";
+                    } else
+                    {
+                        fastenerSpec = $"PSET {st} for Torque Wrench";
                     }
 
                     string description = string.Format("{0}{1}{2} {3} {4} {5}{6}{7}", aStep.Description, Environment.NewLine, aStep.UPC, aStep.FNA, aStep.TargetTorque, aStep.TorqueUnits, Environment.NewLine, fastenerSpec);

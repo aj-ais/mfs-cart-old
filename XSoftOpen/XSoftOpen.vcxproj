@@ -185,7 +185,7 @@
       </DelayLoadDLLs>
     </Link>
     <PostBuildEvent>
-      <Command>$(ProjectDir)verpatch $(OutDir)XSoftOpen.dll /va "1.0.3.0" /s (c) "Soft(on)Wire LLC"</Command>
+      <Command>$(ProjectDir)verpatch $(OutDir)XSoftOpen.dll /va "1.0.4.0" /s (c) "Soft(on)Wire LLC"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
