@@ -306,11 +306,9 @@ namespace DS7TrqCartWpf
                     //aStep.Description = Regex.Replace(aStep.Description, "[^a-zA-Z0-9_.%@#$!-+ \"\']+", "", RegexOptions.Compiled);
                     aStep.Description = Regex.Replace(aStep.Description, "[\r\n]+", "", RegexOptions.Compiled);
 
-                    string fastenerSpec = aStep.FastenerPartNum; 
+                    string fastenerSpec = aStep.FastenerPartNum;
 
-                    Regex parseRegex = new Regex(@"^PSET-\d{1,3}$");
-                    MatchCollection matches = parseRegex.Matches(fastenerSpec);
-                    if (matches.Count == 1)
+                    if (myComm.GetPSetNumberFromStepSpec(fastenerSpec) > -1)
                     {
                         fastenerSpec = "Torque Wrench " + fastenerSpec;
                     }
