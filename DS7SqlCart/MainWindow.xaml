@@ -13,15 +13,22 @@
             </ResourceDictionary.MergedDictionaries>
             <DataTemplate x:Key="TimerTrackerDataTemplate" DataType="local:ATimerTracker">
                 <StackPanel Orientation="Horizontal">
-                    <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" Background="{Binding Path=AColor}">
+                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Security Mode" Foreground="White"/>
+                    <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center" Background="{Binding Path=AColor}">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="2" ScaleY="2" />
+                        </CheckBox.LayoutTransform>
                     </CheckBox>
                 </StackPanel>
             </DataTemplate>
             <local:ATimerTracker x:Key="timerTracker" IsTriggered="False"></local:ATimerTracker>
             <DataTemplate x:Key="QRCodeWindowTrackerDataTemplate" DataType="local:AQRCodeWindowTracker">
                 <StackPanel Orientation="Horizontal">
-                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Show QR Code Window"/>
-                    <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center" Background="{Binding Path=AColor}">
+                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Show QR Code Window" Foreground="White"/>
+                    <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center"  Background="{Binding Path=AColor}">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="2" ScaleY="2" />
+                        </CheckBox.LayoutTransform>
                     </CheckBox>
                 </StackPanel>
             </DataTemplate>
@@ -50,7 +57,7 @@
                     </StackPanel>
                 </MenuItem.Header>
                 <MenuItem x:Name="mnuSequences" Header="Options" Click="mnuSequences_Click" />
-                <MenuItem x:Name="mnuPermanentChanges" Header="Permanent Changes" Click="mnuPermanentChanges_Click" />
+                <MenuItem x:Name="mnuParameterChanges" Header="Parameter Changes" Click="mnuParameterChanges_Click" />
                 <MenuItem x:Name="mnuShowRundowns" Header="Show Rundowns" Click="mnuShowRundowns_Click" />
 
                 <MenuItem x:Name="mnuExitApplication" Header="Exit" Click="btnExitApplication_Click" />
@@ -64,14 +71,15 @@
                 <!--<RowDefinition Height="30*"/>-->
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="250*"/>
+                <ColumnDefinition Width="250*"/>
+                <ColumnDefinition Width="250*"/>
+                <ColumnDefinition Width="101*"/>
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="title" Text="MFS CART" Grid.Row="0" Grid.Column="0" Foreground="#FFFFFF" FontWeight="DemiBold" FontSize="20" Margin="35,10,0,0"/>
             <!--<Image x:Name="imgLogo" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="40,0,0,0.0" Width="60" Height="60" HorizontalAlignment="Left"/>-->
-            <Button x:Name="securedAccess" Grid.Row="0" Grid.Column="1" Content="{Binding Source={StaticResource timerTracker}}" ContentTemplate="{StaticResource TimerTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}"/>
-            <Button x:Name="qrCodeCheckbox" Grid.Row="0" Grid.Column="2" Content="{Binding Source={StaticResource qrCodeWindowTracker}}" ContentTemplate="{StaticResource QRCodeWindowTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}"/>
+            <Button x:Name="securedAccess" Grid.Row="0" Grid.Column="1" Content="{Binding Source={StaticResource timerTracker}}" ContentTemplate="{StaticResource TimerTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}" Width="148"/>
+            <Button x:Name="qrCodeCheckbox" Grid.Row="0" Grid.Column="2" Content="{Binding Source={StaticResource qrCodeWindowTracker}}" ContentTemplate="{StaticResource QRCodeWindowTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}" Width="208" Grid.ColumnSpan="2" Margin="0,0,-0.421,0"/>
             <!--<Image x:Name="imgLogo_Copy" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="39,0,0,0" Width="60" Height="60" HorizontalAlignment="Left"/>-->
             <!--<Button x:Name="btnCollapseSideMenu"  Foreground="#FFFFFF" Grid.Row="1" Grid.Column="0" Style="{StaticResource TransparentStyle}" HorizontalAlignment="Right" Width="80" Click="btnCollapseSideMenu_Click">
                 <Button.Content>
@@ -237,10 +245,10 @@
             <TabItem x:Name="tabItemPermanentSequences" Visibility="Collapsed">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-                        <TextBlock Text="Permanent Changes" HorizontalAlignment="Left"/>
-                        <Button x:Name="btnPermanentSequencesClose" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                        <TextBlock Text="Parameter Changes" HorizontalAlignment="Left"/>
+                        <Button x:Name="btnParameterSequencesClose" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
                                 Content="X" FontWeight="DemiBold" HorizontalAlignment="Right" HorizontalContentAlignment="Right" 
-                                Margin="20,0,0,0" Width="15" FontStretch="Normal" ToolTip="Close" Click="btnPermanentSequencesClose_Click"/>
+                                Margin="20,0,0,0" Width="15" FontStretch="Normal" ToolTip="Close" Click="btnParameterSequencesClose_Click"/>
                     </StackPanel>
                 </TabItem.Header>
             </TabItem>
