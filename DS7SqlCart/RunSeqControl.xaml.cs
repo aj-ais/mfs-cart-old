@@ -414,8 +414,35 @@ namespace DS7TrqCartWpf
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
 
-            _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\{nFasteners}Bolts_Flange_Torque_Display\\";
-            _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png"; 
+            Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})");
+            // Select by sequence or fastener
+            if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
+            {
+                // Select by step
+                var currentStep = Steps[Seq.Step_Renamed];
+                // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
+                Regex parsePhaseRegex = new Regex(@"(\w) phase");
+
+                var phase = "Grounding_Jumper";
+
+                if (parsePhaseRegex.IsMatch(currentStep.Desc))
+                {
+                    phase = parsePhaseRegex.Match(currentStep.Desc).Groups[1].ToString() + "_Phase";
+                } else if (currentStep.Desc.ToLower().Contains("neutral"))
+                {
+                    phase = "Neutral";
+                } else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag"))
+                {
+                    phase = "Ground_Bar";
+                }
+                _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\MSB_CB_Panel_Torque_Display\\";
+                _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
+            }
+            else
+            {
+                _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\{nFasteners}Bolts_Flange_Torque_Display\\";
+                _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+            }
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
         }
@@ -1402,9 +1429,40 @@ namespace DS7TrqCartWpf
             Dispatcher.BeginInvoke((Action)delegate ()
             {
                 string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
-                if(_ds7TrqCartDataModel.FastenerImage != aPath)
+                Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})");
+                // Select by sequence or fastener
+                if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
                 {
-                    _ds7TrqCartDataModel.FastenerImage = aPath;
+                    // Select by step
+                    var currentStep = Steps[Seq.Step_Renamed];
+                    // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
+                    Regex parsePhaseRegex = new Regex(@"(\w) phase");
+
+                    var phase = "Grounding_Jumper";
+
+                    if (parsePhaseRegex.IsMatch(currentStep.Desc))
+                    {
+                        phase = parsePhaseRegex.Match(currentStep.Desc).Groups[1].ToString() + "_Phase";
+                    }
+                    else if (currentStep.Desc.ToLower().Contains("neutral"))
+                    {
+                        phase = "Neutral";
+                    }
+                    else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag"))
+                    {
+                        phase = "Ground_Bar";
+                    }
+                    aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
+                    if (_ds7TrqCartDataModel.FastenerImage != aPath)
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = aPath;
+                    }
+                } else
+                {
+                    if (_ds7TrqCartDataModel.FastenerImage != aPath)
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = aPath;
+                    }
                 }
             });
 
