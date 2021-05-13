@@ -63,6 +63,18 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_06589577640832C382984C6337B48A47"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_07286164E7B7DBE0751048698359CC6A"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_0795F7AB96398B2699FC5C3D5C9EB484"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -77,18 +89,6 @@
         {
         "MsmKey" = "8:_0A81822A4BB259DB7CC59C2388872C7D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_0A81822A4BB259DB7CC59C2388872C7D"
-        "OwnerKey" = "8:_B066A49DCEB3B373746750EA2C8CE28A"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_0A81822A4BB259DB7CC59C2388872C7D"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -117,19 +117,13 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_0D518741D4F1B1717AD4A0C2EA7D37FD"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_0DDC69431688F3CCD50EDF6D043BE4B3"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_0DDC69431688F3CCD50EDF6D043BE4B3"
+        "MsmKey" = "8:_0E13413E0F3AEBF64EA6AC76D8A66567"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -141,7 +135,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_0FF22FCB6A585C048C7903EBE99645EB"
+        "MsmKey" = "8:_109CC37F7731F5B104E9A221C0146650"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -177,6 +171,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_171B7A0733D8CF3EEC4EF2AEF6F1D603"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_17A18EEE52FC4939896E6427ECB84798"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -195,6 +195,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_18957E3D1953DC2EA778AB83036DE32B"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_196586DC69ED446E81C0F171976B9737"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -207,26 +213,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_199A1E75FCA093F3B1192D5EB9346708"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_1B05C9ED608279BA19AF83FB4A30111E"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_1B05C9ED608279BA19AF83FB4A30111E"
+        "MsmKey" = "8:_1C75DD62CC625387B265F39B4FA77F2A"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_1B05C9ED608279BA19AF83FB4A30111E"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -255,12 +249,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_212B3B4B65A16908D5EADB72BA33D5C0"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_2239779409F24640AA14DDBEB892C72A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -275,6 +263,12 @@
         {
         "MsmKey" = "8:_22B861ABAD59F199B0EEBD4B120B556D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_275CDEFE719B6B0D30380C7E6B583493"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -297,20 +291,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_2842B7DB244E3F75FDE0F840B1714082"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_28D3C29E5989A5B98B2F757C51684119"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_28D3C29E5989A5B98B2F757C51684119"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -321,20 +303,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_29E66BAFE568A6C491B19EE2DD334AE8"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_2A664DF12040A8C347D00A164885CCBB"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_2A664DF12040A8C347D00A164885CCBB"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -375,6 +345,24 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_2FC0385E389CB53273EDA2D4543A2C4D"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_2FD974734AE5462F0A340F7681DB0DCF"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_2FD974734AE5462F0A340F7681DB0DCF"
+        "OwnerKey" = "8:_B066A49DCEB3B373746750EA2C8CE28A"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_31AC4FD31C7642E9B13830B1032D3F4B"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -393,20 +381,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_32CF7B4EC58050C9DE26A1ED713AD454"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_33460BF056A73335C109060FB8849508"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_33460BF056A73335C109060FB8849508"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -453,20 +429,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_3E96F271880BD253FB081C84823F468C"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_3E96F271880BD253FB081C84823F468C"
+        "MsmKey" = "8:_3CCEB7CD724917534B94D963AFA628C3"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_3E96F271880BD253FB081C84823F468C"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -479,12 +449,6 @@
         {
         "MsmKey" = "8:_3ECE548C1A3E321FC97A347B0CA51039"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_3ECE548C1A3E321FC97A347B0CA51039"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -503,12 +467,6 @@
         {
         "MsmKey" = "8:_41A62ADA6E6A0C075A1990E6AB43340A"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_41A62ADA6E6A0C075A1990E6AB43340A"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -549,32 +507,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_47629AF9ABBDE896F84FDA977D62DC8A"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_497029CF21EA4AEC62E3B8C2C7A821C0"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_497029CF21EA4AEC62E3B8C2C7A821C0"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_497029CF21EA4AEC62E3B8C2C7A821C0"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_497029CF21EA4AEC62E3B8C2C7A821C0"
-        "OwnerKey" = "8:_70EE7B27D1D8913C171860CF973AE1BA"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -597,6 +531,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_4B47D05EE4B28761746A32DF080A8FFF"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_4B87850DE407406FACBE6E4D883917AC"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -605,12 +545,6 @@
         {
         "MsmKey" = "8:_4C3E50AA7ED8ED859B4E1C2267E9D2CF"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_4C3E50AA7ED8ED859B4E1C2267E9D2CF"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -645,20 +579,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_5317FA539ACE22C3E1148D63E4C293F5"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_5450D9F71EA0B44AC3B6BEB5C29E2269"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_5450D9F71EA0B44AC3B6BEB5C29E2269"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -671,12 +593,6 @@
         {
         "MsmKey" = "8:_5470157AB8D8802B09A2661FEECB5798"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_5470157AB8D8802B09A2661FEECB5798"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -729,14 +645,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_5A19240D485F8063280FFD7F3CB578B0"
+        "MsmKey" = "8:_5ADCA948C9C7981B1A65C2D1FB91F2A2"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_5A19240D485F8063280FFD7F3CB578B0"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -749,6 +659,12 @@
         {
         "MsmKey" = "8:_5C0E93345F5741C2834A9F8DEE5A5113"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_5DEE1741F7847197C98A24158337595C"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -807,20 +723,26 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_617EB77D6289AC34AF1657CBB64762AC"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_63FA25837E41402AA6C19E247484B918"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
+        "MsmKey" = "8:_64921F0F4CA8654868FAB2F59C250157"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_65C6622E1CA83E651F49512B2B2EA142"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_66654673F619B913154AAB0887D288DF"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -845,12 +767,6 @@
         {
         "MsmKey" = "8:_6C7A565A07F55FD301AD18DC7FDF1D83"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_6C7A565A07F55FD301AD18DC7FDF1D83"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -885,6 +801,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_728A9B4CEC1F0443ECA5CB2291A4F31D"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_73A4C0802ADA8C5FDE74ED23F56344B4"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -915,14 +837,20 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_77E64D011706B58E34732CB998447BB6"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_784883C0BA9E40DA9C7DF2DC3BC468F7"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_784883C0BA9E40DA9C7DF2DC3BC468F7"
-        "OwnerKey" = "8:_UNDEFINED"
+        "MsmKey" = "8:_78791C941DA901F7E0C77DF19EEC9AB8"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_78A2CB590C273D34952FE0D1AF9F9935"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -951,6 +879,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_7D41B6F7E9F7F47A07E65A1A06F6D1D9"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_7D430B92848C83A2ACADECE77835B1D8"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -975,14 +909,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_7DD33A18FF26E25689A59FDB85FD363D"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmKey" = "8:_7DFEB889008793C0CCA56605475F966D"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_7DFEB889008793C0CCA56605475F966D"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_7E06CF33054CF29F67DBE8828A5517CD"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1011,6 +945,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_813346907369D0A850E42FB53ED7320C"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_818B0638AA0A409C9D9972A6F21D5E4A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1025,12 +965,6 @@
         {
         "MsmKey" = "8:_83D0B184881C599F88D21963BF49F17D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_83D0B184881C599F88D21963BF49F17D"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1065,8 +999,20 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_8698A1C9B50DD3CE965940D4063E7790"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_86C765EDDCE1ACCE14FB1AE3572090A3"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_8816B36F676877002CA9F7836BC11588"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1077,14 +1023,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_8A5126DBDA1E44022AA260CBA2FCE68C"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_8881A7D876A74900799CE48821B29071"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_8A5126DBDA1E44022AA260CBA2FCE68C"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1617,6 +1563,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_8BFB11CD23D9B2682C00D1446539C00F"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_8C660F9A92F977A0C92BE2ACA403F423"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1625,6 +1577,12 @@
         {
         "MsmKey" = "8:_8D38C9D7A46CCBF3EDF30938F44182AB"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_8D64CD40017F02EA8E666DA779508570"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1683,12 +1641,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_943B9BA1DA9F3F4FD90DFADBE0FAACE7"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_945790B67FE4F0EB3FB949C47868BE68"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1707,20 +1659,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_951EBFCE949164596A774A17A497F5C5"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_95490436D7F23102ACBE1B77A2223286"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_95490436D7F23102ACBE1B77A2223286"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1739,12 +1679,6 @@
         {
         "MsmKey" = "8:_96706FA1778C8445BCFCFF1E275EF376"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_96706FA1778C8445BCFCFF1E275EF376"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1785,18 +1719,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_992AE961BA023016EBBD621F91E3E27D"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_992AE961BA023016EBBD621F91E3E27D"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_9957577AC262D637347E14F7CD262394"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1827,26 +1749,20 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_9AC7D9DE4DF05ACF7A2FF48F3F33E826"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_9B6370CEF3C84D63859F3E2238A2D319"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_9BC2F59DE77B1748208C47F3F12F9984"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_9BAE6BD79FE27D101E707C3955FE4CFA"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_9BC2F59DE77B1748208C47F3F12F9984"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1887,12 +1803,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_9F489A94D0EEA54C94757451C85F1FB7"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_A00AEAB49DF4DEFABC6BDFB5004A7047"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1901,12 +1811,6 @@
         {
         "MsmKey" = "8:_A062CFB0E8738E02A77600E548B3D27C"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_A062CFB0E8738E02A77600E548B3D27C"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1935,14 +1839,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_A74E4D335F7320527CBCCE9273B5BC68"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_A5F90E446E1CBEDE791BF4FBB7F1B262"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_A74E4D335F7320527CBCCE9273B5BC68"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1967,12 +1871,6 @@
         {
         "MsmKey" = "8:_A921D9315D18FF44F3EBB30B045D0A37"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_A921D9315D18FF44F3EBB30B045D0A37"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2003,12 +1901,6 @@
         {
         "MsmKey" = "8:_AC4F95127D68E1F43AB1B6A69FC732AE"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_AC4F95127D68E1F43AB1B6A69FC732AE"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2055,20 +1947,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_B5242F2E8270F1A4EFBF35762947C452"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_B6211531BCA8BD572DCF8DEB6F46E30A"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_B6211531BCA8BD572DCF8DEB6F46E30A"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2127,6 +2007,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_C027D8CE383264ECB6D9069B9EFA7912"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_C039FC858B0EE9C21C2E5679B037CF60"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -2153,12 +2039,6 @@
         {
         "MsmKey" = "8:_C57DBDE89B909C31CB75FC51AAAC40F9"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C57DBDE89B909C31CB75FC51AAAC40F9"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2205,8 +2085,20 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_C9B8EF5DC721A3DFE62B418BF91A30C4"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_CB635138C81242F3A4F021BF5D224AC6"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_CB6B789EB23F7A111EE223FBA5D9E688"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2283,6 +2175,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_D2F2E524E0CC89E83D37BA362A2CA864"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_D39A8507A0774636AA9B027C6DB6DEA3"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2313,6 +2211,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_D78C152DAACA5B7D1AB40E84F796C2A2"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_D7AD4F38AE4A475D9AAEDFC783B14230"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2325,32 +2229,32 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_DAD01CC63BADDAFBABBB385C13F59469"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_DAD01CC63BADDAFBABBB385C13F59469"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_DCED7D6EEBA420AED7B99B47AFA9BC33"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_DCED7D6EEBA420AED7B99B47AFA9BC33"
+        "MsmKey" = "8:_D931A9F3460FAC600CB99D6FEA9D2830"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_DAD01CC63BADDAFBABBB385C13F59469"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_DCED7D6EEBA420AED7B99B47AFA9BC33"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_DD04C07C9C024EFB85C9BFA069A9C06D"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_DD9FA6CAFE7AB87BBC35AF8A383226AB"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2379,6 +2283,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_DF04955AF1F5EA9791B6F0796B4118F3"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_DFEFA695BC1441338FDB9727B5A670EC"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2387,6 +2297,12 @@
         {
         "MsmKey" = "8:_E28E7B45F1724CAA87C01FEE7C1E2602"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_E2E43291D5BF620CAE2E2048F60038B7"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2405,12 +2321,6 @@
         {
         "MsmKey" = "8:_E5C9B1305B520EF31FE7D09B769D153B"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_E5C9B1305B520EF31FE7D09B769D153B"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2439,6 +2349,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_EA13EA8F09A61C29BBE4C5FD1D6E6EA1"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_EA8AF31D09224FE5A4D0F2C47FF5F93A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2463,12 +2379,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_ECE3B263774353946132364DB5DA63C2"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_EE2A1A322FA148E38D090496204BA50D"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2477,12 +2387,6 @@
         {
         "MsmKey" = "8:_EE404172E622BEFAD348E0BBAE6CD14E"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_EE404172E622BEFAD348E0BBAE6CD14E"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2505,12 +2409,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_EF62DCC5ED1519D2D720C3DCF1861520"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_F037936A478F43D78C449F74BC4527F3"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2523,14 +2421,26 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_F2728A5DF52EA40A6A44E0003457BCD9"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_F337C1236D27435005AC7731C3020AE9"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_F337C1236D27435005AC7731C3020AE9"
+        "MsmKey" = "8:_F494CBA98DF0D8F0E3642157196E0119"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_F494CBA98DF0D8F0E3642157196E0119"
+        "OwnerKey" = "8:_70EE7B27D1D8913C171860CF973AE1BA"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2541,20 +2451,8 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_F5356C5DF4AC7C3945FA42FDE85B953B"
-        "OwnerKey" = "8:_8A60C95B61F2DB6D02B05B77CBADBFC4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_F5A799C30804CA3D9E05325B1110AD68"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_F5A799C30804CA3D9E05325B1110AD68"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2577,14 +2475,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_F7BA4EE8509C6A847328D04C323CB00A"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_F713148B7C85E6CFB095A33F493A98CE"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_F7BA4EE8509C6A847328D04C323CB00A"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2638,13 +2536,13 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_77E64D011706B58E34732CB998447BB6"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "OwnerKey" = "8:_8BFB11CD23D9B2682C00D1446539C00F"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2824,7 +2722,253 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_F2728A5DF52EA40A6A44E0003457BCD9"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_728A9B4CEC1F0443ECA5CB2291A4F31D"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_CB6B789EB23F7A111EE223FBA5D9E688"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_DF04955AF1F5EA9791B6F0796B4118F3"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_EA13EA8F09A61C29BBE4C5FD1D6E6EA1"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_E2E43291D5BF620CAE2E2048F60038B7"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_8698A1C9B50DD3CE965940D4063E7790"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_8881A7D876A74900799CE48821B29071"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_C027D8CE383264ECB6D9069B9EFA7912"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_D2F2E524E0CC89E83D37BA362A2CA864"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_1C75DD62CC625387B265F39B4FA77F2A"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_2FD974734AE5462F0A340F7681DB0DCF"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_275CDEFE719B6B0D30380C7E6B583493"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_5DEE1741F7847197C98A24158337595C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_813346907369D0A850E42FB53ED7320C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_7E06CF33054CF29F67DBE8828A5517CD"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_D931A9F3460FAC600CB99D6FEA9D2830"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_5ADCA948C9C7981B1A65C2D1FB91F2A2"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_D78C152DAACA5B7D1AB40E84F796C2A2"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_A5F90E446E1CBEDE791BF4FBB7F1B262"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_66654673F619B913154AAB0887D288DF"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_DD9FA6CAFE7AB87BBC35AF8A383226AB"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_3CCEB7CD724917534B94D963AFA628C3"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_2FC0385E389CB53273EDA2D4543A2C4D"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_171B7A0733D8CF3EEC4EF2AEF6F1D603"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_8D64CD40017F02EA8E666DA779508570"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_07286164E7B7DBE0751048698359CC6A"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_7D41B6F7E9F7F47A07E65A1A06F6D1D9"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_64921F0F4CA8654868FAB2F59C250157"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_06589577640832C382984C6337B48A47"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_F494CBA98DF0D8F0E3642157196E0119"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_78791C941DA901F7E0C77DF19EEC9AB8"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_8816B36F676877002CA9F7836BC11588"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_78A2CB590C273D34952FE0D1AF9F9935"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_9BAE6BD79FE27D101E707C3955FE4CFA"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_F713148B7C85E6CFB095A33F493A98CE"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_4B47D05EE4B28761746A32DF080A8FFF"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_0E13413E0F3AEBF64EA6AC76D8A66567"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_109CC37F7731F5B104E9A221C0146650"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_A82C136182F4369CC68CD2E4263DCD91"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_18957E3D1953DC2EA778AB83036DE32B"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_C9B8EF5DC721A3DFE62B418BF91A30C4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -3134,6 +3278,68 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_06589577640832C382984C6337B48A47"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.IO, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_06589577640832C382984C6337B48A47"
+                    {
+                    "Name" = "8:System.IO.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.IO.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_07286164E7B7DBE0751048698359CC6A"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Linq.Queryable, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_07286164E7B7DBE0751048698359CC6A"
+                    {
+                    "Name" = "8:System.Linq.Queryable.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Linq.Queryable.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0795F7AB96398B2699FC5C3D5C9EB484"
             {
             "AssemblyRegister" = "3:1"
@@ -3360,6 +3566,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0E13413E0F3AEBF64EA6AC76D8A66567"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.ComponentModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_0E13413E0F3AEBF64EA6AC76D8A66567"
+                    {
+                    "Name" = "8:System.ComponentModel.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.ComponentModel.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0FF22FCB6A585C048C7903EBE99645EB"
             {
             "AssemblyRegister" = "3:1"
@@ -3374,6 +3611,37 @@
                     }
                 }
             "SourcePath" = "8:System.Net.NetworkInformation.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_109CC37F7731F5B104E9A221C0146650"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.ComponentModel.EventBasedAsync, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_109CC37F7731F5B104E9A221C0146650"
+                    {
+                    "Name" = "8:System.ComponentModel.EventBasedAsync.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.ComponentModel.EventBasedAsync.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -3513,6 +3781,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_171B7A0733D8CF3EEC4EF2AEF6F1D603"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_171B7A0733D8CF3EEC4EF2AEF6F1D603"
+                    {
+                    "Name" = "8:System.Net.Http.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Net.Http.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_17A18EEE52FC4939896E6427ECB84798"
             {
             "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\History\\DS7BuildData Template.accdb"
@@ -3571,6 +3870,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_18957E3D1953DC2EA778AB83036DE32B"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Collections, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_18957E3D1953DC2EA778AB83036DE32B"
+                    {
+                    "Name" = "8:System.Collections.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Collections.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_196586DC69ED446E81C0F171976B9737"
@@ -3638,6 +3968,37 @@
                     }
                 }
             "SourcePath" = "8:System.Runtime.Serialization.Xml.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_1C75DD62CC625387B265F39B4FA77F2A"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Security.Principal, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_1C75DD62CC625387B265F39B4FA77F2A"
+                    {
+                    "Name" = "8:System.Security.Principal.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Security.Principal.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -3800,6 +4161,37 @@
                     }
                 }
             "SourcePath" = "8:System.Diagnostics.Process.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_275CDEFE719B6B0D30380C7E6B583493"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime.Serialization.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_275CDEFE719B6B0D30380C7E6B583493"
+                    {
+                    "Name" = "8:System.Runtime.Serialization.Xml.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.Serialization.Xml.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -4123,6 +4515,68 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_2FC0385E389CB53273EDA2D4543A2C4D"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Net.NetworkInformation, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_2FC0385E389CB53273EDA2D4543A2C4D"
+                    {
+                    "Name" = "8:System.Net.NetworkInformation.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Net.NetworkInformation.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_2FD974734AE5462F0A340F7681DB0DCF"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_2FD974734AE5462F0A340F7681DB0DCF"
+                    {
+                    "Name" = "8:System.Runtime.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_31AC4FD31C7642E9B13830B1032D3F4B"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\Ground_Bar_MSB-5.png"
@@ -4372,6 +4826,37 @@
                     }
                 }
             "SourcePath" = "8:System.ServiceModel.NetTcp.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_3CCEB7CD724917534B94D963AFA628C3"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.ObjectModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_3CCEB7CD724917534B94D963AFA628C3"
+                    {
+                    "Name" = "8:System.ObjectModel.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.ObjectModel.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -4740,6 +5225,37 @@
                     }
                 }
             "SourcePath" = "8:System.Security.Claims.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_4B47D05EE4B28761746A32DF080A8FFF"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Diagnostics.Contracts, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_4B47D05EE4B28761746A32DF080A8FFF"
+                    {
+                    "Name" = "8:System.Diagnostics.Contracts.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Diagnostics.Contracts.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -5185,6 +5701,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_5ADCA948C9C7981B1A65C2D1FB91F2A2"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_5ADCA948C9C7981B1A65C2D1FB91F2A2"
+                    {
+                    "Name" = "8:System.Runtime.Extensions.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.Extensions.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5BA391679D1142D2B0C6CAD07B007BB8"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Property.PNG"
@@ -5223,6 +5770,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_5DEE1741F7847197C98A24158337595C"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime.Serialization.Primitives, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_5DEE1741F7847197C98A24158337595C"
+                    {
+                    "Name" = "8:System.Runtime.Serialization.Primitives.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.Serialization.Primitives.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_5DF380BD9D4FFC1A08B8D048183F1F3B"
@@ -5458,6 +6036,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_64921F0F4CA8654868FAB2F59C250157"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Linq.Expressions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_64921F0F4CA8654868FAB2F59C250157"
+                    {
+                    "Name" = "8:System.Linq.Expressions.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Linq.Expressions.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_65C6622E1CA83E651F49512B2B2EA142"
             {
             "AssemblyRegister" = "3:1"
@@ -5472,6 +6081,37 @@
                     }
                 }
             "SourcePath" = "8:System.Globalization.Calendars.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_66654673F619B913154AAB0887D288DF"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Reflection.Primitives, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_66654673F619B913154AAB0887D288DF"
+                    {
+                    "Name" = "8:System.Reflection.Primitives.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Reflection.Primitives.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -5724,6 +6364,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_728A9B4CEC1F0443ECA5CB2291A4F31D"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Xml.XDocument, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_728A9B4CEC1F0443ECA5CB2291A4F31D"
+                    {
+                    "Name" = "8:System.Xml.XDocument.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Xml.XDocument.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_73A4C0802ADA8C5FDE74ED23F56344B4"
             {
             "AssemblyRegister" = "3:1"
@@ -5846,37 +6517,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_77E64D011706B58E34732CB998447BB6"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
-                "ScatterAssemblies"
-                {
-                    "_77E64D011706B58E34732CB998447BB6"
-                    {
-                    "Name" = "8:XSoftOpen.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:XSoftOpen.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_784883C0BA9E40DA9C7DF2DC3BC468F7"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Program.PNG"
@@ -5895,6 +6535,68 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_78791C941DA901F7E0C77DF19EEC9AB8"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Globalization, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_78791C941DA901F7E0C77DF19EEC9AB8"
+                    {
+                    "Name" = "8:System.Globalization.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Globalization.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_78A2CB590C273D34952FE0D1AF9F9935"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Diagnostics.Tracing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_78A2CB590C273D34952FE0D1AF9F9935"
+                    {
+                    "Name" = "8:System.Diagnostics.Tracing.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Diagnostics.Tracing.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_791F4EEA9F094E0586FA37510F246CA9"
@@ -5962,6 +6664,37 @@
                     }
                 }
             "SourcePath" = "8:System.Numerics.Vectors.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_7D41B6F7E9F7F47A07E65A1A06F6D1D9"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Linq.Parallel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_7D41B6F7E9F7F47A07E65A1A06F6D1D9"
+                    {
+                    "Name" = "8:System.Linq.Parallel.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Linq.Parallel.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -6112,6 +6845,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_7E06CF33054CF29F67DBE8828A5517CD"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime.Numerics, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_7E06CF33054CF29F67DBE8828A5517CD"
+                    {
+                    "Name" = "8:System.Runtime.Numerics.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.Numerics.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_7E0E46828B24784E0AE25D8DE09B1300"
             {
             "AssemblyRegister" = "3:1"
@@ -6201,6 +6965,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_813346907369D0A850E42FB53ED7320C"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime.Serialization.Json, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_813346907369D0A850E42FB53ED7320C"
+                    {
+                    "Name" = "8:System.Runtime.Serialization.Json.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.Serialization.Json.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_818B0638AA0A409C9D9972A6F21D5E4A"
@@ -6396,6 +7191,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8698A1C9B50DD3CE965940D4063E7790"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Threading.Tasks.Parallel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_8698A1C9B50DD3CE965940D4063E7790"
+                    {
+                    "Name" = "8:System.Threading.Tasks.Parallel.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Threading.Tasks.Parallel.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_86C765EDDCE1ACCE14FB1AE3572090A3"
             {
             "AssemblyRegister" = "3:1"
@@ -6410,6 +7236,37 @@
                     }
                 }
             "SourcePath" = "8:System.Net.NameResolution.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8816B36F676877002CA9F7836BC11588"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Dynamic.Runtime, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_8816B36F676877002CA9F7836BC11588"
+                    {
+                    "Name" = "8:System.Dynamic.Runtime.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Dynamic.Runtime.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -6445,6 +7302,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8881A7D876A74900799CE48821B29071"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Text.RegularExpressions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_8881A7D876A74900799CE48821B29071"
+                    {
+                    "Name" = "8:System.Text.RegularExpressions.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Text.RegularExpressions.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8A5126DBDA1E44022AA260CBA2FCE68C"
@@ -6509,6 +7397,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8BFB11CD23D9B2682C00D1446539C00F"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
+                "ScatterAssemblies"
+                {
+                    "_8BFB11CD23D9B2682C00D1446539C00F"
+                    {
+                    "Name" = "8:XSoftOpen.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:XSoftOpen.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8C660F9A92F977A0C92BE2ACA403F423"
             {
             "AssemblyRegister" = "3:1"
@@ -6554,6 +7473,37 @@
                     }
                 }
             "SourcePath" = "8:adodb.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8D64CD40017F02EA8E666DA779508570"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_8D64CD40017F02EA8E666DA779508570"
+                    {
+                    "Name" = "8:System.Linq.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Linq.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -7265,6 +8215,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_9BAE6BD79FE27D101E707C3955FE4CFA"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Diagnostics.Tools, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_9BAE6BD79FE27D101E707C3955FE4CFA"
+                    {
+                    "Name" = "8:System.Diagnostics.Tools.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Diagnostics.Tools.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_9BC2F59DE77B1748208C47F3F12F9984"
             {
             "AssemblyRegister" = "3:1"
@@ -7567,6 +8548,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A5F90E446E1CBEDE791BF4FBB7F1B262"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Reflection, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_A5F90E446E1CBEDE791BF4FBB7F1B262"
+                    {
+                    "Name" = "8:System.Reflection.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Reflection.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A74E4D335F7320527CBCCE9273B5BC68"
@@ -8183,6 +9195,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C027D8CE383264ECB6D9069B9EFA7912"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Text.Encoding, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_C027D8CE383264ECB6D9069B9EFA7912"
+                    {
+                    "Name" = "8:System.Text.Encoding.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Text.Encoding.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C039FC858B0EE9C21C2E5679B037CF60"
             {
             "AssemblyRegister" = "3:1"
@@ -8458,6 +9501,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C9B8EF5DC721A3DFE62B418BF91A30C4"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Collections.Concurrent, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_C9B8EF5DC721A3DFE62B418BF91A30C4"
+                    {
+                    "Name" = "8:System.Collections.Concurrent.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Collections.Concurrent.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CB635138C81242F3A4F021BF5D224AC6"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\B_Phase_MSB-10.png"
@@ -8476,6 +9550,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_CB6B789EB23F7A111EE223FBA5D9E688"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Xml.ReaderWriter, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_CB6B789EB23F7A111EE223FBA5D9E688"
+                    {
+                    "Name" = "8:System.Xml.ReaderWriter.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Xml.ReaderWriter.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CBCAD397414546CCA002E9B8F59FBB75"
@@ -8709,6 +9814,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D2F2E524E0CC89E83D37BA362A2CA864"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Text.Encoding.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_D2F2E524E0CC89E83D37BA362A2CA864"
+                    {
+                    "Name" = "8:System.Text.Encoding.Extensions.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Text.Encoding.Extensions.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D39A8507A0774636AA9B027C6DB6DEA3"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\bin\\Release\\Images\\10Bolts_Flange_Torque_Display\\F12.png"
@@ -8800,6 +9936,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D78C152DAACA5B7D1AB40E84F796C2A2"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Resources.ResourceManager, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_D78C152DAACA5B7D1AB40E84F796C2A2"
+                    {
+                    "Name" = "8:System.Resources.ResourceManager.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Resources.ResourceManager.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D7AD4F38AE4A475D9AAEDFC783B14230"
             {
             "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Sequence\\DS7CARTSEQUENCES_log.ldf"
@@ -8838,6 +10005,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D931A9F3460FAC600CB99D6FEA9D2830"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Runtime.InteropServices, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_D931A9F3460FAC600CB99D6FEA9D2830"
+                    {
+                    "Name" = "8:System.Runtime.InteropServices.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Runtime.InteropServices.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DAD01CC63BADDAFBABBB385C13F59469"
@@ -8920,6 +10118,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DD9FA6CAFE7AB87BBC35AF8A383226AB"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Reflection.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_DD9FA6CAFE7AB87BBC35AF8A383226AB"
+                    {
+                    "Name" = "8:System.Reflection.Extensions.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Reflection.Extensions.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DDA6D130A41CE1999828E7B64845F5A5"
@@ -9024,6 +10253,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DF04955AF1F5EA9791B6F0796B4118F3"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Threading, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_DF04955AF1F5EA9791B6F0796B4118F3"
+                    {
+                    "Name" = "8:System.Threading.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Threading.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DFEFA695BC1441338FDB9727B5A670EC"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\bin\\Release\\Images\\6Bolts_Flange_Torque_Display\\F2.PNG"
@@ -9062,6 +10322,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_E2E43291D5BF620CAE2E2048F60038B7"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Threading.Tasks, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_E2E43291D5BF620CAE2E2048F60038B7"
+                    {
+                    "Name" = "8:System.Threading.Tasks.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Threading.Tasks.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E4E65B3584224926930B1F30C75A0C6E"
@@ -9215,6 +10506,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_EA13EA8F09A61C29BBE4C5FD1D6E6EA1"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Threading.Timer, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_EA13EA8F09A61C29BBE4C5FD1D6E6EA1"
+                    {
+                    "Name" = "8:System.Threading.Timer.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Threading.Timer.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EA8AF31D09224FE5A4D0F2C47FF5F93A"
@@ -9470,6 +10792,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F2728A5DF52EA40A6A44E0003457BCD9"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Xml.XmlSerializer, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_F2728A5DF52EA40A6A44E0003457BCD9"
+                    {
+                    "Name" = "8:System.Xml.XmlSerializer.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Xml.XmlSerializer.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F337C1236D27435005AC7731C3020AE9"
             {
             "AssemblyRegister" = "3:1"
@@ -9484,6 +10837,37 @@
                     }
                 }
             "SourcePath" = "8:System.Net.Requests.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F494CBA98DF0D8F0E3642157196E0119"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.IO.Compression, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_F494CBA98DF0D8F0E3642157196E0119"
+                    {
+                    "Name" = "8:System.IO.Compression.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.IO.Compression.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -9621,6 +11005,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F713148B7C85E6CFB095A33F493A98CE"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:TRUE"
+            "AssemblyAsmDisplayName" = "8:System.Diagnostics.Debug, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_F713148B7C85E6CFB095A33F493A98CE"
+                    {
+                    "Name" = "8:System.Diagnostics.Debug.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:System.Diagnostics.Debug.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F7BA4EE8509C6A847328D04C323CB00A"
@@ -10046,7 +11461,7 @@
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.3.6"
+        "ProductVersion" = "8:1.3.7"
         "Manufacturer" = "8:Soft(on)Wire LLC"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -10388,7 +11803,7 @@
                             "ContextData" = "8:"
                             "Attributes" = "3:0"
                             "Setting" = "3:2"
-                            "Value" = "8:The installer will guide you through the steps required to install [ProductName] 1.3.6 on your computer."
+                            "Value" = "8:The installer will guide you through the steps required to install [ProductName] 1.3.7 on your computer."
                             "DefaultValue" = "8:#1203"
                             "UsePlugInResources" = "11:TRUE"
                             }

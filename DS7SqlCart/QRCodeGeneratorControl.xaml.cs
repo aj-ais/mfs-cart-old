@@ -68,7 +68,7 @@ namespace DS7TrqCartSql
             System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
             System.Drawing.Point loc = new System.Drawing.Point(-27, -20);
             e.Graphics.DrawImage(img, loc);
-            string currentBuildingText = DS7TrqCartWpf.App.RunSeqCtrl.myComm.onGet_CurrentBuildNumber();
+            string barcodeLabel = $"{DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3}";
             RectangleF buildingLabelBoundary = new RectangleF(25, 180, 155, 20);
             StringFormat centerStringAlignment = new StringFormat();
             centerStringAlignment.LineAlignment = StringAlignment.Center;
@@ -77,7 +77,7 @@ namespace DS7TrqCartSql
             e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            e.Graphics.DrawString(currentBuildingText, new Font("Times New Roman", 12), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+            e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", 12), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
 
             e.Graphics.Flush();
         }

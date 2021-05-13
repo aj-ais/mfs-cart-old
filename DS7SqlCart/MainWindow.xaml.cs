@@ -26,6 +26,7 @@ namespace DS7TrqCartWpf
         RunSeqControl runSeqCtrl;
         static MainWindow me;
         internal AQRCodeWindowTracker qRCodeWindowTracker;
+        internal TabItem lastSelectedTabItem = null;
         public MainWindow()
         {
             App.AppInit(); 
@@ -296,8 +297,21 @@ namespace DS7TrqCartWpf
             }
         }
 
-        private void ReopenRunSeqCtrl()
+        private void ReopenRunSeqCtrl(bool resetStepNumber = false)
         {
+            if (resetStepNumber)
+            {
+                var obj = Task.Run(async () =>
+                {
+                    await Task.Delay(100);
+                    App.RunSeqCtrl.Seq.Step_Renamed = 1;
+                    await Dispatcher.BeginInvoke((Action)delegate ()
+                    {
+                        App.RunSeqCtrl.stepTable.SelectedIndex = App.RunSeqCtrl.Seq.Step_Renamed - 1;
+                        App.RunSeqCtrl.stepTable.Focus();
+                    });
+                });
+            }
             if (App.EditSequenceCtrl?.UpdatedStepNumber != null)
             {
                 App.RunSeqCtrl.UpdateStatusAndInstr("", "Downloading parameters for step", "Yellow"); 
@@ -329,14 +343,19 @@ namespace DS7TrqCartWpf
 
         private void tabPlaceholder_SelectionChanged(object sender, RoutedEventArgs e)
         {
+            // Select first step here if RunSeqControl
             if((sender as TabControl).SelectedItem == null)
             {
                 return;
             } 
-            TabItem tabItem = (sender as TabControl).SelectedItem as TabItem; 
+            TabItem tabItem = (sender as TabControl).SelectedItem as TabItem;
             if(tabItemRunSeqControlPlaceholder == tabItem)
             {
-                ReopenRunSeqCtrl(); 
+                ReopenRunSeqCtrl(tabItemRunSeqControlPlaceholder != lastSelectedTabItem);
+                lastSelectedTabItem = tabItem;
+            } else
+            {
+                lastSelectedTabItem = null;
             }
         }
 
@@ -369,7 +388,7 @@ namespace DS7TrqCartWpf
                 tabPlaceholder.Visibility = Visibility.Collapsed;
                 placeholder.Visibility = Visibility.Visible;
 
-                ReopenRunSeqCtrl(); 
+                ReopenRunSeqCtrl(true); 
             }
             TabItemUpdateFocus();
         }
