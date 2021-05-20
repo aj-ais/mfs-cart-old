@@ -429,7 +429,7 @@ namespace DS7TrqCartWpf
                     _with9.Recordset.Close();
                 _with9.Refresh();
 
-                sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
+                sRecSrc = "SELECT * FROM Rundowns ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
                 _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
                 _with10.ConnectionString = sConnect;

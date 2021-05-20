@@ -21,6 +21,7 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal">
             <Button x:Name="btnClose" Click="btnClose_Click" Margin="5" Visibility="Collapsed">Close</Button>
             <Button x:Name="btnRefresh" Click="btnRefresh_Click" Margin="5">Refresh</Button>
+            <Button x:Name="btnExportToExcel" Click="btnExportToExcel_Click" Margin="5">Export to Excel</Button>
             <TextBlock x:Name="header" Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
         </StackPanel>
         <!--<ScrollViewer  Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
