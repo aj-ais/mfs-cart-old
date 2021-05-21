@@ -110,101 +110,9 @@ namespace DS7TrqCartWpf
 
             if (cupertinoTable != null)
             {
-                /*var cupertinoTableQuery = 
-                    from rundown in cupertinoTable.AsEnumerable()
-                    where rundown.Field<bool>("Good") == true
-                    group rundown by new
-                    {
-                        SeqId = rundown.Field<int?>("SeqId"),
-                        StepNumber = rundown.Field<short?>("Step#"),
-                        StepID = rundown.Field<int?>("StepID"),
-                        FastenerNum = rundown.Field<short?>("FastenerNum"),
-                        Description = rundown.Field<string>("Description"),
-                        CycleCount = rundown.Field<int?>("CycleCount"),
-                        IsRerun = rundown.Field<bool>("IsRerun"),
-                        PeakTorque = rundown.Field<double?>("PeakTorque"),
-                        FinalAngle = rundown.Field<double?>("FinalAngle"),
-                        Good = rundown.Field<bool>("Good"),
-                        YieldPointTorque = rundown.Field<double?>("YieldPointTorque"),
-                        YieldPointAngle = rundown.Field<double?>("YieldPointAngle"),
-                        SelfTapTorque = rundown.Field<double?>("SelfTapTorque"),
-                        StopAngle = rundown.Field<double?>("StopAngle"),
-                        GraphFile = rundown.Field<string>("GraphFile"),
-                        ToolSerialNum = rundown.Field<string>("ToolSerialNum"),
-                        ToolModelNum = rundown.Field<string>("ToolModelNum"),
-                        TorqueUnits = rundown.Field<string>("TorqueUnits"),
-                        TorqueSpec = rundown.Field<double?>("TorqueSpec"),
-                        TargetTorque = rundown.Field<double?>("TargetTorque"),
-                        HighTqLim = rundown.Field<double?>("HighTqLim"),
-                        LowTqLim = rundown.Field<double?>("LowTqLim"),
-                        ThresholdTk = rundown.Field<double?>("ThresholdTk"),
-                        CtlRefTq = rundown.Field<double?>("CtlRefTq"),
-                        DownShiftTk = rundown.Field<double?>("DownShiftTk"),
-                        DownShiftSpd = rundown.Field<short?>("DownShiftSpd"),
-                        RunDownSpd = rundown.Field<short?>("RunDownSpd"),
-                        TorqueFilter = rundown.Field<short?>("Torque Filter"),
-                        AngleEnable = rundown.Field<bool?>("AngleEnable"),
-                        TargetAng = rundown.Field<short?>("TargetAng"),
-                        Ang_H = rundown.Field<short?>("Ang_H"),
-                        Ang_L = rundown.Field<short?>("Ang_L"),
-                        PreFasThres = rundown.Field<double?>("PreFasThres"),
-                        YieldTurnAngle = rundown.Field<short?>("YieldTurnAngle"),
-                        YieldDurationAngle = rundown.Field<short?>("YieldDurationAngle"),
-                        YieldRatio = rundown.Field<double?>("YieldRatio"),
-                        YieldSampleFreq = rundown.Field<short?>("YieldSampleFreq"),
-                        YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
-                    } into g
-                    orderby
-                    g.Key.SeqId,
-                    g.Key.StepNumber,
-                    g.Key.FastenerNum
-                    select new
-                    {
-                        RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
-                        SeqId = g.Key.SeqId,
-                        StepNumber = g.Key.StepNumber,
-                        StepID = g.Key.StepID,
-                        FastenerNum = g.Key.FastenerNum,
-                        Description = g.Key.Description,
-                        Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
-                        CycleCount = g.Key.CycleCount,
-                        IsRerun = g.Key.IsRerun,
-                        PeakTorque = g.Key.PeakTorque,
-                        FinalAngle = g.Key.FinalAngle,
-                        Good = g.Key.Good,
-                        YieldPointTorque = g.Key.YieldPointTorque,
-                        YieldPointAngle = g.Key.YieldPointAngle,
-                        SelfTapTorque = g.Key.SelfTapTorque,
-                        StopAngle = g.Key.StopAngle,
-                        GraphFile = g.Key.GraphFile,
-                        ToolSerialNum = g.Key.ToolSerialNum,
-                        ToolModelNum = g.Key.ToolModelNum,
-                        TorqueUnits = g.Key.TorqueUnits,
-                        TorqueSpec = g.Key.TorqueSpec,
-                        TargetTorque = g.Key.TargetTorque,
-                        HighTqLim = g.Key.HighTqLim,
-                        LowTqLim = g.Key.LowTqLim,
-                        ThresholdTk = g.Key.ThresholdTk,
-                        CtlRefTq = g.Key.CtlRefTq,
-                        DownShiftTk = g.Key.DownShiftTk,
-                        DownShiftSpd = g.Key.DownShiftSpd,
-                        RunDownSpd = g.Key.RunDownSpd,
-                        TorqueFilter = g.Key.TorqueFilter,
-                        AngleEnable = g.Key.AngleEnable,
-                        TargetAng = g.Key.TargetAng,
-                        Ang_H = g.Key.Ang_H,
-                        Ang_L = g.Key.Ang_L,
-                        PreFasThres = g.Key.PreFasThres,
-                        YieldTurnAngle = g.Key.YieldTurnAngle,
-                        YieldDurationAngle = g.Key.YieldDurationAngle,
-                        YieldRatio = g.Key.YieldRatio,
-                        YieldSampleFreq = g.Key.YieldSampleFreq,
-                        YieldSampleCt = g.Key.YieldSampleCt
-                    };*/
-
                 var filteredCupertinoTableQuery =
                     from rundown in cupertinoTable.AsEnumerable()
-                    where rundown.Field<bool>("Good") == true
+                    where rundown.Field<bool>("Good") == true && rundown.Field<int?>("SeqId") >= 3000
                     group rundown by new
                     {
                         SeqId = rundown.Field<int?>("SeqId"),
@@ -390,237 +298,199 @@ namespace DS7TrqCartWpf
                         addedCupertinoRows = true;
                     }
                 }
-                /*
-                cupertinoTableToExport = cupertinoTable.AsEnumerable()
-                .Where(row => (row.Field<bool>("Good") == true))
-                .GroupBy(r => new {
-                    SeqId = r["SeqId"],
-                    StepNumber = r["StepNum"],
-                    StepID = r["StepID"],
-                    FastenerNum = r["FastenerNum"],
-                    Description = r["Description"],
-                    CycleCount = r["CycleCount"],
-                    IsRerun = r["IsRerun"],
-                    PeakTorque = r["PeakTorque"],
-                    FinalAngle = r["FinalAngle"],
-                    Good = r["Good"],
-                    YieldPointTorque = r["YieldPointTorque"],
-                    YieldPointAngle = r["YieldPointAngle"],
-                    SelfTapTorque = r["SelfTapTorque"],
-                    PrevailingTorque = r["PrevailingTorque"],
-                    StopAngle = r["StopAngle"],
-                    GraphFile = r["GraphFile"],
-                    ToolSerialNum = r["ToolSerialNum"],
-                    ToolModelNum = r["ToolModelNum"],
-                    TorqueUnits = r["TorqueUnits"],
-                    TorqueSpec = r["TorqueSpec"],
-                    TargetTorque = r["TargetTorque"],
-                    HighTqLim = r["HighTqLim"],
-                    LowTqLim = r["LowTqLim"],
-                    ThresholdTk = r["ThresholdTk"],
-                    CtlRefTq = r["CtlRefTq"],
-                    DownShiftTk = r["DownShiftTk"],
-                    DownShiftSpd = r["DownShiftSpd"],
-                    RunDownSpd = r["RunDownSpd"],
-                    Torque_Filter = r["Torque Filter"],
-                    AngleEnable = r["AngleEnable"],
-                    TargetAng = r["TargetAng"],
-                    Ang_H = r["Ang_H"],
-                    Ang_L = r["Ang_L"],
-                    PreFasThres = r["PreFasThres"],
-                    YieldTurnAngle = r["YieldTurnAngle"],
-                    YieldDurationAngle = r["YieldDurationAngle"],
-                    YieldRatio = r["YieldRatio"],
-                    YieldSampleFreq = r["YieldSampleFreq"]
-                })
-                .OrderBy(g => g.Key.StepID)
-                .ThenBy(g => g.Key.StepNumber)
-                .ThenBy(g => g.Key.FastenerNum)
-                .Select(g =>
-                {
-                    var row = cupertinoTable.NewRow();
-
-                    row["RundownId"] = (Int32?)g.Max(p => p.Field<Int32>("RundownId"));
-                    row["SeqId"] = g.Key.SeqId;
-                    row["StepNum"] = g.Key.StepNumber;
-                    row["StepID"] = g.Key.StepID;
-                    row["FastenerNum"] = g.Key.FastenerNum;
-                    row["Description"] = g.Key.Description;
-                    row["Timestamp"] = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp"));
-                    row["CycleCount"] = g.Key.CycleCount;
-                    row["IsRerun"] = g.Key.IsRerun;
-                    row["PeakTorque"] = g.Key.PeakTorque;
-                    row["FinalAngle"] = g.Key.FinalAngle;
-                    row["Good"] = g.Key.Good;
-                    row["YieldPointTorque"] = g.Key.YieldPointTorque;
-                    row["YieldPointAngle"] = g.Key.YieldPointAngle;
-                    row["SelfTapTorque"] = g.Key.SelfTapTorque;
-                    row["PrevailingTorque"] = g.Key.PrevailingTorque;
-                    row["StopAngle"] = g.Key.StopAngle;
-                    row["GraphFile"] = g.Key.GraphFile;
-                    row["ToolSerialNum"] = g.Key.ToolSerialNum;
-                    row["ToolModelNum"] = g.Key.ToolModelNum;
-                    row["TorqueUnits"] = g.Key.TorqueUnits;
-                    row["TorqueSpec"] = g.Key.TorqueSpec;
-                    row["TargetTorque"] = g.Key.TargetTorque;
-                    row["HighTqLim"] = g.Key.HighTqLim;
-                    row["LowTqLim"] = g.Key.LowTqLim;
-                    row["ThresholdTk"] = g.Key.ThresholdTk;
-                    row["CtlRefTq"] = g.Key.CtlRefTq;
-                    row["DownShiftTk"] = g.Key.DownShiftTk;
-                    row["DownShiftSpd"] = g.Key.DownShiftSpd;
-                    row["RunDownSpd"] = g.Key.RunDownSpd;
-                    row["Torque Filter"] = g.Key.Torque_Filter;
-                    row["AngleEnable"] = g.Key.AngleEnable;
-                    row["TargetAng"] = g.Key.TargetAng;
-                    row["Ang_H"] = g.Key.Ang_H;
-                    row["Ang_L"] = g.Key.Ang_L;
-                    row["PreFasThres"] = g.Key.PreFasThres;
-                    row["YieldTurnAngle"] = g.Key.YieldTurnAngle;
-                    row["YieldDurationAngle"] = g.Key.YieldDurationAngle;
-                    row["YieldRatio"] = g.Key.YieldRatio;
-                    row["YieldSampleFreq"] = g.Key.YieldSampleFreq;
-
-                    return row;
-
-                }).Count() > 0 ?
-                cupertinoTable.AsEnumerable()
-                .Where(row => (row.Field<bool>("Good") == true))
-                .GroupBy(r => new {
-                    SeqId = r["SeqId"],
-                    StepNumber = r["StepNum"],
-                    StepID = r["StepID"],
-                    FastenerNum = r["FastenerNum"],
-                    Description = r["Description"],
-                    CycleCount = r["CycleCount"],
-                    IsRerun = r["IsRerun"],
-                    PeakTorque = r["PeakTorque"],
-                    FinalAngle = r["FinalAngle"],
-                    Good = r["Good"],
-                    YieldPointTorque = r["YieldPointTorque"],
-                    YieldPointAngle = r["YieldPointAngle"],
-                    SelfTapTorque = r["SelfTapTorque"],
-                    PrevailingTorque = r["PrevailingTorque"],
-                    StopAngle = r["StopAngle"],
-                    GraphFile = r["GraphFile"],
-                    ToolSerialNum = r["ToolSerialNum"],
-                    ToolModelNum = r["ToolModelNum"],
-                    TorqueUnits = r["TorqueUnits"],
-                    TorqueSpec = r["TorqueSpec"],
-                    TargetTorque = r["TargetTorque"],
-                    HighTqLim = r["HighTqLim"],
-                    LowTqLim = r["LowTqLim"],
-                    ThresholdTk = r["ThresholdTk"],
-                    CtlRefTq = r["CtlRefTq"],
-                    DownShiftTk = r["DownShiftTk"],
-                    DownShiftSpd = r["DownShiftSpd"],
-                    RunDownSpd = r["RunDownSpd"],
-                    Torque_Filter = r["Torque Filter"],
-                    AngleEnable = r["AngleEnable"],
-                    TargetAng = r["TargetAng"],
-                    Ang_H = r["Ang_H"],
-                    Ang_L = r["Ang_L"],
-                    PreFasThres = r["PreFasThres"],
-                    YieldTurnAngle = r["YieldTurnAngle"],
-                    YieldDurationAngle = r["YieldDurationAngle"],
-                    YieldRatio = r["YieldRatio"],
-                    YieldSampleFreq = r["YieldSampleFreq"]
-                })
-                .OrderBy(g => g.Key.StepID)
-                .ThenBy(g => g.Key.StepNumber)
-                .ThenBy(g => g.Key.FastenerNum)
-                .Select(g =>
-                {
-                    var row = cupertinoTable.NewRow();
-
-                    row["RundownId"] = (Int32?)g.Max(p => p.Field<int>("RundownId"));
-                    row["SeqId"] = g.Key.SeqId;
-                    row["StepNum"] = g.Key.StepNumber;
-                    row["StepID"] = g.Key.StepID;
-                    row["FastenerNum"] = g.Key.FastenerNum;
-                    row["Description"] = g.Key.Description;
-                    row["Timestamp"] = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp"));
-                    row["CycleCount"] = g.Key.CycleCount;
-                    row["IsRerun"] = g.Key.IsRerun;
-                    row["PeakTorque"] = g.Key.PeakTorque;
-                    row["FinalAngle"] = g.Key.FinalAngle;
-                    row["Good"] = g.Key.Good;
-                    row["YieldPointTorque"] = g.Key.YieldPointTorque;
-                    row["YieldPointAngle"] = g.Key.YieldPointAngle;
-                    row["SelfTapTorque"] = g.Key.SelfTapTorque;
-                    row["PrevailingTorque"] = g.Key.PrevailingTorque;
-                    row["StopAngle"] = g.Key.StopAngle;
-                    row["GraphFile"] = g.Key.GraphFile;
-                    row["ToolSerialNum"] = g.Key.ToolSerialNum;
-                    row["ToolModelNum"] = g.Key.ToolModelNum;
-                    row["TorqueUnits"] = g.Key.TorqueUnits;
-                    row["TorqueSpec"] = g.Key.TorqueSpec;
-                    row["TargetTorque"] = g.Key.TargetTorque;
-                    row["HighTqLim"] = g.Key.HighTqLim;
-                    row["LowTqLim"] = g.Key.LowTqLim;
-                    row["ThresholdTk"] = g.Key.ThresholdTk;
-                    row["CtlRefTq"] = g.Key.CtlRefTq;
-                    row["DownShiftTk"] = g.Key.DownShiftTk;
-                    row["DownShiftSpd"] = g.Key.DownShiftSpd;
-                    row["RunDownSpd"] = g.Key.RunDownSpd;
-                    row["Torque Filter"] = g.Key.Torque_Filter;
-                    row["AngleEnable"] = g.Key.AngleEnable;
-                    row["TargetAng"] = g.Key.TargetAng;
-                    row["Ang_H"] = g.Key.Ang_H;
-                    row["Ang_L"] = g.Key.Ang_L;
-                    row["PreFasThres"] = g.Key.PreFasThres;
-                    row["YieldTurnAngle"] = g.Key.YieldTurnAngle;
-                    row["YieldDurationAngle"] = g.Key.YieldDurationAngle;
-                    row["YieldRatio"] = g.Key.YieldRatio;
-                    row["YieldSampleFreq"] = g.Key.YieldSampleFreq;
-
-                    return row;
-
-                }).CopyToDataTable() : null;
-                if (cupertinoTableToExport != null)
-                {
-                    wb.Worksheets.Add(cupertinoTableToExport, "Cupertino");
-                    addedCupertinoRows = true;
-                }*/
             }
 
             if (waldingerTable != null)
             {
-                waldingerTableToExport = waldingerTable.AsEnumerable()
-                .GroupBy(r => new { StepID = r["StepID"], FastenerNum = r["FastenerNum"], Timestamp = r["Timestamp"] })
-                .Select(g =>
+                var filteredWaldingerTableQuery =
+                    from rundown in waldingerTable.AsEnumerable()
+                    where rundown.Field<bool>("Good") == true 
+                    && rundown.Field<string>("Description").Contains("FinalTrq.")
+                    && rundown.Field<int?>("SeqId") < 3000
+                    group rundown by new
+                    {
+                        SeqId = rundown.Field<int?>("SeqId"),
+                        StepNumber = rundown.Field<short?>("Step#"),
+                        StepID = rundown.Field<int?>("StepID"),
+                        FastenerNum = rundown.Field<short?>("FastenerNum"),
+                        Good = rundown.Field<bool>("Good")
+                    } into g
+                    orderby
+                    g.Key.SeqId,
+                    g.Key.StepNumber,
+                    g.Key.FastenerNum
+                    select new
+                    {
+                        RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
+                        SeqId = g.Key.SeqId,
+                        StepNumber = g.Key.StepNumber,
+                        StepID = g.Key.StepID,
+                        FastenerNum = g.Key.FastenerNum,
+                        Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
+                        Good = g.Key.Good
+                    };
+
+                if (filteredWaldingerTableQuery.Count() > 0)
                 {
-                    var row = waldingerTable.NewRow();
+                    DataTable filteredWaldingerTable = new DataTable();
+                    filteredWaldingerTable.Columns.Add("RundownId");
+                    filteredWaldingerTable.Columns.Add("SeqId");
+                    filteredWaldingerTable.Columns.Add("Step#");
+                    filteredWaldingerTable.Columns.Add("StepID");
+                    filteredWaldingerTable.Columns.Add("FastenerNum");
+                    filteredWaldingerTable.Columns.Add("Timestamp");
+                    filteredWaldingerTable.Columns.Add("Good");
+                    foreach (var rundownRow in filteredWaldingerTableQuery)
+                    {
+                        filteredWaldingerTable.Rows.Add(
+                            rundownRow.RundownId,
+                            rundownRow.SeqId,
+                            rundownRow.StepNumber,
+                            rundownRow.StepID,
+                            rundownRow.FastenerNum,
+                            rundownRow.Timestamp,
+                            rundownRow.Good
+                        );
+                    }
 
-                    row["RundownId"] = g.Max(r => r.Field<int>("RundownId"));
-                    row["StepID"] = g.Key.StepID;
-                    row["StepNum"] = g.Max(r => r.Field<int>("StepNum"));
-                    row["Timestamp"] = g.Max(r => r.Field<DateTime>("Timestamp"));
-                    row["Good"] = -1;
+                    var waldingerTableQuery =
+                        from rundown in waldingerTable.AsEnumerable()
+                        join filteredRundown in filteredWaldingerTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                        select new
+                        {
+                            RundownId = rundown.Field<int>("RundownId"),
+                            SeqId = rundown.Field<int?>("SeqId"),
+                            StepNumber = rundown.Field<short?>("Step#"),
+                            StepID = rundown.Field<int?>("StepID"),
+                            FastenerNum = rundown.Field<short?>("FastenerNum"),
+                            Description = rundown.Field<string>("Description"),
+                            Timestamp = rundown.Field<DateTime?>("Timestamp"),
+                            CycleCount = rundown.Field<int?>("CycleCount"),
+                            IsRerun = rundown.Field<bool>("IsRerun"),
+                            PeakTorque = rundown.Field<double?>("PeakTorque"),
+                            FinalAngle = rundown.Field<double?>("FinalAngle"),
+                            Good = rundown.Field<bool>("Good"),
+                            YieldPointTorque = rundown.Field<double?>("YieldPointTorque"),
+                            YieldPointAngle = rundown.Field<double?>("YieldPointAngle"),
+                            SelfTapTorque = rundown.Field<double?>("SelfTapTorque"),
+                            StopAngle = rundown.Field<double?>("StopAngle"),
+                            GraphFile = rundown.Field<string>("GraphFile"),
+                            ToolSerialNum = rundown.Field<string>("ToolSerialNum"),
+                            ToolModelNum = rundown.Field<string>("ToolModelNum"),
+                            TorqueUnits = rundown.Field<string>("TorqueUnits"),
+                            TorqueSpec = rundown.Field<double?>("TorqueSpec"),
+                            TargetTorque = rundown.Field<double?>("TargetTorque"),
+                            HighTqLim = rundown.Field<double?>("HighTqLim"),
+                            LowTqLim = rundown.Field<double?>("LowTqLim"),
+                            ThresholdTk = rundown.Field<double?>("ThresholdTk"),
+                            CtlRefTq = rundown.Field<double?>("CtlRefTq"),
+                            DownShiftTk = rundown.Field<double?>("DownShiftTk"),
+                            DownShiftSpd = rundown.Field<short?>("DownShiftSpd"),
+                            RunDownSpd = rundown.Field<short?>("RunDownSpd"),
+                            TorqueFilter = rundown.Field<short?>("Torque Filter"),
+                            AngleEnable = rundown.Field<bool?>("AngleEnable"),
+                            TargetAng = rundown.Field<short?>("TargetAng"),
+                            Ang_H = rundown.Field<short?>("Ang_H"),
+                            Ang_L = rundown.Field<short?>("Ang_L"),
+                            PreFasThres = rundown.Field<double?>("PreFasThres"),
+                            YieldTurnAngle = rundown.Field<short?>("YieldTurnAngle"),
+                            YieldDurationAngle = rundown.Field<short?>("YieldDurationAngle"),
+                            YieldRatio = rundown.Field<double?>("YieldRatio"),
+                            YieldSampleFreq = rundown.Field<short?>("YieldSampleFreq"),
+                            YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
+                        };
 
-                    return row;
-
-                }).Count() > 0 ?
-                waldingerTable.AsEnumerable()
-                .GroupBy(r => new { StepID = r["StepID"], FastenerNum = r["FastenerNum"], Timestamp = r["Timestamp"] })
-                .Select(g =>
-                {
-                    var row = waldingerTable.NewRow();
-
-                    row["RundownId"] = g.Max(r => r.Field<int>("RundownId"));
-                    row["StepID"] = g.Key.StepID;
-                    row["StepNum"] = g.Max(r => r.Field<int>("StepNum"));
-                    row["Timestamp"] = g.Max(r => r.Field<DateTime>("Timestamp"));
-                    row["Good"] = -1;
-
-                    return row;
-
-                })
-                .CopyToDataTable() : null;
-                if (waldingerTableToExport != null)
-                {
-                    wb.Worksheets.Add(waldingerTableToExport, "Waldinger");
-                    addedWaldingerRows = true;
+                    if (waldingerTableQuery.Count() > 0)
+                    {
+                        waldingerTableToExport = new DataTable();
+                        waldingerTableToExport.Columns.Add("RundownId");
+                        waldingerTableToExport.Columns.Add("SeqId");
+                        waldingerTableToExport.Columns.Add("Step#");
+                        waldingerTableToExport.Columns.Add("StepID");
+                        waldingerTableToExport.Columns.Add("FastenerNum");
+                        waldingerTableToExport.Columns.Add("Description");
+                        waldingerTableToExport.Columns.Add("Timestamp");
+                        waldingerTableToExport.Columns.Add("CycleCount");
+                        waldingerTableToExport.Columns.Add("IsRerun");
+                        waldingerTableToExport.Columns.Add("PeakTorque");
+                        waldingerTableToExport.Columns.Add("FinalAngle");
+                        waldingerTableToExport.Columns.Add("Good");
+                        waldingerTableToExport.Columns.Add("YieldPointTorque");
+                        waldingerTableToExport.Columns.Add("YieldPointAngle");
+                        waldingerTableToExport.Columns.Add("SelfTapTorque");
+                        waldingerTableToExport.Columns.Add("StopAngle");
+                        waldingerTableToExport.Columns.Add("GraphFile");
+                        waldingerTableToExport.Columns.Add("ToolSerialNum");
+                        waldingerTableToExport.Columns.Add("ToolModelNum");
+                        waldingerTableToExport.Columns.Add("TorqueUnits");
+                        waldingerTableToExport.Columns.Add("TorqueSpec");
+                        waldingerTableToExport.Columns.Add("TargetTorque");
+                        waldingerTableToExport.Columns.Add("HighTqLim");
+                        waldingerTableToExport.Columns.Add("LowTqLim");
+                        waldingerTableToExport.Columns.Add("ThresholdTk");
+                        waldingerTableToExport.Columns.Add("CtlRefTq");
+                        waldingerTableToExport.Columns.Add("DownShiftTk");
+                        waldingerTableToExport.Columns.Add("DownShiftSpd");
+                        waldingerTableToExport.Columns.Add("RunDownSpd");
+                        waldingerTableToExport.Columns.Add("TorqueFilter");
+                        waldingerTableToExport.Columns.Add("AngleEnable");
+                        waldingerTableToExport.Columns.Add("TargetAng");
+                        waldingerTableToExport.Columns.Add("Ang_H");
+                        waldingerTableToExport.Columns.Add("Ang_L");
+                        waldingerTableToExport.Columns.Add("PreFasThres");
+                        waldingerTableToExport.Columns.Add("YieldTurnAngle");
+                        waldingerTableToExport.Columns.Add("YieldDurationAngle");
+                        waldingerTableToExport.Columns.Add("YieldRatio");
+                        waldingerTableToExport.Columns.Add("YieldSampleFreq");
+                        waldingerTableToExport.Columns.Add("YieldSampleCt");
+                        foreach (var rundownRow in waldingerTableQuery)
+                        {
+                            waldingerTableToExport.Rows.Add(
+                                rundownRow.RundownId,
+                                rundownRow.SeqId,
+                                rundownRow.StepNumber,
+                                rundownRow.StepID,
+                                rundownRow.FastenerNum,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                rundownRow.CycleCount,
+                                rundownRow.IsRerun,
+                                rundownRow.PeakTorque,
+                                rundownRow.FinalAngle,
+                                rundownRow.Good,
+                                rundownRow.YieldPointTorque,
+                                rundownRow.YieldPointAngle,
+                                rundownRow.SelfTapTorque,
+                                rundownRow.StopAngle,
+                                rundownRow.GraphFile,
+                                rundownRow.ToolSerialNum,
+                                rundownRow.ToolModelNum,
+                                rundownRow.TorqueUnits,
+                                rundownRow.TorqueSpec,
+                                rundownRow.TargetTorque,
+                                rundownRow.HighTqLim,
+                                rundownRow.LowTqLim,
+                                rundownRow.ThresholdTk,
+                                rundownRow.CtlRefTq,
+                                rundownRow.DownShiftTk,
+                                rundownRow.DownShiftSpd,
+                                rundownRow.RunDownSpd,
+                                rundownRow.TorqueFilter,
+                                rundownRow.AngleEnable,
+                                rundownRow.TargetAng,
+                                rundownRow.Ang_H,
+                                rundownRow.Ang_L,
+                                rundownRow.PreFasThres,
+                                rundownRow.YieldTurnAngle,
+                                rundownRow.YieldDurationAngle,
+                                rundownRow.YieldRatio,
+                                rundownRow.YieldSampleFreq,
+                                rundownRow.YieldSampleCt
+                            );
+                        }
+                        wb.Worksheets.Add(waldingerTableToExport, "Waldinger");
+                        addedWaldingerRows = true;
+                    }
                 }
             }
 

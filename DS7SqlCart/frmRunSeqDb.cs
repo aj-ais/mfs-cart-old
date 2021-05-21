@@ -472,6 +472,7 @@ namespace DS7TrqCartWpf
                 MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Step#"].Value = Seq.Step_Renamed;
                 MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["StepID"].Value = Steps[Seq.Step_Renamed].StepId;
                 MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["FastenerNum"].Value = Seq.Fast;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Description"].Value = Steps[Seq.Step_Renamed].Desc;
                 MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["TorqueUnits"].Value = Steps[Seq.Step_Renamed].TorqueUnits;
 
                 object CurrTimeStamp = DateAndTime.Now;
