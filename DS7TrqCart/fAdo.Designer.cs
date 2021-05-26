@@ -39,9 +39,10 @@ namespace DS7Cart
 		public Microsoft.VisualBasic.Compatibility.VB6.ADODC StepDataCtl;
 		public Microsoft.VisualBasic.Compatibility.VB6.ADODC RundownsDisplayCtl;
 		public Microsoft.VisualBasic.Compatibility.VB6.ADODC RundownsDisplayCtl2;
-//NOTE: The following procedure is required by the Windows Form Designer
-//It can be modified using the Windows Form Designer.
-//Do not modify it using the code editor.
+		public Microsoft.VisualBasic.Compatibility.VB6.ADODC RundownsDisplayCtl3;
+		//NOTE: The following procedure is required by the Windows Form Designer
+		//It can be modified using the Windows Form Designer.
+		//Do not modify it using the code editor.
 		//[System.Diagnostics.DebuggerStepThrough()]
 		private void InitializeComponent()
 		{
@@ -55,7 +56,8 @@ namespace DS7Cart
 			this.StepDataCtl = new Microsoft.VisualBasic.Compatibility.VB6.ADODC();
 			this.RundownsDisplayCtl = new Microsoft.VisualBasic.Compatibility.VB6.ADODC();
             this.RundownsDisplayCtl2 = new Microsoft.VisualBasic.Compatibility.VB6.ADODC();
-            this.SuspendLayout();
+			this.RundownsDisplayCtl3 = new Microsoft.VisualBasic.Compatibility.VB6.ADODC();
+			this.SuspendLayout();
 			this.ToolTip1.Active = true;
 			this.Text = "Hidden Form to hold Ado Data Ctls";
 			this.ClientSize = new System.Drawing.Size(318, 305);

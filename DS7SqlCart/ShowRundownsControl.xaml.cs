@@ -63,13 +63,13 @@ namespace DS7TrqCartWpf
             {
                 rundownsTable.Clear();
 
-                MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset.Requery();
+                MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.Requery();
 
                 LoadData();
             }
             catch (Exception ex)
             {
-                string errmsg = "frmShowRundowns: RefreshDataTable: Failed to Requery RundownsDisplayCtl2." + Constants.vbCrLf + ex.Message;
+                string errmsg = "frmShowRundowns: RefreshDataTable: Failed to Requery RundownsDisplayCtl3." + Constants.vbCrLf + ex.Message;
                 DisplayErrorMessage(ref errmsg);
             }
         }
@@ -77,7 +77,7 @@ namespace DS7TrqCartWpf
         void LoadData()
         {
             System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(rundownsTable, MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset);
+            oleAdapter.Fill(rundownsTable, MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset);
 
             rundownsTable.Rows.Add(rundownsTable.NewRow());
         }
@@ -89,7 +89,7 @@ namespace DS7TrqCartWpf
 
         private void GenerateExcelDataTables()
         {
-            int records = MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset.RecordCount;
+            int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
             /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
             System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
             oleAdapter.Fill(fullRundownsTable, MyProject.Forms.fAdo.RundownsStorageCtl.Recordset);

@@ -54,6 +54,8 @@ namespace DS7TrqCartWpf
                 MyProject.Forms.fAdo.RundownsDisplayCtl.Recordset.Close();
                 sAdoCtlName = "RundownsDisplayCtl2";
                 MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset.Close();
+                sAdoCtlName = "RundownsDisplayCtl3";
+                MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.Close();
 
                 MyProject.Forms.fAdo.Close();
 
@@ -382,6 +384,7 @@ namespace DS7TrqCartWpf
             var _with8 = MyProject.Forms.fAdo.RundownsStorageCtl;
             var _with9 = MyProject.Forms.fAdo.RundownsDisplayCtl;
             var _with10 = MyProject.Forms.fAdo.RundownsDisplayCtl2;
+            var _with11 = MyProject.Forms.fAdo.RundownsDisplayCtl3;
 
             CurrSeqId_InBuild = CurrSeqId; 
 
@@ -429,7 +432,7 @@ namespace DS7TrqCartWpf
                     _with9.Recordset.Close();
                 _with9.Refresh();
 
-                sRecSrc = "SELECT * FROM Rundowns ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
+                sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
                 _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
                 _with10.ConnectionString = sConnect;
@@ -437,6 +440,15 @@ namespace DS7TrqCartWpf
                 if (_with10.Recordset.State != 0)
                     _with10.Recordset.Close();
                 _with10.Refresh();
+
+                sRecSrc = "SELECT * FROM Rundowns ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
+
+                _with11.CommandType = ADODB.CommandTypeEnum.adCmdText;
+                _with11.ConnectionString = sConnect;
+                _with11.RecordSource = sRecSrc;
+                if (_with11.Recordset.State != 0)
+                    _with11.Recordset.Close();
+                _with11.Refresh();
 
             }
             catch (Exception ex)
