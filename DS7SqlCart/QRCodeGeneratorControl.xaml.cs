@@ -44,7 +44,7 @@ namespace DS7TrqCartSql
 
         private void SaveImageToPNG(System.Windows.Controls.Image ImageToSave, string Location)
         {
-            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(250,230,((BitmapSource)ImageToSave.Source).DpiX, ((BitmapSource)ImageToSave.Source).DpiY, PixelFormats.Default);
+            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(250,230,96,96, PixelFormats.Default);
             renderTargetBitmap.Render(ImageToSave);
             PngBitmapEncoder pngBitmapEncoder = new PngBitmapEncoder();
             pngBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
