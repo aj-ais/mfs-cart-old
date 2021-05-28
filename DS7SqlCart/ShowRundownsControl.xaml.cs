@@ -169,6 +169,7 @@ namespace DS7TrqCartWpf
                             StepNumber = rundown.Field<short?>("Step#"),
                             StepID = rundown.Field<int?>("StepID"),
                             FastenerNum = rundown.Field<short?>("FastenerNum"),
+                            Category4Label = rundown.Field<string>("Category4Label"),
                             Description = rundown.Field<string>("Description"),
                             Timestamp = rundown.Field<DateTime?>("Timestamp"),
                             CycleCount = rundown.Field<int?>("CycleCount"),
@@ -214,6 +215,7 @@ namespace DS7TrqCartWpf
                         cupertinoTableToExport.Columns.Add("Step#");
                         cupertinoTableToExport.Columns.Add("StepID");
                         cupertinoTableToExport.Columns.Add("FastenerNum");
+                        cupertinoTableToExport.Columns.Add("Category4Label");
                         cupertinoTableToExport.Columns.Add("Description");
                         cupertinoTableToExport.Columns.Add("Timestamp");
                         cupertinoTableToExport.Columns.Add("CycleCount");
@@ -257,6 +259,7 @@ namespace DS7TrqCartWpf
                                 rundownRow.StepNumber,
                                 rundownRow.StepID,
                                 rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
                                 rundownRow.CycleCount,
@@ -363,6 +366,7 @@ namespace DS7TrqCartWpf
                             StepNumber = rundown.Field<short?>("Step#"),
                             StepID = rundown.Field<int?>("StepID"),
                             FastenerNum = rundown.Field<short?>("FastenerNum"),
+                            Category4Label = rundown.Field<string>("Category4Label"),
                             Description = rundown.Field<string>("Description"),
                             Timestamp = rundown.Field<DateTime?>("Timestamp"),
                             CycleCount = rundown.Field<int?>("CycleCount"),
@@ -408,6 +412,7 @@ namespace DS7TrqCartWpf
                         waldingerTableToExport.Columns.Add("Step#");
                         waldingerTableToExport.Columns.Add("StepID");
                         waldingerTableToExport.Columns.Add("FastenerNum");
+                        waldingerTableToExport.Columns.Add("Category4Label");
                         waldingerTableToExport.Columns.Add("Description");
                         waldingerTableToExport.Columns.Add("Timestamp");
                         waldingerTableToExport.Columns.Add("CycleCount");
@@ -451,6 +456,7 @@ namespace DS7TrqCartWpf
                                 rundownRow.StepNumber,
                                 rundownRow.StepID,
                                 rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
                                 rundownRow.CycleCount,
