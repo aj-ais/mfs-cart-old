@@ -1,0 +1,12 @@
+
+error message when configuring Debug mode via msconfig.exe:
+
+System Configuration cannot save the original boot configuration for later restoration. Boot changes will be reverted. The value is protected by Secure Boot policy
+
+resolution:
+change BIOS settings. 
+
+https://mywindowshub.com/solved-the-value-is-protected-by-secure-boot-policy-and-cannot-be-modified-or-deleted/
+
+https://www.tenforums.com/tutorials/5831-boot-uefi-firmware-settings-inside-windows-10-a.html
+

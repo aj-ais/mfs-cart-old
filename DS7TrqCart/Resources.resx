@@ -1,0 +1,633 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="str1000" xml:space="preserve">
+    <value>&amp;Options</value>
+  </data>
+  <data name="str1001" xml:space="preserve">
+    <value>&amp;New</value>
+  </data>
+  <data name="str1002" xml:space="preserve">
+    <value>&amp;Open...</value>
+  </data>
+  <data name="str1003" xml:space="preserve">
+    <value>&amp;Close</value>
+  </data>
+  <data name="str1004" xml:space="preserve">
+    <value>E&amp;xit</value>
+  </data>
+  <data name="str1005" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="str1006" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="str1007" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="str1008" xml:space="preserve">
+    <value>&amp;Save</value>
+  </data>
+  <data name="str1009" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="str1010" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="str1011" xml:space="preserve">
+    <value>Copyright © 2001-2005. All rights reserved.</value>
+  </data>
+  <data name="str1012" xml:space="preserve">
+    <value>Advanced Assembly Group</value>
+  </data>
+  <data name="str1013" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="str1014" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="str1015" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="str1016" xml:space="preserve">
+    <value>MFS II</value>
+  </data>
+  <data name="str1017" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="str1018" xml:space="preserve">
+    <value>LicenseTo</value>
+  </data>
+  <data name="str1019" xml:space="preserve">
+    <value>About MFS II</value>
+  </data>
+  <data name="str1020" xml:space="preserve">
+    <value>&amp;System Info...</value>
+  </data>
+  <data name="str1021" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="str1022" xml:space="preserve">
+    <value>Warning: ...</value>
+  </data>
+  <data name="str1023" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="str1024" xml:space="preserve">
+    <value>Application Title</value>
+  </data>
+  <data name="str1025" xml:space="preserve">
+    <value>MFS II Program</value>
+  </data>
+  <data name="str1026" xml:space="preserve">
+    <value>CANCEL</value>
+  </data>
+  <data name="str1027" xml:space="preserve">
+    <value>&amp;Print</value>
+  </data>
+  <data name="str1028" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="str1029" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="str1030" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="str1031" xml:space="preserve">
+    <value>Setup</value>
+  </data>
+  <data name="str1032" xml:space="preserve">
+    <value>Print Setup</value>
+  </data>
+  <data name="str1033" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="str1034" xml:space="preserve">
+    <value>Print Preview</value>
+  </data>
+  <data name="str1035" xml:space="preserve">
+    <value>View Graph</value>
+  </data>
+  <data name="str1100" xml:space="preserve">
+    <value>MFS II Cart</value>
+  </data>
+  <data name="str1101" xml:space="preserve">
+    <value>Running Build Sequence</value>
+  </data>
+  <data name="str1102" xml:space="preserve">
+    <value>MFS II Graph</value>
+  </data>
+  <data name="str1103" xml:space="preserve">
+    <value>MFS II Login</value>
+  </data>
+  <data name="str1143" xml:space="preserve">
+    <value>Changing Application Type settings will change the appearance of some screens and application configurations. Are you sure you want to do this?</value>
+  </data>
+  <data name="str1200" xml:space="preserve">
+    <value>Run Sequence</value>
+  </data>
+  <data name="str1201" xml:space="preserve">
+    <value>  &amp;Reports     </value>
+  </data>
+  <data name="str1204" xml:space="preserve">
+    <value>E&amp;xit</value>
+  </data>
+  <data name="str1205" xml:space="preserve">
+    <value>Select Sequence</value>
+  </data>
+  <data name="str1206" xml:space="preserve">
+    <value>Change Parameters</value>
+  </data>
+  <data name="str1207" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="str1208" xml:space="preserve">
+    <value>&amp;Rerun</value>
+  </data>
+  <data name="str1209" xml:space="preserve">
+    <value>Next Step</value>
+  </data>
+  <data name="str1210" xml:space="preserve">
+    <value>Prev Step</value>
+  </data>
+  <data name="str1211" xml:space="preserve">
+    <value>Select Build</value>
+  </data>
+  <data name="str1212" xml:space="preserve">
+    <value>&amp;Temporary Changes</value>
+  </data>
+  <data name="str1213" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="str1214" xml:space="preserve">
+    <value>    &amp;Build        </value>
+  </data>
+  <data name="str1215" xml:space="preserve">
+    <value>   &amp;Config         </value>
+  </data>
+  <data name="str1216" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="str1217" xml:space="preserve">
+    <value>&amp;Select Build/Seq</value>
+  </data>
+  <data name="str1218" xml:space="preserve">
+    <value>Make a Build</value>
+  </data>
+  <data name="str1219" xml:space="preserve">
+    <value>Cart Configuration</value>
+  </data>
+  <data name="str1220" xml:space="preserve">
+    <value>Manage S&amp;eq Files</value>
+  </data>
+  <data name="str1221" xml:space="preserve">
+    <value> &amp;Login</value>
+  </data>
+  <data name="str1222" xml:space="preserve">
+    <value>Change Login name</value>
+  </data>
+  <data name="str1223" xml:space="preserve">
+    <value>Change &amp;Name</value>
+  </data>
+  <data name="str1224" xml:space="preserve">
+    <value>Bac&amp;kup      Restore</value>
+  </data>
+  <data name="str1225" xml:space="preserve">
+    <value>Backup &amp; Restore</value>
+  </data>
+  <data name="str1226" xml:space="preserve">
+    <value>Manage Sequence Library Files</value>
+  </data>
+  <data name="str1227" xml:space="preserve">
+    <value>Show Build Data</value>
+  </data>
+  <data name="str1228" xml:space="preserve">
+    <value>Change Operator Name</value>
+  </data>
+  <data name="str1229" xml:space="preserve">
+    <value>Login to MFS II</value>
+  </data>
+  <data name="str1230" xml:space="preserve">
+    <value>Exit application</value>
+  </data>
+  <data name="str1231" xml:space="preserve">
+    <value>&amp;Import</value>
+  </data>
+  <data name="str1232" xml:space="preserve">
+    <value>Import Torque-Parameters Text File</value>
+  </data>
+  <data name="str1233" xml:space="preserve">
+    <value>Ex&amp;port</value>
+  </data>
+  <data name="str1234" xml:space="preserve">
+    <value>Export Torque-Parameters to Text File</value>
+  </data>
+  <data name="str1235" xml:space="preserve">
+    <value>Exit Reports</value>
+  </data>
+  <data name="str1300" xml:space="preserve">
+    <value>Build Sequence ID &amp; Description</value>
+  </data>
+  <data name="str1400" xml:space="preserve">
+    <value>Last:</value>
+  </data>
+  <data name="str1401" xml:space="preserve">
+    <value>First:</value>
+  </data>
+  <data name="str1402" xml:space="preserve">
+    <value>Please log in for editing:</value>
+  </data>
+  <data name="str1403" xml:space="preserve">
+    <value>User Name:</value>
+  </data>
+  <data name="str1404" xml:space="preserve">
+    <value>Password:</value>
+  </data>
+  <data name="str1405" xml:space="preserve">
+    <value>Operator Name:</value>
+  </data>
+  <data name="str1406" xml:space="preserve">
+    <value>If you want to edit sequences and system options, enter Username and Password.</value>
+  </data>
+  <data name="str1407" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="str1408" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="str1409" xml:space="preserve">
+    <value>Please enter your first and last name.</value>
+  </data>
+  <data name="str1410" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="str1411" xml:space="preserve">
+    <value>Cart Name:</value>
+  </data>
+  <data name="str1499" xml:space="preserve">
+    <value>***** GRAPH   RELATED STRINGS *****</value>
+  </data>
+  <data name="str1500" xml:space="preserve">
+    <value>&amp;File</value>
+  </data>
+  <data name="str1519" xml:space="preserve">
+    <value>&amp;View</value>
+  </data>
+  <data name="str1525" xml:space="preserve">
+    <value>&amp;Window</value>
+  </data>
+  <data name="str1531" xml:space="preserve">
+    <value>&amp;Torque vs Time</value>
+  </data>
+  <data name="str1532" xml:space="preserve">
+    <value>Torque vs &amp;Angle</value>
+  </data>
+  <data name="str1533" xml:space="preserve">
+    <value>A&amp;ngle vs Time</value>
+  </data>
+  <data name="str1534" xml:space="preserve">
+    <value>&amp;Speed vs Time</value>
+  </data>
+  <data name="str1535" xml:space="preserve">
+    <value>&amp;Label Points</value>
+  </data>
+  <data name="str1536" xml:space="preserve">
+    <value>&amp;Auto Update</value>
+  </data>
+  <data name="str1537" xml:space="preserve">
+    <value>&amp;New Window</value>
+  </data>
+  <data name="str1538" xml:space="preserve">
+    <value>AutoScale</value>
+  </data>
+  <data name="str1539" xml:space="preserve">
+    <value>New Graph Window</value>
+  </data>
+  <data name="str1540" xml:space="preserve">
+    <value>Print the Graph</value>
+  </data>
+  <data name="str1541" xml:space="preserve">
+    <value>Select Next Spindle</value>
+  </data>
+  <data name="str1542" xml:space="preserve">
+    <value>Select Previous Spindle</value>
+  </data>
+  <data name="str1543" xml:space="preserve">
+    <value>Get new Graph Data from Spindle</value>
+  </data>
+  <data name="str1544" xml:space="preserve">
+    <value>Auto Save All</value>
+  </data>
+  <data name="str1545" xml:space="preserve">
+    <value>Auto Save Rejects Only</value>
+  </data>
+  <data name="str1546" xml:space="preserve">
+    <value>Press Get Data - Graph not read yet!</value>
+  </data>
+  <data name="str1547" xml:space="preserve">
+    <value>Exit the Program</value>
+  </data>
+  <data name="str1548" xml:space="preserve">
+    <value>Torque</value>
+  </data>
+  <data name="str1549" xml:space="preserve">
+    <value>Angle</value>
+  </data>
+  <data name="str1550" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="str1551" xml:space="preserve">
+    <value>AutoUpdate</value>
+  </data>
+  <data name="str1552" xml:space="preserve">
+    <value>AutoSave All Graphs</value>
+  </data>
+  <data name="str1553" xml:space="preserve">
+    <value>AutoSave Reject graphs Only</value>
+  </data>
+  <data name="str1554" xml:space="preserve">
+    <value>NO DEVICE</value>
+  </data>
+  <data name="str1555" xml:space="preserve">
+    <value>Armed for</value>
+  </data>
+  <data name="str1556" xml:space="preserve">
+    <value>Error - Not Supported</value>
+  </data>
+  <data name="str1557" xml:space="preserve">
+    <value>Error - Unsubscribed</value>
+  </data>
+  <data name="str1558" xml:space="preserve">
+    <value>Error attempting to subscribe to graph.</value>
+  </data>
+  <data name="str1559" xml:space="preserve">
+    <value>Error - Subscription Failed</value>
+  </data>
+  <data name="str1560" xml:space="preserve">
+    <value>Error - Not Subscribed</value>
+  </data>
+  <data name="str1561" xml:space="preserve">
+    <value>Error - Not Programmed</value>
+  </data>
+  <data name="str1562" xml:space="preserve">
+    <value>Unable to read graph - Controller must be version 3.1 or higher.</value>
+  </data>
+  <data name="str1563" xml:space="preserve">
+    <value>Graph Files</value>
+  </data>
+  <data name="str1564" xml:space="preserve">
+    <value>If you exit the Program, no more graphs will be saved to disk. Are you sure you want to exit?</value>
+  </data>
+  <data name="str1565" xml:space="preserve">
+    <value>S&amp;pindle</value>
+  </data>
+  <data name="str1566" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="str1567" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="str1568" xml:space="preserve">
+    <value>&amp;Toolbar</value>
+  </data>
+  <data name="str1569" xml:space="preserve">
+    <value>Status &amp;Bar</value>
+  </data>
+  <data name="str1570" xml:space="preserve">
+    <value>&amp;Cascade</value>
+  </data>
+  <data name="str1571" xml:space="preserve">
+    <value>Tile &amp;Horizontal</value>
+  </data>
+  <data name="str1572" xml:space="preserve">
+    <value>Tile &amp;Vertical</value>
+  </data>
+  <data name="str1573" xml:space="preserve">
+    <value>&amp;Arrange Icons</value>
+  </data>
+  <data name="str1574" xml:space="preserve">
+    <value>P&amp;icture</value>
+  </data>
+  <data name="str1601" xml:space="preserve">
+    <value>No Build Selected</value>
+  </data>
+  <data name="str1700" xml:space="preserve">
+    <value>**** Begin Config Strings ****</value>
+  </data>
+  <data name="str1701" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="str1702" xml:space="preserve">
+    <value>Cart Name:</value>
+  </data>
+  <data name="str1703" xml:space="preserve">
+    <value>Sequence Categories:</value>
+  </data>
+  <data name="str1704" xml:space="preserve">
+    <value>Category 1 Label</value>
+  </data>
+  <data name="str1705" xml:space="preserve">
+    <value>Category 2 Label</value>
+  </data>
+  <data name="str1706" xml:space="preserve">
+    <value>Category 3 Label</value>
+  </data>
+  <data name="str1707" xml:space="preserve">
+    <value>Category 4 Label</value>
+  </data>
+  <data name="str1708" xml:space="preserve">
+    <value>Category 5 Label</value>
+  </data>
+  <data name="str1709" xml:space="preserve">
+    <value>Application Type: </value>
+  </data>
+  <data name="str1800" xml:space="preserve">
+    <value>**** End Config Strings ****</value>
+  </data>
+  <data name="str1801" xml:space="preserve">
+    <value>Sho&amp;w Rundowns</value>
+  </data>
+  <data name="str1802" xml:space="preserve">
+    <value>&amp;Graphs</value>
+  </data>
+  <data name="str1803" xml:space="preserve">
+    <value>Se&amp;quence Options</value>
+  </data>
+  <data name="str1804" xml:space="preserve">
+    <value>R&amp;un Step</value>
+  </data>
+  <data name="str1805" xml:space="preserve">
+    <value>&amp;Comment</value>
+  </data>
+  <data name="str1806" xml:space="preserve">
+    <value>Au&amp;dit</value>
+  </data>
+  <data name="str1807" xml:space="preserve">
+    <value>New &amp;Build</value>
+  </data>
+  <data name="str1808" xml:space="preserve">
+    <value>  &amp;Fastening Library</value>
+  </data>
+  <data name="str1809" xml:space="preserve">
+    <value>Edit Fastening Library</value>
+  </data>
+  <data name="str1810" xml:space="preserve">
+    <value>   Edit &amp;SeqLib</value>
+  </data>
+  <data name="str1811" xml:space="preserve">
+    <value>Edit Sequence Library</value>
+  </data>
+  <data name="str1812" xml:space="preserve">
+    <value>    &amp;Tool    Library</value>
+  </data>
+  <data name="str1813" xml:space="preserve">
+    <value>Edit Tool Library</value>
+  </data>
+  <data name="str1814" xml:space="preserve">
+    <value>&amp;Diagnostics</value>
+  </data>
+  <data name="str1815" xml:space="preserve">
+    <value>Pri&amp;nt Step</value>
+  </data>
+  <data name="str1816" xml:space="preserve">
+    <value>&amp;Permanent Changes</value>
+  </data>
+  <data name="str1817" xml:space="preserve">
+    <value>Make permanent changes to Sequence Library</value>
+  </data>
+  <data name="str1818" xml:space="preserve">
+    <value>    Tool   &amp;Verif.</value>
+  </data>
+  <data name="str1819" xml:space="preserve">
+    <value>Tool Verification Procedure</value>
+  </data>
+  <data name="str1820" xml:space="preserve">
+    <value>Tool Diagnostics</value>
+  </data>
+  <data name="str1821" xml:space="preserve">
+    <value>Clos&amp;e</value>
+  </data>
+  <data name="str1822" xml:space="preserve">
+    <value>Select Se&amp;qLib</value>
+  </data>
+  <data name="str1823" xml:space="preserve">
+    <value>Select a Fastening Sequence Library for Building</value>
+  </data>
+</root>

@@ -1,0 +1,16 @@
+
+#sets the Prompt function to $null, which is invalid. As a result, the default prompt appears.
+
+PS C:\Users\KH\Documents\Projects\DS7CartSources\DS7Cart\DS7TrqCart> function prompt {$null}
+PS>
+PS>
+PS>
+PS>get-location
+
+Path
+----
+C:\Users\KH\Documents\Projects\DS7CartSources\DS7Cart\DS7TrqCart
+
+
+PS>
+

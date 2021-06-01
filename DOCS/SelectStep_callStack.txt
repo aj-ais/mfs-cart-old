@@ -1,0 +1,17 @@
+
+
+ 	TACart.exe!TACart.frmRunSeq.SendCartStepParameters2Cleco() Line 14053	C#
+ 	TACart.exe!TACart.frmRunSeq.DownloadParameters(ref bool bIsAudit, ref bool bAuxTrig) Line 6624	C#
+ 	TACart.exe!TACart.frmRunSeq.SeqEx_HandleStartOfNewStep() Line 2476	C#
+ 	TACart.exe!TACart.frmRunSeq.SeqEx_StartProcessingForFastener(ref bool bNewStep, ref short FastAction) Line 2214	C#
+>	TACart.exe!TACart.frmRunSeq.SeqEx_Main(ref short EventCode) Line 883	C#
+ 	TACart.exe!TACart.frmRunSeq.cmdToolBarBtn_Click(object eventSender, System.EventArgs eventArgs) Line 8373	C#
+
+	
+>	TACart.exe!TACart.frmRunSeq.SendCartStepParameters2Cleco() Line 13895	C#
+ 	TACart.exe!TACart.frmRunSeq.DownloadParameters(ref bool bIsAudit, ref bool bAuxTrig) Line 6624	C#
+ 	TACart.exe!TACart.frmRunSeq.SeqEx_HandleStartOfNewStep() Line 2476	C#
+ 	TACart.exe!TACart.frmRunSeq.SeqEx_StartProcessingForFastener(ref bool bNewStep, ref short FastAction) Line 2214	C#
+ 	TACart.exe!TACart.frmRunSeq.SeqEx_HandleNewStepSelection() Line 2555	C#
+ 	TACart.exe!TACart.frmRunSeq.SeqEx_Main(ref short EventCode) Line 1403	C#
+ 	TACart.exe!TACart.frmRunSeq.StepTableGrid_CellClick(object sender, System.Windows.Forms.DataGridViewCellEventArgs e) Line 14614	C#

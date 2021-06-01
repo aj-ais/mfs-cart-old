@@ -1,0 +1,75 @@
+
+
+CREATE TABLE dbo.tbl_PoShDisk
+(
+[SystemName] VARCHAR(40) not null,
+[DeviceID] VARCHAR(40) not null,
+[VolumeName] VARCHAR(40) not null,
+[TotalSize] int not null,
+[FreeSize] int not null
+)
+
+
+
+SELECT t.* FROM OPENROWSET(BULK N'\\Alpha\c$\DS7Cart\DiskSpace.JSON', SINGLE_CLOB) AS JSON
+CROSS APPLY OPENJSON(BulkColumn) WITH(
+		Server NVARCHAR(10),   
+		DeviceID NVARCHAR(20),
+		VolumeName NVARCHAR(20),
+		[Total SIze] DECIMAL(5,2),
+		[Free Size] DECIMAL(5,2)
+) AS t
+
+
+
+CREATE TABLE tbl_XMLDisk
+(
+XMLData XML,
+)
+
+
+INSERT INTO tbl_XMLDisk(XMLData)
+	SELECT CONVERT(XML, BulkColumn) AS BulkColumn
+	FROM OPENROWSET(BULK 'c:\DS7Cart\DiskSpace.xml', SINGLE_BLOB) AS x;
+
+SELECT XMLData FROM tbl_XMLDisk
+	SELECT 
+		p.value('(./Property)[1]', 'VARCHAR(20)') AS SystemName,
+		p.value('(./Property)[2]', 'VARCHAR(30)') AS DeviceID,
+		p.value('(./Property)[3]', 'VARCHAR(30)') AS VolumeName,
+		p.value('(./Property)[4]', 'int') AS [Total SIze],
+		p.value('(./Property)[5]', 'int') AS [Free Size]
+	FROM tbl_XMLDisk 
+CROSS APPLY XMLData.nodes('/Objects/Object') t(p)
+
+
+
+
+CREATE TABLE tbl_CSVDisk
+(
+[SystemName] VARCHAR(40),
+[DeviceID] VARCHAR(40),
+[VolumeName] VARCHAR(40),
+[TotalSize] VARCHAR(40),
+[FreeSize] VARCHAR(40)
+)
+
+BULK INSERT tbl_CSVDisk FROM 'c:\DS7Cart\DiskSpace.csv'
+WITH
+(
+FIRSTROW = 2,
+FIELDTERMINATOR = ',',
+ROWTERMINATOR = '\n'
+)
+
+SELECT REPLACE(systemName,'"','') systemName,
+REPLACE([DeviceID],'"','') [DeviceID],
+REPLACE([VolumeName],'"','') [VolumeName],
+REPLACE([TotalSize],'"','') [TotalSize],
+REPLACE([FreeSize],'"','') [FreeSize]
+ 
+FROM tbl_CSVDisk
+
+
+
+

@@ -1,0 +1,14 @@
+
+
+cmbProgram_SelectionChanged()
+ OnSequencesSelectedIndexChanged()
+  ExtractAreasFromSequences()
+  
+
+
+UpdateProgramsList()
+ ExtractProgramsFromSequences()
+  OnSequencesSelectedIndexChanged()
+   ExtractAreasFromSequences()
+   
+

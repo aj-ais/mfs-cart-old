@@ -1,0 +1,4 @@
+HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search
+
+Right-click on the Windows Search folder and choose New > DWORD (32-bit) value.
+Name this new DWORD AllowCortana, double click on it and set the value to 0

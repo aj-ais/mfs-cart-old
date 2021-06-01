@@ -1,0 +1,53 @@
+﻿<UserControl x:Class="DS7TrqCartWpf.EnterNewBuildAndSeqControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DS7TrqCartWpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="500">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="{Binding Title}" FontSize="16" FontWeight="DemiBold" Margin="10,2"/>
+        <GroupBox Grid.Row="1" Margin="5">
+            <StackPanel>
+                <TextBlock Text="{Binding BuildTitle}" FontSize="16" FontWeight="DemiBold" Margin="10,2"/>
+                <TextBox FontSize="13" FontWeight="Normal" Margin="10,5" Text="{Binding Build}"/>
+                <Grid Margin="10,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Torque Start" FontSize="14" FontWeight="DemiBold" Margin="10,2"/>
+                    <RadioButton x:Name="radioLowTorque" Grid.Column="1" VerticalAlignment="Center" Content="Low" FontSize="14" FontWeight="DemiBold" IsChecked="{Binding IsLowTorque}"/>
+                    <RadioButton x:Name="radioNormalTorque" Grid.Column="2" VerticalAlignment="Center" Content="Normal" FontSize="14" FontWeight="DemiBold" IsChecked="{Binding IsNormalTorque}"/>
+                    <RadioButton x:Name="radioHighTorque" Grid.Column="3" VerticalAlignment="Center" Content="High" FontSize="14" FontWeight="DemiBold" IsChecked="{Binding IsHighTorque}"/>
+                </Grid>
+            </StackPanel>
+            
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Margin="5">
+            <StackPanel>
+                <TextBlock Text="Sequence  (Model Number):" FontSize="16" FontWeight="DemiBold" Margin="10,2"/>
+                <TextBox FontSize="13" FontWeight="Normal" Margin="10,5" Text="{Binding SeqModelNo}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock Grid.Row="3" Text="{Binding StatusText}" FontSize="16" FontWeight="DemiBold" Margin="10,10" />
+        <StackPanel Grid.Row="4" HorizontalAlignment="Right" Orientation="Horizontal">
+            <Button x:Name="btnCancel" Content="Cancel" Margin="10" Padding="5" Width="80" Height="30" Click="btnCancel_Click"/>
+            <Button x:Name="btnOk" Content="OK" Margin="10" Padding="5" Width="80" Height="30" Click="btnOk_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

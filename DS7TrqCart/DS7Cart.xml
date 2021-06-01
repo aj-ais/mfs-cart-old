@@ -1,0 +1,932 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DS7Cart</name>
+    </assembly>
+    <members>
+        <member name="F:DS7Cart.CRegistry.ERROR_SUCCESS">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="T:DS7Cart.CRegistry.FILETIME">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="T:DS7Cart.CRegistry.RegistrySection">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.OpenKey(DS7Cart.CRegistry.RegistrySection@,System.String@,System.Boolean)">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.DeleteKey">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.CloseKey">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.ReadValue(System.String,System.String)">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.WriteValue(System.String@,System.String@)">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.WriteValueExA(System.String@,System.String@,System.String@)">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.DeleteValue(System.String@)">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="M:DS7Cart.CRegistry.RefreshKeyInfo">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="P:DS7Cart.CRegistry.LastWriteTime">
+            '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+        </member>
+        <member name="F:DS7Cart.frmAbout.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:DS7Cart.frmAbout.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:DS7Cart.frmAbout.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:DS7Cart.Resources.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1000">
+            <summary>
+              Looks up a localized string similar to &amp;Options.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1001">
+            <summary>
+              Looks up a localized string similar to &amp;New.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1002">
+            <summary>
+              Looks up a localized string similar to &amp;Open....
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1003">
+            <summary>
+              Looks up a localized string similar to &amp;Close.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1004">
+            <summary>
+              Looks up a localized string similar to E&amp;xit.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1005">
+            <summary>
+              Looks up a localized string similar to About.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1006">
+            <summary>
+              Looks up a localized string similar to New.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1007">
+            <summary>
+              Looks up a localized string similar to Open.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1008">
+            <summary>
+              Looks up a localized string similar to &amp;Save.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1009">
+            <summary>
+              Looks up a localized string similar to Copy.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1010">
+            <summary>
+              Looks up a localized string similar to Paste.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1011">
+            <summary>
+              Looks up a localized string similar to Copyright © 2001-2005. All rights reserved..
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1012">
+            <summary>
+              Looks up a localized string similar to Advanced Assembly Group.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1013">
+            <summary>
+              Looks up a localized string similar to Warning.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1014">
+            <summary>
+              Looks up a localized string similar to Version.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1015">
+            <summary>
+              Looks up a localized string similar to Platform.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1016">
+            <summary>
+              Looks up a localized string similar to MFS II.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1017">
+            <summary>
+              Looks up a localized string similar to Product.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1018">
+            <summary>
+              Looks up a localized string similar to LicenseTo.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1019">
+            <summary>
+              Looks up a localized string similar to About MFS II.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1020">
+            <summary>
+              Looks up a localized string similar to &amp;System Info....
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1021">
+            <summary>
+              Looks up a localized string similar to OK.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1022">
+            <summary>
+              Looks up a localized string similar to Warning: ....
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1023">
+            <summary>
+              Looks up a localized string similar to Version.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1024">
+            <summary>
+              Looks up a localized string similar to Application Title.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1025">
+            <summary>
+              Looks up a localized string similar to MFS II Program.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1026">
+            <summary>
+              Looks up a localized string similar to CANCEL.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1027">
+            <summary>
+              Looks up a localized string similar to &amp;Print.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1028">
+            <summary>
+              Looks up a localized string similar to Apply.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1029">
+            <summary>
+              Looks up a localized string similar to Close.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1030">
+            <summary>
+              Looks up a localized string similar to Print.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1031">
+            <summary>
+              Looks up a localized string similar to Setup.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1032">
+            <summary>
+              Looks up a localized string similar to Print Setup.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1033">
+            <summary>
+              Looks up a localized string similar to Preview.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1034">
+            <summary>
+              Looks up a localized string similar to Print Preview.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1035">
+            <summary>
+              Looks up a localized string similar to View Graph.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1100">
+            <summary>
+              Looks up a localized string similar to MFS II Cart.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1101">
+            <summary>
+              Looks up a localized string similar to Running Build Sequence.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1102">
+            <summary>
+              Looks up a localized string similar to MFS II Graph.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1103">
+            <summary>
+              Looks up a localized string similar to MFS II Login.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1143">
+            <summary>
+              Looks up a localized string similar to Changing Application Type settings will change the appearance of some screens and application configurations. Are you sure you want to do this?.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1200">
+            <summary>
+              Looks up a localized string similar to Run Sequence.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1201">
+            <summary>
+              Looks up a localized string similar to   &amp;Reports     .
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1204">
+            <summary>
+              Looks up a localized string similar to E&amp;xit.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1205">
+            <summary>
+              Looks up a localized string similar to Select Sequence.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1206">
+            <summary>
+              Looks up a localized string similar to Change Parameters.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1207">
+            <summary>
+              Looks up a localized string similar to Run.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1208">
+            <summary>
+              Looks up a localized string similar to &amp;Rerun.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1209">
+            <summary>
+              Looks up a localized string similar to Next Step.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1210">
+            <summary>
+              Looks up a localized string similar to Prev Step.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1211">
+            <summary>
+              Looks up a localized string similar to Select Build.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1212">
+            <summary>
+              Looks up a localized string similar to &amp;Temporary Changes.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1213">
+            <summary>
+              Looks up a localized string similar to Select.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1214">
+            <summary>
+              Looks up a localized string similar to     &amp;Build        .
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1215">
+            <summary>
+              Looks up a localized string similar to    &amp;Config         .
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1216">
+            <summary>
+              Looks up a localized string similar to Stop.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1217">
+            <summary>
+              Looks up a localized string similar to &amp;Select Build/Seq.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1218">
+            <summary>
+              Looks up a localized string similar to Make a Build.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1219">
+            <summary>
+              Looks up a localized string similar to Cart Configuration.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1220">
+            <summary>
+              Looks up a localized string similar to Manage S&amp;eq Files.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1221">
+            <summary>
+              Looks up a localized string similar to  &amp;Login.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1222">
+            <summary>
+              Looks up a localized string similar to Change Login name.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1223">
+            <summary>
+              Looks up a localized string similar to Change &amp;Name.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1224">
+            <summary>
+              Looks up a localized string similar to Bac&amp;kup      Restore.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1225">
+            <summary>
+              Looks up a localized string similar to Backup &amp; Restore.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1226">
+            <summary>
+              Looks up a localized string similar to Manage Sequence Library Files.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1227">
+            <summary>
+              Looks up a localized string similar to Show Build Data.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1228">
+            <summary>
+              Looks up a localized string similar to Change Operator Name.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1229">
+            <summary>
+              Looks up a localized string similar to Login to MFS II.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1230">
+            <summary>
+              Looks up a localized string similar to Exit application.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1231">
+            <summary>
+              Looks up a localized string similar to &amp;Import.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1232">
+            <summary>
+              Looks up a localized string similar to Import Torque-Parameters Text File.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1233">
+            <summary>
+              Looks up a localized string similar to Ex&amp;port.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1234">
+            <summary>
+              Looks up a localized string similar to Export Torque-Parameters to Text File.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1235">
+            <summary>
+              Looks up a localized string similar to Exit Reports.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1300">
+            <summary>
+              Looks up a localized string similar to Build Sequence ID &amp; Description.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1400">
+            <summary>
+              Looks up a localized string similar to Last:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1401">
+            <summary>
+              Looks up a localized string similar to First:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1402">
+            <summary>
+              Looks up a localized string similar to Please log in for editing:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1403">
+            <summary>
+              Looks up a localized string similar to User Name:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1404">
+            <summary>
+              Looks up a localized string similar to Password:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1405">
+            <summary>
+              Looks up a localized string similar to Operator Name:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1406">
+            <summary>
+              Looks up a localized string similar to If you want to edit sequences and system options, enter Username and Password..
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1407">
+            <summary>
+              Looks up a localized string similar to Yes.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1408">
+            <summary>
+              Looks up a localized string similar to No.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1409">
+            <summary>
+              Looks up a localized string similar to Please enter your first and last name..
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1410">
+            <summary>
+              Looks up a localized string similar to Start.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1411">
+            <summary>
+              Looks up a localized string similar to Cart Name:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1499">
+            <summary>
+              Looks up a localized string similar to ***** GRAPH   RELATED STRINGS *****.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1500">
+            <summary>
+              Looks up a localized string similar to &amp;File.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1519">
+            <summary>
+              Looks up a localized string similar to &amp;View.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1525">
+            <summary>
+              Looks up a localized string similar to &amp;Window.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1531">
+            <summary>
+              Looks up a localized string similar to &amp;Torque vs Time.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1532">
+            <summary>
+              Looks up a localized string similar to Torque vs &amp;Angle.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1533">
+            <summary>
+              Looks up a localized string similar to A&amp;ngle vs Time.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1534">
+            <summary>
+              Looks up a localized string similar to &amp;Speed vs Time.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1535">
+            <summary>
+              Looks up a localized string similar to &amp;Label Points.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1536">
+            <summary>
+              Looks up a localized string similar to &amp;Auto Update.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1537">
+            <summary>
+              Looks up a localized string similar to &amp;New Window.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1538">
+            <summary>
+              Looks up a localized string similar to AutoScale.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1539">
+            <summary>
+              Looks up a localized string similar to New Graph Window.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1540">
+            <summary>
+              Looks up a localized string similar to Print the Graph.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1541">
+            <summary>
+              Looks up a localized string similar to Select Next Spindle.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1542">
+            <summary>
+              Looks up a localized string similar to Select Previous Spindle.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1543">
+            <summary>
+              Looks up a localized string similar to Get new Graph Data from Spindle.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1544">
+            <summary>
+              Looks up a localized string similar to Auto Save All.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1545">
+            <summary>
+              Looks up a localized string similar to Auto Save Rejects Only.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1546">
+            <summary>
+              Looks up a localized string similar to Press Get Data - Graph not read yet!.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1547">
+            <summary>
+              Looks up a localized string similar to Exit the Program.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1548">
+            <summary>
+              Looks up a localized string similar to Torque.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1549">
+            <summary>
+              Looks up a localized string similar to Angle.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1550">
+            <summary>
+              Looks up a localized string similar to Time.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1551">
+            <summary>
+              Looks up a localized string similar to AutoUpdate.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1552">
+            <summary>
+              Looks up a localized string similar to AutoSave All Graphs.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1553">
+            <summary>
+              Looks up a localized string similar to AutoSave Reject graphs Only.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1554">
+            <summary>
+              Looks up a localized string similar to NO DEVICE.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1555">
+            <summary>
+              Looks up a localized string similar to Armed for.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1556">
+            <summary>
+              Looks up a localized string similar to Error - Not Supported.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1557">
+            <summary>
+              Looks up a localized string similar to Error - Unsubscribed.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1558">
+            <summary>
+              Looks up a localized string similar to Error attempting to subscribe to graph..
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1559">
+            <summary>
+              Looks up a localized string similar to Error - Subscription Failed.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1560">
+            <summary>
+              Looks up a localized string similar to Error - Not Subscribed.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1561">
+            <summary>
+              Looks up a localized string similar to Error - Not Programmed.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1562">
+            <summary>
+              Looks up a localized string similar to Unable to read graph - Controller must be version 3.1 or higher..
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1563">
+            <summary>
+              Looks up a localized string similar to Graph Files.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1564">
+            <summary>
+              Looks up a localized string similar to If you exit the Program, no more graphs will be saved to disk. Are you sure you want to exit?.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1565">
+            <summary>
+              Looks up a localized string similar to S&amp;pindle.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1566">
+            <summary>
+              Looks up a localized string similar to 1.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1567">
+            <summary>
+              Looks up a localized string similar to 2.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1568">
+            <summary>
+              Looks up a localized string similar to &amp;Toolbar.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1569">
+            <summary>
+              Looks up a localized string similar to Status &amp;Bar.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1570">
+            <summary>
+              Looks up a localized string similar to &amp;Cascade.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1571">
+            <summary>
+              Looks up a localized string similar to Tile &amp;Horizontal.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1572">
+            <summary>
+              Looks up a localized string similar to Tile &amp;Vertical.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1573">
+            <summary>
+              Looks up a localized string similar to &amp;Arrange Icons.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1574">
+            <summary>
+              Looks up a localized string similar to P&amp;icture.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1601">
+            <summary>
+              Looks up a localized string similar to No Build Selected.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1700">
+            <summary>
+              Looks up a localized string similar to **** Begin Config Strings ****.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1701">
+            <summary>
+              Looks up a localized string similar to Configuration.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1702">
+            <summary>
+              Looks up a localized string similar to Cart Name:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1703">
+            <summary>
+              Looks up a localized string similar to Sequence Categories:.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1704">
+            <summary>
+              Looks up a localized string similar to Category 1 Label.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1705">
+            <summary>
+              Looks up a localized string similar to Category 2 Label.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1706">
+            <summary>
+              Looks up a localized string similar to Category 3 Label.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1707">
+            <summary>
+              Looks up a localized string similar to Category 4 Label.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1708">
+            <summary>
+              Looks up a localized string similar to Category 5 Label.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1709">
+            <summary>
+              Looks up a localized string similar to Application Type: .
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1800">
+            <summary>
+              Looks up a localized string similar to **** End Config Strings ****.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1801">
+            <summary>
+              Looks up a localized string similar to Sho&amp;w Rundowns.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1802">
+            <summary>
+              Looks up a localized string similar to &amp;Graphs.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1803">
+            <summary>
+              Looks up a localized string similar to Se&amp;quence Options.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1804">
+            <summary>
+              Looks up a localized string similar to R&amp;un Step.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1805">
+            <summary>
+              Looks up a localized string similar to &amp;Comment.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1806">
+            <summary>
+              Looks up a localized string similar to Au&amp;dit.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1807">
+            <summary>
+              Looks up a localized string similar to New &amp;Build.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1808">
+            <summary>
+              Looks up a localized string similar to   &amp;Fastening Library.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1809">
+            <summary>
+              Looks up a localized string similar to Edit Fastening Library.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1810">
+            <summary>
+              Looks up a localized string similar to    Edit &amp;SeqLib.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1811">
+            <summary>
+              Looks up a localized string similar to Edit Sequence Library.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1812">
+            <summary>
+              Looks up a localized string similar to     &amp;Tool    Library.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1813">
+            <summary>
+              Looks up a localized string similar to Edit Tool Library.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1814">
+            <summary>
+              Looks up a localized string similar to &amp;Diagnostics.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1815">
+            <summary>
+              Looks up a localized string similar to Pri&amp;nt Step.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1816">
+            <summary>
+              Looks up a localized string similar to &amp;Permanent Changes.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1817">
+            <summary>
+              Looks up a localized string similar to Make permanent changes to Sequence Library.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1818">
+            <summary>
+              Looks up a localized string similar to     Tool   &amp;Verif..
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1819">
+            <summary>
+              Looks up a localized string similar to Tool Verification Procedure.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1820">
+            <summary>
+              Looks up a localized string similar to Tool Diagnostics.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1821">
+            <summary>
+              Looks up a localized string similar to Clos&amp;e.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1822">
+            <summary>
+              Looks up a localized string similar to Select Se&amp;qLib.
+            </summary>
+        </member>
+        <member name="P:DS7Cart.Resources.Resources.str1823">
+            <summary>
+              Looks up a localized string similar to Select a Fastening Sequence Library for Building.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,11 @@
+
+Reset branch to the commit where .exe were commited
+
+git rm -r --cached --ignore-unmatch vscartInstaller/SQLEXPR_x64_2014_ENU
+git rm -r --cached --ignore-unmatch vscartInstaller/AccessDatabaseEngine.exe
+git rm -r --cached --ignore-unmatch vscartInstaller/SQLEXPR_x64_2014_ENU.exe
+
+git commit --amend -C HEAD
+
+
+

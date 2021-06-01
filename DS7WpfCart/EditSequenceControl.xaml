@@ -1,0 +1,195 @@
+﻿<UserControl x:Class="DS7TrqCartWpf.EditSequenceControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DS7TrqCartWpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="850">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition MaxHeight="100"/>
+            <RowDefinition/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Header="Current Sequences" Margin="3">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding VehicleLabel}" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" />
+                <TextBlock Text="{Binding ModelYearLabel}" Grid.Row="0" Grid.Column="1" FontWeight="DemiBold" Margin="5,0"/>
+                <TextBlock Text="{Binding BuildTypeLabel}" Grid.Row="0" Grid.Column="2" FontWeight="DemiBold" Margin="5,0"/>
+                <TextBlock Text="{Binding AreaLabel}" Grid.Row="0" Grid.Column="3" FontWeight="DemiBold" Margin="5,0"/>
+                <TextBlock Text="{Binding DescriptionLabel}" Grid.Row="0" Grid.Column="4" FontWeight="DemiBold" Margin="5,0"/>
+
+                <TextBox x:Name="txtVehicle" Grid.Row="1" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" Text="{Binding Vehicle}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <TextBox x:Name="txtModelYear" Grid.Row="1" Grid.Column="1" FontWeight="DemiBold" Margin="5,0" Text="{Binding ModelYear}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <TextBox x:Name="txtBuildType" Grid.Row="1" Grid.Column="2" FontWeight="DemiBold" Margin="5,0" Text="{Binding BuildType}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <TextBox x:Name="txtArea" Grid.Row="1" Grid.Column="3" FontWeight="DemiBold" Margin="5,0" Text="{Binding Area}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <TextBox x:Name="txtDescription" Grid.Row="1" Grid.Column="4" FontWeight="DemiBold" Margin="5,0" Text="{Binding Description}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <Button x:Name="btnReset" Grid.Row="1" Grid.Column="5" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Reset" Visibility="Collapsed"/>
+            </Grid>
+        </GroupBox>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition/>
+
+                </Grid.RowDefinitions>
+
+                <Button x:Name="btnAdd" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0,5,2" Height="25" Content="Add" VerticalAlignment="Bottom" Click="BtnAdd_Click"/>
+                <Button x:Name="btnInsert" Grid.Row="0" Grid.Column="1" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Insert" Click="BtnInsert_Click"/>
+
+                <Button x:Name="btnCut" Grid.Row="1" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Cut" Click="BtnCut_Click"/>
+                <Button x:Name="btnCopy" Grid.Row="1" Grid.Column="1" FontWeight="DemiBold" Margin="5,3,5,2" Content="Copy" Click="BtnCopy_Click"/>
+                <Button x:Name="btnPaste" Grid.Row="1" Grid.Column="2" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Paste" Click="BtnPaste_Click"/>
+                <Button x:Name="btnRestore" Grid.Row="1" Grid.Column="3" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Restore" Click="BtnRestore_Click"/>
+
+                <!--<ScrollViewer  Grid.Row="2" Grid.ColumnSpan="4" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
+                <DataGrid Name="stepTable"    Grid.Row="2" Grid.ColumnSpan="4"
+                AutoGenerateColumns="False"    
+                ItemsSource="{Binding Path=EditStepTable}"    
+                CanUserResizeRows="True"    
+                CanUserAddRows="False" SelectionChanged="stepTable_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="100"/>
+                        <DataGridTextColumn Header="Fastener Part #" Binding="{Binding Path=Fastener}" IsReadOnly="True" Width="100" />
+                        <DataGridTextColumn Header="Description" Binding="{Binding Path=Description}" IsReadOnly="True" Width="*" />
+                    </DataGrid.Columns>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="{x:Type DataGridCell}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True" >
+                                    <Setter Property="Background" Value="DeepSkyBlue" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+                </DataGrid>
+                <!--</ScrollViewer>-->
+
+
+            </Grid>
+            <TabControl Grid.Row="1" Grid.Column="1" Background="#F1F1F1" x:Name="tabCtrl">
+                <TabItem Header="General">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Step #" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CurrentStep}" FontWeight="ExtraBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="1" Grid.Column="2" x:Name="txtStepDescription" Grid.ColumnSpan="5" Text="{Binding CtldStepDescription}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="# of Fasteners" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="2" Grid.Column="2" x:Name="txtFasteners" Text="{Binding NumFastenersRequired}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Fast Part Number" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="3" Grid.Column="2" x:Name="txtFastPasrtNumber" Text="{Binding FastPartNumber}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="3"  Text="UPC" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Row="3" Grid.Column="4" x:Name="txtUPC" Text="{Binding UPC}"/>
+
+                        <TextBox Grid.Row="3" Grid.Column="6" x:Name="txt" Text="{Binding FNA}"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Text="High Torque" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="4" Grid.Column="2" x:Name="txtHighTorque" Text="{Binding HighTorque}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Text="Target Torque" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="5" Grid.Column="2" x:Name="txtTargetTorque" Text="{Binding TargetTorque}"/>
+                        <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"  Text="Low Torque" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="6" Grid.Column="2" x:Name="txtLowTorque" Text="{Binding LowTorque}"/>
+                        <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"  Text="Threshold Torque" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="7" Grid.Column="2" x:Name="txtThresholdTorque" Text="{Binding ThreshholdTorque}"/>
+                        <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"  Text="Control ref Torque" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="8" Grid.Column="2" x:Name="txtControlRefTorque" Text="{Binding CtrlRefTorque}"/>
+                        <TextBlock Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"  Text="Angle Enabled" VerticalAlignment="Center" />
+                        <CheckBox Grid.Row="9" Grid.Column="2" x:Name="chkAngleEnabled" VerticalAlignment="Center" IsChecked="{Binding AngleEnabled }"/>
+
+                        <TextBlock Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2"  Text="High Angle" VerticalAlignment="Center" Visibility="{Binding AngleVisibility}"/>
+                        <TextBox Grid.Row="10" Grid.Column="2" x:Name="txtHighAngle" Text="{Binding HighAngle}" Visibility="{Binding AngleVisibility}"/>
+                        <TextBlock Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2"  Text="Target Angle" VerticalAlignment="Center" Visibility="{Binding AngleVisibility}"/>
+                        <TextBox Grid.Row="11" Grid.Column="2" x:Name="txtTargetAngle" Text="{Binding TargetAngle}" Visibility="{Binding AngleVisibility}"/>
+                        <TextBlock Grid.Row="12" Grid.Column="0" Grid.ColumnSpan="2"  Text="Low Angle" VerticalAlignment="Center" Visibility="{Binding AngleVisibility}"/>
+                        <TextBox Grid.Row="12" Grid.Column="2" x:Name="txtLowAngle" Text="{Binding LowAngle}" Visibility="{Binding AngleVisibility}"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Text="Down shift Speed" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Row="4" Grid.Column="5" x:Name="txtDownShiftSpeed" Text="{Binding DownShiftSpeed}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="2"  Text="Down Shift Torque" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Row="5" Grid.Column="5" x:Name="txtDownShiftTorque" Text="{Binding DownShiftTorque}"/>
+                        <TextBlock Grid.Row="6" Grid.Column="3" Grid.ColumnSpan="2"  Text="Rundown Speed" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Row="6" Grid.Column="5" x:Name="txtRundownSpeed" Text="{Binding RundownSpeed}"/>
+                        <TextBlock Grid.Row="7" Grid.Column="3" Grid.ColumnSpan="2"  Text="Prefast Threshold Tq" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox Grid.Row="7" Grid.Column="5" x:Name="txtPrefastThresholdTorque" Text="{Binding PreFastThresholdTq}"/>
+                        <TextBlock Grid.Row="8" Grid.Column="3" Grid.ColumnSpan="2"  Text="Torque units" VerticalAlignment="Center" Margin="5,0"/>
+                        <ComboBox Grid.Row="8" Grid.Column="5" x:Name="cmbTorqueUnits" ItemsSource="{Binding TorqueUnits}"/>
+
+                        <TextBlock Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="2"  Text="Left-hand Tightening" VerticalAlignment="Center" Margin="5,0"/>
+                        <CheckBox Grid.Row="9" Grid.Column="5" x:Name="chkLhsTightening" VerticalAlignment="Center" IsChecked="{Binding LeftHandTightening}"/>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Extra">
+
+                </TabItem>
+            </TabControl>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" >
+            <Button x:Name="btnApply" Content="Apply" Padding="10,0" Margin="10,0" Click="btnApply_Click" IsEnabled="False" Template="{Binding Source={StaticResource RectangleButton}}" />
+            <Button x:Name="btnClose" Content="Close" Padding="10,0" Margin="10,0" Click="btnClose_Click" Visibility="Collapsed"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

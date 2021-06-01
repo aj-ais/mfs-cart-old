@@ -1,0 +1,31 @@
+
+	$filePath = 'C:\ProgramData\DS7Cart\Sequence\'
+    $connectionString = "Data Source=(LocalDB)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=5;AttachDbFilename=$($filePath)DS7CARTSEQUENCES.MDF"
+	
+    $connection = new-object system.data.SqlClient.SQLConnection($connectionString)
+
+
+	$sqlCommand = 'select * from Steps'
+    $command = new-object system.data.sqlclient.sqlcommand($sqlCommand, $connection)
+
+    $connection.Open()
+    
+    $adapter = New-Object System.Data.sqlclient.sqlDataAdapter $command
+    $dataset = New-Object System.Data.DataSet
+    $adapter.Fill($dataSet) | Out-Null
+    
+	
+	$command.dispose()
+	
+	
+    $connection.Close()
+	
+	
+    $dataSet.Tables
+	
+	$dataSet.Tables.GetType()
+	$dataSet.Tables[0].GetType()
+	Get-member -inputobject $dataSet.Tables[0]
+	Get-member -inputobject $dataSet.Tables[0].rows
+
+

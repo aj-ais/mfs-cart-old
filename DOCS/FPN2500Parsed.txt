@@ -1,0 +1,110 @@
+##~MN2500Ex F2=2500 
+##~M2500NEx 
+## Batch_size 03=100 04=1 05=1 08=2 
+## Batch_count 03=103 04=1 05=1 08=1 
+## Tightening_program_Number 03=1000 04=1 05=1 08=1 
+## Tightening_program_Name 03=1001 04=6 05=4 08=Step_9 
+## Control_Tightening_program_Strategy 03=1002 04=1 05=1 08=1 
+## Tightening_Strategy 03=1005 04=1 05=1 08=0 
+## Trace_Tool_Start 03=1006 04=1 05=1 08=1 
+## Cycle_Tool_Start 03=1007 04=8 05=3 06=1 08=4.400000 
+## Remove_fastener_limit 03=1008 04=11 05=3 06=1 08=9999.000000 
+## Measure_Torque_at 03=1009 04=1 05=1 08=0 
+## Monitor_Angle_High_limit 03=1010 04=4 05=1 08=9999 
+## Measure_Angle_to 03=1011 04=1 05=1 08=4 
+## Rehit_Angle 03=1012 04=1 05=1 08=0 
+## Zoom_Step_Speed 03=1013 04=4 05=1 06=101 08=1000 
+## Ergo_Ramp 03=1014 04=2 05=1 08=40 
+## Tool_Idle_time 03=1016 04=8 05=3 06=200 08=0.000000 
+## End_Time 03=1017 04=8 05=3 06=200 08=0.200000 
+## Monitor_End 03=1018 04=1 05=1 08=0 
+## Tight_time_out_sec 03=1019 04=9 05=3 06=200 08=30.000000 
+## Max_Coherent_NOK 03=1020 04=1 05=1 08=0 
+## High_Speed_Rundown_Used 03=1021 04=1 05=6 08=0 
+## High_Speed_Rundown_Speed 03=1022 04=4 05=1 06=101 08=1192 
+## High_Speed_Rundown_Interval 03=1023 04=4 05=1 06=50 08=9999 
+## High_Speed_Rundown_Ramp_at 03=1024 04=2 05=1 06=800 08=10 
+## High_Speed_Rundown_Disable_High_Speed_at_NOK 03=1025 04=1 05=6 08=0 
+## Options_Soft_Stop 03=1027 04=1 05=6 08=1 
+## Options_Rehit_Detect 03=1028 04=1 05=6 08=0 
+## Options_Torque_less_Target_Detect 03=1029 04=1 05=6 08=0 
+## Options_Lost_trigger_detect 03=1030 04=1 05=6 08=0 
+## Options_Socket_Release_Detect 03=1031 04=1 05=6 08=0 
+## Measured_Delay 03=1033 04=8 05=3 06=200 08=0.000000 
+## Ds_Tuning_value 03=1034 04=10 05=3 06=1 08=100.000000 
+## Options_Timeout_detect 03=1035 04=1 05=6 08=0 
+## Tool_type 03=1203 04=1 05=1 08=2 
+## Torque_final_target 03=2000 04=2 05=3 06=1 08=40 
+## Torque_final_upper_limit 03=2002 04=2 05=3 06=1 08=45 
+## Torque_final_lower_limit 03=2003 04=2 05=3 06=1 08=35 
+## Torque_first_target 03=2004 04=8 05=3 06=1 08=0.250000 
+## Torque_cycle_start 03=2005 04=1 05=3 06=1 08=8 
+## Torque_cycle_complete 03=2006 04=1 05=3 06=1 08=4 
+## Angle_target 03=2010 04=1 05=1 06=50 08=0 
+## Angle_upper_limit 03=2012 04=4 05=1 06=50 08=9999 
+## Angle_lower_limit 03=2013 04=1 05=1 06=50 08=0 
+## Angle_target_threshold_torque_cycle_end 03=2015 04=1 05=3 06=1 08=8 
+## Angle_Max_Rundown 03=2016 04=4 05=1 06=50 08=9999 
+## Angle_Min_Rundown 03=2017 04=1 05=1 06=50 08=0 
+## Torque_Rundown_complete_torque 03=2019 04=8 05=3 06=1 08=4.400000 
+## Rundown_Angle 03=2043 04=1 05=1 08=0 
+## Step_Speed 03=2052 04=1 05=1 06=101 07=2 08=0 
+## Soft_start_time 03=2054 04=8 05=3 06=200 08=0.200000 
+## Soft_start_speed 03=2055 04=2 05=1 06=101 08=37 
+## Step_Ramp 03=2056 04=2 05=1 06=800 07=2 08=20 
+## Lock_at_batch_done 03=2058 04=1 05=6 08=1 
+## Necking_shut_off 03=2059 04=1 05=6 08=0 
+## Rotate_Direction 03=2060 04=1 05=1 08=1 
+## Selftap 03=2061 04=1 05=6 08=0 
+## Number_of_selftap_windows 03=2062 04=1 05=1 08=1 
+## Necking_drop_torque_from_peak 03=2064 04=1 05=1 06=800 08=5 
+## Selftap_Max_Torque 03=2070 04=11 05=3 06=1 08=9999.000000 
+## Selftap_Min_Torque 03=2071 04=8 05=3 06=1 08=2.400000 
+## Prevail_Torque_Max 03=2072 04=9 05=3 06=1 08=16.000000 
+## Prevail_Torque_Min 03=2073 04=8 05=3 06=1 08=2.400000 
+## Prevail 03=2076 04=1 05=6 08=0 
+## Prevail_Comp 03=2077 04=1 05=6 08=0 
+## Prevail_comp_point_angle 03=2078 04=2 05=1 06=50 08=10 
+## Number_of_prevail_windows 03=2079 04=1 05=1 08=1 
+## Post_View_Torque_Min 03=2080 04=8 05=3 06=1 08=4.000000 
+## Post_View_Torque_Max 03=2081 04=9 05=3 06=1 08=16.000000 
+## Selftap_monitor_interval 03=2084 04=1 05=1 06=50 08=1 
+## Prevail_Torque_Delay 03=2085 04=1 05=1 06=50 08=0 
+## Prevail_Torque_Monitor_Interval 03=2086 04=1 05=1 06=50 08=1 
+## Post_View_Torque_Monitor_Min_Start 03=2087 04=4 05=1 06=50 08=9999 
+## Post_View_Torque_Monitor_Min_Interval 03=2088 04=1 05=1 06=50 08=1 
+## Post_View_Torque_Monitor_Max_Start 03=2089 04=1 05=1 06=50 08=1 
+## Post_View_Torque_Monitor_Max_Interval 03=2090 04=1 05=1 06=50 08=1 
+## Post_View_Torque 03=2091 04=1 05=6 08=0 
+## Loosening_limit_torque 03=2100 04=8 05=3 06=1 08=8.000000 
+## Loosening_speed 03=2101 04=4 05=1 06=101 08=92.5 
+## Loosening_ramp 03=2102 04=2 05=1 06=800 08=20 
+## Speed_unit 03=2103 04=1 05=1 08=1 
+## Four_stage_soft_start_angle 03=2130 04=2 05=1 06=50 08=45 
+## Four_stage_soft_start_angle_torque_max 03=2131 04=8 05=3 06=1 08=0.000000 
+## Four_stage_first_target_angle_min 03=2132 04=1 05=1 06=50 08=0 
+## Four_stage_first_target_angle_max 03=2133 04=4 05=1 06=50 08=9999 
+## Gradient_monitoring 03=2137 04=1 05=6 08=0 
+## Gradient_torque_min 03=2138 04=8 05=3 06=1 08=0.000000 
+## Gradient_torque_max 03=2139 04=11 05=3 06=1 08=9999.000000 
+## Gradient_Joint_hardness 03=2140 04=2 05=1 06=50 08=10 
+## Gradient_Start_torque 03=2141 04=8 05=3 06=1 08=3.750000 
+## Gradient_Angle_offset 03=2142 04=1 05=1 06=50 08=0 
+## Yield_control_Start_torque 03=2143 04=8 05=3 06=1 08=0.000000 
+## Yield_control_Step_angle 03=2144 04=1 05=1 06=50 08=0 
+## Yield_control_window_angle 03=2145 04=1 05=1 06=50 08=0 
+## Yield_slope_ratio 03=2146 04=2 05=1 06=800 08=50 
+## Yield_control_Extra_Angle_step 03=2147 04=1 05=1 06=50 08=0 
+## Positioning_Adjustable_limit 03=2150 04=1 05=6 08=0 
+## Positioning_limit 03=2151 04=8 05=3 06=1 08=0.000000 
+## Snug_gradient_delta_angle 03=2152 04=2 05=1 06=50 08=20 
+## Snug_gradient_delta_torque 03=2153 04=8 05=3 06=1 08=0.000000 
+## Snug_gradient_Torque_limit 03=2154 04=8 05=3 06=1 08=0.000000 
+## Snug_gradient_PVT_distance 03=2155 04=1 05=1 06=50 08=0 
+## Snug_gradient_PVT_interval 03=2156 04=1 05=1 06=50 08=0 
+## Snug_gradient_Compensate 03=2157 04=1 05=1 06=50 08=0 
+## Snug_PVT_Monitoring_min 03=2158 04=8 05=3 06=1 08=0.000000 
+## Snug_PVT_Monitoring_max 03=2159 04=8 05=3 06=1 08=0.000000 
+## Delay_monitoring_after_cycle_start 03=2160 04=1 05=1 06=50 08=0
+~106
+~1 

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 9.25" name="DS7CartSequences">
+  <DataContextMoniker Name="/DS7CartSequencesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="16ec339e-10e7-4617-9a7a-bee41cbf8718" absoluteBounds="1.125, 1.5, 2, 2.9247054036458331">
+      <DataClassMoniker Name="/DS7CartSequencesDataContext/Sequence" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e07de74e-a0a0-4bd4-a7d6-1733f50856a7" absoluteBounds="1.1400000000000001, 1.96, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="167d9260-93b4-4572-ad7b-8d4adb4810c5" absoluteBounds="3.75, 3.375, 2, 5.6169254557291657">
+      <DataClassMoniker Name="/DS7CartSequencesDataContext/Step" />
+      <nestedChildShapes>
+        <elementListCompartment Id="38078ce5-852c-4057-823f-f44704fc4fb7" absoluteBounds="3.765, 3.835, 1.9700000000000002, 5.0569254557291661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.125 : 3.89985270182292); (3.75 : 3.89985270182292)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DS7CartSequencesDataContext/Sequence/Sequence_Step" />
+      <nodes>
+        <classShapeMoniker Id="16ec339e-10e7-4617-9a7a-bee41cbf8718" />
+        <classShapeMoniker Id="167d9260-93b4-4572-ad7b-8d4adb4810c5" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
