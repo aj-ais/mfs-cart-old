@@ -117,7 +117,6 @@ namespace DS7TrqCartWpf
                     {
                         SeqId = rundown.Field<int?>("SeqId"),
                         StepNumber = rundown.Field<short?>("Step#"),
-                        StepID = rundown.Field<int?>("StepID"),
                         FastenerNum = rundown.Field<short?>("FastenerNum"),
                         Good = rundown.Field<bool>("Good")
                     } into g
@@ -130,7 +129,6 @@ namespace DS7TrqCartWpf
                         RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
                         SeqId = g.Key.SeqId,
                         StepNumber = g.Key.StepNumber,
-                        StepID = g.Key.StepID,
                         FastenerNum = g.Key.FastenerNum,
                         Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
                         Good = g.Key.Good
@@ -142,7 +140,6 @@ namespace DS7TrqCartWpf
                     filteredCupertinoTable.Columns.Add("RundownId");
                     filteredCupertinoTable.Columns.Add("SeqId");
                     filteredCupertinoTable.Columns.Add("Step#");
-                    filteredCupertinoTable.Columns.Add("StepID");
                     filteredCupertinoTable.Columns.Add("FastenerNum");
                     filteredCupertinoTable.Columns.Add("Timestamp");
                     filteredCupertinoTable.Columns.Add("Good");
@@ -152,7 +149,6 @@ namespace DS7TrqCartWpf
                             rundownRow.RundownId,
                             rundownRow.SeqId,
                             rundownRow.StepNumber,
-                            rundownRow.StepID,
                             rundownRow.FastenerNum,
                             rundownRow.Timestamp,
                             rundownRow.Good
@@ -162,6 +158,7 @@ namespace DS7TrqCartWpf
                     var cupertinoTableQuery =
                         from rundown in cupertinoTable.AsEnumerable()
                         join filteredRundown in filteredCupertinoTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                        orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
                         select new
                         {
                             RundownId = rundown.Field<int>("RundownId"),
@@ -314,7 +311,6 @@ namespace DS7TrqCartWpf
                     {
                         SeqId = rundown.Field<int?>("SeqId"),
                         StepNumber = rundown.Field<short?>("Step#"),
-                        StepID = rundown.Field<int?>("StepID"),
                         FastenerNum = rundown.Field<short?>("FastenerNum"),
                         Good = rundown.Field<bool>("Good")
                     } into g
@@ -327,7 +323,6 @@ namespace DS7TrqCartWpf
                         RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
                         SeqId = g.Key.SeqId,
                         StepNumber = g.Key.StepNumber,
-                        StepID = g.Key.StepID,
                         FastenerNum = g.Key.FastenerNum,
                         Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
                         Good = g.Key.Good
@@ -339,7 +334,6 @@ namespace DS7TrqCartWpf
                     filteredWaldingerTable.Columns.Add("RundownId");
                     filteredWaldingerTable.Columns.Add("SeqId");
                     filteredWaldingerTable.Columns.Add("Step#");
-                    filteredWaldingerTable.Columns.Add("StepID");
                     filteredWaldingerTable.Columns.Add("FastenerNum");
                     filteredWaldingerTable.Columns.Add("Timestamp");
                     filteredWaldingerTable.Columns.Add("Good");
@@ -349,7 +343,6 @@ namespace DS7TrqCartWpf
                             rundownRow.RundownId,
                             rundownRow.SeqId,
                             rundownRow.StepNumber,
-                            rundownRow.StepID,
                             rundownRow.FastenerNum,
                             rundownRow.Timestamp,
                             rundownRow.Good
@@ -359,6 +352,7 @@ namespace DS7TrqCartWpf
                     var waldingerTableQuery =
                         from rundown in waldingerTable.AsEnumerable()
                         join filteredRundown in filteredWaldingerTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                        orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
                         select new
                         {
                             RundownId = rundown.Field<int>("RundownId"),
