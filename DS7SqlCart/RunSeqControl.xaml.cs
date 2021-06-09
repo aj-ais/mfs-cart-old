@@ -414,7 +414,7 @@ namespace DS7TrqCartWpf
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
 
-            Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})");
+            Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2}|\w{1,2})-CB(\d{1,2})");
             // Select by sequence or fastener
             if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
             {
@@ -431,17 +431,51 @@ namespace DS7TrqCartWpf
                 } else if (currentStep.Desc.ToLower().Contains("neutral"))
                 {
                     phase = "Neutral";
-                } else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag"))
+                } else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag") || nFasteners == 4)
                 {
                     phase = "Ground_Bar";
                 }
                 _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\MSB_CB_Panel_Torque_Display\\";
                 _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
             }
-            else
+            Regex parsePTXRegex = new Regex(@"^PTX-(\d{1,2}|\w{1,2})-(\d{1,2})");
+            if (parsePTXRegex.IsMatch(cmbAssemblyStations.Text))
             {
-                _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\{nFasteners}Bolts_Flange_Torque_Display\\";
-                _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                // Select by step
+                var currentStep = Steps[Seq.Step_Renamed];
+                // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
+                Regex parsePhaseRegex = new Regex(@"(\w) phase");
+                Regex parsePTXDescriptionRegex = new Regex(@"^(\w)\s.*");
+
+                var phase = "Grounding_Jumper";
+
+                if (parsePhaseRegex.IsMatch(currentStep.Desc))
+                {
+                    phase = parsePhaseRegex.Match(currentStep.Desc).Groups[1].ToString().ToUpper() + "_Phase";
+                }
+                else if (parsePTXDescriptionRegex.IsMatch(currentStep.Desc))
+                {
+                    if (parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "n")
+                    {
+                        phase = "Neutral";
+                    }
+                    else if (parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "a" ||
+                        parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "b" ||
+                        parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "c")
+                    {
+                        phase = parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToUpper() + "_Phase";
+                    }
+                }
+                else if (currentStep.Desc.ToLower().Contains("neutral"))
+                {
+                    phase = "Neutral";
+                }
+                else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag") || nFasteners == 4)
+                {
+                    phase = "Ground_Bar";
+                }
+                _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\PTX_Panel_Torque_Display\\";
+                _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_PTX-{Seq.Fast}.png";
             }
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
@@ -1425,11 +1459,12 @@ namespace DS7TrqCartWpf
             Seq.Fast = Fast;
             Seq.iFastCurr = (short)(Steps[Step].iFast1st + Seq.Fast - 1);
             Seq.sRerunFastNo = Seq.iFastCurr;
+            short nFasteners = Steps[Seq.Step_Renamed].nFastenersReqd;
 
             Dispatcher.BeginInvoke((Action)delegate ()
             {
-                string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
                 Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})");
+                Regex parsePTXRegex = new Regex(@"^PTX-(\d{1,2}|\w{1,2})-(\d{1,2})");
                 // Select by sequence or fastener
                 if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
                 {
@@ -1448,17 +1483,52 @@ namespace DS7TrqCartWpf
                     {
                         phase = "Neutral";
                     }
-                    else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag"))
+                    else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag") || nFasteners == 4)
                     {
                         phase = "Ground_Bar";
                     }
-                    aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
+                    string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
                     if (_ds7TrqCartDataModel.FastenerImage != aPath)
                     {
                         _ds7TrqCartDataModel.FastenerImage = aPath;
                     }
-                } else
+                } 
+                else if (parsePTXRegex.IsMatch(cmbAssemblyStations.Text))
                 {
+                    // Select by step
+                    var currentStep = Steps[Seq.Step_Renamed];
+                    // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
+                    Regex parsePhaseRegex = new Regex(@"(\w) phase");
+                    Regex parsePTXDescriptionRegex = new Regex(@"^(\w)\s.*");
+
+                    var phase = "Grounding_Jumper";
+
+                    if (parsePhaseRegex.IsMatch(currentStep.Desc))
+                    {
+                        phase = parsePhaseRegex.Match(currentStep.Desc).Groups[1].ToString().ToUpper() + "_Phase";
+                    }
+                    else if (parsePTXDescriptionRegex.IsMatch(currentStep.Desc))
+                    {
+                        if (parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "n")
+                        {
+                            phase = "Neutral";
+                        }
+                        else if (parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "a" ||
+                            parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "b" ||
+                            parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToLower() == "c")
+                        {
+                            phase = parsePTXDescriptionRegex.Match(currentStep.Desc).Groups[1].ToString().ToUpper() + "_Phase";
+                        }
+                    }
+                    else if (currentStep.Desc.ToLower().Contains("neutral"))
+                    {
+                        phase = "Neutral";
+                    }
+                    else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag") || nFasteners == 4)
+                    {
+                        phase = "Ground_Bar";
+                    }
+                    string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_PTX-{Seq.Fast}.png";
                     if (_ds7TrqCartDataModel.FastenerImage != aPath)
                     {
                         _ds7TrqCartDataModel.FastenerImage = aPath;

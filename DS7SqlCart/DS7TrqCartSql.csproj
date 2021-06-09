@@ -587,11 +587,8 @@
     <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*
 xcopy /Y /E "$(ProjectDir)"Config\*.* "$(ProjectDir)"$(OutDir)Config\*.*
 xcopy /Y /E "$(ProjectDir)"Images\*.* "$(ProjectDir)"$(OutDir)Images\*.*
-xcopy /Y /E "$(ProjectDir)"Images\4Bolts_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\4Bolts_Flange_Torque_Display\*.*
-xcopy /Y /E "$(ProjectDir)"Images\6Bolts_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\6Bolts_Flange_Torque_Display\*.*
-xcopy /Y /E "$(ProjectDir)"Images\8Bolts_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\8Bolts_Flange_Torque_Display\*.*
-xcopy /Y /E "$(ProjectDir)"Images\10Bolts_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\10Bolts_Flange_Torque_Display\*.*
-xcopy /Y /E "$(ProjectDir)"Images\12Bolts_Flange_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\12Bolts_Flange_Torque_Display\*.*</PreBuildEvent>
+xcopy /Y /E "$(ProjectDir)"Images\MSB_CB_Panel_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\MSB_CB_Panel_Torque_Display\*.*
+xcopy /Y /E "$(ProjectDir)"Images\PTX_Panel_Torque_Display\*.* "$(ProjectDir)"$(OutDir)Images\PTX_Panel_Torque_Display\*.*</PreBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
