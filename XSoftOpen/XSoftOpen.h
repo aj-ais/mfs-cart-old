@@ -415,6 +415,8 @@ namespace XSoftOpen {
 
 	public delegate bool OnRequest2SendPSetNumbersDelegate(int connector_index, int subscriber_index, array<short>^% psets);
 
+	public delegate bool OnRequest2SendXMLDocumentDataDelegate(int connector_index, int subscriber_index, String^ xml);
+
 	public delegate bool OnRundownResultsDelegate(int connector_index, int subscriber_index, XCOREAPI_SPINDLE_FCRDRESULT^ result);
 
 	public delegate bool OnGetDbDataDelegate(XCOREAPI_SPINDLE_FCRDRESULT^% result, double oleAutomationDate);
@@ -491,6 +493,7 @@ namespace XSoftOpen {
 		void Set_OnDisableToolDelegate(OnDisableToolDelegate^ onDisableTool);
 		void Set_OnSelectPSetDelegate(OnSelectPSetDelegate^ onSelectPSet);
 		void Set_OnRequest2SendPSetNumbersDelegate(OnRequest2SendPSetNumbersDelegate^ onRequest2SendPSetNumbers);
+		void Set_OnRequest2SendXMLDocumentDataDelegate(OnRequest2SendXMLDocumentDataDelegate^ onRequest2SendXMLDocumentData);
 		void Set_OnLogEventDelegate(OnLogEventDelegate^ onSelectPSet);
 		void Set_OnRundownResults(OnRundownResultsDelegate^ onRundownResults);
 		void Set_OnGetDbDataDelegate(OnGetDbDataDelegate^ onGetDbData); 
@@ -527,6 +530,7 @@ namespace XSoftOpen {
 		OnDisableToolDelegate^ onDisableTool;
 		OnSelectPSetDelegate^ onSelectPSet;
 		OnRequest2SendPSetNumbersDelegate^ onRequest2SendPSetNumbers; 
+		OnRequest2SendXMLDocumentDataDelegate^ onRequest2SendXMLDocumentData;
 
 		OnApplicationAlarmDelegate^ onApplicationAlarm;
 		OnApplicationAlarmStatusDelegate^ onApplicationAlarmStatus;

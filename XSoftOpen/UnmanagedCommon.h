@@ -52,6 +52,8 @@ void Process_FPMessageParameterSetsUploadRequest(FPMessageParameterSetsUploadReq
 
 void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj); // 0018
 
+void Process_FPMessageApplicationParameterDownloadRequest(FPMessageApplicationParameterDownloadRequest* obj); // 0025
+
 void Process_FPMessageToolDataRequest(FPMessageToolDataRequest *obj); //0040
 
 void Process_FPMessageToolDataResponse(FPMessageToolDataResponse *obj); //0041

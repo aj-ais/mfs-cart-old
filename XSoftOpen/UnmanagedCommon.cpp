@@ -937,6 +937,27 @@ void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj) { // 0018
 		}
 	});
 }
+void Process_FPMessageApplicationParameterDownloadRequest(FPMessageApplicationParameterDownloadRequest* obj) { // 0025
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		std::string xml_document_data;
+		if (OnEvent_Request2SendXMLDocumentData(astatus._connector, astatus._subscriber, xml_document_data)) {
+			if (xml_document_data.length()) {
+				char* sxmldocumentdata = new char[xml_document_data.length()];
+				for (size_t j = 0, k = 0; j < xml_document_data.length(); ++j, ++k) {
+					sprintf(&sxmldocumentdata[k], "%c", (char)xml_document_data[j]);
+				}
+				if (!obj->Noack()) PostObject(FPMessageCommandAccepted(25), astatus._subscriber, astatus._host_name.c_str());
+				delete[] sxmldocumentdata;
+			}
+			else {
+				PostObject(FPMessageError(0, 25), astatus._subscriber, astatus._host_name.c_str());
+			}
+		}
+		else {
+			PostObject(FPMessageError(0, 25), astatus._subscriber, astatus._host_name.c_str());
+		}
+	});
+}
 void Process_FPMessageToolDataRequest(FPMessageToolDataRequest *obj) { //0040
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 		PostObject(FPMessageToolDataResponse(), astatus._subscriber, astatus._host_name.c_str());

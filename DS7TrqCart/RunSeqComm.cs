@@ -78,7 +78,7 @@ namespace DS7Cart
                     functionReturnValue = (OrigVal) * 10.1972;
                     break;
                 case "lb-ft":
-                    functionReturnValue = (OrigVal) * 0.737562149;
+                    functionReturnValue = (OrigVal) * 1;
                     break;
                 case "lb-in":
                     functionReturnValue = (OrigVal) * 8.85074;
@@ -474,6 +474,7 @@ namespace DS7Cart
             myOP.Set_OnLogEventDelegate(OnLogEvent);
             myOP.Set_OnSelectPSetDelegate(OnSelectPSet);
             myOP.Set_OnRequest2SendPSetNumbersDelegate(OnRequest2SendPSetNumbers);
+            myOP.Set_OnRequest2SendXMLDocumentDataDelegate(OnRequest2SendXMLDocumentData);
             myOP.Set_OnStartCommunicationsDelegate(OnStartCommunications);
             myOP.Set_OnStopCommunicationsDelegate(OnStopCommunications);
             myOP.Set_OnRundownResults(OnRundownResult);
@@ -794,6 +795,20 @@ namespace DS7Cart
             bool rv = GetPsetsArray(ref psets);
             Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
             modDatabase.AppendLogString(string.Format("exit: OnRequest2SendPSetNumbers() {0} {1} {2}", connector, subscriber, "!"));
+            return rv;
+        }
+
+        public bool OnRequest2SendXMLDocumentData(int connector, int subscriber, string xml)
+        {
+            modDatabase.AppendLogString(string.Format("enter: OnRequest2SendXMLDocumentData() {0} {1} {2}", connector, subscriber, "!"));
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+            bool rv = GetXMLArray(ref xml);
+            Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            modDatabase.AppendLogString(string.Format("exit: OnRequest2SendXMLDocumentData() {0} {1} {2}", connector, subscriber, "!"));
             return rv;
         }
 
@@ -1504,6 +1519,25 @@ namespace DS7Cart
             {
                 psets[j] = (short)(j + 1);
             }
+            return true;
+        }
+
+        public bool GetXMLArray(ref string xmlString)
+        {
+            // TODO: Return true if XSD file can be retrieved from ProgramData
+            /*if (modCommunicationStatus.pintOPSequenceSelected == 0 || Steps == null)
+            {
+                return false;
+            }
+            if (Steps.Length <= 1)
+            {
+                return false;
+            }
+            xmlCharacters = new char[Steps.Length - 1];
+            for (int j = 0; j < psets.Length; ++j)
+            {
+                psets[j] = (short)(j + 1);
+            }*/
             return true;
         }
 

@@ -346,7 +346,26 @@ END_WSI_SERIALIZATION_OBJECT()
 AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageSelectPSet)
 
 
+struct FPMessageApplicationParameterDownloadRequest : FPMessageHeader {
+	int _app_number;
+	std::string _xml_document_data;
+	FPMessageApplicationParameterDownloadRequest() : FPMessageHeader() {
+		_mid = 25;
+	}
+	FPMessageApplicationParameterDownloadRequest(int mid, int spindleNumber, int rev, int app_number, const std::string& xml_document_data = "") : FPMessageHeader(spindleNumber) {
+		_mid = 25;
+		_app_number = app_number;
+		_xml_document_data = xml_document_data;
+	}
+};
 
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationParameterDownloadRequest)
+SET_OBJECT_IDENTIFICATION(M025)
+CONTAINS_FLAT_MEMBER(_app_number, F7)
+CONTAINS_FLAT_MEMBER(_xml_document_data, F8)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationParameterDownloadRequest)
 
 
 struct FPMessageToolDataRequest: FPMessageHeader {

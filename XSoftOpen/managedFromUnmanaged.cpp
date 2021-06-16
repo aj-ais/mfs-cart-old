@@ -149,6 +149,22 @@ bool __stdcall OnEvent_Request2SendPSetNumbers(int connector, int subscriber_ind
 	return rc;
 }
 
+bool __stdcall OnEvent_Request2SendXMLDocumentData(int connector, int subscriber_index, std::string& xml) {
+	bool rc = false;
+	if (SoftOpen::g_softopen_object != nullptr) {
+		String^ xml_m = nullptr;
+		rc = SoftOpen::g_softopen_object->onRequest2SendXMLDocumentData(connector, subscriber_index, xml_m);
+		xml.resize(0);
+		if (xml_m != nullptr) {
+			xml.reserve(xml_m->Length);
+			for (int j = 0; j < xml_m->Length; ++j) {
+				xml.push_back((char)(xml_m[j]));
+			}
+		}
+	}
+	return rc;
+}
+
 bool __stdcall GetDbData(FPMessageLastPowerFocusResultData998& result, double oleDateFrom) {
 	bool rc = false;
 	if(SoftOpen::g_softopen_object != nullptr) {

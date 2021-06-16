@@ -29,6 +29,7 @@ bool __stdcall OnEvent_DisableTool(int connector, int connection_index, int tool
 bool __stdcall OnEvent_LastPowerFocusResultSubscribe(int connector, int connection_index, int request);
 bool __stdcall OnEvent_SelectPSet(int connector, int connection_index, int pset);
 bool __stdcall OnEvent_Request2SendPSetNumbers(int connector, int subscriber_index, std::vector<short>& psets); 
+bool __stdcall OnEvent_Request2SendXMLDocumentData(int connector, int subscriber_index, std::string& xml);
 
 bool __stdcall GetDbData(FPMessageLastPowerFocusResultData998& result, double oleDateFrom); 
 
