@@ -927,6 +927,29 @@ void Process_FPMessageParameterSetsUploadRequest(FPMessageParameterSetsUploadReq
 		}	
 	});
 }
+void Process_FPMessageApplicationParameterUploadRequest(FPMessageApplicationParameterUploadRequest* obj) { //0012 
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		std::string xml_document_data;
+		if (OnEvent_Request2SendXMLDocumentData(astatus._connector, astatus._subscriber, xml_document_data)) {
+			if (xml_document_data.length()) {
+				char* sxmldocumentdata = new char[xml_document_data.length()];
+				for (size_t j = 0, k = 0; j < xml_document_data.size(); ++j, ++k) {
+					sprintf(&sxmldocumentdata[k], "%c", (int)xml_document_data[j]);
+				}
+				FPMessageApplicationParameterUploadResponse resp;
+				resp._xml_document_data = sxmldocumentdata;
+				PostObject(resp, astatus._subscriber, astatus._host_name.c_str());
+				delete[] sxmldocumentdata;
+			}
+			else {
+				PostObject(FPMessageError(0, 12), astatus._subscriber, astatus._host_name.c_str());
+			}
+		}
+		else {
+			PostObject(FPMessageError(0, 12), astatus._subscriber, astatus._host_name.c_str());
+		}
+		});
+}
 void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj) { // 0018
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 		if (OnEvent_SelectPSet(astatus._connector, astatus._subscriber, obj->_PSet)) {
@@ -939,24 +962,7 @@ void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj) { // 0018
 }
 void Process_FPMessageApplicationParameterDownloadRequest(FPMessageApplicationParameterDownloadRequest* obj) { // 0025
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
-		std::string xml_document_data;
-		if (OnEvent_Request2SendXMLDocumentData(astatus._connector, astatus._subscriber, xml_document_data)) {
-			if (xml_document_data.length()) {
-				char* sxmldocumentdata = new char[xml_document_data.length()];
-				for (size_t j = 0, k = 0; j < xml_document_data.length(); ++j, ++k) {
-					sprintf(&sxmldocumentdata[k], "%c", (char)xml_document_data[j]);
-				}
-				if (!obj->Noack()) PostObject(FPMessageCommandAccepted(25), astatus._subscriber, astatus._host_name.c_str());
-				delete[] sxmldocumentdata;
-			}
-			else {
-				PostObject(FPMessageError(0, 25), astatus._subscriber, astatus._host_name.c_str());
-			}
-		}
-		else {
-			PostObject(FPMessageError(0, 25), astatus._subscriber, astatus._host_name.c_str());
-		}
-	});
+		});
 }
 void Process_FPMessageToolDataRequest(FPMessageToolDataRequest *obj) { //0040
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
