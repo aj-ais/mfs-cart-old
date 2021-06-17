@@ -447,7 +447,7 @@ namespace DS7TrqCartWpf
                 Regex parsePhaseRegex = new Regex(@"(\w) phase");
                 Regex parsePTXDescriptionRegex = new Regex(@"^(\w)\s.*");
 
-                var phase = "Grounding_Jumper";
+                var phase = "Ground";
 
                 if (parsePhaseRegex.IsMatch(currentStep.Desc))
                 {
@@ -470,7 +470,7 @@ namespace DS7TrqCartWpf
                 {
                     phase = "Neutral";
                 }
-                else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag") || nFasteners == 4)
+                else if (currentStep.Desc.ToLower().Contains("ground") && (currentStep.Desc.ToLower().Contains("jumper") || currentStep.Desc.ToLower().Contains("bar") || currentStep.Desc.ToLower().Contains("flag") || nFasteners == 4))
                 {
                     phase = "Ground_Bar";
                 }
@@ -1501,7 +1501,7 @@ namespace DS7TrqCartWpf
                     Regex parsePhaseRegex = new Regex(@"(\w) phase");
                     Regex parsePTXDescriptionRegex = new Regex(@"^(\w)\s.*");
 
-                    var phase = "Grounding_Jumper";
+                    var phase = "Ground";
 
                     if (parsePhaseRegex.IsMatch(currentStep.Desc))
                     {
@@ -1524,7 +1524,7 @@ namespace DS7TrqCartWpf
                     {
                         phase = "Neutral";
                     }
-                    else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag") || nFasteners == 4)
+                    else if (currentStep.Desc.ToLower().Contains("ground") && (currentStep.Desc.ToLower().Contains("jumper") || currentStep.Desc.ToLower().Contains("bar") || currentStep.Desc.ToLower().Contains("flag") || nFasteners == 4))
                     {
                         phase = "Ground_Bar";
                     }

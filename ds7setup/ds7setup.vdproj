@@ -27,12 +27,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_016ECC5D7A47B063AD40883CE6881E1D"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_01787AE39304428CAD1D4D987F97DF74"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -99,6 +93,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_07B88028B81A4DDBADB51B3BFC44B055"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_0899C4E475C09333547B5EE2E67D4FBC"
         "OwnerKey" = "8:_A91DC5AC452D612CA80A137562B995CC"
         "MsmSig" = "8:_UNDEFINED"
@@ -153,12 +153,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_0F9B7BB7DB24D1E7BFC6849F775EE470"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_0FF22FCB6A585C048C7903EBE99645EB"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -171,12 +165,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_10CE29EAD5D4BE0927EB9B97C1868297"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_1202CF9606E547CBB4DB285E38302BD7"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -184,6 +172,18 @@
         "Entry"
         {
         "MsmKey" = "8:_131059D54F5849EB8E41887DF0D524D5"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_13586A5FAC6A490B996B20EA573B3ACC"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_13B37879758A4881AD14D1AAF62AE931"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -287,12 +287,6 @@
         {
         "MsmKey" = "8:_234A915D840743B0AD5D3F2146AD22BB"
         "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_2382E2154BF007D96F73B258C298E435"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -567,19 +561,31 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_412C707A4956AA5D57C720A24BD6768F"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_41A62ADA6E6A0C075A1990E6AB43340A"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
+        "MsmKey" = "8:_428158A524A24D1C80B3F4A39D8FE0D0"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_42A0A89BA2DC4B53B1F21BE6E38182FD"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_440CF10CE33D42ABA731EDAC85EB4AD3"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_4413676FA12D4E1198C0FEB2909A3E42"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -592,6 +598,18 @@
         "Entry"
         {
         "MsmKey" = "8:_448D416096424280AFE7C8F657325316"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_45C6BEBF478A4EB4B72E64F66D014620"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_4700A0D1E1DA4D64979D2E0CAB5CEA62"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -611,6 +629,12 @@
         {
         "MsmKey" = "8:_4A8AA91D2111E3A4940976ABC8EE55B0"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_4A947C9A32C5419391FE768A58ABAB51"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -651,6 +675,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_50E499E2DF8E42659FC432F3FBBE724D"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_5193D2AEFCFA4092A8E8C6CCA1586E4F"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -671,6 +701,18 @@
         {
         "MsmKey" = "8:_5317FA539ACE22C3E1148D63E4C293F5"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_5328E9E9D55F4F509FBA155743FDD82B"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_53804F3FDAFB424BAA0319EB0EA32485"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -879,6 +921,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_6AFB3C2FC71C49BCA4D8463A8592B493"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_6BB4FDD5C9BD4AF9916314774CB73A04"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -933,14 +981,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_725A771BF12EE7BE14A85860F189D9E1"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
+        "MsmKey" = "8:_728A9B4CEC1F0443ECA5CB2291A4F31D"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_728A9B4CEC1F0443ECA5CB2291A4F31D"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmKey" = "8:_730A402288F547FE96A786F5532CC662"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1000,6 +1048,12 @@
         "Entry"
         {
         "MsmKey" = "8:_7A1504556B8D4F29935C5CE3BF1BEFDF"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_7A8C2FB1A0894605B7DDAACE436C6AF8"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1119,12 +1173,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_876D73886FD3401526495B2253509085"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_8816B36F676877002CA9F7836BC11588"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
@@ -1151,6 +1199,12 @@
         {
         "MsmKey" = "8:_8957D8B281D981112D9310138943580C"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_89C3558C3A9B44FF8DB8C948AF0486D4"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1701,12 +1755,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_8D30303B8D837D606C4A2ACD0626C4D1"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_8D38C9D7A46CCBF3EDF30938F44182AB"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1727,6 +1775,12 @@
         {
         "MsmKey" = "8:_8F4FF9831BFFAAD135F4AD61E20B67ED"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_9003C124C0B9486D8D99CD7BA1944B6E"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1857,6 +1911,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_9EAB340CDEAD4B869861912F9DB541D6"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_9EB0446BCFE04307B83D2F4D75B1AE0D"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1923,6 +1983,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_A64AD8439CD04F4B90551302C2956A55"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_A64FE59CA68B5F81907D2426D95149E7"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1949,6 +2015,12 @@
         {
         "MsmKey" = "8:_A82C136182F4369CC68CD2E4263DCD91"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_A898CD1184984B9DA8B4ED6A4ACA2971"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1983,6 +2055,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_ABBB7391AD10448FA8A269583E34915E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_AC4694D9F41B463581FBE9722D4B33A4"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1991,6 +2069,12 @@
         {
         "MsmKey" = "8:_AC4F95127D68E1F43AB1B6A69FC732AE"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_AD6C72E8C9F841D9BEDBEFE10F4AA691"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2013,6 +2097,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_B0CE9114C83F4CE8B914116BEFDFF76C"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_B1091D1288A94BF49A5C4D03B1445A76"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2025,8 +2115,20 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_B27720CD879A4B79833CD1D390A98596"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_B5242F2E8270F1A4EFBF35762947C452"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_B5913476B94545E782A9ADA10B473AD7"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2045,12 +2147,6 @@
         {
         "MsmKey" = "8:_B738218916AB48348307C061BD8B49E1"
         "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_B84D718215D00EB77F766F62F10D9DE8"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2087,6 +2183,12 @@
         {
         "MsmKey" = "8:_BE2D0A9FD72FB003D543F1AABFC7DA25"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_BFC2A371D2C143CFA297B72A7B3394C6"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2157,6 +2259,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_CA08CA0FAADA8C5DAC0755B1405287CC"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_CA4E00F177D942D9B94418087235ADC3"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2169,13 +2277,13 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_CC52BEF6F94F5C3C4DB9B887C175B5FC"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
+        "MsmKey" = "8:_CE639892CEA84CD9BE0C239B2C9AA63B"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_CE639892CEA84CD9BE0C239B2C9AA63B"
+        "MsmKey" = "8:_CF1D196E360C4C4F9BF077144908F507"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -2229,6 +2337,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_D37A6DC1F671445BAA3A439431121E51"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_D4BBA85E392C47EC9DACA87133873D8A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2271,14 +2385,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_D8CEDDCE44D0651FBC4C1BDBFD9508DB"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
+        "MsmKey" = "8:_D931A9F3460FAC600CB99D6FEA9D2830"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_D931A9F3460FAC600CB99D6FEA9D2830"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmKey" = "8:_DA6AEDE50C8245F38DA723209759EED2"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2361,6 +2475,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_E109D1796F7049F9AC1E44591B463249"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_E2E43291D5BF620CAE2E2048F60038B7"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
@@ -2391,6 +2511,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_E6E22997BEF44F819B3B46F67172A405"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_E6F05E2AA0784839AAECF10378CEA185"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2399,6 +2525,12 @@
         {
         "MsmKey" = "8:_E7D03A525880DFC93A1FF0A214C2EC80"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_E8AAB527A8DA441E9009F14481DC9E38"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2529,12 +2661,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_F843AA88224F5E20291BAAEC33E3D532"
-        "OwnerKey" = "8:_4477D6F7F4AA452D9AB0B80EBF68D2F5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_F88E36BCD8EB46ADADAE508A4BD249F4"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2578,7 +2704,7 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_0F9B7BB7DB24D1E7BFC6849F775EE470"
+        "OwnerKey" = "8:_CA08CA0FAADA8C5DAC0755B1405287CC"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -3213,26 +3339,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_016ECC5D7A47B063AD40883CE6881E1D"
-            {
-            "SourcePath" = "8:api-ms-win-crt-filesystem-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-filesystem-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_01787AE39304428CAD1D4D987F97DF74"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\B_Phase_PTX-8.png"
@@ -3508,6 +3614,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_07B88028B81A4DDBADB51B3BFC44B055"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-7.png"
+            "TargetName" = "8:Ground_PTX-7.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0899C4E475C09333547B5EE2E67D4FBC"
             {
             "AssemblyRegister" = "3:1"
@@ -3745,37 +3871,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0F9B7BB7DB24D1E7BFC6849F775EE470"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
-                "ScatterAssemblies"
-                {
-                    "_0F9B7BB7DB24D1E7BFC6849F775EE470"
-                    {
-                    "Name" = "8:XSoftOpen.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:XSoftOpen.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0FF22FCB6A585C048C7903EBE99645EB"
             {
             "AssemblyRegister" = "3:1"
@@ -3838,26 +3933,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_10CE29EAD5D4BE0927EB9B97C1868297"
-            {
-            "SourcePath" = "8:api-ms-win-crt-math-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-math-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_1202CF9606E547CBB4DB285E38302BD7"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\Grounding_Jumper_MSB-2.png"
@@ -3884,6 +3959,46 @@
             "TargetName" = "8:Neutral_MSB-3.png"
             "Tag" = "8:"
             "Folder" = "8:_CF1CAAEB1EAC4041972573EDF9EBF0B7"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_13586A5FAC6A490B996B20EA573B3ACC"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-2.png"
+            "TargetName" = "8:Ground_PTX-2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_13B37879758A4881AD14D1AAF62AE931"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-6.png"
+            "TargetName" = "8:Ground_PTX-6.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -4335,26 +4450,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2382E2154BF007D96F73B258C298E435"
-            {
-            "SourcePath" = "8:api-ms-win-crt-utility-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-utility-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_252DD00FB28F4EEDB9F65D67B05612D4"
@@ -5350,26 +5445,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_412C707A4956AA5D57C720A24BD6768F"
-            {
-            "SourcePath" = "8:api-ms-win-crt-stdio-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-stdio-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_41A62ADA6E6A0C075A1990E6AB43340A"
             {
             "AssemblyRegister" = "3:1"
@@ -5401,10 +5476,70 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_428158A524A24D1C80B3F4A39D8FE0D0"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-9.png"
+            "TargetName" = "8:Neutral_PTX-9.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_42A0A89BA2DC4B53B1F21BE6E38182FD"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\A_Phase_PTX-2.png"
             "TargetName" = "8:A_Phase_PTX-2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_440CF10CE33D42ABA731EDAC85EB4AD3"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-15.png"
+            "TargetName" = "8:Ground_PTX-15.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4413676FA12D4E1198C0FEB2909A3E42"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-10.png"
+            "TargetName" = "8:Ground_PTX-10.png"
             "Tag" = "8:"
             "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
             "Condition" = "8:"
@@ -5427,6 +5562,46 @@
             "TargetName" = "8:C_Phase_MSB-12.png"
             "Tag" = "8:"
             "Folder" = "8:_CF1CAAEB1EAC4041972573EDF9EBF0B7"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_45C6BEBF478A4EB4B72E64F66D014620"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-13.png"
+            "TargetName" = "8:Ground_PTX-13.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4700A0D1E1DA4D64979D2E0CAB5CEA62"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-13.png"
+            "TargetName" = "8:Neutral_PTX-13.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -5532,6 +5707,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4A947C9A32C5419391FE768A58ABAB51"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-6.png"
+            "TargetName" = "8:Neutral_PTX-6.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_4B36865D73B27653D9545AE17499D297"
@@ -5687,6 +5882,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_50E499E2DF8E42659FC432F3FBBE724D"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-10.png"
+            "TargetName" = "8:Neutral_PTX-10.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5193D2AEFCFA4092A8E8C6CCA1586E4F"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\build.PNG"
@@ -5776,6 +5991,46 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5328E9E9D55F4F509FBA155743FDD82B"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-4.png"
+            "TargetName" = "8:Ground_PTX-4.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_53804F3FDAFB424BAA0319EB0EA32485"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-2.png"
+            "TargetName" = "8:Neutral_PTX-2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_5450D9F71EA0B44AC3B6BEB5C29E2269"
@@ -6636,6 +6891,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6AFB3C2FC71C49BCA4D8463A8592B493"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-8.png"
+            "TargetName" = "8:Neutral_PTX-8.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6BB4FDD5C9BD4AF9916314774CB73A04"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\A_Phase_PTX-6.png"
@@ -6838,26 +7113,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_725A771BF12EE7BE14A85860F189D9E1"
-            {
-            "SourcePath" = "8:api-ms-win-crt-string-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-string-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_728A9B4CEC1F0443ECA5CB2291A4F31D"
             {
             "AssemblyRegister" = "3:1"
@@ -6887,6 +7142,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_730A402288F547FE96A786F5532CC662"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-1.png"
+            "TargetName" = "8:Ground_PTX-1.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7495C5E1E08E4E6F865517CA5EEF92BE"
@@ -7119,6 +7394,26 @@
             "TargetName" = "8:A_Phase_MSB-10.png"
             "Tag" = "8:"
             "Folder" = "8:_CF1CAAEB1EAC4041972573EDF9EBF0B7"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7A8C2FB1A0894605B7DDAACE436C6AF8"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-16.png"
+            "TargetName" = "8:Ground_PTX-16.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -7656,26 +7951,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_876D73886FD3401526495B2253509085"
-            {
-            "SourcePath" = "8:api-ms-win-crt-heap-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-heap-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8816B36F676877002CA9F7836BC11588"
             {
             "AssemblyRegister" = "3:1"
@@ -7809,6 +8084,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_89C3558C3A9B44FF8DB8C948AF0486D4"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-14.png"
+            "TargetName" = "8:Neutral_PTX-14.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8A5126DBDA1E44022AA260CBA2FCE68C"
             {
             "AssemblyRegister" = "3:1"
@@ -7886,26 +8181,6 @@
                 }
             "SourcePath" = "8:System.Resources.Writer.dll"
             "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8D30303B8D837D606C4A2ACD0626C4D1"
-            {
-            "SourcePath" = "8:api-ms-win-crt-time-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-time-l1-1-0.dll"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
             "Condition" = "8:"
@@ -8033,6 +8308,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9003C124C0B9486D8D99CD7BA1944B6E"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-11.png"
+            "TargetName" = "8:Ground_PTX-11.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_90446AC8827F31EFD90AFEBF082117F9"
@@ -8589,6 +8884,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9EAB340CDEAD4B869861912F9DB541D6"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-1.png"
+            "TargetName" = "8:Neutral_PTX-1.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9EB0446BCFE04307B83D2F4D75B1AE0D"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\B_Phase_MSB-8.png"
@@ -8864,6 +9179,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A64AD8439CD04F4B90551302C2956A55"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-11.png"
+            "TargetName" = "8:Neutral_PTX-11.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A64FE59CA68B5F81907D2426D95149E7"
             {
             "AssemblyRegister" = "3:1"
@@ -9008,6 +9343,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A898CD1184984B9DA8B4ED6A4ACA2971"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-12.png"
+            "TargetName" = "8:Ground_PTX-12.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A91DC5AC452D612CA80A137562B995CC"
             {
             "AssemblyRegister" = "3:1"
@@ -9132,6 +9487,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_ABBB7391AD10448FA8A269583E34915E"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-3.png"
+            "TargetName" = "8:Neutral_PTX-3.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AC4694D9F41B463581FBE9722D4B33A4"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\B_Phase_PTX-12.png"
@@ -9181,6 +9556,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AD6C72E8C9F841D9BEDBEFE10F4AA691"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-14.png"
+            "TargetName" = "8:Ground_PTX-14.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_AE74E60F4F23755D2445E40F4F2C539B"
@@ -9254,6 +9649,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B0CE9114C83F4CE8B914116BEFDFF76C"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-8.png"
+            "TargetName" = "8:Ground_PTX-8.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B1091D1288A94BF49A5C4D03B1445A76"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\A_Phase_MSB-6.png"
@@ -9278,6 +9693,26 @@
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\A_Phase_PTX-8.png"
             "TargetName" = "8:A_Phase_PTX-8.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B27720CD879A4B79833CD1D390A98596"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-5.png"
+            "TargetName" = "8:Neutral_PTX-5.png"
             "Tag" = "8:"
             "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
             "Condition" = "8:"
@@ -9323,6 +9758,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B5913476B94545E782A9ADA10B473AD7"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-4.png"
+            "TargetName" = "8:Neutral_PTX-4.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B613D3EC44034D128D974B7899CCD41A"
@@ -9394,26 +9849,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B84D718215D00EB77F766F62F10D9DE8"
-            {
-            "SourcePath" = "8:api-ms-win-crt-convert-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-convert-l1-1-0.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B86A91771FF247E0A2614F851EC68094"
@@ -9547,6 +9982,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BFC2A371D2C143CFA297B72A7B3394C6"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-9.png"
+            "TargetName" = "8:Ground_PTX-9.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C027D8CE383264ECB6D9069B9EFA7912"
@@ -9835,6 +10290,37 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_CA08CA0FAADA8C5DAC0755B1405287CC"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
+                "ScatterAssemblies"
+                {
+                    "_CA08CA0FAADA8C5DAC0755B1405287CC"
+                    {
+                    "Name" = "8:XSoftOpen.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:XSoftOpen.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CA4E00F177D942D9B94418087235ADC3"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\A_Phase_MSB-7.png"
@@ -9886,12 +10372,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CC52BEF6F94F5C3C4DB9B887C175B5FC"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CE639892CEA84CD9BE0C239B2C9AA63B"
             {
-            "SourcePath" = "8:api-ms-win-crt-runtime-l1-1-0.dll"
-            "TargetName" = "8:api-ms-win-crt-runtime-l1-1-0.dll"
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\B_Phase_MSB-5.png"
+            "TargetName" = "8:B_Phase_MSB-5.png"
             "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Folder" = "8:_CF1CAAEB1EAC4041972573EDF9EBF0B7"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -9903,15 +10389,15 @@
             "PackageAs" = "3:1"
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CE639892CEA84CD9BE0C239B2C9AA63B"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CF1D196E360C4C4F9BF077144908F507"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\B_Phase_MSB-5.png"
-            "TargetName" = "8:B_Phase_MSB-5.png"
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-12.png"
+            "TargetName" = "8:Neutral_PTX-12.png"
             "Tag" = "8:"
-            "Folder" = "8:_CF1CAAEB1EAC4041972573EDF9EBF0B7"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -10088,6 +10574,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D37A6DC1F671445BAA3A439431121E51"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-7.png"
+            "TargetName" = "8:Neutral_PTX-7.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D4BBA85E392C47EC9DACA87133873D8A"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\C_Phase_PTX-10.png"
@@ -10230,26 +10736,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D8CEDDCE44D0651FBC4C1BDBFD9508DB"
-            {
-            "SourcePath" = "8:VCRUNTIME140.dll"
-            "TargetName" = "8:VCRUNTIME140.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D931A9F3460FAC600CB99D6FEA9D2830"
             {
             "AssemblyRegister" = "3:1"
@@ -10279,6 +10765,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DA6AEDE50C8245F38DA723209759EED2"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-5.png"
+            "TargetName" = "8:Ground_PTX-5.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DAD01CC63BADDAFBABBB385C13F59469"
@@ -10587,6 +11093,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E109D1796F7049F9AC1E44591B463249"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Neutral_PTX-15.png"
+            "TargetName" = "8:Neutral_PTX-15.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_E2E43291D5BF620CAE2E2048F60038B7"
             {
             "AssemblyRegister" = "3:1"
@@ -10709,6 +11235,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E6E22997BEF44F819B3B46F67172A405"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-17.png"
+            "TargetName" = "8:Ground_PTX-17.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E6F05E2AA0784839AAECF10378CEA185"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\Grounding_Jumper_MSB-4.png"
@@ -10758,6 +11304,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E8AAB527A8DA441E9009F14481DC9E38"
+            {
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\PTX_Panel_Torque_Display\\Ground_PTX-3.png"
+            "TargetName" = "8:Ground_PTX-3.png"
+            "Tag" = "8:"
+            "Folder" = "8:_B5F91F92DB7544FFBA52772AB8252B47"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E961FC4E6AD14A318430A2720A2B11DA"
@@ -11292,26 +11858,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F843AA88224F5E20291BAAEC33E3D532"
-            {
-            "SourcePath" = "8:MSVCP140.dll"
-            "TargetName" = "8:MSVCP140.dll"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F88E36BCD8EB46ADADAE508A4BD249F4"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\Neutral_MSB-5.png"
@@ -11609,7 +12155,7 @@
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.3.12"
+        "ProductVersion" = "8:1.4.1"
         "Manufacturer" = "8:Soft(on)Wire LLC"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -11951,7 +12497,7 @@
                             "ContextData" = "8:"
                             "Attributes" = "3:0"
                             "Setting" = "3:2"
-                            "Value" = "8:The installer will guide you through the steps required to install [ProductName] 1.4.0 on your computer."
+                            "Value" = "8:The installer will guide you through the steps required to install [ProductName] 1.4.1 on your computer."
                             "DefaultValue" = "8:#1203"
                             "UsePlugInResources" = "11:TRUE"
                             }
@@ -12243,7 +12789,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_9730504B885747D28294A9566CDDEA03"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Release\\FBCart.exe"
+            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Debug\\FBCart.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -12271,7 +12817,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D0D77C3DD3FA48ED834AA57A489AFC68"
             {
-            "SourcePath" = "8:..\\x64\\Release\\XSoftOpen.dll"
+            "SourcePath" = "8:..\\x64\\Debug\\XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
