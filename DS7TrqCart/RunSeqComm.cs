@@ -312,6 +312,107 @@ namespace DS7Cart
             }
         }
 
+        private bool DiscoverApplicationParameters(int producer_index, int spindleNumber)
+        {
+            bool rc = false;
+            modDatabase.AppendLogString(string.Format("enter: DiscoverApplicationParameters() {0} {1}", producer_index, "!"));
+            SoftOpenApplicationParameterData obj = new SoftOpenApplicationParameterData();
+            myOP.UploadApplicationParameters(producer_index, spindleNumber, obj);
+            var addr = CartConfig.FindAddressByIndex(producer_index);
+            if (obj.error == 2)
+            {
+                obj.isValid = false;
+                if (String.IsNullOrEmpty(obj.xml_application_string))
+                {
+                    obj.xml_application_string = "ApplicationParameterNotPresent";
+                }
+
+                doBeginInvoke((Action)delegate ()
+                {
+                    string msg = $"FAILURE: Controller {addr.IPAddress} does not have application number present";
+                    Console.WriteLine(msg);
+                });
+            }
+            if (obj.isValid && obj.error == 0)
+            {
+                doBeginInvoke((Action)delegate ()
+                {
+                    string msg = $"SUCCESS: Controller {addr.IPAddress} has XML for application";
+                    Console.WriteLine(msg);
+                    Console.WriteLine(obj.xml_application_string);
+                });
+                rc = true;
+            }
+            modDatabase.AppendLogString(string.Format("exit: DiscoverApplicationParameters() {0} {1} {2}", producer_index, obj.xml_application_string, "!"));
+            return rc;
+        }
+
+        private bool DownloadApplicationParametersToController(int producer_index, int spindleNumber)
+        {
+            bool rc = false;
+            modDatabase.AppendLogString(string.Format("enter: DownloadApplicationParameters() {0} {1}", producer_index, "!"));
+            String xml = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+            <!--XML-Parameterdatei - generiert von ImpExpAppPara-->
+            <mProTighteningParameters xsi:noNamespaceSchemaLocation=""mProTighteningParameters_1.1.xsd"" xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" SourceSoftwareVersion=""ImpExpAppPara 1.1"">
+              <Application Name=""Dia 11 + 30"" Number=""1"">
+                <StageParameters Number=""1"">
+                  <ParameterSet xsi:type=""ctPs11"" SearchTorque=""1.000000"" TorqueAveragingFilter=""4"" TriggerTorque=""0.000000"" Flag_i=""false"" FasteningTime=""10000"" StartTimeDelay=""0"" StartPulseSuppression=""0"" DwellTime=""0"" MarkingTime=""0"" Edition=""6877"" Speed=""150"" Sequence=""11""/>
+                  <ExecutionParameters RepeatStageNumber=""0"" RepeatCount=""0"" MaxNokSpindles=""0"" Count=""1"" StageActive=""1"" ApplicationNameBinary=""RGlhIDExICsgMzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxMQAAADEgAAAAACAwAAAAAAEAAAAAAAEAAAABAAAAAA=="" ExecutionCode=""MTEAAAAxIAAAAAAgMAAAAAABAAA=""/>
+                </StageParameters>
+                <StageParameters Number=""2"">
+                  <ParameterSet xsi:type=""ctPs30"" ThresholdTorque=""1.000000"" TriggerTorque=""0.000000"" ShutOffTorque=""15.000000"" MinTorque=""13.000000"" MaxTorque=""17.000000"" MinAngle=""50"" MaxAngle=""200"" TorqueAveragingFactor=""4"" Flag_i=""false"" Flag_t=""false"" FasteningTime=""10000"" StartTimeDelay=""0"" StartPulseSuppression=""0"" DwellTime=""0"" MarkingTime=""0"" Edition=""6877"" Speed=""50"" Sequence=""30""/>
+                  <ExecutionParameters RepeatStageNumber=""0"" RepeatCount=""0"" MaxNokSpindles=""0"" Count=""1"" StageActive=""2"" ApplicationNameBinary=""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxMQAAADEgAAAAACAAAAAAAAEAAAAAAAIAAAABAAAAAA=="" ExecutionCode=""MTEAAAAxIAAAAAAgAAAAAAABAAA=""/>
+                </StageParameters>
+                <StageParameters Number=""3"">
+                  <ParameterSet xsi:type=""ctPs0"" Flag_i=""false"" FasteningTime=""10000"" StartTimeDelay=""0"" StartPulseSuppression=""0"" DwellTime=""0"" MarkingTime=""0"" Edition=""6877"" Speed=""10"" Sequence=""0""/>
+                  <ExecutionParameters RepeatStageNumber=""0"" RepeatCount=""0"" MaxNokSpindles=""0"" Count=""1"" StageActive=""0"" ApplicationNameBinary=""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxMQAAADEgAAAAACAAAAAAAAEAAAAAAAAAAAABAAAAAA=="" ExecutionCode=""MTEAAAAxIAAAAAAgAAAAAAABAAA=""/>
+                </StageParameters>
+                <StageParameters Number=""4"">
+                  <ParameterSet xsi:type=""ctPs0"" Flag_i=""false"" FasteningTime=""10000"" StartTimeDelay=""0"" StartPulseSuppression=""0"" DwellTime=""0"" MarkingTime=""0"" Edition=""6877"" Speed=""10"" Sequence=""0""/>
+                  <ExecutionParameters RepeatStageNumber=""0"" RepeatCount=""0"" MaxNokSpindles=""0"" Count=""1"" StageActive=""0"" ApplicationNameBinary=""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxMQAAADEgAAAAACAAAAAAAAEAAAAAAAAAAAABAAAAAA=="" ExecutionCode=""MTEAAAAxIAAAAAAgAAAAAAABAAA=""/>
+                </StageParameters>
+                <StageParameters Number=""5"">
+                  <ParameterSet xsi:type=""ctPs0"" Flag_i=""false"" FasteningTime=""10000"" StartTimeDelay=""0"" StartPulseSuppression=""0"" DwellTime=""0"" MarkingTime=""0"" Edition=""6877"" Speed=""10"" Sequence=""0""/>
+                  <ExecutionParameters RepeatStageNumber=""0"" RepeatCount=""0"" MaxNokSpindles=""0"" Count=""1"" StageActive=""0"" ApplicationNameBinary=""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxMQAAADEgAAAAACAAAAAAAAEAAAAAAAAAAAABAAAAAA=="" ExecutionCode=""MTEAAAAxIAAAAAAgAAAAAAABAAA=""/>
+                </StageParameters>
+                <StageParameters Number=""6"">
+                  <ParameterSet xsi:type=""ctPs0"" Flag_i=""false"" FasteningTime=""10000"" StartTimeDelay=""0"" StartPulseSuppression=""0"" DwellTime=""0"" MarkingTime=""0"" Edition=""6877"" Speed=""10"" Sequence=""0""/>
+                  <ExecutionParameters RepeatStageNumber=""0"" RepeatCount=""0"" MaxNokSpindles=""0"" Count=""1"" StageActive=""0"" ApplicationNameBinary=""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxMQAAADEgAAAAACAAAAAAAAEAAAAAAAAAAAABAAAAAA=="" ExecutionCode=""MTEAAAAxIAAAAAAgAAAAAAABAAA=""/>
+                </StageParameters>
+                <GraphRecordSettings Record=""true"" Mode=""2"" Pause=""0"" Graph=""0""/>
+              </Application>
+            </mProTighteningParameters>";
+            SoftOpenApplicationParameterData obj = new SoftOpenApplicationParameterData(1, xml);
+            myOP.DownloadApplicationParameters(producer_index, spindleNumber, obj);
+            var addr = CartConfig.FindAddressByIndex(producer_index);
+            if (obj.error == 2)
+            {
+                obj.isValid = false;
+                if (String.IsNullOrEmpty(obj.xml_application_string))
+                {
+                    obj.xml_application_string = "ApplicationParameterNotPresent";
+                }
+
+                doBeginInvoke((Action)delegate ()
+                {
+                    string msg = $"FAILURE: Controller {addr.IPAddress} did not receive XML for applicationt";
+                    Console.WriteLine(msg);
+                });
+            }
+            if (obj.isValid && obj.error == 0)
+            {
+                doBeginInvoke((Action)delegate ()
+                {
+                    string msg = $"SUCCESS: Controller {addr.IPAddress} received XML for application";
+                    Console.WriteLine(msg);
+                    Console.WriteLine(obj.xml_application_string);
+                });
+                rc = true;
+            }
+            modDatabase.AppendLogString(string.Format("exit: DownloadApplicationParameters() {0} {1} {2}", producer_index, obj.xml_application_string, "!"));
+            return rc;
+        }
+
         private bool DiscoverOPSpindlesMaxTorque(int producer_index, int spindleNumber)
         {
             bool rc = false; 
@@ -470,6 +571,7 @@ namespace DS7Cart
             myOP.Set_OnDisableToolDelegate(OnDisableTool);
             myOP.Set_OnEnableToolDelegate(OnEnableTool);
             myOP.Set_OnFasteningDataSubscribeDelegate(OnFasteningDataSubscribe);
+            myOP.Set_OnUploadApplicationParametersDelegate(OnUploadApplicationParameters);
             myOP.Set_OnIdentifierDownloadDelegate(OnIdentifierDownload);
             myOP.Set_OnLogEventDelegate(OnLogEvent);
             myOP.Set_OnSelectPSetDelegate(OnSelectPSet);
@@ -598,6 +700,21 @@ namespace DS7Cart
                             myOP.DisableTool(producer_index, spNumber, ref error);
                         }
 
+                        modDatabase.AppendLogString(string.Format("subscribing lock batch done: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                        /*myOP.SubscribeLockBatchDone(producer_index, spNumber, 4, ref error);
+                        if (error != 0)
+                        {
+                            modDatabase.AppendLogString(string.Format("subscribing lock batch done: error {0}", error));
+                        }
+                        if (DiscoverApplicationParameters(producer_index, spNumber))
+                        {
+                            modDatabase.AppendLogString(string.Format("sending application parameters: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                        }*/
+                        if (DownloadApplicationParametersToController(producer_index, spNumber))
+                        {
+                            modDatabase.AppendLogString(string.Format("downloading application parameters to controller: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
+                        }
+
                         modDatabase.AppendLogString(string.Format("subscribing results: thread OnStartCommunications() {0} {1} {2}", connector, subscriber, "!"));
                         myOP.SubscribeResults(producer_index, spNumber, 4, ref error);
                         if (error != 0)
@@ -694,6 +811,11 @@ namespace DS7Cart
                 modCommunicationStatus.pintOPSubscriberSequentialNumber = subscriber;
                 modCommunicationStatus.pboolOPFasteningDataSubscribed = true;
             }
+            return true;
+        }
+
+        public bool OnUploadApplicationParameters(int connector, int subscriber, String xml)
+        {
             return true;
         }
 

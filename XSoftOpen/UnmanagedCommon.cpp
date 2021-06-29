@@ -33,7 +33,7 @@ std::string g_dataFolder_path;
 XRemotingSettings g_remoting_settings;
 std::unordered_map<std::string, XChangeableAddress> g_producer_settings;
 
-
+FPMessageStartAcknowledge g_mid002rootObj;
 FPMessageN2500 g_mid2500rootObj;
 FPMessageDSTRParameterSetData g_mid7413rootObj;
 
@@ -66,7 +66,8 @@ struct ASubscriptionStatusToolData {
 
 struct ASubscriptionStatus {
 	bool _isvalid; 
-	bool _communicationStarted; 
+	bool _communicationStarted;
+	bool _lockAtBatchDoneSubscribed;
 	bool _resultsSubscribed; 
 	bool _connected; 
 	bool _eventsActive; 
@@ -75,6 +76,7 @@ struct ASubscriptionStatus {
 	std::string _host_name;
 	std::string _name; 
 	std::string _addr; 
+	int _lockatbatchdonerevision;
 	int _resultsrevision;
 	int _tooldatarevision;
 	int _tlssubscriber;
@@ -86,9 +88,11 @@ struct ASubscriptionStatus {
 		_isvalid = false; 
 		_eventsActive = false; 
 		_communicationStarted = false; 
+		_lockAtBatchDoneSubscribed = false;
 		_resultsSubscribed = false; 
 		_subscriber = 0; 
 		_connector = 0; 
+		_lockatbatchdonerevision = 1;
 		_resultsrevision = 1; 
 		_tlssubscriber = 0;
 		_tlsconnector = 0;
@@ -321,6 +325,9 @@ DWORD WINAPI Send_KeepAlive(LPVOID lpvoid) {
 						g_connectedSubscribers[Get_SubscriptionStatusKey(st._connector, st._subscriber)]._communicationStarted = true;
 						g_mapGate.unlock();
 					}
+				}
+				else {
+					int error = err._error;
 				}
 			}
 			else {
@@ -595,6 +602,47 @@ void Process_SelectPSet(int producer, int spindleNumber, int pset, FPMessageErro
 		OnEvent_LogEvent(0, producer, "an attempt to send a negative pset");
 	}
 }
+bool Process_UploadApplicationParameters(int producer, int spindleNumber, FPMessageApplicationParameterUploadResponse& obj, FPMessageError& err) {
+	ASubscriptionStatus astatus;
+	Get_SubscriptionStatus(0, producer, astatus);
+	obj = *(FPMessageApplicationParameterUploadResponse*)GetRootSerializer((FPMessageApplicationParameterUploadResponse*)0).get_inner_ptr();
+	err = FPMessageError();
+	bool data_sent = false;
+	if (astatus._connected) {
+		if (astatus._lockAtBatchDoneSubscribed) {
+			int lockatbatchdonerevision = astatus._lockatbatchdonerevision;
+			FPMessageApplicationParameterUpload req(12, spindleNumber, lockatbatchdonerevision, 1);
+			data_sent = QueryObject(req, obj, err, astatus._subscriber, astatus._host_name.c_str());
+			if (data_sent) {
+				UpdateLastActivityTime(astatus);
+			}
+		}
+		else {
+			PostObject(FPMessageError(91, 12), astatus._subscriber, astatus._host_name.c_str());
+		}
+	}
+	else {
+		err._error = 1;
+	}
+	return data_sent;
+}
+bool Process_DownloadApplicationParameters(int producer, int spindleNumber, int appNumber, std::string xml, FPMessageError& err) {
+	ASubscriptionStatus astatus;
+	Get_SubscriptionStatus(0, producer, astatus);
+	err = FPMessageError();
+	bool data_sent = false;
+	if (astatus._connected) {
+		FPMessageApplicationParameterDownload req(25, spindleNumber, 1, appNumber, xml);
+		data_sent = QueryObject(req, err, astatus._subscriber, astatus._host_name.c_str());
+		if (data_sent) {
+			UpdateLastActivityTime(astatus);
+		}
+	}
+	else {
+		err._error = 1;
+	}
+	return data_sent;
+}
 void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err) {
 	FPMessageDisableTool req(spindleNumber);
 	Process_SpecificRequest(producer, spindleNumber, req, err);
@@ -602,6 +650,15 @@ void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err) {
 void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err) {
 	FPMessageEnableTool req(spindleNumber);
 	Process_SpecificRequest(producer, spindleNumber, req, err);
+}
+void Process_SubscribeLockBatchDone(int producer, int spindleNumber, int revision, FPMessageError& err) {
+	ASubscriptionStatus st;
+	Get_SubscriptionStatus(0, producer, st);
+	FPMessageLockAtBatchDoneSubscribe req(spindleNumber, revision);
+	Process_SpecificRequest(producer, spindleNumber, req, err);
+	st._lockAtBatchDoneSubscribed = true;
+	st._lockatbatchdonerevision = revision;
+	Put_Status(st);
 }
 void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err) {
 	ASubscriptionStatus st;
@@ -927,7 +984,22 @@ void Process_FPMessageParameterSetsUploadRequest(FPMessageParameterSetsUploadReq
 		}	
 	});
 }
-void Process_FPMessageApplicationParameterUploadRequest(FPMessageApplicationParameterUploadRequest* obj) { //0012 
+void Process_FPMessageApplicationParameterUpload(FPMessageApplicationParameterUpload* obj) { //0012
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+			if (!obj->Noack()) {
+				PostObject(FPMessageCommandAccepted(12), astatus._subscriber, astatus._host_name.c_str());
+			}
+		});
+}
+void Process_FPMessageApplicationParameterUploadResponse(FPMessageApplicationParameterUploadResponse* obj) { //0013
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		if (OnEvent_UploadApplicationParameters(astatus._connector, astatus._subscriber, obj->_xml_document_data))
+			if (!obj->Noack()) {
+				PostObject(FPMessageCommandAccepted(13), astatus._subscriber, astatus._host_name.c_str());
+			}
+		});
+}
+/*void Process_FPMessageApplicationParameterUpload(FPMessageApplicationParameterUpload* obj) { //0012 
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 		std::string xml_document_data;
 		if (OnEvent_Request2SendXMLDocumentData(astatus._connector, astatus._subscriber, xml_document_data)) {
@@ -936,7 +1008,7 @@ void Process_FPMessageApplicationParameterUploadRequest(FPMessageApplicationPara
 				for (size_t j = 0, k = 0; j < xml_document_data.size(); ++j, ++k) {
 					sprintf(&sxmldocumentdata[k], "%c", (int)xml_document_data[j]);
 				}
-				FPMessageApplicationParameterUploadResponse resp;
+				FPMessageApplicationParameterUploadAcknowledge resp;
 				resp._xml_document_data = sxmldocumentdata;
 				PostObject(resp, astatus._subscriber, astatus._host_name.c_str());
 				delete[] sxmldocumentdata;
@@ -949,7 +1021,7 @@ void Process_FPMessageApplicationParameterUploadRequest(FPMessageApplicationPara
 			PostObject(FPMessageError(0, 12), astatus._subscriber, astatus._host_name.c_str());
 		}
 		});
-}
+}*/
 void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj) { // 0018
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 		if (OnEvent_SelectPSet(astatus._connector, astatus._subscriber, obj->_PSet)) {
@@ -960,7 +1032,24 @@ void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj) { // 0018
 		}
 	});
 }
-void Process_FPMessageApplicationParameterDownloadRequest(FPMessageApplicationParameterDownloadRequest* obj) { // 0025
+void Process_FPMessageLockAtBatchDoneSubscribe(FPMessageLockAtBatchDoneSubscribe* obj) { //0021
+	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
+		if (astatus._lockAtBatchDoneSubscribed) {
+			PostObject(FPMessageError(90, 21), astatus._subscriber, astatus._host_name.c_str());
+		}
+		else {
+			astatus._lockAtBatchDoneSubscribed = true;
+			astatus._lockatbatchdonerevision = obj->Revision();
+
+			Put_Status(astatus);
+
+			if (!obj->Noack()) {
+				PostObject(FPMessageCommandAccepted(21), astatus._subscriber, astatus._host_name.c_str());
+			}
+		}
+		});
+}
+void Process_FPMessageApplicationParameterDownload(FPMessageApplicationParameterDownload* obj) { // 0025
 	Generic_Process_FPMessage([obj](ASubscriptionStatus& astatus) {
 		});
 }

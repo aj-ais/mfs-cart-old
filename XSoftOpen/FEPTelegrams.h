@@ -323,35 +323,36 @@ END_WSI_SERIALIZATION_OBJECT()
 AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageParameterSetsUploadResponse)
 
 
-struct FPMessageApplicationParameterUploadRequest : FPMessageHeader {
+struct FPMessageApplicationParameterUpload : FPMessageHeader {
 	int _app_number;
-	FPMessageApplicationParameterUploadRequest() : FPMessageHeader() {
+	FPMessageApplicationParameterUpload() : FPMessageHeader() {
 		_mid = 12;
+		_app_number = 1;
 	}
-	FPMessageApplicationParameterUploadRequest(int mid, int spindleNumber, int rev, int app_number) : FPMessageHeader(spindleNumber) {
+	FPMessageApplicationParameterUpload(int mid, int spindle, int revision, int app_number) : FPMessageHeader(spindle, revision) {
 		_mid = 12;
 		_app_number = app_number;
 	}
 };
 
-BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationParameterUploadRequest)
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationParameterUpload)
 SET_OBJECT_IDENTIFICATION(M012)
 CONTAINS_FLAT_MEMBER(_app_number, F7)
 END_WSI_SERIALIZATION_OBJECT()
 
-AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationParameterUploadRequest)
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationParameterUpload)
 
 
 struct FPMessageApplicationParameterUploadResponse : FPMessageHeader {
 	std::string _xml_document_data;
 
-	FPMessageApplicationParameterUploadResponse(int spindle = 0) : FPMessageHeader(spindle) {
+	FPMessageApplicationParameterUploadResponse(int spindle = 0, int revision = 4) : FPMessageHeader(spindle, revision) {
 		_mid = 13;
 	}
 };
 
 BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationParameterUploadResponse)
-SET_OBJECT_IDENTIFICATION(M013)
+SET_OBJECT_IDENTIFICATION(M013R04)
 CONTAINS_FLAT_MEMBER(_xml_document_data, F7)
 END_WSI_SERIALIZATION_OBJECT()
 
@@ -376,27 +377,36 @@ END_WSI_SERIALIZATION_OBJECT()
 
 AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageSelectPSet)
 
+struct FPMessageLockAtBatchDoneSubscribe : FPMessageHeader {
+	FPMessageLockAtBatchDoneSubscribe(int spindle = 0, int revision = 1) : FPMessageHeader(spindle, (_g_fepheader_is_open_protocol ? revision : 1)) {
+		_mid = 21;
+	}
+};
 
-struct FPMessageApplicationParameterDownloadRequest : FPMessageHeader {
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageLockAtBatchDoneSubscribe)
+SET_OBJECT_IDENTIFICATION(M021)
+END_WSI_SERIALIZATION_OBJECT()
+
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageLockAtBatchDoneSubscribe)
+
+
+struct FPMessageApplicationParameterDownload : FPMessageHeader {
 	int _app_number;
 	std::string _xml_document_data;
-	FPMessageApplicationParameterDownloadRequest() : FPMessageHeader() {
-		_mid = 25;
-	}
-	FPMessageApplicationParameterDownloadRequest(int mid, int spindleNumber, int rev, int app_number, const std::string& xml_document_data = "") : FPMessageHeader(spindleNumber) {
+	FPMessageApplicationParameterDownload(int mid = 25, int spindleNumber = 0, int rev = 1, int app_number = 1, const std::string& xml_document_data = "") : FPMessageHeader(spindleNumber) {
 		_mid = 25;
 		_app_number = app_number;
 		_xml_document_data = xml_document_data;
 	}
 };
 
-BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationParameterDownloadRequest)
+BEGIN_WSI_INHERITED_SERIALIZATION_OBJECT(FPMessageHeader, FPMessageApplicationParameterDownload)
 SET_OBJECT_IDENTIFICATION(M025)
 CONTAINS_FLAT_MEMBER(_app_number, F7)
 CONTAINS_FLAT_MEMBER(_xml_document_data, F8)
 END_WSI_SERIALIZATION_OBJECT()
 
-AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationParameterDownloadRequest)
+AUTOCREATE_WSI_SERIALIZATION_OBJECT(FPMessageApplicationParameterDownload)
 
 
 struct FPMessageToolDataRequest: FPMessageHeader {

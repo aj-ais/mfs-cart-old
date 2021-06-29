@@ -56,6 +56,24 @@ bool __stdcall OnEvent_FasteningDataSubscribe(int connector, int subscriber_inde
 	return rc;
 }
 
+bool __stdcall OnEvent_UploadApplicationParameters(int connector, int subscriber_index, std::string& xml) {
+	bool rc = false;
+	if (SoftOpen::g_softopen_object != nullptr) {
+		String^ xml_m = nullptr;
+		CopyUnmanagedString2Managed(xml, xml_m);
+		rc = SoftOpen::g_softopen_object->onUploadApplicationParameters(connector, subscriber_index, xml_m);
+	}
+	return rc;
+}
+
+bool __stdcall OnEvent_DownloadApplicationParameters(int connector, int subscriber_index, int request) {
+	bool rc = false;
+	if (SoftOpen::g_softopen_object != nullptr) {
+		rc = SoftOpen::g_softopen_object->onDownloadApplicationParameters(connector, subscriber_index, request);
+	}
+	return rc;
+}
+
 bool __stdcall OnEvent_ApplicationAlarm(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, const std::string& error) {
 	bool rc = false;
 	if (SoftOpen::g_softopen_object != nullptr) {

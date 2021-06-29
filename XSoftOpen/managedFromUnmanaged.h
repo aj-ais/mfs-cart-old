@@ -15,6 +15,7 @@ bool __stdcall OnEvent_StartCommunications(int connector, int connection_index);
 bool __stdcall OnEvent_StopCommunications(int connector, int connection_index); // return defines ACK/NACK to send. 
 
 bool __stdcall OnEvent_FasteningDataSubscribe(int connector, int connection_index, int request);
+bool __stdcall OnEvent_UploadApplicationParameters(int connector, int connection_index, std::string& xml);
 
 bool __stdcall OnEvent_ApplicationAlarm(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, const std::string& error);
 bool __stdcall OnEvent_ApplicationAlarmStatus(int connector, int connection_index, int spindle, int status, int ctrl_status, int tool_status, const std::string& error);

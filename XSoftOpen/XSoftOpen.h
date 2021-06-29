@@ -401,6 +401,9 @@ namespace XSoftOpen {
 
 	public delegate bool OnFasteningDataSubscribeDelegate(int connector_index, int subscriber_index, int request);
 
+	public delegate bool OnUploadApplicationParametersDelegate(int connector_index, int subscriber_index, String^ xml);
+	public delegate bool OnDownloadApplicationParametersDelegate(int connector_index, int subscriber_index, int request);
+
 	public delegate bool OnApplicationAlarmDelegate(int connector, int connection_index, int spindle, int ctrl_status, int tool_status, String^ error);
 	public delegate bool OnApplicationAlarmStatusDelegate(int connector, int connection_index, int spindle, int status, int ctrl_status, int tool_status, String^ error);
 
@@ -431,6 +434,23 @@ namespace XSoftOpen {
 			index = 0;
 			address = nullptr;
 			options = nullptr; 
+		}
+	};
+
+	public ref struct SoftOpenApplicationParameterData {
+	public:
+		bool isValid;
+		int error;
+
+		int app_number;
+		String^ xml_application_string;
+
+		SoftOpenApplicationParameterData() {
+		}
+
+		SoftOpenApplicationParameterData(int _app_number, String^ _xml_application_string) {
+			app_number = _app_number;
+			xml_application_string = _xml_application_string;
 		}
 	};
 
@@ -488,6 +508,8 @@ namespace XSoftOpen {
 		void Set_OnStartCommunicationsDelegate(OnStartCommunicationsDelegate^ onStartCommunications);
 		void Set_OnStopCommunicationsDelegate(OnStopCommunicationsDelegate^ onStopCommunications);
 		void Set_OnFasteningDataSubscribeDelegate(OnFasteningDataSubscribeDelegate^ onFasteningDataSubscribe);
+		void Set_OnUploadApplicationParametersDelegate(OnUploadApplicationParametersDelegate^ onUploadApplicationParameters);
+		void Set_OnDownloadApplicationParametersDelegate(OnDownloadApplicationParametersDelegate^ onDownloadApplicationParameters);
 		void Set_OnIdentifierDownloadDelegate(OnIdentifierDownloadDelegate^ onIdentifierDownload);
 		void Set_OnEnableToolDelegate(OnEnableToolDelegate^ onEnableTool);
 		void Set_OnDisableToolDelegate(OnDisableToolDelegate^ onDisableTool);
@@ -507,11 +529,14 @@ namespace XSoftOpen {
 
 		void QueryToolDataMID40(int producer_index, int spindleNumber, SoftOpenToolData^ tool_data);
 		void SelectPSet(int producer_index, int spindleNumber, int pset, int% error);
+		void UploadApplicationParameters(int producer_index, int spindleNumber, SoftOpenApplicationParameterData^ app_data);
+		void DownloadApplicationParameters(int producer_index, int spindleNumber, SoftOpenApplicationParameterData^ app_data);
 		void SendPSetLimits(int producer_index, int spindleNumber, XCOREAPI_BASIC_APPLICATION_SETTINGS^ appl, int% error);
 
 		void EnableTool(int producer_index, int spindleNumber, int% error);
 		void DisableTool(int producer_index, int spindleNumber, int% error);
 
+		void SubscribeLockBatchDone(int producer_index, int spindleNumber, int revision, int% error);
 		void SubscribeResults(int producer_index, int spindleNumber, int revision, int% error);
 		void SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, int% error);
 		void SubscribeVehicleIDNumber(bool doSubsribe, int producer, int spindleNumber, int% error);
@@ -525,6 +550,8 @@ namespace XSoftOpen {
 		OnStartCommunicationsDelegate^ onStartCommunications;
 		OnStopCommunicationsDelegate^ onStopCommunications;
 		OnFasteningDataSubscribeDelegate^ onFasteningDataSubscribe;
+		OnUploadApplicationParametersDelegate^ onUploadApplicationParameters;
+		OnDownloadApplicationParametersDelegate^ onDownloadApplicationParameters;
 		OnIdentifierDownloadDelegate^ onIdentifierDownload;
 		OnEnableToolDelegate^ onEnableTool;
 		OnDisableToolDelegate^ onDisableTool;

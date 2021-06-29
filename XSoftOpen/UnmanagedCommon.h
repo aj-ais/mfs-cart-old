@@ -50,9 +50,15 @@ void Process_FPMessageCommandAccepted(FPMessageCommandAccepted *obj); //0005
 
 void Process_FPMessageParameterSetsUploadRequest(FPMessageParameterSetsUploadRequest *obj); //0010
 
+void Process_FPMessageApplicationParameterUpload(FPMessageApplicationParameterUpload* obj); //0012
+
+void Process_FPMessageApplicationParameterUploadResponse(FPMessageApplicationParameterUploadResponse* obj); //0013
+
 void Process_FPMessageSelectPSet(FPMessageSelectPSet *obj); // 0018
 
-void Process_FPMessageApplicationParameterDownloadRequest(FPMessageApplicationParameterDownloadRequest* obj); // 0025
+void Process_FPMessageLockAtBatchDoneSubscribe(FPMessageLockAtBatchDoneSubscribe* obj); //0021
+
+void Process_FPMessageApplicationParameterDownload(FPMessageApplicationParameterDownload* obj); // 0025
 
 void Process_FPMessageToolDataRequest(FPMessageToolDataRequest *obj); //0040
 
@@ -98,11 +104,14 @@ void Process_FPMessageKeepAlive(FPMessageKeepAlive *obj); //9999
 
 void Process_FPMessageGeneric(FPMessageGeneric *obj); 
 
+bool Process_UploadApplicationParameters(int producer, int spindleNumber, FPMessageApplicationParameterUploadResponse& obj, FPMessageError& err); //0012, 0013
+
+bool Process_DownloadApplicationParameters(int producer, int spindleNumber, int appNumber, std::string xml, FPMessageError& err); // 0025
 
 void Process_DisableTool(int producer, int spindleNumber, FPMessageError& err);
 void Process_EnableTool(int producer, int spindleNumber, FPMessageError& err);
 
-
+void Process_SubscribeLockBatchDone(int producer, int spindleNumber, int revision, FPMessageError& err);
 void Process_SubscribeResults(int producer, int spindleNumber, int revision, FPMessageError& err);
 void Process_SubscribeApplicationAlarm(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err);
 void Process_SubscribeVehicleIDNumber(bool doSubsribe, int producer, int spindleNumber, FPMessageError& err);

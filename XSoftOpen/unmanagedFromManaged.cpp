@@ -517,8 +517,11 @@ int _stdcall XStart(const char *szconfig) {
 			g_api_handles.push_back(SetCallback(Process_FPMessageStartCommunication));
 			g_api_handles.push_back(SetCallback(Process_FPMessageStopCommunication));
 			g_api_handles.push_back(SetCallback(Process_FPMessageSelectPSet));
-			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationParameterDownloadRequest));
 			g_api_handles.push_back(SetCallback(Process_FPMessageParameterSetsUploadRequest));
+			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationParameterUpload));
+			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationParameterUploadResponse));
+			g_api_handles.push_back(SetCallback(Process_FPMessageLockAtBatchDoneSubscribe));
+			g_api_handles.push_back(SetCallback(Process_FPMessageApplicationParameterDownload));
 			g_api_handles.push_back(SetCallback(Process_FPMessageToolDataRequest));
 			g_api_handles.push_back(SetCallback(Process_FPMessageDisableTool));
 			g_api_handles.push_back(SetCallback(Process_FPMessageEnableTool));
