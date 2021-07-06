@@ -49,12 +49,16 @@ namespace DS7TrqCartWpf
         DataTable rundownsTable = null;
         DataTable cupertinoTable = null;
         DataTable waldingerTable = null;
+
+        string category4Label = "";
+
         public ShowRundownsControl()
         {
             InitializeComponent();
 
             rundownsTable = App.RunSeqModel.RundownsTable;
             DataContext = App.RunSeqModel;
+            category4Label = cmbAssemblyStations.Text;
         }
 
         private void RefreshDataTable()
@@ -112,7 +116,9 @@ namespace DS7TrqCartWpf
             {
                 var filteredCupertinoTableQuery =
                     from rundown in cupertinoTable.AsEnumerable()
-                    where rundown.Field<bool>("Good") == true && rundown.Field<int?>("SeqId") >= 3000
+                    where rundown.Field<bool>("Good") == true 
+                    && rundown.Field<int?>("SeqId") >= 3000
+                    && rundown.Field<string>("Category4Label") == category4Label
                     group rundown by new
                     {
                         SeqId = rundown.Field<int?>("SeqId"),
@@ -496,12 +502,23 @@ namespace DS7TrqCartWpf
 
             if (addedCupertinoRows || addedWaldingerRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
+                string regexSearch = new string(System.IO.Path.GetInvalidFileNameChars()) + new string(System.IO.Path.GetInvalidFileNameChars());
+                System.Text.RegularExpressions.Regex r = new System.Text.RegularExpressions.Regex(string.Format("[{0}]", System.Text.RegularExpressions.Regex.Escape(regexSearch)));
+                string modifiedCategory4Label = category4Label;
+                modifiedCategory4Label = r.Replace(modifiedCategory4Label, "");
+
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{modifiedCategory4Label}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
                 MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
+            } else if (!addedCupertinoRows && !addedWaldingerRows)
+            {
+                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                                         "Rundown Export",
+                                         MessageBoxButton.OK,
+                                         MessageBoxImage.Warning);
             }
         }
 
@@ -520,6 +537,13 @@ namespace DS7TrqCartWpf
             header.Text = "Data collected for Build = \"" + App.RunSeqCtrl.CurrBuild + "\"";
             RefreshDataTable();
 
+        }
+
+        private void cmbAssemblyStations_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            modDatabase.AppendLogString(string.Format("enter: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
+            category4Label = cmbAssemblyStations.SelectedItem.ToString();
+            modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
