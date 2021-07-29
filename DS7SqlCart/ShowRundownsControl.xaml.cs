@@ -97,208 +97,12 @@ namespace DS7TrqCartWpf
             fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
 
             XLWorkbook wb = new XLWorkbook();
-            string _cupertinoSqlWhere = "SeqId > 3000";
-            string _waldingerSqlWhere = "SeqId <= 3000";
-            cupertinoTable = rundownsTable.Select(_cupertinoSqlWhere).Length > 0 ? rundownsTable.Select(_cupertinoSqlWhere).CopyToDataTable() : null;
-            waldingerTable = rundownsTable.Select(_waldingerSqlWhere).Length > 0 ? rundownsTable.Select(_waldingerSqlWhere).CopyToDataTable() : null;
+            string waldinger_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
+            waldingerTable = rundownsTable.Select(waldinger_query).Length > 0 ? rundownsTable.Select(waldinger_query).CopyToDataTable() : null;
 
-            DataTable cupertinoTableToExport = null;
             DataTable waldingerTableToExport = null;
 
-            bool addedCupertinoRows = false;
             bool addedWaldingerRows = false;
-
-            if (cupertinoTable != null)
-            {
-                var filteredCupertinoTableQuery =
-                    from rundown in cupertinoTable.AsEnumerable()
-                    where rundown.Field<bool>("Good") == true && rundown.Field<int?>("SeqId") >= 3000
-                    group rundown by new
-                    {
-                        SeqId = rundown.Field<int?>("SeqId"),
-                        StepNumber = rundown.Field<short?>("Step#"),
-                        FastenerNum = rundown.Field<short?>("FastenerNum"),
-                        Good = rundown.Field<bool>("Good")
-                    } into g
-                    orderby
-                    g.Key.SeqId,
-                    g.Key.StepNumber,
-                    g.Key.FastenerNum
-                    select new
-                    {
-                        RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
-                        SeqId = g.Key.SeqId,
-                        StepNumber = g.Key.StepNumber,
-                        FastenerNum = g.Key.FastenerNum,
-                        Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
-                        Good = g.Key.Good
-                    };
-
-                if (filteredCupertinoTableQuery.Count() > 0)
-                {
-                    DataTable filteredCupertinoTable = new DataTable();
-                    filteredCupertinoTable.Columns.Add("RundownId");
-                    filteredCupertinoTable.Columns.Add("SeqId");
-                    filteredCupertinoTable.Columns.Add("Step#");
-                    filteredCupertinoTable.Columns.Add("FastenerNum");
-                    filteredCupertinoTable.Columns.Add("Timestamp");
-                    filteredCupertinoTable.Columns.Add("Good");
-                    foreach (var rundownRow in filteredCupertinoTableQuery)
-                    {
-                        filteredCupertinoTable.Rows.Add(
-                            rundownRow.RundownId,
-                            rundownRow.SeqId,
-                            rundownRow.StepNumber,
-                            rundownRow.FastenerNum,
-                            rundownRow.Timestamp,
-                            rundownRow.Good
-                        );
-                    }
-
-                    var cupertinoTableQuery =
-                        from rundown in cupertinoTable.AsEnumerable()
-                        join filteredRundown in filteredCupertinoTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
-                        orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
-                        select new
-                        {
-                            RundownId = rundown.Field<int>("RundownId"),
-                            SeqId = rundown.Field<int?>("SeqId"),
-                            StepNumber = rundown.Field<short?>("Step#"),
-                            StepID = rundown.Field<int?>("StepID"),
-                            FastenerNum = rundown.Field<short?>("FastenerNum"),
-                            Category4Label = rundown.Field<string>("Category4Label"),
-                            Description = rundown.Field<string>("Description"),
-                            Timestamp = rundown.Field<DateTime?>("Timestamp"),
-                            CycleCount = rundown.Field<int?>("CycleCount"),
-                            IsRerun = rundown.Field<bool>("IsRerun"),
-                            PeakTorque = rundown.Field<double?>("PeakTorque"),
-                            FinalAngle = rundown.Field<double?>("FinalAngle"),
-                            Good = rundown.Field<bool>("Good"),
-                            YieldPointTorque = rundown.Field<double?>("YieldPointTorque"),
-                            YieldPointAngle = rundown.Field<double?>("YieldPointAngle"),
-                            SelfTapTorque = rundown.Field<double?>("SelfTapTorque"),
-                            StopAngle = rundown.Field<double?>("StopAngle"),
-                            GraphFile = rundown.Field<string>("GraphFile"),
-                            ToolSerialNum = rundown.Field<string>("ToolSerialNum"),
-                            ToolModelNum = rundown.Field<string>("ToolModelNum"),
-                            TorqueUnits = rundown.Field<string>("TorqueUnits"),
-                            TorqueSpec = rundown.Field<double?>("TorqueSpec"),
-                            TargetTorque = rundown.Field<double?>("TargetTorque"),
-                            HighTqLim = rundown.Field<double?>("HighTqLim"),
-                            LowTqLim = rundown.Field<double?>("LowTqLim"),
-                            ThresholdTk = rundown.Field<double?>("ThresholdTk"),
-                            CtlRefTq = rundown.Field<double?>("CtlRefTq"),
-                            DownShiftTk = rundown.Field<double?>("DownShiftTk"),
-                            DownShiftSpd = rundown.Field<short?>("DownShiftSpd"),
-                            RunDownSpd = rundown.Field<short?>("RunDownSpd"),
-                            TorqueFilter = rundown.Field<short?>("Torque Filter"),
-                            AngleEnable = rundown.Field<bool?>("AngleEnable"),
-                            TargetAng = rundown.Field<short?>("TargetAng"),
-                            Ang_H = rundown.Field<short?>("Ang_H"),
-                            Ang_L = rundown.Field<short?>("Ang_L"),
-                            PreFasThres = rundown.Field<double?>("PreFasThres"),
-                            YieldTurnAngle = rundown.Field<short?>("YieldTurnAngle"),
-                            YieldDurationAngle = rundown.Field<short?>("YieldDurationAngle"),
-                            YieldRatio = rundown.Field<double?>("YieldRatio"),
-                            YieldSampleFreq = rundown.Field<short?>("YieldSampleFreq"),
-                            YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
-                        };
-
-                    if (cupertinoTableQuery.Count() > 0)
-                    {
-                        cupertinoTableToExport = new DataTable();
-                        cupertinoTableToExport.Columns.Add("RundownId");
-                        cupertinoTableToExport.Columns.Add("SeqId");
-                        cupertinoTableToExport.Columns.Add("Step#");
-                        cupertinoTableToExport.Columns.Add("StepID");
-                        cupertinoTableToExport.Columns.Add("FastenerNum");
-                        cupertinoTableToExport.Columns.Add("Category4Label");
-                        cupertinoTableToExport.Columns.Add("Description");
-                        cupertinoTableToExport.Columns.Add("Timestamp");
-                        cupertinoTableToExport.Columns.Add("CycleCount");
-                        cupertinoTableToExport.Columns.Add("IsRerun");
-                        cupertinoTableToExport.Columns.Add("PeakTorque");
-                        cupertinoTableToExport.Columns.Add("FinalAngle");
-                        cupertinoTableToExport.Columns.Add("Good");
-                        cupertinoTableToExport.Columns.Add("YieldPointTorque");
-                        cupertinoTableToExport.Columns.Add("YieldPointAngle");
-                        cupertinoTableToExport.Columns.Add("SelfTapTorque");
-                        cupertinoTableToExport.Columns.Add("StopAngle");
-                        cupertinoTableToExport.Columns.Add("GraphFile");
-                        cupertinoTableToExport.Columns.Add("ToolSerialNum");
-                        cupertinoTableToExport.Columns.Add("ToolModelNum");
-                        cupertinoTableToExport.Columns.Add("TorqueUnits");
-                        cupertinoTableToExport.Columns.Add("TorqueSpec");
-                        cupertinoTableToExport.Columns.Add("TargetTorque");
-                        cupertinoTableToExport.Columns.Add("HighTqLim");
-                        cupertinoTableToExport.Columns.Add("LowTqLim");
-                        cupertinoTableToExport.Columns.Add("ThresholdTk");
-                        cupertinoTableToExport.Columns.Add("CtlRefTq");
-                        cupertinoTableToExport.Columns.Add("DownShiftTk");
-                        cupertinoTableToExport.Columns.Add("DownShiftSpd");
-                        cupertinoTableToExport.Columns.Add("RunDownSpd");
-                        cupertinoTableToExport.Columns.Add("TorqueFilter");
-                        cupertinoTableToExport.Columns.Add("AngleEnable");
-                        cupertinoTableToExport.Columns.Add("TargetAng");
-                        cupertinoTableToExport.Columns.Add("Ang_H");
-                        cupertinoTableToExport.Columns.Add("Ang_L");
-                        cupertinoTableToExport.Columns.Add("PreFasThres");
-                        cupertinoTableToExport.Columns.Add("YieldTurnAngle");
-                        cupertinoTableToExport.Columns.Add("YieldDurationAngle");
-                        cupertinoTableToExport.Columns.Add("YieldRatio");
-                        cupertinoTableToExport.Columns.Add("YieldSampleFreq");
-                        cupertinoTableToExport.Columns.Add("YieldSampleCt");
-                        foreach (var rundownRow in cupertinoTableQuery)
-                        {
-                            cupertinoTableToExport.Rows.Add(
-                                rundownRow.RundownId,
-                                rundownRow.SeqId,
-                                rundownRow.StepNumber,
-                                rundownRow.StepID,
-                                rundownRow.FastenerNum,
-                                rundownRow.Category4Label,
-                                rundownRow.Description,
-                                rundownRow.Timestamp,
-                                rundownRow.CycleCount,
-                                rundownRow.IsRerun,
-                                rundownRow.PeakTorque,
-                                rundownRow.FinalAngle,
-                                rundownRow.Good,
-                                rundownRow.YieldPointTorque,
-                                rundownRow.YieldPointAngle,
-                                rundownRow.SelfTapTorque,
-                                rundownRow.StopAngle,
-                                rundownRow.GraphFile,
-                                rundownRow.ToolSerialNum,
-                                rundownRow.ToolModelNum,
-                                rundownRow.TorqueUnits,
-                                rundownRow.TorqueSpec,
-                                rundownRow.TargetTorque,
-                                rundownRow.HighTqLim,
-                                rundownRow.LowTqLim,
-                                rundownRow.ThresholdTk,
-                                rundownRow.CtlRefTq,
-                                rundownRow.DownShiftTk,
-                                rundownRow.DownShiftSpd,
-                                rundownRow.RunDownSpd,
-                                rundownRow.TorqueFilter,
-                                rundownRow.AngleEnable,
-                                rundownRow.TargetAng,
-                                rundownRow.Ang_H,
-                                rundownRow.Ang_L,
-                                rundownRow.PreFasThres,
-                                rundownRow.YieldTurnAngle,
-                                rundownRow.YieldDurationAngle,
-                                rundownRow.YieldRatio,
-                                rundownRow.YieldSampleFreq,
-                                rundownRow.YieldSampleCt
-                            );
-                        }
-                        wb.Worksheets.Add(cupertinoTableToExport, "Cupertino");
-                        addedCupertinoRows = true;
-                    }
-                }
-            }
 
             if (waldingerTable != null)
             {
@@ -306,7 +110,7 @@ namespace DS7TrqCartWpf
                     from rundown in waldingerTable.AsEnumerable()
                     where rundown.Field<bool>("Good") == true 
                     && rundown.Field<string>("Description").Contains("FinalTrq.")
-                    && rundown.Field<int?>("SeqId") < 3000
+
                     group rundown by new
                     {
                         SeqId = rundown.Field<int?>("SeqId"),
@@ -494,7 +298,7 @@ namespace DS7TrqCartWpf
                 }
             }
 
-            if (addedCupertinoRows || addedWaldingerRows)
+            if (addedWaldingerRows)
             {
                 string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
