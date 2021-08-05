@@ -421,7 +421,7 @@ namespace DS7TrqCartWpf
                 // Select by step
                 var currentStep = Steps[Seq.Step_Renamed];
                 // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
-                Regex parsePhaseRegex = new Regex(@"(\w) phase");
+                Regex parsePhaseRegex = new Regex(@"(\w) phase.*", RegexOptions.IgnoreCase);
 
                 var phase = "Grounding_Jumper";
 
@@ -444,8 +444,8 @@ namespace DS7TrqCartWpf
                 // Select by step
                 var currentStep = Steps[Seq.Step_Renamed];
                 // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
-                Regex parsePhaseRegex = new Regex(@"(\w) phase");
-                Regex parsePTXDescriptionRegex = new Regex(@"^(\w)\s.*");
+                Regex parsePhaseRegex = new Regex(@"(\w) phase.*", RegexOptions.IgnoreCase);
+                Regex parsePTXDescriptionRegex = new Regex(@"^(\w)\s.*", RegexOptions.IgnoreCase);
 
                 var phase = "Ground";
 

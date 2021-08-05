@@ -572,7 +572,14 @@ namespace DS7TrqCartWpf
         private void cmbAssemblyStations_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             modDatabase.AppendLogString(string.Format("enter: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
-            category4Label = cmbAssemblyStations.SelectedItem.ToString();
+            if (cmbAssemblyStations.SelectedItem == null)
+            {
+                ((ComboBox)sender).SelectedIndex = ((ComboBox)sender).Items.Count - 1;
+                category4Label = ((ComboBox)sender).SelectedItem.ToString();
+            } else
+            {
+                category4Label = cmbAssemblyStations.SelectedItem.ToString();
+            }
             modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
         }
 
