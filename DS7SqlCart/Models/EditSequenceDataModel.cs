@@ -522,9 +522,9 @@ namespace DS7TrqCartWpf
 
         private EditSequenceDataModel()
         {
-            vehicleLabel = "Vehicle";
+            vehicleLabel = "Building";
             modelYearLabel = "";
-            buildTypeLabel = "SELECTION";
+            buildTypeLabel = "Asset Tag";
             areaLabel = "Location";
             descriptionLabel = "Description";
 
