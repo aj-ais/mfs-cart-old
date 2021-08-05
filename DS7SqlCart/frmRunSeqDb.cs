@@ -679,61 +679,69 @@ namespace DS7TrqCartWpf
 
                 if (!Information.IsDBNull(adoRundownsRecset.Fields["PeakTorque"].Value))
                 {
-                    FastData[iFastData].bFastHasRundowns = true;
-
-
-                    FastData[iFastData].CycleCount = adoRundownsRecset.Fields["CycleCount"].Value;
-
-                    FastData[iFastData].TimeStamp = adoRundownsRecset.Fields["Timestamp"].Value;
-
-                    FastData[iFastData].ToolSerialNum = adoRundownsRecset.Fields["ToolSerialNum"].Value;
-
-                    FastData[iFastData].PeakTorque = adoRundownsRecset.Fields["PeakTorque"].Value;
-
-                    FastData[iFastData].FinalAngle = adoRundownsRecset.Fields["FinalAngle"].Value;
-
-                    object CycleGood = adoRundownsRecset.Fields["Good"].Value;
-                    if (Convert.ToBoolean(CycleGood))
+                    bool should_update_fastener = true;
+                    if (FastData[iFastData].TimeStamp != null && DateTime.Compare((DateTime)FastData[iFastData].TimeStamp, (DateTime)adoRundownsRecset.Fields["Timestamp"].Value) != -1)
                     {
-                        FastData[iFastData].CycleGood = true;
-                    }
-                    else
-                    {
-                        FastData[iFastData].CycleGood = false;
+                        should_update_fastener = false;
                     }
 
+                    if (should_update_fastener)
+                    {
+                        FastData[iFastData].bFastHasRundowns = true;
 
-                    FastData[iFastData].HighTqLim = adoRundownsRecset.Fields["HighTqLim"].Value;
 
-                    FastData[iFastData].TargetTorque = adoRundownsRecset.Fields["TargetTorque"].Value;
+                        FastData[iFastData].CycleCount = adoRundownsRecset.Fields["CycleCount"].Value;
 
-                    FastData[iFastData].LowTqLim = adoRundownsRecset.Fields["LowTqLim"].Value;
+                        FastData[iFastData].TimeStamp = adoRundownsRecset.Fields["Timestamp"].Value;
 
-                    FastData[iFastData].ThresholdTk = adoRundownsRecset.Fields["ThresholdTk"].Value;
+                        FastData[iFastData].ToolSerialNum = adoRundownsRecset.Fields["ToolSerialNum"].Value;
 
-                    FastData[iFastData].CtlRefTq = adoRundownsRecset.Fields["CtlRefTq"].Value;
+                        FastData[iFastData].PeakTorque = adoRundownsRecset.Fields["PeakTorque"].Value;
 
-                    FastData[iFastData].DownShiftTk = adoRundownsRecset.Fields["DownShiftTk"].Value;
+                        FastData[iFastData].FinalAngle = adoRundownsRecset.Fields["FinalAngle"].Value;
 
-                    FastData[iFastData].RunDownSpd = adoRundownsRecset.Fields["RunDownSpd"].Value;
+                        object CycleGood = adoRundownsRecset.Fields["Good"].Value;
+                        if (Convert.ToBoolean(CycleGood))
+                        {
+                            FastData[iFastData].CycleGood = true;
+                        }
+                        else
+                        {
+                            FastData[iFastData].CycleGood = false;
+                        }
 
-                    FastData[iFastData].DownShiftSpd = adoRundownsRecset.Fields["DownShiftSpd"].Value;
 
-                    FastData[iFastData].TorqueFilter = adoRundownsRecset.Fields["Torque Filter"].Value;
+                        FastData[iFastData].HighTqLim = adoRundownsRecset.Fields["HighTqLim"].Value;
 
-                    FastData[iFastData].TargetAng = adoRundownsRecset.Fields["TargetAng"].Value;
+                        FastData[iFastData].TargetTorque = adoRundownsRecset.Fields["TargetTorque"].Value;
 
-                    FastData[iFastData].Ang_H = adoRundownsRecset.Fields["Ang_H"].Value;
+                        FastData[iFastData].LowTqLim = adoRundownsRecset.Fields["LowTqLim"].Value;
 
-                    FastData[iFastData].Ang_L = adoRundownsRecset.Fields["Ang_L"].Value;
+                        FastData[iFastData].ThresholdTk = adoRundownsRecset.Fields["ThresholdTk"].Value;
 
-                    string strTorqueStatus = "";
-                    string bTorqueStatus = "";
+                        FastData[iFastData].CtlRefTq = adoRundownsRecset.Fields["CtlRefTq"].Value;
 
-                    GetCycleStatusFromResultValues(st, FastData[iFastData].PeakTorque, FastData[iFastData].FinalAngle, ref strTorqueStatus, ref bTorqueStatus);
+                        FastData[iFastData].DownShiftTk = adoRundownsRecset.Fields["DownShiftTk"].Value;
 
-                    FastData[iFastData].CycleStatus = strTorqueStatus;
+                        FastData[iFastData].RunDownSpd = adoRundownsRecset.Fields["RunDownSpd"].Value;
 
+                        FastData[iFastData].DownShiftSpd = adoRundownsRecset.Fields["DownShiftSpd"].Value;
+
+                        FastData[iFastData].TorqueFilter = adoRundownsRecset.Fields["Torque Filter"].Value;
+
+                        FastData[iFastData].TargetAng = adoRundownsRecset.Fields["TargetAng"].Value;
+
+                        FastData[iFastData].Ang_H = adoRundownsRecset.Fields["Ang_H"].Value;
+
+                        FastData[iFastData].Ang_L = adoRundownsRecset.Fields["Ang_L"].Value;
+
+                        string strTorqueStatus = "";
+                        string bTorqueStatus = "";
+
+                        GetCycleStatusFromResultValues(st, FastData[iFastData].PeakTorque, FastData[iFastData].FinalAngle, ref strTorqueStatus, ref bTorqueStatus);
+
+                        FastData[iFastData].CycleStatus = strTorqueStatus;
+                    }
                 }
 
 
