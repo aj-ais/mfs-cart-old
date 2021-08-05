@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:DS7TrqCartWpf"
              mc:Ignorable="d" 
-             d:DesignHeight="300" d:DesignWidth="300">
+             d:DesignHeight="300" d:DesignWidth="416.25">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -23,6 +23,7 @@
             <Button x:Name="btnRefresh" Click="btnRefresh_Click" Margin="5">Refresh</Button>
             <Button x:Name="btnExportToExcel" Click="btnExportToExcel_Click" Margin="5">Export to Excel</Button>
             <TextBlock x:Name="header" Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <Button x:Name="btnExportSequenceToExcel" Click="btnExportSequenceToExcel_Click" Margin="5" Content="Export Sequence to Excel"/>
         </StackPanel>
         <!--<ScrollViewer  Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
         <DataGrid Grid.Row="1" Name="ipAddress"    

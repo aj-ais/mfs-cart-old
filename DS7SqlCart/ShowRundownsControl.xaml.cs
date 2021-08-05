@@ -47,8 +47,10 @@ namespace DS7TrqCartWpf
         }
 
         DataTable rundownsTable = null;
-        DataTable cupertinoTable = null;
         DataTable waldingerTable = null;
+
+        string category4Label = "";
+
         public ShowRundownsControl()
         {
             InitializeComponent();
@@ -88,6 +90,232 @@ namespace DS7TrqCartWpf
         }
 
         private void GenerateExcelDataTables()
+        {
+            int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
+            /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
+            System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
+            oleAdapter.Fill(fullRundownsTable, MyProject.Forms.fAdo.RundownsStorageCtl.Recordset);
+            fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
+
+            XLWorkbook wb = new XLWorkbook();
+            string waldinger_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
+            waldingerTable = rundownsTable.Select(waldinger_query).Length > 0 ? rundownsTable.Select(waldinger_query).CopyToDataTable() : null;
+
+            DataTable waldingerTableToExport = null;
+
+            bool addedWaldingerRows = false;
+
+            if (waldingerTable != null)
+            {
+                var filteredWaldingerTableQuery =
+                    from rundown in waldingerTable.AsEnumerable()
+                    where rundown.Field<bool>("Good") == true
+                    && rundown.Field<string>("Description").Contains("FinalTrq.")
+
+                    group rundown by new
+                    {
+                        SeqId = rundown.Field<int?>("SeqId"),
+                        StepNumber = rundown.Field<short?>("Step#"),
+                        FastenerNum = rundown.Field<short?>("FastenerNum"),
+                        Good = rundown.Field<bool>("Good")
+                    } into g
+                    orderby
+                    g.Key.SeqId,
+                    g.Key.StepNumber,
+                    g.Key.FastenerNum
+                    select new
+                    {
+                        RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
+                        SeqId = g.Key.SeqId,
+                        StepNumber = g.Key.StepNumber,
+                        FastenerNum = g.Key.FastenerNum,
+                        Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
+                        Good = g.Key.Good
+                    };
+
+                if (filteredWaldingerTableQuery.Count() > 0)
+                {
+                    DataTable filteredWaldingerTable = new DataTable();
+                    filteredWaldingerTable.Columns.Add("RundownId");
+                    filteredWaldingerTable.Columns.Add("SeqId");
+                    filteredWaldingerTable.Columns.Add("Step#");
+                    filteredWaldingerTable.Columns.Add("FastenerNum");
+                    filteredWaldingerTable.Columns.Add("Timestamp");
+                    filteredWaldingerTable.Columns.Add("Good");
+                    foreach (var rundownRow in filteredWaldingerTableQuery)
+                    {
+                        filteredWaldingerTable.Rows.Add(
+                            rundownRow.RundownId,
+                            rundownRow.SeqId,
+                            rundownRow.StepNumber,
+                            rundownRow.FastenerNum,
+                            rundownRow.Timestamp,
+                            rundownRow.Good
+                        );
+                    }
+
+                    var waldingerTableQuery =
+                        from rundown in waldingerTable.AsEnumerable()
+                        join filteredRundown in filteredWaldingerTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                        orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
+                        select new
+                        {
+                            RundownId = rundown.Field<int>("RundownId"),
+                            SeqId = rundown.Field<int?>("SeqId"),
+                            StepNumber = rundown.Field<short?>("Step#"),
+                            StepID = rundown.Field<int?>("StepID"),
+                            FastenerNum = rundown.Field<short?>("FastenerNum"),
+                            Category4Label = rundown.Field<string>("Category4Label"),
+                            Description = rundown.Field<string>("Description"),
+                            Timestamp = rundown.Field<DateTime?>("Timestamp"),
+                            CycleCount = rundown.Field<int?>("CycleCount"),
+                            IsRerun = rundown.Field<bool>("IsRerun"),
+                            PeakTorque = rundown.Field<double?>("PeakTorque"),
+                            FinalAngle = rundown.Field<double?>("FinalAngle"),
+                            Good = rundown.Field<bool>("Good"),
+                            YieldPointTorque = rundown.Field<double?>("YieldPointTorque"),
+                            YieldPointAngle = rundown.Field<double?>("YieldPointAngle"),
+                            SelfTapTorque = rundown.Field<double?>("SelfTapTorque"),
+                            StopAngle = rundown.Field<double?>("StopAngle"),
+                            GraphFile = rundown.Field<string>("GraphFile"),
+                            ToolSerialNum = rundown.Field<string>("ToolSerialNum"),
+                            ToolModelNum = rundown.Field<string>("ToolModelNum"),
+                            TorqueUnits = rundown.Field<string>("TorqueUnits"),
+                            TorqueSpec = rundown.Field<double?>("TorqueSpec"),
+                            TargetTorque = rundown.Field<double?>("TargetTorque"),
+                            HighTqLim = rundown.Field<double?>("HighTqLim"),
+                            LowTqLim = rundown.Field<double?>("LowTqLim"),
+                            ThresholdTk = rundown.Field<double?>("ThresholdTk"),
+                            CtlRefTq = rundown.Field<double?>("CtlRefTq"),
+                            DownShiftTk = rundown.Field<double?>("DownShiftTk"),
+                            DownShiftSpd = rundown.Field<short?>("DownShiftSpd"),
+                            RunDownSpd = rundown.Field<short?>("RunDownSpd"),
+                            TorqueFilter = rundown.Field<short?>("Torque Filter"),
+                            AngleEnable = rundown.Field<bool?>("AngleEnable"),
+                            TargetAng = rundown.Field<short?>("TargetAng"),
+                            Ang_H = rundown.Field<short?>("Ang_H"),
+                            Ang_L = rundown.Field<short?>("Ang_L"),
+                            PreFasThres = rundown.Field<double?>("PreFasThres"),
+                            YieldTurnAngle = rundown.Field<short?>("YieldTurnAngle"),
+                            YieldDurationAngle = rundown.Field<short?>("YieldDurationAngle"),
+                            YieldRatio = rundown.Field<double?>("YieldRatio"),
+                            YieldSampleFreq = rundown.Field<short?>("YieldSampleFreq"),
+                            YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
+                        };
+
+                    if (waldingerTableQuery.Count() > 0)
+                    {
+                        waldingerTableToExport = new DataTable();
+                        waldingerTableToExport.Columns.Add("RundownId");
+                        waldingerTableToExport.Columns.Add("SeqId");
+                        waldingerTableToExport.Columns.Add("Step#");
+                        waldingerTableToExport.Columns.Add("StepID");
+                        waldingerTableToExport.Columns.Add("FastenerNum");
+                        waldingerTableToExport.Columns.Add("Category4Label");
+                        waldingerTableToExport.Columns.Add("Description");
+                        waldingerTableToExport.Columns.Add("Timestamp");
+                        waldingerTableToExport.Columns.Add("CycleCount");
+                        waldingerTableToExport.Columns.Add("IsRerun");
+                        waldingerTableToExport.Columns.Add("PeakTorque");
+                        waldingerTableToExport.Columns.Add("FinalAngle");
+                        waldingerTableToExport.Columns.Add("Good");
+                        waldingerTableToExport.Columns.Add("YieldPointTorque");
+                        waldingerTableToExport.Columns.Add("YieldPointAngle");
+                        waldingerTableToExport.Columns.Add("SelfTapTorque");
+                        waldingerTableToExport.Columns.Add("StopAngle");
+                        waldingerTableToExport.Columns.Add("GraphFile");
+                        waldingerTableToExport.Columns.Add("ToolSerialNum");
+                        waldingerTableToExport.Columns.Add("ToolModelNum");
+                        waldingerTableToExport.Columns.Add("TorqueUnits");
+                        waldingerTableToExport.Columns.Add("TorqueSpec");
+                        waldingerTableToExport.Columns.Add("TargetTorque");
+                        waldingerTableToExport.Columns.Add("HighTqLim");
+                        waldingerTableToExport.Columns.Add("LowTqLim");
+                        waldingerTableToExport.Columns.Add("ThresholdTk");
+                        waldingerTableToExport.Columns.Add("CtlRefTq");
+                        waldingerTableToExport.Columns.Add("DownShiftTk");
+                        waldingerTableToExport.Columns.Add("DownShiftSpd");
+                        waldingerTableToExport.Columns.Add("RunDownSpd");
+                        waldingerTableToExport.Columns.Add("TorqueFilter");
+                        waldingerTableToExport.Columns.Add("AngleEnable");
+                        waldingerTableToExport.Columns.Add("TargetAng");
+                        waldingerTableToExport.Columns.Add("Ang_H");
+                        waldingerTableToExport.Columns.Add("Ang_L");
+                        waldingerTableToExport.Columns.Add("PreFasThres");
+                        waldingerTableToExport.Columns.Add("YieldTurnAngle");
+                        waldingerTableToExport.Columns.Add("YieldDurationAngle");
+                        waldingerTableToExport.Columns.Add("YieldRatio");
+                        waldingerTableToExport.Columns.Add("YieldSampleFreq");
+                        waldingerTableToExport.Columns.Add("YieldSampleCt");
+                        foreach (var rundownRow in waldingerTableQuery)
+                        {
+                            waldingerTableToExport.Rows.Add(
+                                rundownRow.RundownId,
+                                rundownRow.SeqId,
+                                rundownRow.StepNumber,
+                                rundownRow.StepID,
+                                rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                rundownRow.CycleCount,
+                                rundownRow.IsRerun,
+                                rundownRow.PeakTorque,
+                                rundownRow.FinalAngle,
+                                rundownRow.Good,
+                                rundownRow.YieldPointTorque,
+                                rundownRow.YieldPointAngle,
+                                rundownRow.SelfTapTorque,
+                                rundownRow.StopAngle,
+                                rundownRow.GraphFile,
+                                rundownRow.ToolSerialNum,
+                                rundownRow.ToolModelNum,
+                                rundownRow.TorqueUnits,
+                                rundownRow.TorqueSpec,
+                                rundownRow.TargetTorque,
+                                rundownRow.HighTqLim,
+                                rundownRow.LowTqLim,
+                                rundownRow.ThresholdTk,
+                                rundownRow.CtlRefTq,
+                                rundownRow.DownShiftTk,
+                                rundownRow.DownShiftSpd,
+                                rundownRow.RunDownSpd,
+                                rundownRow.TorqueFilter,
+                                rundownRow.AngleEnable,
+                                rundownRow.TargetAng,
+                                rundownRow.Ang_H,
+                                rundownRow.Ang_L,
+                                rundownRow.PreFasThres,
+                                rundownRow.YieldTurnAngle,
+                                rundownRow.YieldDurationAngle,
+                                rundownRow.YieldRatio,
+                                rundownRow.YieldSampleFreq,
+                                rundownRow.YieldSampleCt
+                            );
+                        }
+                        wb.Worksheets.Add(waldingerTableToExport, "Waldinger");
+                        addedWaldingerRows = true;
+                    }
+                }
+            }
+
+            if (addedWaldingerRows)
+            {
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
+                wb.SaveAs(rundownExcelFilePath);
+                MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
+                                          "Rundown Export",
+                                          MessageBoxButton.OK,
+                                          MessageBoxImage.Information);
+            }
+        }
+
+        private void btnExportSequenceToExcel_Click(object sender, RoutedEventArgs e)
+        {
+            GenerateSequenceExcelDataTables();
+        }
+
+        private void GenerateSequenceExcelDataTables()
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
             /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
