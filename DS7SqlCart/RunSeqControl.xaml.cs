@@ -414,14 +414,14 @@ namespace DS7TrqCartWpf
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
 
-            Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})");
+            Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})", RegexOptions.IgnoreCase);
             // Select by sequence or fastener
             if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
             {
                 // Select by step
                 var currentStep = Steps[Seq.Step_Renamed];
                 // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
-                Regex parsePhaseRegex = new Regex(@"(\w) phase");
+                Regex parsePhaseRegex = new Regex(@"(\w) phase.*", RegexOptions.IgnoreCase);
 
                 var phase = "Grounding_Jumper";
 
@@ -1429,14 +1429,14 @@ namespace DS7TrqCartWpf
             Dispatcher.BeginInvoke((Action)delegate ()
             {
                 string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
-                Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})");
+                Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})", RegexOptions.IgnoreCase);
                 // Select by sequence or fastener
                 if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
                 {
                     // Select by step
                     var currentStep = Steps[Seq.Step_Renamed];
                     // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
-                    Regex parsePhaseRegex = new Regex(@"(\w) phase");
+                    Regex parsePhaseRegex = new Regex(@"(\w) phase", RegexOptions.IgnoreCase);
 
                     var phase = "Grounding_Jumper";
 
