@@ -165,6 +165,7 @@ namespace DS7TrqCartWpf
                             StepNumber = rundown.Field<short?>("Step#"),
                             StepID = rundown.Field<int?>("StepID"),
                             FastenerNum = rundown.Field<short?>("FastenerNum"),
+                            Barcode = rundown.Field<string>("Barcode"),
                             Category4Label = rundown.Field<string>("Category4Label"),
                             Description = rundown.Field<string>("Description"),
                             Timestamp = rundown.Field<DateTime?>("Timestamp"),
@@ -211,6 +212,7 @@ namespace DS7TrqCartWpf
                         waldingerTableToExport.Columns.Add("Step#");
                         waldingerTableToExport.Columns.Add("StepID");
                         waldingerTableToExport.Columns.Add("FastenerNum");
+                        waldingerTableToExport.Columns.Add("Barcode");
                         waldingerTableToExport.Columns.Add("Category4Label");
                         waldingerTableToExport.Columns.Add("Description");
                         waldingerTableToExport.Columns.Add("Timestamp");
@@ -255,6 +257,7 @@ namespace DS7TrqCartWpf
                                 rundownRow.StepNumber,
                                 rundownRow.StepID,
                                 rundownRow.FastenerNum,
+                                rundownRow.Barcode,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
@@ -393,6 +396,7 @@ namespace DS7TrqCartWpf
                             StepNumber = rundown.Field<short?>("Step#"),
                             StepID = rundown.Field<int?>("StepID"),
                             FastenerNum = rundown.Field<short?>("FastenerNum"),
+                            Barcode = rundown.Field<string>("Barcode"),
                             Category4Label = rundown.Field<string>("Category4Label"),
                             Description = rundown.Field<string>("Description"),
                             Timestamp = rundown.Field<DateTime?>("Timestamp"),
@@ -439,6 +443,7 @@ namespace DS7TrqCartWpf
                         waldingerTableToExport.Columns.Add("Step#");
                         waldingerTableToExport.Columns.Add("StepID");
                         waldingerTableToExport.Columns.Add("FastenerNum");
+                        waldingerTableToExport.Columns.Add("Barcode");
                         waldingerTableToExport.Columns.Add("Category4Label");
                         waldingerTableToExport.Columns.Add("Description");
                         waldingerTableToExport.Columns.Add("Timestamp");
@@ -483,6 +488,7 @@ namespace DS7TrqCartWpf
                                 rundownRow.StepNumber,
                                 rundownRow.StepID,
                                 rundownRow.FastenerNum,
+                                rundownRow.Barcode,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
