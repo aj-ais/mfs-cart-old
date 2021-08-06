@@ -524,7 +524,7 @@ namespace DS7TrqCartWpf
         {
             vehicleLabel = "Building";
             modelYearLabel = "";
-            buildTypeLabel = "Asset Tag";
+            buildTypeLabel = "Barcode";
             areaLabel = "Location";
             descriptionLabel = "Description";
 
