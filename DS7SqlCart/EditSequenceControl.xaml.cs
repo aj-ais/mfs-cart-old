@@ -382,7 +382,7 @@ namespace DS7TrqCartWpf
         {
             if (bSeqOpen)
             {
-                if (bSeqHasSteps)
+                if (bSeqHasSteps && stepTable.SelectedIndex != -1)
                 {
                     App.CurrEdit_Step = Convert.ToInt32(model.EditStepTable[stepTable.SelectedIndex].Step);
                 }

@@ -302,6 +302,10 @@ namespace DS7TrqCartWpf
             // select PeakTorque, FastenerNum, Timestamp from Rundowns as z where z.StepID = 86722 and z.Timestamp = (select max(x.Timestamp) from Rundowns as x where x.StepID = 86722 and x.FastenerNum = z.FastenerNum) order by fastenernum;
 
             short Fast = 1;
+            if (Steps.Length <= Seq.Step_Renamed)
+            {
+                Seq.Step_Renamed = (short)(Steps.Length - 1);
+            }
             short iFDat = Steps[Seq.Step_Renamed].iFast1st;
             short nFasteners = Steps[Seq.Step_Renamed].nFastenersReqd;
 
@@ -1423,7 +1427,13 @@ namespace DS7TrqCartWpf
         {
             modDatabase.AppendLogString(string.Format("enter: SetCurrFastFromProgram() {0} {1}", Fast, Step));
             Seq.Fast = Fast;
-            Seq.iFastCurr = (short)(Steps[Step].iFast1st + Seq.Fast - 1);
+            if (Steps.Length <= Step)
+            {
+                Seq.iFastCurr = (short)(Steps[Steps.Length - 1].iFast1st + Seq.Fast - 1);
+            } else
+            {
+                Seq.iFastCurr = (short)(Steps[Step].iFast1st + Seq.Fast - 1);
+            }
             Seq.sRerunFastNo = Seq.iFastCurr;
 
             Dispatcher.BeginInvoke((Action)delegate ()
