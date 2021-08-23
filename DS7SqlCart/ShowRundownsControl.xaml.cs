@@ -100,8 +100,8 @@ namespace DS7TrqCartWpf
             var ws = wb.Worksheets.Add("Waldinger");
 
             ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
-            ws.Range("A1:K1").Row(1).Merge();
-            var rngTitle = ws.Range("A1:K1");
+            ws.Range("A1:J1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:J1");
             rngTitle.Style.Font.Bold = true;
 
             rngTitle = ws.Range("A2");
@@ -221,7 +221,6 @@ namespace DS7TrqCartWpf
                     {
                         waldingerTableToExport = new DataTable();
                         waldingerTableToExport.Columns.Add("Flange #");
-                        waldingerTableToExport.Columns.Add("Final Torque Step (#)");
                         waldingerTableToExport.Columns.Add("Fastener #");
                         waldingerTableToExport.Columns.Add("Flange # - System Abreviation - Size");
                         waldingerTableToExport.Columns.Add("Family");
@@ -235,12 +234,11 @@ namespace DS7TrqCartWpf
                         {
                             waldingerTableToExport.Rows.Add(
                                 rundownRow.SeqId,
-                                rundownRow.StepNumber,
                                 rundownRow.FastenerNum,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
-                                rundownRow.PeakTorque,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
                                 rundownRow.FinalAngle,
                                 rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
@@ -248,7 +246,7 @@ namespace DS7TrqCartWpf
                             );
                         }
                         ws.Cell("A4").InsertTable(waldingerTableToExport);
-                        rngTitle = ws.Range("A4:K4");
+                        rngTitle = ws.Range("A4:J4");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedWaldingerRows = true;
@@ -281,7 +279,7 @@ namespace DS7TrqCartWpf
             var ws = wb.Worksheets.Add("Cupertino");
 
             ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
-            ws.Range("A1:K1").Row(1).Merge();
+            ws.Range("A1:J1").Row(1).Merge();
             var rngTitle = ws.Range("A1:K1");
             rngTitle.Style.Font.Bold = true;
 
@@ -409,7 +407,6 @@ namespace DS7TrqCartWpf
                     {
                         waldingerTableToExport = new DataTable();
                         waldingerTableToExport.Columns.Add("Flange #");
-                        waldingerTableToExport.Columns.Add("Final Torque Step (#)");
                         waldingerTableToExport.Columns.Add("Fastener #");
                         waldingerTableToExport.Columns.Add("Flange # - System Abreviation - Size");
                         waldingerTableToExport.Columns.Add("Family");
@@ -423,12 +420,11 @@ namespace DS7TrqCartWpf
                         {
                             waldingerTableToExport.Rows.Add(
                                 rundownRow.SeqId,
-                                rundownRow.StepNumber,
                                 rundownRow.FastenerNum,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
-                                rundownRow.PeakTorque,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
                                 rundownRow.FinalAngle,
                                 rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
@@ -436,7 +432,7 @@ namespace DS7TrqCartWpf
                             );
                         }
                         ws.Cell("A5").InsertTable(waldingerTableToExport);
-                        rngTitle = ws.Range("A5:K5");
+                        rngTitle = ws.Range("A5:J5");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedWaldingerRows = true;
