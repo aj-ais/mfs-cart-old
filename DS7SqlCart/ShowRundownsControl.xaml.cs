@@ -124,6 +124,7 @@ namespace DS7TrqCartWpf
             {
                 var filteredCupertinoTableQuery =
                     from rundown in cupertinoTable.AsEnumerable()
+                    where rundown.Field<bool>("Good") == true
 
                     group rundown by new
                     {
