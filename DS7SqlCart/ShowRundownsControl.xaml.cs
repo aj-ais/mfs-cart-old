@@ -49,6 +49,7 @@ namespace DS7TrqCartWpf
         DataTable rundownsTable = null;
         DataTable cupertinoTable = null;
 
+        string buildingLabel = "";
         string category4Label = "";
 
         public ShowRundownsControl()
@@ -57,7 +58,8 @@ namespace DS7TrqCartWpf
 
             rundownsTable = App.RunSeqModel.RundownsTable;
             DataContext = App.RunSeqModel;
-            category4Label = cmbAssemblyStations.Text;
+            buildingLabel = App.RunSeqCtrl.cmbProgram.Text;
+            category4Label = App.RunSeqCtrl.cmbAssemblyStations.Text;
         }
 
         private void RefreshDataTable()
@@ -93,10 +95,6 @@ namespace DS7TrqCartWpf
         private void GenerateExcelDataTables()
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
-            /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
-            System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(fullRundownsTable, MyProject.Forms.fAdo.RundownsStorageCtl.Recordset);
-            fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
 
             XLWorkbook wb = new XLWorkbook();
 
@@ -111,7 +109,7 @@ namespace DS7TrqCartWpf
             ws.Cells("A2").Value = "Project / Building";
             rngTitle.Style.Font.Bold = true;
 
-            ws.Cells("B2").Value = App.RunSeqCtrl.cmbProgram.Text;
+            ws.Cells("B2").Value = cmbProgram.Text;
             rngTitle = ws.Range("B2");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
@@ -293,7 +291,7 @@ namespace DS7TrqCartWpf
             ws.Cells("A3").Value = "Equipment / System";
             rngTitle.Style.Font.Bold = true;
 
-            ws.Cells("B2").Value = App.RunSeqCtrl.cmbProgram.Text;
+            ws.Cells("B2").Value = cmbProgram.Text;
             ws.Cells("B3").Value = cmbAssemblyStations.Text;
             rngTitle = ws.Range("B2:B3");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
@@ -472,6 +470,22 @@ namespace DS7TrqCartWpf
             header.Text = "Data collected for Build = \"" + App.RunSeqCtrl.CurrBuild + "\"";
             RefreshDataTable();
 
+        }
+
+        private void cmbProgram_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            modDatabase.CreateNewLogFile("Selection");
+            modDatabase.AppendLogString(string.Format("enter: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+            if (cmbAssemblyStations.SelectedItem == null)
+            {
+                ((ComboBox)sender).SelectedIndex = App.RunSeqCtrl.cmbProgram.SelectedIndex;
+                buildingLabel = ((ComboBox)sender).SelectedItem.ToString();
+            }
+            else
+            {
+                buildingLabel = cmbProgram.SelectedItem.ToString();
+            }
+            modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
         }
 
         private void cmbAssemblyStations_SelectionChanged(object sender, SelectionChangedEventArgs e)
