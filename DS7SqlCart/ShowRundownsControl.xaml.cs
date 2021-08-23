@@ -99,6 +99,22 @@ namespace DS7TrqCartWpf
             fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
 
             XLWorkbook wb = new XLWorkbook();
+
+            var ws = wb.Worksheets.Add("Cupertino");
+
+            ws.Cell("A1").Value = "Electrical Torque Report Sheet";
+            ws.Range("A1:I1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:I1");
+            rngTitle.Style.Font.Bold = true;
+
+            rngTitle = ws.Range("A2");
+            ws.Cells("A2").Value = "Project / Building";
+            rngTitle.Style.Font.Bold = true;
+
+            ws.Cells("B2").Value = App.RunSeqCtrl.cmbProgram.Text;
+            rngTitle = ws.Range("B2");
+            rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
+
             string cupertino_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             cupertinoTable = rundownsTable.Select(cupertino_query).Length > 0 ? rundownsTable.Select(cupertino_query).CopyToDataTable() : null;
 
@@ -206,96 +222,33 @@ namespace DS7TrqCartWpf
                     if (cupertinoTableQuery.Count() > 0)
                     {
                         cupertinoTableToExport = new DataTable();
-                        cupertinoTableToExport.Columns.Add("RundownId");
-                        cupertinoTableToExport.Columns.Add("SeqId");
-                        cupertinoTableToExport.Columns.Add("Step#");
-                        cupertinoTableToExport.Columns.Add("StepID");
-                        cupertinoTableToExport.Columns.Add("FastenerNum");
-                        cupertinoTableToExport.Columns.Add("Barcode");
-                        cupertinoTableToExport.Columns.Add("Category4Label");
+                        cupertinoTableToExport.Columns.Add("Fastener #");
+                        cupertinoTableToExport.Columns.Add("Equipment / Gear Tag");
                         cupertinoTableToExport.Columns.Add("Description");
-                        cupertinoTableToExport.Columns.Add("Timestamp");
-                        cupertinoTableToExport.Columns.Add("CycleCount");
-                        cupertinoTableToExport.Columns.Add("IsRerun");
-                        cupertinoTableToExport.Columns.Add("PeakTorque");
-                        cupertinoTableToExport.Columns.Add("FinalAngle");
-                        cupertinoTableToExport.Columns.Add("Good");
-                        cupertinoTableToExport.Columns.Add("YieldPointTorque");
-                        cupertinoTableToExport.Columns.Add("YieldPointAngle");
-                        cupertinoTableToExport.Columns.Add("SelfTapTorque");
-                        cupertinoTableToExport.Columns.Add("StopAngle");
-                        cupertinoTableToExport.Columns.Add("GraphFile");
-                        cupertinoTableToExport.Columns.Add("ToolSerialNum");
-                        cupertinoTableToExport.Columns.Add("ToolModelNum");
-                        cupertinoTableToExport.Columns.Add("TorqueUnits");
-                        cupertinoTableToExport.Columns.Add("TorqueSpec");
-                        cupertinoTableToExport.Columns.Add("TargetTorque");
-                        cupertinoTableToExport.Columns.Add("HighTqLim");
-                        cupertinoTableToExport.Columns.Add("LowTqLim");
-                        cupertinoTableToExport.Columns.Add("ThresholdTk");
-                        cupertinoTableToExport.Columns.Add("CtlRefTq");
-                        cupertinoTableToExport.Columns.Add("DownShiftTk");
-                        cupertinoTableToExport.Columns.Add("DownShiftSpd");
-                        cupertinoTableToExport.Columns.Add("RunDownSpd");
-                        cupertinoTableToExport.Columns.Add("TorqueFilter");
-                        cupertinoTableToExport.Columns.Add("AngleEnable");
-                        cupertinoTableToExport.Columns.Add("TargetAng");
-                        cupertinoTableToExport.Columns.Add("Ang_H");
-                        cupertinoTableToExport.Columns.Add("Ang_L");
-                        cupertinoTableToExport.Columns.Add("PreFasThres");
-                        cupertinoTableToExport.Columns.Add("YieldTurnAngle");
-                        cupertinoTableToExport.Columns.Add("YieldDurationAngle");
-                        cupertinoTableToExport.Columns.Add("YieldRatio");
-                        cupertinoTableToExport.Columns.Add("YieldSampleFreq");
-                        cupertinoTableToExport.Columns.Add("YieldSampleCt");
+                        cupertinoTableToExport.Columns.Add("Time Stamp");
+                        cupertinoTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        cupertinoTableToExport.Columns.Add("Final Angle");
+                        cupertinoTableToExport.Columns.Add("Pass / Fail");
+                        cupertinoTableToExport.Columns.Add("Torque Units");
+                        cupertinoTableToExport.Columns.Add("Target Torque");
                         foreach (var rundownRow in cupertinoTableQuery)
                         {
                             cupertinoTableToExport.Rows.Add(
-                                rundownRow.RundownId,
-                                rundownRow.SeqId,
-                                rundownRow.StepNumber,
-                                rundownRow.StepID,
                                 rundownRow.FastenerNum,
-                                rundownRow.Barcode,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
-                                rundownRow.CycleCount,
-                                rundownRow.IsRerun,
                                 rundownRow.PeakTorque,
                                 rundownRow.FinalAngle,
-                                rundownRow.Good,
-                                rundownRow.YieldPointTorque,
-                                rundownRow.YieldPointAngle,
-                                rundownRow.SelfTapTorque,
-                                rundownRow.StopAngle,
-                                rundownRow.GraphFile,
-                                rundownRow.ToolSerialNum,
-                                rundownRow.ToolModelNum,
+                                rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TorqueSpec,
-                                rundownRow.TargetTorque,
-                                rundownRow.HighTqLim,
-                                rundownRow.LowTqLim,
-                                rundownRow.ThresholdTk,
-                                rundownRow.CtlRefTq,
-                                rundownRow.DownShiftTk,
-                                rundownRow.DownShiftSpd,
-                                rundownRow.RunDownSpd,
-                                rundownRow.TorqueFilter,
-                                rundownRow.AngleEnable,
-                                rundownRow.TargetAng,
-                                rundownRow.Ang_H,
-                                rundownRow.Ang_L,
-                                rundownRow.PreFasThres,
-                                rundownRow.YieldTurnAngle,
-                                rundownRow.YieldDurationAngle,
-                                rundownRow.YieldRatio,
-                                rundownRow.YieldSampleFreq,
-                                rundownRow.YieldSampleCt
+                                rundownRow.TargetTorque
                             );
                         }
-                        wb.Worksheets.Add(cupertinoTableToExport, "Cupertino");
+                        ws.Cell("A4").InsertTable(cupertinoTableToExport);
+                        rngTitle = ws.Range("A4:I4");
+                        rngTitle.Style.Font.Bold = true;
+                        rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedCupertinoRows = true;
                     }
                 }
@@ -320,15 +273,30 @@ namespace DS7TrqCartWpf
         private void GenerateSequenceExcelDataTables()
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
-            /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
-            System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(fullRundownsTable, MyProject.Forms.fAdo.RundownsStorageCtl.Recordset);
-
-            fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
 
             XLWorkbook wb = new XLWorkbook();
             string cupertino_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             cupertinoTable = rundownsTable.Select(cupertino_query).Length > 0 ? rundownsTable.Select(cupertino_query).CopyToDataTable() : null;
+
+            var ws = wb.Worksheets.Add("Cupertino");
+
+            ws.Cell("A1").Value = "Electrical Torque Report Sheet";
+            ws.Range("A1:I1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:I1");
+            rngTitle.Style.Font.Bold = true;
+
+            rngTitle = ws.Range("A2");
+            ws.Cells("A2").Value = "Project / Building";
+            rngTitle.Style.Font.Bold = true;
+
+            rngTitle = ws.Range("A3");
+            ws.Cells("A3").Value = "Equipment / System";
+            rngTitle.Style.Font.Bold = true;
+
+            ws.Cells("B2").Value = App.RunSeqCtrl.cmbProgram.Text;
+            ws.Cells("B3").Value = cmbAssemblyStations.Text;
+            rngTitle = ws.Range("B2:B3");
+            rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
             DataTable cupertinoTableToExport = null;
 
@@ -435,96 +403,33 @@ namespace DS7TrqCartWpf
                     if (cupertinoTableQuery.Count() > 0)
                     {
                         cupertinoTableToExport = new DataTable();
-                        cupertinoTableToExport.Columns.Add("RundownId");
-                        cupertinoTableToExport.Columns.Add("SeqId");
-                        cupertinoTableToExport.Columns.Add("Step#");
-                        cupertinoTableToExport.Columns.Add("StepID");
-                        cupertinoTableToExport.Columns.Add("FastenerNum");
-                        cupertinoTableToExport.Columns.Add("Barcode");
-                        cupertinoTableToExport.Columns.Add("Category4Label");
+                        cupertinoTableToExport.Columns.Add("Fastener #");
+                        cupertinoTableToExport.Columns.Add("Equipment / Gear Tag");
                         cupertinoTableToExport.Columns.Add("Description");
-                        cupertinoTableToExport.Columns.Add("Timestamp");
-                        cupertinoTableToExport.Columns.Add("CycleCount");
-                        cupertinoTableToExport.Columns.Add("IsRerun");
-                        cupertinoTableToExport.Columns.Add("PeakTorque");
-                        cupertinoTableToExport.Columns.Add("FinalAngle");
-                        cupertinoTableToExport.Columns.Add("Good");
-                        cupertinoTableToExport.Columns.Add("YieldPointTorque");
-                        cupertinoTableToExport.Columns.Add("YieldPointAngle");
-                        cupertinoTableToExport.Columns.Add("SelfTapTorque");
-                        cupertinoTableToExport.Columns.Add("StopAngle");
-                        cupertinoTableToExport.Columns.Add("GraphFile");
-                        cupertinoTableToExport.Columns.Add("ToolSerialNum");
-                        cupertinoTableToExport.Columns.Add("ToolModelNum");
-                        cupertinoTableToExport.Columns.Add("TorqueUnits");
-                        cupertinoTableToExport.Columns.Add("TorqueSpec");
-                        cupertinoTableToExport.Columns.Add("TargetTorque");
-                        cupertinoTableToExport.Columns.Add("HighTqLim");
-                        cupertinoTableToExport.Columns.Add("LowTqLim");
-                        cupertinoTableToExport.Columns.Add("ThresholdTk");
-                        cupertinoTableToExport.Columns.Add("CtlRefTq");
-                        cupertinoTableToExport.Columns.Add("DownShiftTk");
-                        cupertinoTableToExport.Columns.Add("DownShiftSpd");
-                        cupertinoTableToExport.Columns.Add("RunDownSpd");
-                        cupertinoTableToExport.Columns.Add("TorqueFilter");
-                        cupertinoTableToExport.Columns.Add("AngleEnable");
-                        cupertinoTableToExport.Columns.Add("TargetAng");
-                        cupertinoTableToExport.Columns.Add("Ang_H");
-                        cupertinoTableToExport.Columns.Add("Ang_L");
-                        cupertinoTableToExport.Columns.Add("PreFasThres");
-                        cupertinoTableToExport.Columns.Add("YieldTurnAngle");
-                        cupertinoTableToExport.Columns.Add("YieldDurationAngle");
-                        cupertinoTableToExport.Columns.Add("YieldRatio");
-                        cupertinoTableToExport.Columns.Add("YieldSampleFreq");
-                        cupertinoTableToExport.Columns.Add("YieldSampleCt");
+                        cupertinoTableToExport.Columns.Add("Time Stamp");
+                        cupertinoTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        cupertinoTableToExport.Columns.Add("Final Angle");
+                        cupertinoTableToExport.Columns.Add("Pass / Fail");
+                        cupertinoTableToExport.Columns.Add("Torque Units");
+                        cupertinoTableToExport.Columns.Add("Target Torque");
                         foreach (var rundownRow in cupertinoTableQuery)
                         {
                             cupertinoTableToExport.Rows.Add(
-                                rundownRow.RundownId,
-                                rundownRow.SeqId,
-                                rundownRow.StepNumber,
-                                rundownRow.StepID,
                                 rundownRow.FastenerNum,
-                                rundownRow.Barcode,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
-                                rundownRow.CycleCount,
-                                rundownRow.IsRerun,
                                 rundownRow.PeakTorque,
                                 rundownRow.FinalAngle,
-                                rundownRow.Good,
-                                rundownRow.YieldPointTorque,
-                                rundownRow.YieldPointAngle,
-                                rundownRow.SelfTapTorque,
-                                rundownRow.StopAngle,
-                                rundownRow.GraphFile,
-                                rundownRow.ToolSerialNum,
-                                rundownRow.ToolModelNum,
+                                rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TorqueSpec,
-                                rundownRow.TargetTorque,
-                                rundownRow.HighTqLim,
-                                rundownRow.LowTqLim,
-                                rundownRow.ThresholdTk,
-                                rundownRow.CtlRefTq,
-                                rundownRow.DownShiftTk,
-                                rundownRow.DownShiftSpd,
-                                rundownRow.RunDownSpd,
-                                rundownRow.TorqueFilter,
-                                rundownRow.AngleEnable,
-                                rundownRow.TargetAng,
-                                rundownRow.Ang_H,
-                                rundownRow.Ang_L,
-                                rundownRow.PreFasThres,
-                                rundownRow.YieldTurnAngle,
-                                rundownRow.YieldDurationAngle,
-                                rundownRow.YieldRatio,
-                                rundownRow.YieldSampleFreq,
-                                rundownRow.YieldSampleCt
+                                rundownRow.TargetTorque
                             );
                         }
-                        wb.Worksheets.Add(cupertinoTableToExport, "Cupertino");
+                        ws.Cell("A5").InsertTable(cupertinoTableToExport);
+                        rngTitle = ws.Range("A5:I5");
+                        rngTitle.Style.Font.Bold = true;
+                        rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedCupertinoRows = true;
                     }
                 }
