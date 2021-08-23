@@ -49,6 +49,7 @@ namespace DS7TrqCartWpf
         DataTable rundownsTable = null;
         DataTable waldingerTable = null;
 
+        string buildingLabel = "";
         string category4Label = "";
 
         public ShowRundownsControl()
@@ -57,7 +58,8 @@ namespace DS7TrqCartWpf
 
             rundownsTable = App.RunSeqModel.RundownsTable;
             DataContext = App.RunSeqModel;
-            category4Label = cmbAssemblyStations.Text;
+            buildingLabel = App.RunSeqCtrl.cmbProgram.Text;
+            category4Label = App.RunSeqCtrl.cmbAssemblyStations.Text;
         }
 
         private void RefreshDataTable()
@@ -93,12 +95,23 @@ namespace DS7TrqCartWpf
         private void GenerateExcelDataTables()
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
-            /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
-            System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(fullRundownsTable, MyProject.Forms.fAdo.RundownsStorageCtl.Recordset);
-            fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
 
             XLWorkbook wb = new XLWorkbook();
+            var ws = wb.Worksheets.Add("Waldinger");
+
+            ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
+            ws.Range("A1:K1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:K1");
+            rngTitle.Style.Font.Bold = true;
+
+            rngTitle = ws.Range("A2");
+            ws.Cells("A2").Value = "Project / Building";
+            rngTitle.Style.Font.Bold = true;
+
+            ws.Cells("B2").Value = cmbProgram.Text;
+            rngTitle = ws.Range("B2");
+            rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
+
             string waldinger_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             waldingerTable = rundownsTable.Select(waldinger_query).Length > 0 ? rundownsTable.Select(waldinger_query).CopyToDataTable() : null;
 
@@ -207,96 +220,37 @@ namespace DS7TrqCartWpf
                     if (waldingerTableQuery.Count() > 0)
                     {
                         waldingerTableToExport = new DataTable();
-                        waldingerTableToExport.Columns.Add("RundownId");
-                        waldingerTableToExport.Columns.Add("SeqId");
-                        waldingerTableToExport.Columns.Add("Step#");
-                        waldingerTableToExport.Columns.Add("StepID");
-                        waldingerTableToExport.Columns.Add("FastenerNum");
-                        waldingerTableToExport.Columns.Add("Barcode");
-                        waldingerTableToExport.Columns.Add("Category4Label");
-                        waldingerTableToExport.Columns.Add("Description");
-                        waldingerTableToExport.Columns.Add("Timestamp");
-                        waldingerTableToExport.Columns.Add("CycleCount");
-                        waldingerTableToExport.Columns.Add("IsRerun");
-                        waldingerTableToExport.Columns.Add("PeakTorque");
-                        waldingerTableToExport.Columns.Add("FinalAngle");
-                        waldingerTableToExport.Columns.Add("Good");
-                        waldingerTableToExport.Columns.Add("YieldPointTorque");
-                        waldingerTableToExport.Columns.Add("YieldPointAngle");
-                        waldingerTableToExport.Columns.Add("SelfTapTorque");
-                        waldingerTableToExport.Columns.Add("StopAngle");
-                        waldingerTableToExport.Columns.Add("GraphFile");
-                        waldingerTableToExport.Columns.Add("ToolSerialNum");
-                        waldingerTableToExport.Columns.Add("ToolModelNum");
-                        waldingerTableToExport.Columns.Add("TorqueUnits");
-                        waldingerTableToExport.Columns.Add("TorqueSpec");
-                        waldingerTableToExport.Columns.Add("TargetTorque");
-                        waldingerTableToExport.Columns.Add("HighTqLim");
-                        waldingerTableToExport.Columns.Add("LowTqLim");
-                        waldingerTableToExport.Columns.Add("ThresholdTk");
-                        waldingerTableToExport.Columns.Add("CtlRefTq");
-                        waldingerTableToExport.Columns.Add("DownShiftTk");
-                        waldingerTableToExport.Columns.Add("DownShiftSpd");
-                        waldingerTableToExport.Columns.Add("RunDownSpd");
-                        waldingerTableToExport.Columns.Add("TorqueFilter");
-                        waldingerTableToExport.Columns.Add("AngleEnable");
-                        waldingerTableToExport.Columns.Add("TargetAng");
-                        waldingerTableToExport.Columns.Add("Ang_H");
-                        waldingerTableToExport.Columns.Add("Ang_L");
-                        waldingerTableToExport.Columns.Add("PreFasThres");
-                        waldingerTableToExport.Columns.Add("YieldTurnAngle");
-                        waldingerTableToExport.Columns.Add("YieldDurationAngle");
-                        waldingerTableToExport.Columns.Add("YieldRatio");
-                        waldingerTableToExport.Columns.Add("YieldSampleFreq");
-                        waldingerTableToExport.Columns.Add("YieldSampleCt");
+                        waldingerTableToExport.Columns.Add("Flange #");
+                        waldingerTableToExport.Columns.Add("Final Torque Step (#)");
+                        waldingerTableToExport.Columns.Add("Fastener #");
+                        waldingerTableToExport.Columns.Add("Flange # - System Abreviation - Size");
+                        waldingerTableToExport.Columns.Add("Family");
+                        waldingerTableToExport.Columns.Add("Time Stamp");
+                        waldingerTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        waldingerTableToExport.Columns.Add("Final Angle");
+                        waldingerTableToExport.Columns.Add("Pass / Fail");
+                        waldingerTableToExport.Columns.Add("Torque Units");
+                        waldingerTableToExport.Columns.Add("Target Torque");
                         foreach (var rundownRow in waldingerTableQuery)
                         {
                             waldingerTableToExport.Rows.Add(
-                                rundownRow.RundownId,
                                 rundownRow.SeqId,
                                 rundownRow.StepNumber,
-                                rundownRow.StepID,
                                 rundownRow.FastenerNum,
-                                rundownRow.Barcode,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
-                                rundownRow.CycleCount,
-                                rundownRow.IsRerun,
                                 rundownRow.PeakTorque,
                                 rundownRow.FinalAngle,
-                                rundownRow.Good,
-                                rundownRow.YieldPointTorque,
-                                rundownRow.YieldPointAngle,
-                                rundownRow.SelfTapTorque,
-                                rundownRow.StopAngle,
-                                rundownRow.GraphFile,
-                                rundownRow.ToolSerialNum,
-                                rundownRow.ToolModelNum,
+                                rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TorqueSpec,
-                                rundownRow.TargetTorque,
-                                rundownRow.HighTqLim,
-                                rundownRow.LowTqLim,
-                                rundownRow.ThresholdTk,
-                                rundownRow.CtlRefTq,
-                                rundownRow.DownShiftTk,
-                                rundownRow.DownShiftSpd,
-                                rundownRow.RunDownSpd,
-                                rundownRow.TorqueFilter,
-                                rundownRow.AngleEnable,
-                                rundownRow.TargetAng,
-                                rundownRow.Ang_H,
-                                rundownRow.Ang_L,
-                                rundownRow.PreFasThres,
-                                rundownRow.YieldTurnAngle,
-                                rundownRow.YieldDurationAngle,
-                                rundownRow.YieldRatio,
-                                rundownRow.YieldSampleFreq,
-                                rundownRow.YieldSampleCt
+                                rundownRow.TargetTorque
                             );
                         }
-                        wb.Worksheets.Add(waldingerTableToExport, "Waldinger");
+                        ws.Cell("A4").InsertTable(waldingerTableToExport);
+                        rngTitle = ws.Range("A4:K4");
+                        rngTitle.Style.Font.Bold = true;
+                        rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedWaldingerRows = true;
                     }
                 }
@@ -321,13 +275,29 @@ namespace DS7TrqCartWpf
         private void GenerateSequenceExcelDataTables()
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
-            /*DataTable fullRundownsTable = App.RunSeqModel.RundownsTable;
-            System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(fullRundownsTable, MyProject.Forms.fAdo.RundownsStorageCtl.Recordset);
-
-            fullRundownsTable.Rows.Add(fullRundownsTable.NewRow());*/
 
             XLWorkbook wb = new XLWorkbook();
+
+            var ws = wb.Worksheets.Add("Cupertino");
+
+            ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
+            ws.Range("A1:K1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:K1");
+            rngTitle.Style.Font.Bold = true;
+
+            rngTitle = ws.Range("A2");
+            ws.Cells("A2").Value = "Project / Building";
+            rngTitle.Style.Font.Bold = true;
+
+            rngTitle = ws.Range("A3");
+            ws.Cells("A3").Value = "Equipment / System";
+            rngTitle.Style.Font.Bold = true;
+
+            ws.Cells("B2").Value = cmbProgram.Text;
+            ws.Cells("B3").Value = cmbAssemblyStations.Text;
+            rngTitle = ws.Range("B2:B3");
+            rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
+
             string waldinger_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             waldingerTable = rundownsTable.Select(waldinger_query).Length > 0 ? rundownsTable.Select(waldinger_query).CopyToDataTable() : null;
 
@@ -438,96 +408,37 @@ namespace DS7TrqCartWpf
                     if (waldingerTableQuery.Count() > 0)
                     {
                         waldingerTableToExport = new DataTable();
-                        waldingerTableToExport.Columns.Add("RundownId");
-                        waldingerTableToExport.Columns.Add("SeqId");
-                        waldingerTableToExport.Columns.Add("Step#");
-                        waldingerTableToExport.Columns.Add("StepID");
-                        waldingerTableToExport.Columns.Add("FastenerNum");
-                        waldingerTableToExport.Columns.Add("Barcode");
-                        waldingerTableToExport.Columns.Add("Category4Label");
-                        waldingerTableToExport.Columns.Add("Description");
-                        waldingerTableToExport.Columns.Add("Timestamp");
-                        waldingerTableToExport.Columns.Add("CycleCount");
-                        waldingerTableToExport.Columns.Add("IsRerun");
-                        waldingerTableToExport.Columns.Add("PeakTorque");
-                        waldingerTableToExport.Columns.Add("FinalAngle");
-                        waldingerTableToExport.Columns.Add("Good");
-                        waldingerTableToExport.Columns.Add("YieldPointTorque");
-                        waldingerTableToExport.Columns.Add("YieldPointAngle");
-                        waldingerTableToExport.Columns.Add("SelfTapTorque");
-                        waldingerTableToExport.Columns.Add("StopAngle");
-                        waldingerTableToExport.Columns.Add("GraphFile");
-                        waldingerTableToExport.Columns.Add("ToolSerialNum");
-                        waldingerTableToExport.Columns.Add("ToolModelNum");
-                        waldingerTableToExport.Columns.Add("TorqueUnits");
-                        waldingerTableToExport.Columns.Add("TorqueSpec");
-                        waldingerTableToExport.Columns.Add("TargetTorque");
-                        waldingerTableToExport.Columns.Add("HighTqLim");
-                        waldingerTableToExport.Columns.Add("LowTqLim");
-                        waldingerTableToExport.Columns.Add("ThresholdTk");
-                        waldingerTableToExport.Columns.Add("CtlRefTq");
-                        waldingerTableToExport.Columns.Add("DownShiftTk");
-                        waldingerTableToExport.Columns.Add("DownShiftSpd");
-                        waldingerTableToExport.Columns.Add("RunDownSpd");
-                        waldingerTableToExport.Columns.Add("TorqueFilter");
-                        waldingerTableToExport.Columns.Add("AngleEnable");
-                        waldingerTableToExport.Columns.Add("TargetAng");
-                        waldingerTableToExport.Columns.Add("Ang_H");
-                        waldingerTableToExport.Columns.Add("Ang_L");
-                        waldingerTableToExport.Columns.Add("PreFasThres");
-                        waldingerTableToExport.Columns.Add("YieldTurnAngle");
-                        waldingerTableToExport.Columns.Add("YieldDurationAngle");
-                        waldingerTableToExport.Columns.Add("YieldRatio");
-                        waldingerTableToExport.Columns.Add("YieldSampleFreq");
-                        waldingerTableToExport.Columns.Add("YieldSampleCt");
+                        waldingerTableToExport.Columns.Add("Flange #");
+                        waldingerTableToExport.Columns.Add("Final Torque Step (#)");
+                        waldingerTableToExport.Columns.Add("Fastener #");
+                        waldingerTableToExport.Columns.Add("Flange # - System Abreviation - Size");
+                        waldingerTableToExport.Columns.Add("Family");
+                        waldingerTableToExport.Columns.Add("Time Stamp");
+                        waldingerTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        waldingerTableToExport.Columns.Add("Final Angle");
+                        waldingerTableToExport.Columns.Add("Pass / Fail");
+                        waldingerTableToExport.Columns.Add("Torque Units");
+                        waldingerTableToExport.Columns.Add("Target Torque");
                         foreach (var rundownRow in waldingerTableQuery)
                         {
                             waldingerTableToExport.Rows.Add(
-                                rundownRow.RundownId,
                                 rundownRow.SeqId,
                                 rundownRow.StepNumber,
-                                rundownRow.StepID,
                                 rundownRow.FastenerNum,
-                                rundownRow.Barcode,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
-                                rundownRow.CycleCount,
-                                rundownRow.IsRerun,
                                 rundownRow.PeakTorque,
                                 rundownRow.FinalAngle,
-                                rundownRow.Good,
-                                rundownRow.YieldPointTorque,
-                                rundownRow.YieldPointAngle,
-                                rundownRow.SelfTapTorque,
-                                rundownRow.StopAngle,
-                                rundownRow.GraphFile,
-                                rundownRow.ToolSerialNum,
-                                rundownRow.ToolModelNum,
+                                rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TorqueSpec,
-                                rundownRow.TargetTorque,
-                                rundownRow.HighTqLim,
-                                rundownRow.LowTqLim,
-                                rundownRow.ThresholdTk,
-                                rundownRow.CtlRefTq,
-                                rundownRow.DownShiftTk,
-                                rundownRow.DownShiftSpd,
-                                rundownRow.RunDownSpd,
-                                rundownRow.TorqueFilter,
-                                rundownRow.AngleEnable,
-                                rundownRow.TargetAng,
-                                rundownRow.Ang_H,
-                                rundownRow.Ang_L,
-                                rundownRow.PreFasThres,
-                                rundownRow.YieldTurnAngle,
-                                rundownRow.YieldDurationAngle,
-                                rundownRow.YieldRatio,
-                                rundownRow.YieldSampleFreq,
-                                rundownRow.YieldSampleCt
+                                rundownRow.TargetTorque
                             );
                         }
-                        wb.Worksheets.Add(waldingerTableToExport, "Waldinger");
+                        ws.Cell("A5").InsertTable(waldingerTableToExport);
+                        rngTitle = ws.Range("A5:K5");
+                        rngTitle.Style.Font.Bold = true;
+                        rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedWaldingerRows = true;
                     }
                 }
@@ -570,6 +481,22 @@ namespace DS7TrqCartWpf
             header.Text = "Data collected for Build = \"" + App.RunSeqCtrl.CurrBuild + "\"";
             RefreshDataTable();
 
+        }
+
+        private void cmbProgram_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            modDatabase.CreateNewLogFile("Selection");
+            modDatabase.AppendLogString(string.Format("enter: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+            if (cmbAssemblyStations.SelectedItem == null)
+            {
+                ((ComboBox)sender).SelectedIndex = App.RunSeqCtrl.cmbProgram.SelectedIndex;
+                buildingLabel = ((ComboBox)sender).SelectedItem.ToString();
+            }
+            else
+            {
+                buildingLabel = cmbProgram.SelectedItem.ToString();
+            }
+            modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
         }
 
         private void cmbAssemblyStations_SelectionChanged(object sender, SelectionChangedEventArgs e)
