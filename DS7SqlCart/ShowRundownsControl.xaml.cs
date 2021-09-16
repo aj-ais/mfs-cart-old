@@ -233,7 +233,7 @@ namespace DS7TrqCartWpf
                         foreach (var rundownRow in waldingerTableQuery)
                         {
                             waldingerTableToExport.Rows.Add(
-                                rundownRow.SeqId,
+                                rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
@@ -408,7 +408,7 @@ namespace DS7TrqCartWpf
                         waldingerTableToExport = new DataTable();
                         waldingerTableToExport.Columns.Add("Flange #");
                         waldingerTableToExport.Columns.Add("Fastener #");
-                        waldingerTableToExport.Columns.Add("Flange # - System Abreviation - Size");
+                        waldingerTableToExport.Columns.Add("Flange # - System Abbreviation - Size");
                         waldingerTableToExport.Columns.Add("Family");
                         waldingerTableToExport.Columns.Add("Time Stamp");
                         waldingerTableToExport.Columns.Add("Peak / Final Torque (Actual)");
@@ -419,7 +419,7 @@ namespace DS7TrqCartWpf
                         foreach (var rundownRow in waldingerTableQuery)
                         {
                             waldingerTableToExport.Rows.Add(
-                                rundownRow.SeqId,
+                                rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
