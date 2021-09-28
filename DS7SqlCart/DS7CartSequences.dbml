@@ -43,6 +43,7 @@
       <Column Name="UPC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="FNA" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="SSMA_TimeStamp" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Column Name="ImageFilePath" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Association Name="Sequence_Step" Member="Sequence" ThisKey="SeqID" OtherKey="SeqID" Type="Sequence" IsForeignKey="true" />
     </Type>
   </Table>

@@ -18,6 +18,9 @@ using System.Windows.Shapes;
 using Microsoft.VisualBasic.Compatibility.VB6;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using Microsoft.Win32;
+using System.IO;
+using DS7TrqCartSql;
 
 namespace DS7TrqCartWpf
 {
@@ -252,6 +255,7 @@ namespace DS7TrqCartWpf
                 model.FastPartNumber = aStep.FastenerPartNum.ToString();
                 model.UPC = aStep.UPC.ToString();
                 model.FNA = aStep.FNA.ToString();
+                model.ImageFilePath = aStep.ImageFilePath == null ? "" : aStep.ImageFilePath.ToString();
                 double HighTqLim = Convert.ToDouble(aStep.HighTqLim);
                 model.HighTorque = fRunSeqForm.FmtTorque(HighTqLim);
                 double TargetTorque = Convert.ToDouble(aStep.TargetTorque);
@@ -291,6 +295,7 @@ namespace DS7TrqCartWpf
                 model.NumFastenersRequired = string.Empty;
                 model.UPC = string.Empty;
                 model.FNA = string.Empty;
+                model.ImageFilePath = string.Empty;
                 model.HighTorque = string.Empty;
                 model.TargetTorque = string.Empty;
                 model.LowTorque = string.Empty;
@@ -510,6 +515,7 @@ namespace DS7TrqCartWpf
                 aStep.FastenerPartNum = model.FastPartNumber;
                 aStep.UPC = model.UPC;
                 aStep.FNA = model.FNA;
+                aStep.ImageFilePath = model.ImageFilePath;
                 aStep.HighTqLim = (float)Convert.ToDouble(model.HighTorque);
                 aStep.TargetTorque = (float)Convert.ToDouble(model.TargetTorque);
                 aStep.LowTqLim = (float)Convert.ToDouble(model.LowTorque);
@@ -599,6 +605,7 @@ namespace DS7TrqCartWpf
             }
             model.UPC = "";
             model.FNA = "";
+            model.ImageFilePath = "";
             model.HighTorque = "6.0";
             model.TargetTorque = "5.0";
             model.LowTorque = "4.0";
@@ -637,6 +644,38 @@ namespace DS7TrqCartWpf
             stepTable.SelectedIndex = maxStepNumber - 1;
 
             LoadStep(aStep);
+        }
+
+        private void BtnBrowseImage_Click(object sender, RoutedEventArgs e)
+        {
+            /*OpenFileDialog openFileDialog = new OpenFileDialog();
+            if (openFileDialog.ShowDialog() == true)
+            {
+                if (openFileDialog.FileName == null || openFileDialog.FileName.Length == 0)
+                {
+                    model.ImageFilePath = null;
+                    txtImageFilePath.Text = null;
+                } else
+                {
+                    model.ImageFilePath = openFileDialog.FileName;
+                    txtImageFilePath.Text = openFileDialog.FileName;
+                }
+            }*/
+            using (var fbd = new System.Windows.Forms.FolderBrowserDialog())
+            {
+                if (model.ImageFilePath != null && model.ImageFilePath.Length > 0)
+                {
+                    fbd.SelectedPath = model.ImageFilePath;
+                }
+                System.Windows.Forms.DialogResult result = fbd.ShowDialog();
+
+                if (result == System.Windows.Forms.DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath))
+                {
+                    model.ImageFilePath = fbd.SelectedPath;
+                    txtImageFilePath.Text = fbd.SelectedPath;
+                    //string[] files = Directory.GetFiles(fbd.SelectedPath);
+                }
+            }
         }
 
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
@@ -736,6 +775,7 @@ namespace DS7TrqCartWpf
             ClipBoard.FastPartNum = model.FastPartNumber;
             ClipBoard.UPC = model.UPC;
             ClipBoard.FNA = model.FNA;
+            ClipBoard.ImageFilePath = model.ImageFilePath;
             ClipBoard.HighTqLim = model.HighTorque;
             ClipBoard.TargetTq = model.TargetTorque;
             ClipBoard.LowTqLim = model.LowTorque;
@@ -767,6 +807,7 @@ namespace DS7TrqCartWpf
             model.FastPartNumber = ClipBoard.FastPartNum.ToString();
             model.UPC = ClipBoard.UPC.ToString();
             model.FNA = ClipBoard.FNA.ToString();
+            model.ImageFilePath = ClipBoard.ImageFilePath.ToString();
             model.HighTorque = ClipBoard.HighTqLim.ToString();
             model.TargetTorque = ClipBoard.TargetTq.ToString();
             model.LowTorque = ClipBoard.LowTqLim.ToString();

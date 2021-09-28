@@ -9,7 +9,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace DS7TrqCartWpf
+namespace DS7TrqCartSql
 {
 	using System.Data.Linq;
 	using System.Data.Linq.Mapping;
@@ -471,6 +471,8 @@ namespace DS7TrqCartWpf
 		
 		private System.Data.Linq.Binary _SSMA_TimeStamp;
 		
+		private string _ImageFilePath;
+		
 		private EntityRef<Sequence> _Sequence;
 		
     #region Extensibility Method Definitions
@@ -527,6 +529,8 @@ namespace DS7TrqCartWpf
     partial void OnFNAChanged();
     partial void OnSSMA_TimeStampChanging(System.Data.Linq.Binary value);
     partial void OnSSMA_TimeStampChanged();
+    partial void OnImageFilePathChanging(string value);
+    partial void OnImageFilePathChanged();
     #endregion
 		
 		public Step()
@@ -1035,6 +1039,26 @@ namespace DS7TrqCartWpf
 					this._SSMA_TimeStamp = value;
 					this.SendPropertyChanged("SSMA_TimeStamp");
 					this.OnSSMA_TimeStampChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImageFilePath", DbType="NVarChar(MAX)", UpdateCheck=UpdateCheck.WhenChanged)]
+		public string ImageFilePath
+		{
+			get
+			{
+				return this._ImageFilePath;
+			}
+			set
+			{
+				if ((this._ImageFilePath != value))
+				{
+					this.OnImageFilePathChanging(value);
+					this.SendPropertyChanging();
+					this._ImageFilePath = value;
+					this.SendPropertyChanged("ImageFilePath");
+					this.OnImageFilePathChanged();
 				}
 			}
 		}

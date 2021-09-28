@@ -139,6 +139,10 @@
                         <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="# of Fasteners" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="2" Grid.Column="2" x:Name="txtFasteners" Text="{Binding NumFastenersRequired}"/>
 
+                        <TextBlock Grid.Row="2" Grid.Column="3" Text="Image Path" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="2" Grid.Column="4" Grid.ColumnSpan="2" x:Name="txtImageFilePath" IsReadOnly="True" Text="{Binding ImageFilePath}"/>
+                        <Button Grid.Row="2" Grid.Column="6" FontWeight="DemiBold" x:Name="btnBrowseImage" Content="Browse" Click="BtnBrowseImage_Click"/>
+
                         <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Specification" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="3" Grid.Column="2" x:Name="txtFastPasrtNumber" Text="{Binding FastPartNumber}"/>
 

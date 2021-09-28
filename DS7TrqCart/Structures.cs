@@ -100,6 +100,8 @@ namespace DS7Cart
         public string UPC;
         // FNA (for GM)
         public string FNA;
+        // Image File Path
+        public string ImageFilePath;
         // Torque Units
         public string TorqueUnits;
         // # of Fasteners reqd for step
@@ -219,6 +221,7 @@ namespace DS7Cart
         public object CPSC;
         public object UPC;
         public object FNA;
+        public object ImageFilePath;
         public object Sheet;
         public object Option1;
         public object Option2;

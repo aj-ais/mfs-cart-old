@@ -41,6 +41,7 @@ namespace DS7TrqCartWpf
         private string currentStep;
         private string ctldStepDescription;
         private string numFastenersRequired;
+        private string imageFilePath;
         private string fastPartNumber;
         private string upc;
 
@@ -274,6 +275,19 @@ namespace DS7TrqCartWpf
             {
                 numFastenersRequired = value;
                 OnPropertyChanged("numFastenersRequired");
+            }
+        }
+
+        public string ImageFilePath
+        {
+            get
+            {
+                return imageFilePath;
+            }
+            set
+            {
+                imageFilePath = value;
+                OnPropertyChanged("imageFilePath");
             }
         }
 

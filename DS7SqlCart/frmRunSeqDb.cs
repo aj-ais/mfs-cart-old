@@ -19,6 +19,7 @@ using DS7Cart;
 using System.Windows.Controls;
 using System.Windows;
 using System.Collections.ObjectModel;
+using DS7TrqCartSql;
 
 namespace DS7TrqCartWpf
 {
@@ -242,6 +243,7 @@ namespace DS7TrqCartWpf
 
                     Steps[st].UPC = aStep.UPC;
                     Steps[st].FNA = aStep.FNA;
+                    Steps[st].ImageFilePath = aStep.ImageFilePath;
                     Steps[st].TorqueUnits = aStep.TorqueUnits;
                     Steps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners??0);
 
