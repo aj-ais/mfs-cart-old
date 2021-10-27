@@ -189,13 +189,14 @@
 
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" >
             <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
+                <ColumnDefinition Width="300*"/>
+                <ColumnDefinition Width="300*"/>
+                <ColumnDefinition Width="300*"/>
             </Grid.ColumnDefinitions>
             <!--<ScrollViewer  Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
-            <DataGrid Name="stepTable" Grid.Row="0"   
+            <DataGrid Name="stepTable" Grid.Row="0"  Grid.Column="0"  
                 AutoGenerateColumns="False"    
+                RowHeight="80"
                 ItemsSource="{Binding Path=StepTable}"    
                 CanUserResizeRows="False"
                 CanUserSortColumns="False"
@@ -205,7 +206,7 @@
                 SelectionChanged="stepTable_SelectionChanged">
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="10*"/>
+                    <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="30*"/>
                     <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="70*">
                         <DataGridTextColumn.HeaderTemplate>
                             <DataTemplate>
@@ -213,10 +214,10 @@
                             </DataTemplate>
                         </DataGridTextColumn.HeaderTemplate>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Header="Reqd #" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="15*"/>
-                    <DataGridTextColumn Header="Done #" Binding="{Binding Path=Done}" IsReadOnly="True" Width="15*"/>
+                    <DataGridTextColumn Header="Reqd #" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="45*"/>
+                    <DataGridTextColumn Header="Done #" Binding="{Binding Path=Done}" IsReadOnly="True" Width="45*"/>
                     <!--<DataGridTextColumn Header="Step Done" Binding="{Binding Path=StepDone}" IsReadOnly="True" Width="120"/>-->
-                    <DataGridTemplateColumn Header="Step Done" Width="15*">
+                    <DataGridTemplateColumn Header="Step Done" Width="110*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Image Source="{Binding Path=StepDone}"/>
