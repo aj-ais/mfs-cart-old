@@ -926,15 +926,7 @@ namespace DS7Cart
 
         private double GetTargetTorque4Fastener(bool isNOProt, string trqUnits)
         {
-            double Torque; 
-            if (isNOProt)
-            {
-                Torque = float.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString());
-            }
-            else
-            {
-                Torque = float.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString());
-            }
+            double Torque = float.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString()); 
             if (Torque < Convert.ToInt64(Steps[Seq.Step_Renamed].LowTqLim))
             {
                 Torque = Convert.ToInt64(Steps[Seq.Step_Renamed].HighTqLim);
