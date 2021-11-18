@@ -141,6 +141,9 @@ namespace DS7Cart
             // Current path for Barcode files
             public string BarcodeDataPath;
 
+            // Current path for Image files
+            public string ImageDataPath;
+
             public string ConfigDataPath;
             // Current path for Tool Library files   Added 3-11-2003 TH.
             public string ToolsNetDataPath;
@@ -673,6 +676,7 @@ namespace DS7Cart
             GenCfg.SeqLibPath = appDataFolderPath + "\\Sequence\\";
             GenCfg.BuildDataPath = appDataFolderPath + "\\History\\";
             GenCfg.BarcodeDataPath = appDataFolderPath + "\\Barcodes\\";
+            GenCfg.ImageDataPath = appDataFolderPath + "\\Images\\";
             GenCfg.ToolsNetDataPath = appDataFolderPath + "\\";
             GenCfg.ConfigDataPath = appDataFolderPath + "\\";
 

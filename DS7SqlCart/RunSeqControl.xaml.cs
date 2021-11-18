@@ -444,8 +444,35 @@ namespace DS7TrqCartWpf
             }
             else
             {
-                _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\{nFasteners}Bolts_Flange_Torque_Display\\";
-                _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                string fastener_bolt_default_image_path = $"{CartConfig.GenCfg.ImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                string fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.ImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+
+                if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                } 
+                else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
+                }
+                else
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = null;
+                }
+
+                if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                {
+                    string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                    if (System.IO.File.Exists(fastener_file_path))
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                    }
+                    else
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = null;
+                    }
+                }
             }
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
@@ -1438,7 +1465,11 @@ namespace DS7TrqCartWpf
 
             Dispatcher.BeginInvoke((Action)delegate ()
             {
-                string aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                string aPath = null;
+                if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                {
+                    aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                }
                 Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})", RegexOptions.IgnoreCase);
                 // Select by sequence or fastener
                 if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
