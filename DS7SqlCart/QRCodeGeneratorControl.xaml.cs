@@ -77,7 +77,7 @@ namespace DS7TrqCartSql
             e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", 12), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+            e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", 10), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
 
             e.Graphics.Flush();
         }
