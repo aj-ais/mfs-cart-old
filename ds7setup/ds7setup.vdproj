@@ -159,6 +159,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_0F9B7BB7DB24D1E7BFC6849F775EE470"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_0FF22FCB6A585C048C7903EBE99645EB"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -671,6 +677,12 @@
         {
         "MsmKey" = "8:_549EB9F790180E3904B228224F6E74D9"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_54DC42D0EF484E17A4BA8FAE4E181A20"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1785,12 +1797,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_982DA4F8D4AB463B8ADD520744B49E5A"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_992AE961BA023016EBBD621F91E3E27D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1983,12 +1989,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_ABF0C0DE9DC44B96A14089434169BF7E"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_AC4F95127D68E1F43AB1B6A69FC732AE"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -2139,6 +2139,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_C7158539E1894D7BA9CA9E85FD9C2E8E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_C894528EC9A44CF4BBB4EDF5E50FE2E8"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2147,12 +2153,6 @@
         {
         "MsmKey" = "8:_C9B8EF5DC721A3DFE62B418BF91A30C4"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_CA08CA0FAADA8C5DAC0755B1405287CC"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2596,7 +2596,7 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_CA08CA0FAADA8C5DAC0755B1405287CC"
+        "OwnerKey" = "8:_0F9B7BB7DB24D1E7BFC6849F775EE470"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -3766,6 +3766,37 @@
                     }
                 }
             "SourcePath" = "8:System.ComponentModel.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0F9B7BB7DB24D1E7BFC6849F775EE470"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
+                "ScatterAssemblies"
+                {
+                    "_0F9B7BB7DB24D1E7BFC6849F775EE470"
+                    {
+                    "Name" = "8:XSoftOpen.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -5816,6 +5847,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_54DC42D0EF484E17A4BA8FAE4E181A20"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Sequence\\CT2 Database\\Empty Database Updated\\DS7CartSequences.mdf"
+            "TargetName" = "8:DS7CartSequences.mdf"
+            "Tag" = "8:"
+            "Folder" = "8:_2229379F8C0D4F099D67712CC541CDEC"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5516188A74714EEABE716E22117767B0"
@@ -8301,26 +8352,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_982DA4F8D4AB463B8ADD520744B49E5A"
-            {
-            "SourcePath" = "8:C:\\ProgramData\\DS7Cart2\\Sequence\\DS7CartSequences.mdf"
-            "TargetName" = "8:DS7CartSequences.mdf"
-            "Tag" = "8:"
-            "Folder" = "8:_2229379F8C0D4F099D67712CC541CDEC"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_992AE961BA023016EBBD621F91E3E27D"
             {
             "AssemblyRegister" = "3:1"
@@ -9139,26 +9170,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_ABF0C0DE9DC44B96A14089434169BF7E"
-            {
-            "SourcePath" = "8:C:\\ProgramData\\DS7Cart2\\Sequence\\DS7CARTSEQUENCES_log.ldf"
-            "TargetName" = "8:DS7CARTSEQUENCES_log.ldf"
-            "Tag" = "8:"
-            "Folder" = "8:_2229379F8C0D4F099D67712CC541CDEC"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_AC4F95127D68E1F43AB1B6A69FC732AE"
             {
             "AssemblyRegister" = "3:1"
@@ -9771,6 +9782,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C7158539E1894D7BA9CA9E85FD9C2E8E"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Sequence\\CT2 Database\\Empty Database Updated\\DS7CARTSEQUENCES_log.ldf"
+            "TargetName" = "8:DS7CARTSEQUENCES_log.ldf"
+            "Tag" = "8:"
+            "Folder" = "8:_2229379F8C0D4F099D67712CC541CDEC"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C894528EC9A44CF4BBB4EDF5E50FE2E8"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\MSB_CB_Panel_Torque_Display\\C_Phase_MSB-9.png"
@@ -9805,37 +9836,6 @@
                     }
                 }
             "SourcePath" = "8:System.Collections.Concurrent.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_CA08CA0FAADA8C5DAC0755B1405287CC"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
-                "ScatterAssemblies"
-                {
-                    "_CA08CA0FAADA8C5DAC0755B1405287CC"
-                    {
-                    "Name" = "8:XSoftOpen.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -12376,7 +12376,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_9730504B885747D28294A9566CDDEA03"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Debug\\FBCart.exe"
+            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Release\\FBCart.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -12404,7 +12404,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D0D77C3DD3FA48ED834AA57A489AFC68"
             {
-            "SourcePath" = "8:..\\x64\\Debug\\XSoftOpen.dll"
+            "SourcePath" = "8:..\\x64\\Release\\XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
