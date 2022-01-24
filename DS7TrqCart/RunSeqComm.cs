@@ -44,7 +44,8 @@ namespace DS7Cart
         public Action onSendCartStepParameters;
         public Action<short> onSelectPsetByMID18;
         public Action<float, float, string, int, string> synchrStoreRundownResults;
-        public Action<string, string, string> onActivateSeqId; 
+        public Action<string, DS7TrqCartWpf.RunSequenceDropdownType> onActivateEquipmentTypeOrEquipment;
+        public Action<string, string, string, string, string, DS7TrqCartWpf.RunSequenceDropdownType> onActivateSeqId; 
 
         public Action<Delegate> doBeginInvoke;
         public Action<Delegate> doInvoke;
@@ -1499,10 +1500,18 @@ namespace DS7Cart
             return true;
         }
 
+        public bool SelectSequenceByEquipmentTypeOrEquipment(string equipmentOrEquipmentType, DS7TrqCartWpf.RunSequenceDropdownType runSequenceDropdownType)
+        {
+            modDatabase.AppendLogString(string.Format("enter: SelectSequenceByEquipmentTypeOrEquipment() {0} {1} {2}", equipmentOrEquipmentType, "!", "!"));
+            onActivateEquipmentTypeOrEquipment(equipmentOrEquipmentType, runSequenceDropdownType);
+            modDatabase.AppendLogString(string.Format("exit: SelectSequenceByEquipmentTypeOrEquipment() {0} {1} {2}", equipmentOrEquipmentType, "!", "!"));
+            return false;
+        }
+
         public bool SelectSequenceByMID150(string identificator)
         {
             modDatabase.AppendLogString(string.Format("enter: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
-            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*)\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*))|(^\d{1,6}$)");
+            Regex parseRegex = new Regex(@"(?:\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*)\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*)\%([\w\s\-/\\\x22\x27\.\!\:\(\)\#\,\[\]]*))|(^\d{1,6}$)");
 
             //          PS> "%Program-name%Area51%111" -Match '(?:\%([\w\s\-]*)\%([\w\s\-]*))|(^\d{1,6}$)'
             //          True
@@ -1531,16 +1540,16 @@ namespace DS7Cart
             if (matches.Count == 1)
             {
                 GroupCollection groups = matches[0].Groups;
-                if (groups.Count == 4)
+                if (groups.Count == 5)
                 {
-                    if (groups[3].Value.Length > 0)
+                    if (groups[4].Value.Length > 0)
                     {
-                        seqId = groups[3].Value;
+                        seqId = groups[4].Value;
                     }
                     else
                     {
                         cat1Label = groups[1].Value;
-                        cat4Label = groups[2].Value;
+                        cat4Label = $"{groups[2].Value}-{groups[3].Value}";
                     }
                 }
             }
@@ -1549,7 +1558,11 @@ namespace DS7Cart
                 cat1Label = identificator;
             }
 
-            onActivateSeqId(seqId, cat1Label, cat4Label);
+            var cat4LabelArray = cat4Label.Contains("-") ? cat4Label.Split('-') : new string[0];
+            var equipmentType = cat4LabelArray.Length > 0 ? cat4LabelArray[0] : "";
+            var equipment = cat4LabelArray.Length > 1 ? string.Join("-", cat4LabelArray.Skip(1)) : "";
+
+            onActivateSeqId(seqId, cat1Label, cat4Label, equipmentType, equipment, DS7TrqCartWpf.RunSequenceDropdownType.AssemblyStations);
 
             modDatabase.AppendLogString(string.Format("exit: SelectSequenceByMID150() {0} {1} {2}", identificator, "!", "!"));
             return false;

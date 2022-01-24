@@ -30,12 +30,14 @@ namespace DS7TrqCartWpf
         private string modelYearLabel;
         private string buildTypeLabel;
         private string areaLabel;
+        private string equipmentLabel;
         private string descriptionLabel;
 
         private string vehicle;
         private string modelYear;
         private string buildType;
         private string area;
+        private string equipment;
         private string description;
 
         private string currentStep;
@@ -153,6 +155,18 @@ namespace DS7TrqCartWpf
                 OnPropertyChanged("AreaLabel");
             }
         }
+        public string EquipmentLabel
+        {
+            get
+            {
+                return equipmentLabel;
+            }
+            set
+            {
+                equipmentLabel = value;
+                OnPropertyChanged("EquipmentLabel");
+            }
+        }
         public string DescriptionLabel
         {
             get
@@ -226,6 +240,18 @@ namespace DS7TrqCartWpf
             {
                 area = value;
                 OnPropertyChanged("Area");
+            }
+        }
+        public string Equipment
+        {
+            get
+            {
+                return equipment;
+            }
+            set
+            {
+                equipment = value;
+                OnPropertyChanged("Equipment");
             }
         }
         public string Description
@@ -539,7 +565,8 @@ namespace DS7TrqCartWpf
             vehicleLabel = "Building";
             modelYearLabel = "";
             buildTypeLabel = "Asset Tag";
-            areaLabel = "Location";
+            areaLabel = "Equipment Type";
+            equipmentLabel = "Equipment";
             descriptionLabel = "Description";
 
             editStepTable = new ObservableCollection<DS7TrqCartWpf.TableModel>();

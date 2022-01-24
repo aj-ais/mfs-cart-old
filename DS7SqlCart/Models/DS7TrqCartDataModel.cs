@@ -26,6 +26,8 @@ namespace DS7TrqCartWpf
         ObservableCollection<string> buildNames;
         ObservableCollection<string> programNames;
         ObservableCollection<string> assemblyStations;
+        ObservableCollection<string> equipmentTypes;
+        ObservableCollection<string> equipments;
 
         ObservableCollection<IPAddresses> ipAddressList;
 
@@ -142,6 +144,32 @@ namespace DS7TrqCartWpf
             }
         }
 
+        public ObservableCollection<string> EquipmentTypes
+        {
+            get
+            {
+                return equipmentTypes;
+            }
+            set
+            {
+                equipmentTypes = new ObservableCollection<string>(value.Distinct());
+                OnPropertyChanged("EquipmentTypes");
+            }
+        }
+
+        public ObservableCollection<string> Equipments
+        {
+            get
+            {
+                return equipments;
+            }
+            set
+            {
+                equipments = value;
+                OnPropertyChanged("Equipments");
+            }
+        }
+
         public ObservableCollection<IPAddresses> IPAddressList
         {
             get
@@ -227,6 +255,8 @@ namespace DS7TrqCartWpf
         private string newBuildName;
         private string selectedProgramName;
         private string selectedAssemblyStationName;
+        private string selectedEquipmentTypeName;
+        private string selectedEquipmentName;
         private string runButtonText;
         private string runButtonImagePath;
         private string instructionBox;
@@ -541,6 +571,32 @@ namespace DS7TrqCartWpf
             }
         }
 
+        public string SelectedEquipmentTypeName
+        {
+            get
+            {
+                return selectedEquipmentTypeName;
+            }
+            set
+            {
+                selectedEquipmentTypeName = value;
+                OnPropertyChanged("SelectedEquipmentTypeName");
+            }
+        }
+
+        public string SelectedEquipmentName
+        {
+            get
+            {
+                return selectedEquipmentName;
+            }
+            set
+            {
+                selectedEquipmentName = value;
+                OnPropertyChanged("SelectedEquipmentName");
+            }
+        }
+
         public DataTable RundownsTable
         {
             get
@@ -575,6 +631,8 @@ namespace DS7TrqCartWpf
             buildNames = new ObservableCollection<string>();
             programNames = new ObservableCollection<string>();
             assemblyStations = new ObservableCollection<string>();
+            equipmentTypes = new ObservableCollection<string>();
+            equipments = new ObservableCollection<string>();
 
             IPAddressList = new ObservableCollection<IPAddresses>();
             RundownsTable = new DataTable();

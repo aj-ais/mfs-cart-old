@@ -53,17 +53,21 @@
                             <RowDefinition/>
                             <RowDefinition />
                             <RowDefinition />
+                            <RowDefinition />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition/>
                             <ColumnDefinition/>
+                            <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Grid.Row="0" Text="Location" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4"/>
-                        <ComboBox x:Name="cmbBuildNames" Grid.Column="1" Grid.Row="0" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=BuildNames}" SelectedItem="{Binding Path=SelectedBuildName}" LostFocus="cmbBuildNames_LostFocus" KeyDown="cmbBuildNames_KeyDown" SelectionChanged="cmbBuildNames_SelectionChanged" IsEnabled="False" IsEditable="False" Text="{Binding NewBuildName}"/>
+                        <ComboBox x:Name="cmbBuildNames" Grid.Column="1" Grid.Row="0" Height="19.5" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=BuildNames}" SelectedItem="{Binding Path=SelectedBuildName}" LostFocus="cmbBuildNames_LostFocus" KeyDown="cmbBuildNames_KeyDown" SelectionChanged="cmbBuildNames_SelectionChanged" IsEnabled="False" IsEditable="False" Text="{Binding NewBuildName}"/>
                         <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Torque Schedule"/>
-                        <ComboBox Visibility="Visible" x:Name="cmbProgram" Grid.Column="1" Grid.Row="1" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=ProgramNames}" SelectedItem="{Binding Path=SelectedProgramName}" SelectionChanged="cmbProgram_SelectionChanged"/>
-                        <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Torque Number"/>
-                        <ComboBox Visibility="Visible" x:Name="cmbAssemblyStations" Grid.Column="1" Grid.Row="2" Height="26" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=AssemblyStations}" SelectedItem="{Binding Path=SelectedAssemblyStationName}" SelectionChanged="cmbAssemblyStations_SelectionChanged"/>
+                        <ComboBox Visibility="Visible" x:Name="cmbProgram" Grid.Column="1" Grid.Row="1" Height="19.5" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=ProgramNames}" SelectedItem="{Binding Path=SelectedProgramName}" SelectionChanged="cmbProgram_SelectionChanged"/>
+                        <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Equipment Type"/>
+                        <ComboBox Visibility="Visible" x:Name="cmbEquipmentType" Grid.Column="1" Grid.Row="2" Height="19.5" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=EquipmentTypes}" SelectedItem="{Binding Path=SelectedEquipmentTypeName}" SelectionChanged="cmbEquipmentType_SelectionChanged"/>
+                        <TextBlock Visibility="Visible" Grid.Column="0" Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0.5,0.4" Text="Equipment"/>
+                        <ComboBox Visibility="Visible" x:Name="cmbEquipment" Grid.Column="1" Grid.Row="3" Height="19.5" Margin="0.5,0,-0.4,0.4" VerticalAlignment="Bottom" ItemsSource="{Binding Path=Equipments}" SelectedItem="{Binding Path=SelectedEquipmentName}" SelectionChanged="cmbEquipment_SelectionChanged"/>
                         <TextBox Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,0,0,0" x:Name="qrCodeScanTextBox"/>
                     </Grid>
                 </Border>

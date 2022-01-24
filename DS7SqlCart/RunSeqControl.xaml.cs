@@ -69,6 +69,10 @@ namespace DS7TrqCartWpf
         public string CurrSeqCat3;
         // Category4 string - CurrStation
         public string CurrSeqCat4;
+        // EquipmentType string - CurrEquipmentType
+        public string CurrEquipmentType;
+        // Equipment string - CurrEquipment
+        public string CurrEquipment;
 
         // Current GM torque strategy
         public short CurrStrategy;
@@ -2153,6 +2157,42 @@ namespace DS7TrqCartWpf
                 });
             });
             modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+        }
+
+        private bool cmbEquipmentType_RebuildInProgress = false;
+
+        private void cmbEquipmentType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbEquipmentType_RebuildInProgress)
+            {
+                return;
+            }
+            modDatabase.AppendLogString(string.Format("enter: cmbEquipmentType_SelectionChanged() {0} {1}", "!", "!"));
+            var obj = Task.Run(() =>
+            {
+                Dispatcher.Invoke((Action)delegate () {
+                    OnEquipmentTypesSelectedIndexChanged();
+                });
+            });
+            modDatabase.AppendLogString(string.Format("exit: cmbEquipmentType_SelectionChanged() {0} {1}", "!", "!"));
+        }
+
+        private bool cmbEquipment_RebuildInProgress = false;
+
+        private void cmbEquipment_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbEquipment_RebuildInProgress)
+            {
+                return;
+            }
+            modDatabase.AppendLogString(string.Format("enter: cmbEquipment_SelectionChanged() {0} {1}", "!", "!"));
+            var obj = Task.Run(() =>
+            {
+                Dispatcher.Invoke((Action)delegate () {
+                    OnEquipmentsSelectedIndexChanged();
+                });
+            });
+            modDatabase.AppendLogString(string.Format("exit: cmbEquipment_SelectionChanged() {0} {1}", "!", "!"));
         }
 
         private bool cmbAssemblyStations_RebuildInProgress = false; 

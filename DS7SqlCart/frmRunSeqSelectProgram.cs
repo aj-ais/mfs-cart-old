@@ -21,12 +21,20 @@ using System.Collections.ObjectModel;
 
 namespace DS7TrqCartWpf
 {
+    public enum RunSequenceDropdownType
+    {
+        AssemblyStations,
+        EquipmentType,
+        Equipment
+    }
 
     public partial class RunSeqControl : UserControl
     {
         private string SelBuild = null;
         private string SelProgram = null;
         private string SelStation = null;
+        private string SelEquipmentType = null;
+        private string SelEquipment = null;
 
         private void UpdateBuildList()
         {
@@ -216,14 +224,24 @@ namespace DS7TrqCartWpf
 
             if ((SelProgram != null && SelProgram != CurrSeqCat1) || SelStation == null || SelStation != CurrSeqCat4 || !String.IsNullOrEmpty(aNewSelection))
             {
-                cmbAssemblyStations_RebuildInProgress = true;
                 SelStation = CurrSeqCat4;
+                SelEquipmentType = CurrEquipmentType;
+                SelEquipment = CurrEquipment;
 
-                _ds7TrqCartDataModel.SelectedProgramName = SelProgram; 
+                _ds7TrqCartDataModel.SelectedProgramName = SelProgram;
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                cmbAssemblyStations_RebuildInProgress = true;
+                cmbEquipmentType_RebuildInProgress = true;
+                cmbEquipment_RebuildInProgress = true;
 
 
                 var AssemblyStations = new ObservableCollection<string>();
-                
+                var EquipmentTypes = new ObservableCollection<string>();
+                var Equipments = new ObservableCollection<string>();
+
                 List<string> aList = ExtractAreasFromSequences(SelProgram);
 
                 foreach (var str in aList)
@@ -233,11 +251,19 @@ namespace DS7TrqCartWpf
                         continue;
                     }
 
+                    var assemblyStationArray = str.Split('-');
                     AssemblyStations.Add(str);
+                    EquipmentTypes.Add(assemblyStationArray[0]);
+                    Equipments.Add(string.Join("-", assemblyStationArray.Skip(1)));
                 }
 
-                _ds7TrqCartDataModel.SelectedAssemblyStationName = null; 
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = null;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = null;
+                _ds7TrqCartDataModel.SelectedEquipmentName = null;
+
                 _ds7TrqCartDataModel.AssemblyStations = AssemblyStations;
+                _ds7TrqCartDataModel.EquipmentTypes = EquipmentTypes;
+                _ds7TrqCartDataModel.Equipments = Equipments;
 
                 int i; 
                 for(i = 0; i < AssemblyStations.Count; ++i)
@@ -250,17 +276,24 @@ namespace DS7TrqCartWpf
 
                 if (i > 0 && i == AssemblyStations.Count)
                 {
-                    SelStation = AssemblyStations[0]; 
+                    SelStation = AssemblyStations[0];
+                    var assemblyStationArray = SelStation.Split('-');
+                    SelEquipmentType = assemblyStationArray[0];
+                    SelEquipment = string.Join("-", assemblyStationArray.Skip(1));
                 }
 
-                cmbAssemblyStations_RebuildInProgress = false;
-
                 _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                cmbAssemblyStations_RebuildInProgress = false;
+                cmbEquipmentType_RebuildInProgress = false;
+                cmbEquipment_RebuildInProgress = false;
 
                 Dispatcher.Invoke((Action)delegate () {
                     if (CurrSeqCat1 != SelProgram || !String.IsNullOrEmpty(aNewSelection))
                     {
-                        InvokeSelectSequenceByMID150(); // it should make CurrSeqCat1 = SelProgram
+                        InvokeSelectSequenceByMID150(RunSequenceDropdownType.AssemblyStations); // it should make CurrSeqCat1 = SelProgram
                     }
                 });
 
@@ -269,22 +302,58 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString("exit: OnSequencesSelectedIndexChanged()");
         }
 
+        public void OnEquipmentTypesSelectedIndexChanged()
+        {
+            modDatabase.AppendLogString("enter: OnEquipmentTypesSelectedIndexChanged()");
+            SelEquipmentType = _ds7TrqCartDataModel.SelectedEquipmentTypeName;
+            if (SelEquipmentType != CurrEquipmentType)
+            {
+                InvokeSelectSequenceByMID150(RunSequenceDropdownType.EquipmentType);
+            }
+            modDatabase.AppendLogString("exit: OnEquipmentTypesSelectedIndexChanged()");
+        }
+
+        public void OnEquipmentsSelectedIndexChanged()
+        {
+            modDatabase.AppendLogString("enter: OnEquipmentsSelectedIndexChanged()");
+            SelEquipment = _ds7TrqCartDataModel.SelectedEquipmentName;
+            if (SelEquipment != CurrEquipment)
+            {
+                InvokeSelectSequenceByMID150(RunSequenceDropdownType.Equipment);
+            }
+            modDatabase.AppendLogString("exit: OnEquipmentsSelectedIndexChanged()");
+        }
+
         public void OnStationsSelectedIndexChanged()
         {
             modDatabase.AppendLogString("enter: OnStationsSelectedIndexChanged()");
             SelStation = _ds7TrqCartDataModel.SelectedAssemblyStationName; 
             if(SelStation != CurrSeqCat4)
             {
-                InvokeSelectSequenceByMID150(); 
+                InvokeSelectSequenceByMID150(RunSequenceDropdownType.AssemblyStations); 
             }
             modDatabase.AppendLogString("exit: OnStationsSelectedIndexChanged()");
         }
 
-        private void InvokeSelectSequenceByMID150()
+        private void InvokeSelectSequenceByMID150(RunSequenceDropdownType dropdownType)
         {
             modDatabase.AppendLogString("enter: InvokeSelectSequenceByMID150()"); 
-
-            SelectSequenceByMID150(String.Format("%{0}%{1}", SelProgram, SelStation));
+            
+            if (dropdownType == RunSequenceDropdownType.AssemblyStations)
+            {
+                SelectSequenceByMID150(String.Format("%{0}%{1}%{2}", SelProgram, SelEquipmentType, SelEquipment));
+            }
+            else
+            {
+                if (dropdownType == RunSequenceDropdownType.EquipmentType)
+                {
+                    SelectSequenceByEquipmentTypeOrEquipment(SelEquipmentType, RunSequenceDropdownType.EquipmentType);
+                }
+                else
+                {
+                    SelectSequenceByEquipmentTypeOrEquipment(SelEquipment, RunSequenceDropdownType.Equipment);
+                }
+            }
 
             Seq.Step_Renamed = 1;
             for (int x = 1; x < ToolLib.ToolInfo.Length; ++x)

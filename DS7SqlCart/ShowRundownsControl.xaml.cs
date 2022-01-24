@@ -59,7 +59,7 @@ namespace DS7TrqCartWpf
             rundownsTable = App.RunSeqModel.RundownsTable;
             DataContext = App.RunSeqModel;
             buildingLabel = App.RunSeqCtrl.cmbProgram.Text;
-            category4Label = App.RunSeqCtrl.cmbAssemblyStations.Text;
+            category4Label = App.RunSeqCtrl.CurrSeqCat4;
         }
 
         private void RefreshDataTable()

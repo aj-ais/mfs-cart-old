@@ -31,21 +31,24 @@
                     <ColumnDefinition Width="100"/>
                     <ColumnDefinition Width="100"/>
                     <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="150"/>
                     <ColumnDefinition Width="80"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="{Binding VehicleLabel}" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" />
                 <TextBlock Text="{Binding ModelYearLabel}" Grid.Row="0" Grid.Column="1" FontWeight="DemiBold" Margin="5,0"/>
                 <TextBlock Text="{Binding BuildTypeLabel}" Grid.Row="0" Grid.Column="2" FontWeight="DemiBold" Margin="5,0"/>
                 <TextBlock Text="{Binding AreaLabel}" Grid.Row="0" Grid.Column="3" FontWeight="DemiBold" Margin="5,0"/>
-                <TextBlock Text="{Binding DescriptionLabel}" Grid.Row="0" Grid.Column="4" FontWeight="DemiBold" Margin="5,0"/>
+                <TextBlock Text="{Binding EquipmentLabel}" Grid.Row="0" Grid.Column="4" FontWeight="DemiBold" Margin="5,0"/>
+                <TextBlock Text="{Binding DescriptionLabel}" Grid.Row="0" Grid.Column="5" FontWeight="DemiBold" Margin="5,0"/>
 
                 <TextBox x:Name="txtVehicle" Grid.Row="1" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" Text="{Binding Vehicle}" IsReadOnly="True" BorderBrush="AliceBlue"/>
                 <TextBox x:Name="txtModelYear" Grid.Row="1" Grid.Column="1" FontWeight="DemiBold" Margin="5,0" Text="{Binding ModelYear}" IsReadOnly="True" BorderBrush="AliceBlue"/>
                 <TextBox x:Name="txtBuildType" Grid.Row="1" Grid.Column="2" FontWeight="DemiBold" Margin="5,0" Text="{Binding BuildType}" IsReadOnly="False" BorderBrush="AliceBlue"/>
                 <TextBox x:Name="txtArea" Grid.Row="1" Grid.Column="3" FontWeight="DemiBold" Margin="5,0" Text="{Binding Area}" IsReadOnly="True" BorderBrush="AliceBlue"/>
-                <TextBox x:Name="txtDescription" Grid.Row="1" Grid.Column="4" FontWeight="DemiBold" Margin="5,0" Text="{Binding Description}" IsReadOnly="True" BorderBrush="AliceBlue"/>
-                <Button x:Name="btnReset" Grid.Row="1" Grid.Column="5" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Reset" Visibility="Collapsed"/>
+                <TextBox x:Name="txtEquipment" Grid.Row="1" Grid.Column="4" FontWeight="DemiBold" Margin="5,0" Text="{Binding Equipment}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <TextBox x:Name="txtDescription" Grid.Row="1" Grid.Column="5" FontWeight="DemiBold" Margin="5,0" Text="{Binding Description}" IsReadOnly="True" BorderBrush="AliceBlue"/>
+                <Button x:Name="btnReset" Grid.Row="1" Grid.Column="6" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Reset" Visibility="Collapsed"/>
             </Grid>
         </GroupBox>
 

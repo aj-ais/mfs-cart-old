@@ -25,10 +25,15 @@ namespace DS7TrqCartWpf
         }
 
 
-
         public bool SelectSequenceByMID150(string identificator)
         {
             return myComm.SelectSequenceByMID150(identificator);
+        }
+
+
+        public bool SelectSequenceByEquipmentTypeOrEquipment(string equipmentOrEquipmentType, RunSequenceDropdownType runSequenceDropdownType)
+        {
+            return myComm.SelectSequenceByEquipmentTypeOrEquipment(equipmentOrEquipmentType, runSequenceDropdownType);
         }
 
 
@@ -170,9 +175,21 @@ namespace DS7TrqCartWpf
                 });
             };
 
-            myComm.onActivateSeqId = delegate (string seqId, string cat1Label, string cat4Label)
+            myComm.onActivateEquipmentTypeOrEquipment = delegate (string equipmentOrEquipmentType, RunSequenceDropdownType dropdownType)
             {
-                LinqActivateSeqID(seqId, cat1Label, cat4Label);
+                if (dropdownType == RunSequenceDropdownType.EquipmentType)
+                {
+                    LinqActivateEquipmentType(equipmentOrEquipmentType);
+                } 
+                else if (dropdownType == RunSequenceDropdownType.Equipment)
+                {
+                    LinqActivateEquipment(equipmentOrEquipmentType);
+                }
+            };
+
+            myComm.onActivateSeqId = delegate (string seqId, string cat1Label, string cat4Label, string equipmentType, string equipment, RunSequenceDropdownType dropdownType)
+            {
+                LinqActivateSeqID(seqId, cat1Label, cat4Label, equipmentType, equipment, dropdownType);
             };
 
             myComm.onGet_SeqIdFromCategory3Label = (string cat3Label) => { 

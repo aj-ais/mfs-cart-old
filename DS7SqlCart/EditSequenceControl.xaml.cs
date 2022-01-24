@@ -114,7 +114,9 @@ namespace DS7TrqCartWpf
                     model.Vehicle = recSequence.Category1Label;
                     model.ModelYear = recSequence.Category2Label;
                     model.BuildType = recSequence.Category3Label;
-                    model.Area = recSequence.Category4Label;
+                    var category4LabelArray = recSequence.Category4Label.Contains('-') ? recSequence.Category4Label.Split('-') : new string[0];
+                    model.Area = category4LabelArray.Length > 0 ? category4LabelArray[0] : "";
+                    model.Equipment = category4LabelArray.Length > 1 ? string.Join("-",category4LabelArray.Skip(1)) : "";
                     model.Description = Regex.Replace(recSequence.Description, "[\r\n]+", "", RegexOptions.Compiled); 
 
 
