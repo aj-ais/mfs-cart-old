@@ -243,6 +243,7 @@ namespace DS7TrqCartWpf
                 var Equipments = new ObservableCollection<string>();
 
                 List<string> aList = ExtractAreasFromSequences(SelProgram);
+                List<string> equipmentList = new List<string>();
 
                 foreach (var str in aList)
                 {
@@ -251,21 +252,19 @@ namespace DS7TrqCartWpf
                         continue;
                     }
 
-                    var assemblyStationArray = str.Split('-');
                     AssemblyStations.Add(str);
-                    EquipmentTypes.Add(assemblyStationArray[0]);
-                    Equipments.Add(string.Join("-", assemblyStationArray.Skip(1)));
+                    var assemblyStationArray = str.Contains("-") ? str.Split('-') : new string[0];
+                    if (assemblyStationArray.Length > 0)
+                    {
+                        EquipmentTypes.Add(assemblyStationArray[0]);
+                    }
                 }
 
-                _ds7TrqCartDataModel.SelectedAssemblyStationName = null;
                 _ds7TrqCartDataModel.SelectedEquipmentTypeName = null;
                 _ds7TrqCartDataModel.SelectedEquipmentName = null;
 
-                _ds7TrqCartDataModel.AssemblyStations = AssemblyStations;
-                _ds7TrqCartDataModel.EquipmentTypes = EquipmentTypes;
-                _ds7TrqCartDataModel.Equipments = Equipments;
+                int i;
 
-                int i; 
                 for(i = 0; i < AssemblyStations.Count; ++i)
                 {
                     if (AssemblyStations[i] == SelStation)
@@ -282,9 +281,36 @@ namespace DS7TrqCartWpf
                     SelEquipment = string.Join("-", assemblyStationArray.Skip(1));
                 }
 
+                foreach (var str in aList)
+                {
+                    if (string.IsNullOrEmpty(str))
+                    {
+                        continue;
+                    }
+
+                    var assemblyStationArray = str.Contains("-") ? str.Split('-') : new string[0];
+                    if (assemblyStationArray.Length > 0)
+                    {
+                        if (assemblyStationArray[0] == SelEquipmentType)
+                        {
+                            Equipments.Add(string.Join("-", assemblyStationArray.Skip(1)));
+                        }
+                    }
+                }
+
+                if (Equipments.Count > 0)
+                {
+                    SelEquipment = Equipments[0];
+                }
+
+                // The selected bindings need to be set before any data bindings if the data has changed
                 _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
                 _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
                 _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                _ds7TrqCartDataModel.AssemblyStations = AssemblyStations;
+                _ds7TrqCartDataModel.EquipmentTypes = EquipmentTypes;
+                _ds7TrqCartDataModel.Equipments = Equipments;
 
                 cmbAssemblyStations_RebuildInProgress = false;
                 cmbEquipmentType_RebuildInProgress = false;
@@ -302,35 +328,265 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString("exit: OnSequencesSelectedIndexChanged()");
         }
 
-        public void OnEquipmentTypesSelectedIndexChanged()
+        public void OnEquipmentTypesSelectedIndexChanged(string aNewSelection="")
         {
             modDatabase.AppendLogString("enter: OnEquipmentTypesSelectedIndexChanged()");
-            SelEquipmentType = _ds7TrqCartDataModel.SelectedEquipmentTypeName;
-            if (SelEquipmentType != CurrEquipmentType)
+            if (String.IsNullOrEmpty(aNewSelection))
             {
-                InvokeSelectSequenceByMID150(RunSequenceDropdownType.EquipmentType);
+                SelEquipmentType = _ds7TrqCartDataModel.SelectedEquipmentTypeName;
             }
+            else
+            {
+                SelEquipmentType = aNewSelection;
+            }
+
+            if (SelEquipmentType == null || SelEquipmentType != CurrEquipmentType || !String.IsNullOrEmpty(aNewSelection))
+            {
+                SelEquipment = CurrEquipment;
+
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                cmbAssemblyStations_RebuildInProgress = true;
+                cmbEquipmentType_RebuildInProgress = true;
+                cmbEquipment_RebuildInProgress = true;
+
+
+                var AssemblyStations = new ObservableCollection<string>();
+                var EquipmentTypes = new ObservableCollection<string>();
+                var Equipments = new ObservableCollection<string>();
+
+                List<string> aList = ExtractAreasFromSequences(SelProgram);
+
+                foreach (var str in aList)
+                {
+                    if (string.IsNullOrEmpty(str))
+                    {
+                        continue;
+                    }
+
+                    AssemblyStations.Add(str);
+                    var assemblyStationArray = str.Contains("-") ? str.Split('-') : new string[0];
+                    if (assemblyStationArray.Length > 0)
+                    {
+                        EquipmentTypes.Add(assemblyStationArray[0]);
+                        if (assemblyStationArray[0] == SelEquipmentType)
+                        {
+                            Equipments.Add(string.Join("-", assemblyStationArray.Skip(1)));
+                        }
+                    }
+                }
+
+                if (Equipments.Count > 0)
+                {
+                    SelStation = $"{SelEquipmentType}-{Equipments[0]}";
+                    SelEquipment = Equipments[0];
+
+                    _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                    _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                    _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+                } else
+                {
+                    _ds7TrqCartDataModel.SelectedAssemblyStationName = null;
+                    _ds7TrqCartDataModel.SelectedEquipmentTypeName = null;
+                    _ds7TrqCartDataModel.SelectedEquipmentName = null;
+                }
+
+                int i;
+
+                for (i = 0; i < AssemblyStations.Count; ++i)
+                {
+                    if (AssemblyStations[i] == SelStation)
+                    {
+                        break;
+                    }
+                }
+
+                if (i > 0 && i == AssemblyStations.Count)
+                {
+                    SelStation = AssemblyStations[0];
+                    var assemblyStationArray = SelStation.Split('-');
+                    SelEquipmentType = assemblyStationArray[0];
+                    SelEquipment = string.Join("-", assemblyStationArray.Skip(1));
+                }
+
+
+                // The selected bindings need to be set before any data bindings if the data has changed
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                _ds7TrqCartDataModel.AssemblyStations = AssemblyStations;
+                _ds7TrqCartDataModel.EquipmentTypes = EquipmentTypes;
+                _ds7TrqCartDataModel.Equipments = Equipments;
+
+                cmbAssemblyStations_RebuildInProgress = false;
+                cmbEquipmentType_RebuildInProgress = false;
+                cmbEquipment_RebuildInProgress = false;
+
+                Dispatcher.Invoke((Action)delegate () {
+                    if (SelEquipmentType != CurrEquipmentType || !String.IsNullOrEmpty(aNewSelection))
+                    {
+                        InvokeSelectSequenceByMID150(RunSequenceDropdownType.EquipmentType); // it should make CurrSeqCat1 = SelProgram
+                    }
+                });
+
+            }
+
             modDatabase.AppendLogString("exit: OnEquipmentTypesSelectedIndexChanged()");
         }
 
-        public void OnEquipmentsSelectedIndexChanged()
+        public void OnEquipmentsSelectedIndexChanged(string aNewSelection ="")
         {
             modDatabase.AppendLogString("enter: OnEquipmentsSelectedIndexChanged()");
-            SelEquipment = _ds7TrqCartDataModel.SelectedEquipmentName;
-            if (SelEquipment != CurrEquipment)
+            if (String.IsNullOrEmpty(aNewSelection))
             {
-                InvokeSelectSequenceByMID150(RunSequenceDropdownType.Equipment);
+                SelEquipment = _ds7TrqCartDataModel.SelectedEquipmentName;
+            }
+            else
+            {
+                SelEquipment = aNewSelection;
+            }
+
+            if (SelEquipment == null || SelEquipment != CurrEquipment || !String.IsNullOrEmpty(aNewSelection))
+            {
+                SelStation = $"{SelEquipmentType}-{SelEquipment}";
+
+                cmbAssemblyStations_RebuildInProgress = true;
+                cmbEquipmentType_RebuildInProgress = true;
+                cmbEquipment_RebuildInProgress = true;
+
+                // The selected bindings need to be set before any data bindings if the data has changed
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                cmbAssemblyStations_RebuildInProgress = false;
+                cmbEquipmentType_RebuildInProgress = false;
+                cmbEquipment_RebuildInProgress = false;
+
+                Dispatcher.Invoke((Action)delegate () {
+                    if (SelEquipment != CurrEquipment || !String.IsNullOrEmpty(aNewSelection))
+                    {
+                        InvokeSelectSequenceByMID150(RunSequenceDropdownType.Equipment); // it should make CurrSeqCat1 = SelProgram
+                    }
+                });
+
             }
             modDatabase.AppendLogString("exit: OnEquipmentsSelectedIndexChanged()");
         }
 
-        public void OnStationsSelectedIndexChanged()
+        public void OnStationsSelectedIndexChanged(string aNewSelection ="")
         {
             modDatabase.AppendLogString("enter: OnStationsSelectedIndexChanged()");
-            SelStation = _ds7TrqCartDataModel.SelectedAssemblyStationName; 
-            if(SelStation != CurrSeqCat4)
+            if (String.IsNullOrEmpty(aNewSelection))
             {
-                InvokeSelectSequenceByMID150(RunSequenceDropdownType.AssemblyStations); 
+                SelStation = _ds7TrqCartDataModel.SelectedAssemblyStationName;
+            }
+            else
+            {
+                SelStation = aNewSelection;
+            }
+
+            if (SelStation == null || SelStation != CurrSeqCat4 || !String.IsNullOrEmpty(aNewSelection))
+            {
+                var selStationArray = SelStation.Contains("-") ? SelStation.Split('-') : new string[0];
+
+                if (selStationArray.Length > 0)
+                {
+                    SelEquipmentType = selStationArray[0];
+                    if (selStationArray.Length > 1)
+                    {
+                        SelEquipment = string.Join("-", selStationArray.Skip(1));
+                    }
+                }
+
+                cmbAssemblyStations_RebuildInProgress = true;
+                cmbEquipmentType_RebuildInProgress = true;
+                cmbEquipment_RebuildInProgress = true;
+
+                var AssemblyStations = new ObservableCollection<string>();
+                var EquipmentTypes = new ObservableCollection<string>();
+                var Equipments = new ObservableCollection<string>();
+
+                List<string> aList = ExtractAreasFromSequences(SelProgram);
+                List<string> equipmentList = new List<string>();
+
+                foreach (var str in aList)
+                {
+                    if (string.IsNullOrEmpty(str))
+                    {
+                        continue;
+                    }
+
+                    AssemblyStations.Add(str);
+                    var assemblyStationArray = str.Contains("-") ? str.Split('-') : new string[0];
+                    if (assemblyStationArray.Length > 0)
+                    {
+                        EquipmentTypes.Add(assemblyStationArray[0]);
+                    }
+                }
+
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = null;
+                _ds7TrqCartDataModel.SelectedEquipmentName = null;
+
+                int i;
+
+                for (i = 0; i < AssemblyStations.Count; ++i)
+                {
+                    if (AssemblyStations[i] == SelStation)
+                    {
+                        var assemblyStationArray = SelStation.Split('-');
+                        SelEquipmentType = assemblyStationArray[0];
+                        SelEquipment = string.Join("-", assemblyStationArray.Skip(1));
+                        break;
+                    }
+                }
+
+                if (i > 0 && i == AssemblyStations.Count)
+                {
+                    var assemblyStationArray = SelStation.Split('-');
+                    SelEquipmentType = assemblyStationArray[0];
+                    SelEquipment = string.Join("-", assemblyStationArray.Skip(1));
+                }
+
+                foreach (var str in aList)
+                {
+                    if (string.IsNullOrEmpty(str))
+                    {
+                        continue;
+                    }
+
+                    var assemblyStationArray = str.Contains("-") ? str.Split('-') : new string[0];
+                    if (assemblyStationArray.Length > 0)
+                    {
+                        if (assemblyStationArray[0] == SelEquipmentType)
+                        {
+                            Equipments.Add(string.Join("-", assemblyStationArray.Skip(1)));
+                        }
+                    }
+                }
+
+                // The selected bindings need to be set before any data bindings if the data has changed
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                _ds7TrqCartDataModel.SelectedEquipmentTypeName = SelEquipmentType;
+                _ds7TrqCartDataModel.SelectedEquipmentName = SelEquipment;
+
+                _ds7TrqCartDataModel.EquipmentTypes = EquipmentTypes;
+                _ds7TrqCartDataModel.Equipments = Equipments;
+
+                cmbAssemblyStations_RebuildInProgress = false;
+                cmbEquipmentType_RebuildInProgress = false;
+                cmbEquipment_RebuildInProgress = false;
+
+                Dispatcher.Invoke((Action)delegate () {
+                    if (SelStation != CurrSeqCat4 || !String.IsNullOrEmpty(aNewSelection))
+                    {
+                        InvokeSelectSequenceByMID150(RunSequenceDropdownType.AssemblyStations); // it should make CurrSeqCat1 = SelProgram
+                    }
+                });
+
             }
             modDatabase.AppendLogString("exit: OnStationsSelectedIndexChanged()");
         }

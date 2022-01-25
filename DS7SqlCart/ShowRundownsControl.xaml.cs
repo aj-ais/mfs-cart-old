@@ -500,6 +500,7 @@ namespace DS7TrqCartWpf
             {
                 category4Label = cmbAssemblyStations.SelectedItem.ToString();
             }
+            App.RunSeqCtrl.OnStationsSelectedIndexChanged(category4Label);
             modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
         }
 
