@@ -432,9 +432,8 @@ namespace DS7TrqCartWpf
                 {
                     App.RunSeqCtrl.qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
                     App.RunSeqCtrl.qrCodeGeneratorControlWindow.Show();
-                    var vin = App.RunSeqCtrl.qrCodeScanTextBox.Text;
-                    var qrCodeFilename = App.RunSeqCtrl.qrCodeScanTextBox.Text;
-                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
+                    var vin = App.RunSeqCtrl.CurrSeqCat3;
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
                     App.RunSeqCtrl.resetQRCodeText();
                     App.RunSeqCtrl.qrCodeGeneratorControlWindow.Activate();
                     App.RunSeqCtrl.qrCodeGeneratorControlWindow.Focus();

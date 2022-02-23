@@ -1007,6 +1007,101 @@ namespace DS7TrqCartWpf
             return aList[0].Count() > 0? aList[0]: aList[1];
         }
 
+        public List<string> ExtractBarcodesFromSequences(string sProgram)
+        {
+            modDatabase.AppendLogString(string.Format("enter: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
+
+            List<string>[] aList = new List<string>[2] {
+                new List<string>(),
+                new List<string> ()
+            };
+
+            List<Tuple<string, DateTime>>[] aListOfTuples = new List<Tuple<string, DateTime>>[2] {
+                new List<Tuple<string, DateTime>>(),
+                new List<Tuple<string, DateTime>>()
+            };
+
+            int nCount = 0;
+            if (CartConfig.CurrCfg.SeqLibRemoteSQLfile == CartConfig.CurrCfg.SeqLibSQLfile)
+            {
+                nCount = 1;
+            }
+
+            string[] connectString = new string[2] {
+                CartConfig.CurrCfg.SeqLibRemoteSQLfile,
+                CartConfig.CurrCfg.SeqLibSQLfile
+            };
+
+            for (; nCount < 2; ++nCount)
+            {
+                try
+                {
+                    using (var ctx = new DS7CartSequencesDataContext(connectString[nCount]))
+                    {
+                        ctx.Log = Console.Out;
+                        var seqs =
+                            from sequence in ctx.Sequences
+                            where sequence.Category1Label == sProgram
+                            join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            orderby sequence.Category4Label
+                            select new
+                            {
+                                sequence.Category3Label,
+                                sequence.ModificationDate
+                            };
+
+                        foreach (var label in seqs.Distinct())
+                        {
+                            aList[nCount].Add(label.Category3Label);
+                            aListOfTuples[nCount].Add(new Tuple<string, DateTime>(label.Category3Label, Convert.ToDateTime(label.ModificationDate)));
+                        }
+                    }
+
+                    aList[nCount] = aList[nCount].Distinct().ToList();
+                }
+                catch (Exception ex)
+                {
+                    aList[nCount].Clear();
+                    if (nCount > 0)
+                    {
+                        DisplayException(ex);
+                        CartConfig.CurrCfg.SeqLibSQLfile = CartConfig.CurrCfg.SeqLibRemoteSQLfile;
+                    }
+                    else
+                    {
+                        CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
+                    }
+                }
+            }
+
+            if (aListOfTuples[0].Count() > 0)
+            {
+                foreach (var aRemote in aListOfTuples[0])
+                {
+                    var aLocal = aListOfTuples[1].Find(a => a.Item1 == aRemote.Item1);
+                    if (aLocal != null)
+                    {
+                        if (aLocal.Item2 >= aRemote.Item2)
+                        {
+                            aListOfTuples[1].Remove(aLocal);
+                        }
+                    }
+                    else
+                    {
+                        aListOfTuples[1].Add(aRemote);
+                    }
+                }
+            }
+
+            if (aListOfTuples[1].Count() > 0 && CartConfig.CurrCfg.SeqLibSQLfile != CartConfig.CurrCfg.SeqLibRemoteSQLfile)
+            {
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
+
+            return aList[0].Count() > 0 ? aList[0] : aList[1];
+        }
+
         public bool BuildFileLock()
         {
             if (BuildFileInUse(CartConfig.GenCfg.BuildDataPath + CurrBuild + ".DS7BuildData.accdb"))
