@@ -25,6 +25,7 @@ namespace DS7TrqCartWpf
     {
         RunSeqControl runSeqCtrl;
         static MainWindow me;
+        internal ATimerTracker tracker;
         internal AQRCodeWindowTracker qRCodeWindowTracker;
         internal TabItem lastSelectedTabItem = null;
         public MainWindow()
@@ -82,7 +83,7 @@ namespace DS7TrqCartWpf
                 App.RunSeqModel = DS7TrqCartDataModel.GetInstance();
                 DataContext = App.RunSeqModel;
 
-                ATimerTracker tracker = (ATimerTracker)FindResource("timerTracker");
+                tracker = (ATimerTracker)FindResource("timerTracker");
                 tracker.PropertyChanged += ActivateTimer_PropertyChanged;
 
                 qRCodeWindowTracker = (AQRCodeWindowTracker)FindResource("qrCodeWindowTracker");
@@ -186,6 +187,78 @@ namespace DS7TrqCartWpf
 
             App.RunSeqCtrl.ClearRundownInfo();
 
+        }
+
+        private void OnKeyDownHandler(object sender, KeyEventArgs e)
+        {
+            //If A or S is pressed
+            /*if (e.Key == Key.LeftShift || e.Key == Key.RightShift)
+            {
+                shiftPressed = true;
+            }
+            if (shiftPressed && e.Key == Key.D5)
+            {
+                shiftPressed = false;
+                qRCodeWindowTracker.IsTriggered = false;
+                qRCodeWindowTracker.IsTriggered = true;
+                e.Handled = true;
+            }*/
+            bool shouldOpenQRCodeWindow = Keyboard.FocusedElement != App.RunSeqCtrl.qrCodeScanTextBox && ((!qRCodeWindowTracker.IsTriggered && Keyboard.FocusedElement.GetType().Name != "TextBox") || (qRCodeWindowTracker.IsTriggered && (Keyboard.FocusedElement == App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox || Keyboard.FocusedElement.GetType().Name != "TextBox")));
+            if (shouldOpenQRCodeWindow)
+            {
+                tracker.IsTriggered = false;
+                var currentFocusedElement = Keyboard.FocusedElement;
+                currentFocusedElement.Focusable = false;
+                Keyboard.ClearFocus();
+                App.RunSeqCtrl.qrCodeScanTextBox.Focus();
+                if (qRCodeWindowTracker.IsTriggered)
+                {
+                    qRCodeWindowTracker.IsTriggered = false;
+                }
+                qRCodeWindowTracker.IsTriggered = true;
+                App.RunSeqCtrl.qrCodeGeneratorControlWindow.Activate();
+                App.RunSeqCtrl.qrCodeGeneratorControlWindow.Focus();
+                App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Focus();
+                currentFocusedElement.Focusable = true;
+            } else if (Keyboard.FocusedElement != this)
+            {
+                if (e.Key == Key.Enter)
+                {
+                    if (qRCodeWindowTracker.IsTriggered && Keyboard.FocusedElement == App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox)
+                    {
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                        var vin = App.RunSeqCtrl.qrCodeScanTextBox.Text;
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
+                        App.RunSeqCtrl.resetQRCodeText();
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                    }
+                    else
+                    {
+                        var currentFocusedElement = Keyboard.FocusedElement;
+                        currentFocusedElement.Focusable = false;
+                        Keyboard.ClearFocus();
+                        Activate();
+                        Focus();
+                        currentFocusedElement.Focusable = true;
+                    }
+                } else if (shouldOpenQRCodeWindow)
+                {
+                    tracker.IsTriggered = false;
+                    var currentFocusedElement = Keyboard.FocusedElement;
+                    currentFocusedElement.Focusable = false;
+                    Keyboard.ClearFocus();
+                    App.RunSeqCtrl.qrCodeScanTextBox.Focus();
+                    if (qRCodeWindowTracker.IsTriggered)
+                    {
+                        qRCodeWindowTracker.IsTriggered = false;
+                    }
+                    qRCodeWindowTracker.IsTriggered = true;
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Activate();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Focus();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Focus();
+                    currentFocusedElement.Focusable = true;
+                }
+            }
         }
 
         private void Window_Closed(object sender, EventArgs e)
@@ -428,6 +501,8 @@ namespace DS7TrqCartWpf
                     {
                         App.RunSeqCtrl.qrCodeGeneratorControlWindow.Close();
                     }
+                    /*App.RunSeqCtrl.stepTable.Focusable = true;
+                    App.RunSeqCtrl.stepTable.Focus();*/
                 } else if (aQRCodeWindowTracker.IsTriggered && !RunSeqControl.IsWindowOpen<DS7TrqCartSql.QRCodeGeneratorControl>())
                 {
                     App.RunSeqCtrl.qrCodeGeneratorControlWindow = new DS7TrqCartSql.QRCodeGeneratorControl();
@@ -435,9 +510,7 @@ namespace DS7TrqCartWpf
                     var vin = App.RunSeqCtrl.CurrSeqCat3;
                     App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
                     App.RunSeqCtrl.resetQRCodeText();
-                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Activate();
-                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.Focus();
-                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Focus();
+                    App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
                 }
             }
         }
