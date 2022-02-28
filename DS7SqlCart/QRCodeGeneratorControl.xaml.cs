@@ -7,7 +7,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
-using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -25,6 +25,62 @@ namespace DS7TrqCartSql
         {
             InitializeComponent();
             DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = true;
+            Loaded += Window_Loaded;
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            SetupQRCodeScan();
+        }
+
+        public void SetupQRCodeScan()
+        {
+            Keyboard.ClearFocus();
+            //DS7TrqCartWpf.App.RunSeqCtrl.stepTable.Focusable = false;
+            Activate();
+            Focus();
+            qrCodeTextBox.Clear();
+            qrCodeTextBox.Focus();
+        }
+
+        private void FocusQRCodeTextBox()
+        {
+            Keyboard.ClearFocus();
+            //DS7TrqCartWpf.App.RunSeqCtrl.stepTable.Focusable = false;
+            Activate();
+            Focus();
+            qrCodeTextBox.Focus();
+        }
+
+        private bool shiftPressed = false;
+
+        private void OnKeyDownHandlerQRCodeWindow(object sender, KeyEventArgs e)
+        {
+            FocusQRCodeTextBox();
+            //If A or S is pressed
+            /*if (e.Key == Key.LeftShift || e.Key == Key.RightShift)
+            {
+                shiftPressed = true;
+            }
+            if (shiftPressed && e.Key == Key.D5)
+            {
+                shiftPressed = false;
+                SetupQRCodeScan();
+                e.Handled = true;
+            }*/
+            if (Keyboard.FocusedElement != qrCodeTextBox)
+            {
+                Keyboard.ClearFocus();
+                Activate();
+                Focus();
+                qrCodeTextBox.Focus();
+            } else if (Keyboard.FocusedElement == qrCodeTextBox && e.Key == Key.Enter)
+            {
+                var vin = qrCodeTextBox.Text;
+                ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
+                qrCodeTextBox.Text = "";
+                SetupQRCodeScan();
+            }
         }
 
         // Print the file.

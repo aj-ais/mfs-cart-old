@@ -156,7 +156,8 @@ namespace DS7TrqCartWpf
                 {
                     cboBuildNamesLeave();
                 }
-                e.Handled = true;
+                //DS7TrqCartWpf.App.MainWindow.tracker.IsTriggered = false;
+                //e.Handled = true;
             }
         }
 

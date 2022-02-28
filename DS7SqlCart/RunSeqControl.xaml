@@ -115,7 +115,7 @@
                         <TextBlock x:Name="tbStatus" Text="{Binding Status}" Background="{Binding StatusBackground}" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                     </Border>
                     <Border Background="LightGray" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False">
                             <StackPanel >
                                 <TextBlock x:Name="tbHint" Text="{Binding InstructionMessage}" FontWeight="Bold" FontSize="12" TextWrapping="WrapWithOverflow" VerticalAlignment="Center" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="txtCaution" Grid.Row="0" Background="#FF8000" FontWeight="DemiBold" FontSize="22" TextWrapping="WrapWithOverflow" Margin="1,1" Text="{Binding WarningMessage}" Visibility="Hidden"/>
@@ -202,6 +202,7 @@
                 CanUserSortColumns="False"
                 SelectionMode="Single"
                 CanUserAddRows="False"
+                Focusable="False"
                 LostFocus="stepTable_LostFocus"
                 SelectionChanged="stepTable_SelectionChanged">
 

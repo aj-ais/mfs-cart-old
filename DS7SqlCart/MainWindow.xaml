@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DS7TrqCartWpf"
         mc:Ignorable="d"
-        Title="MFS CART" Height="700" MinWidth="800" MinHeight="600" Width="1024" WindowStyle="ThreeDBorderWindow" WindowState="Maximized" Background="#1B4F72" Loaded="Window_Loaded" Closed="Window_Closed">
+        Title="MFS CART" Height="700" MinWidth="800" MinHeight="600" Width="1024" WindowStyle="ThreeDBorderWindow" WindowState="Maximized" Background="#1B4F72" Loaded="Window_Loaded" Closed="Window_Closed" KeyDown="OnKeyDownHandler">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

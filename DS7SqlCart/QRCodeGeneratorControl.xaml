@@ -5,13 +5,20 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DS7TrqCartSql"
         mc:Ignorable="d"
-        Title="QRCodeGeneratorWPF" Height="345" Width="250"
+        Title="QRCodeGeneratorWPF" Height="400" Width="300" SizeToContent="WidthAndHeight" KeyDown="OnKeyDownHandlerQRCodeWindow"
         Closing="QRCodeGeneratorControl_Closing" >
     <Grid>
-        <StackPanel Margin="0,-15,0,0">
-            <Image Height="200" Width="200" HorizontalAlignment="Left" Margin="25,15,0,0" x:Name="qrCodeImage"></Image>
-            <TextBox Height="20" Width="200" HorizontalAlignment="Left" Margin="25,15,0,0" x:Name="qrCodeTextBox" TextChanged="qrCodeTextBox_TextChanged"></TextBox>
-            <Button Height="20" Width="75" HorizontalAlignment="Left" Margin="25,15,0,0" x:Name="qrCodePrintButton" Click="printButton_Click">Print</Button>
-        </StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="300*"/>
+            <RowDefinition Height="30*"/>
+            <RowDefinition Height="30*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="125*" MinWidth="125"/>
+            <ColumnDefinition Width="125*" MinWidth="125"/>
+        </Grid.ColumnDefinitions>
+        <Image Height="200" Width="200" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" x:Name="qrCodeImage"></Image>
+        <TextBox Height="20" Width="200" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="qrCodeTextBox" TextChanged="qrCodeTextBox_TextChanged"></TextBox>
+        <Button Height="20" Width="75" Grid.Row="2" Grid.Column="0" x:Name="qrCodePrintButton" Click="printButton_Click" Content="Print"/>
     </Grid>
 </Window>
