@@ -109,16 +109,16 @@
                     </Grid.ColumnDefinitions>
 
                     <Border Background="LightGray" Grid.Row="0" Grid.Column="0" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
-                        <TextBlock x:Name="tbTay" Text="{Binding Tay}" Background="#FF8000" FontWeight="Bold" HorizontalAlignment="Center" Foreground="Black" FontSize="18" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="tbTay" Text="{Binding Tay}" Background="#FF8000" FontWeight="Bold" HorizontalAlignment="Center" Foreground="Black" FontSize="18" VerticalAlignment="Center" Focusable="False"/>
                     </Border>
                     <Border Grid.Row="0" Grid.Column="1" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
-                        <TextBlock x:Name="tbStatus" Text="{Binding Status}" Background="{Binding StatusBackground}" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="tbStatus" Text="{Binding Status}" Background="{Binding StatusBackground}" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center" Focusable="False"/>
                     </Border>
                     <Border Background="LightGray" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False">
                             <StackPanel >
-                                <TextBlock x:Name="tbHint" Text="{Binding InstructionMessage}" FontWeight="Bold" FontSize="12" TextWrapping="WrapWithOverflow" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="txtCaution" Grid.Row="0" Background="#FF8000" FontWeight="DemiBold" FontSize="22" TextWrapping="WrapWithOverflow" Margin="1,1" Text="{Binding WarningMessage}" Visibility="Hidden"/>
+                                <TextBlock x:Name="tbHint" Text="{Binding InstructionMessage}" FontWeight="Bold" FontSize="12" TextWrapping="WrapWithOverflow" VerticalAlignment="Center" HorizontalAlignment="Left" Focusable="False"/>
+                                <TextBlock x:Name="txtCaution" Grid.Row="0" Background="#FF8000" FontWeight="DemiBold" FontSize="22" TextWrapping="WrapWithOverflow" Margin="1,1" Text="{Binding WarningMessage}" Focusable="False" Visibility="Hidden"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Border>
@@ -180,7 +180,7 @@
                             <TextBlock x:Name="tbTestRunStatus" Text="{Binding TestRunValue}" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="3,0,0,0"/>
                         </Border>
                         <Border Grid.Row="1" Grid.Column="0" Background="LightGray" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="0" CornerRadius="3">
-                            <TextBlock x:Name="tbSysErrorDetails" Text="{Binding SystemErrorDetails}" Foreground="{Binding Path=SystemErrorColor}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="3,0,0,0"/>
+                            <TextBlock x:Name="tbSysErrorDetails" Text="{Binding SystemErrorDetails}" Foreground="{Binding Path=SystemErrorColor}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Top" HorizontalAlignment="Center" Focusable="False" Margin="3,0,0,0"/>
                         </Border>
                     </Grid>
                 </Border>

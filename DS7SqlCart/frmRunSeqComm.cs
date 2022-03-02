@@ -179,6 +179,14 @@ namespace DS7TrqCartWpf
                 int seqId = LingGetSeqIdFromCategory3Label(cat3Label);
                 if(seqId != -1)
                 {
+                    if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
+                    {
+                        var vin = cat3Label;
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
+                        App.RunSeqCtrl.resetQRCodeText();
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                    }
                     Dispatcher.BeginInvoke((Action)delegate () {
                         LinqOpenCurrBuildAndSeq(-1, seqId);
                     });

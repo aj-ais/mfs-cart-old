@@ -222,7 +222,7 @@ namespace DS7TrqCartWpf
                 currentFocusedElement.Focusable = true;
             } else if (Keyboard.FocusedElement != this)
             {
-                if (e.Key == Key.Enter)
+                /*if (e.Key == Key.Enter)
                 {
                     if (qRCodeWindowTracker.IsTriggered && Keyboard.FocusedElement == App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox)
                     {
@@ -230,7 +230,9 @@ namespace DS7TrqCartWpf
                         var vin = App.RunSeqCtrl.qrCodeScanTextBox.Text;
                         App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
                         App.RunSeqCtrl.resetQRCodeText();
+                        App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
                         App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                        scanningQRCode = false;
                     }
                     else
                     {
@@ -241,7 +243,7 @@ namespace DS7TrqCartWpf
                         Focus();
                         currentFocusedElement.Focusable = true;
                     }
-                } else if (shouldOpenQRCodeWindow)
+                } else */if (shouldOpenQRCodeWindow)
                 {
                     tracker.IsTriggered = false;
                     var currentFocusedElement = Keyboard.FocusedElement;
