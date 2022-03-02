@@ -55,8 +55,6 @@ namespace DS7TrqCartSql
             qrCodeTextBox.Focus();
         }
 
-        private bool shiftPressed = false;
-
         private void OnKeyDownHandlerQRCodeWindow(object sender, KeyEventArgs e)
         {
             FocusQRCodeTextBox();
@@ -77,13 +75,15 @@ namespace DS7TrqCartSql
                 Activate();
                 Focus();
                 qrCodeTextBox.Focus();
-            } else if (Keyboard.FocusedElement == qrCodeTextBox && e.Key == Key.Enter)
+            } /*else if (Keyboard.FocusedElement == qrCodeTextBox && e.Key == Key.Enter)
             {
                 var vin = qrCodeTextBox.Text;
                 ShowQRCode(vin, QRCoder.QRCodeGenerator.ECCLevel.Q, vin);
+                DS7TrqCartWpf.App.RunSeqCtrl.resetQRCodeText();
                 qrCodeTextBox.Text = "";
                 SetupQRCodeScan();
-            }
+                DS7TrqCartWpf.App.MainWindow.scanningQRCode = false;
+            }*/
         }
 
         // Print the file.
@@ -285,7 +285,8 @@ namespace DS7TrqCartSql
             qrCodeImage.Source = BitmapToImageSource(qrCodeImageBitmap);
 
             Width = Convert.ToInt32(qrCodeImage.Width) + (qrCodeImage.Margin.Left * 2.5);
-            qrCodeTextBox.Text = qrCodeText;
+            qrCodeTextBox.Clear();
+            DS7TrqCartWpf.App.RunSeqCtrl.resetQRCodeText();
         }
 
         public void ShowQRCode(String qrCodeText, QRCodeGenerator.ECCLevel level, String qrCodeFilename)
@@ -310,7 +311,8 @@ namespace DS7TrqCartSql
             qrCodeImage.Source = BitmapToImageSource(qrCodeImageBitmap);
 
             Width = Convert.ToInt32(qrCodeImage.Width) + (qrCodeImage.Margin.Left * 2.5);
-            qrCodeTextBox.Text = qrCodeFilename;
+            qrCodeTextBox.Clear();
+            DS7TrqCartWpf.App.RunSeqCtrl.resetQRCodeText();
         }
 
         void QRCodeGeneratorControl_Closing(object sender, System.ComponentModel.CancelEventArgs e)

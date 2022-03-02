@@ -43,7 +43,8 @@
         <!--<ScrollViewer  Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
             <DataGrid Grid.Row="1" Name="ipAddress"    
                 AutoGenerateColumns="False"    
-                ItemsSource="{Binding Path=IPAddressList}"    
+                ItemsSource="{Binding Path=IPAddressList}"  
+                Focusable="False"
                 CanUserResizeRows="False"    
                 CanUserAddRows="False">
                 <DataGrid.Columns>
