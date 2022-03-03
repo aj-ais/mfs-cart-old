@@ -1,5 +1,6 @@
 ﻿using QRCoder;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
@@ -21,6 +22,8 @@ namespace DS7TrqCartSql
         internal bool isClosing = false;
         private string qrCodeFilename = null;
         private Bitmap qrCodeImageBitmap = null;
+        private List<string> barcodesInSequenceList = null;
+        private int printIndex = 0;
         public QRCodeGeneratorControl()
         {
             InitializeComponent();
@@ -84,6 +87,21 @@ namespace DS7TrqCartSql
         }
 
         // Print the file.
+        private void batchPrintButton_Click(object sender, EventArgs e)
+        {
+            printIndex = 0;
+            barcodesInSequenceList = DS7TrqCartWpf.App.RunSeqCtrl.ExtractBarcodesFromSequences(DS7TrqCartWpf.App.RunSeqCtrl.cmbProgram.Text);
+            if (qrCodeFilename != null)
+            {
+                PrintDocument pd = new PrintDocument();
+                pd.DocumentName = "My QR Code";
+                pd.PrintPage += Batch_Doc_PrintPage;
+                pd.Print();
+                DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = false;
+            }
+        }
+
+        // Print the file.
         private void printButton_Click(object sender, EventArgs e)
         {
             if (qrCodeFilename != null)
@@ -100,7 +118,7 @@ namespace DS7TrqCartSql
 
         private void SaveImageToPNG(System.Windows.Controls.Image ImageToSave, string Location)
         {
-            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(250,230,96,96, PixelFormats.Default);
+            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(250, 230, 96, 96, PixelFormats.Default);
             renderTargetBitmap.Render(ImageToSave);
             PngBitmapEncoder pngBitmapEncoder = new PngBitmapEncoder();
             pngBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
@@ -112,20 +130,112 @@ namespace DS7TrqCartSql
             }
         }
 
+        private void SaveQRCodeToPNG(string qrCodeText, string Location, Rectangle PageBounds, double minWidthOrHeight)
+        {
+            QRCodeGenerator qrGenerator = new QRCodeGenerator();
+            QRCodeData qrCodeData = qrGenerator.CreateQrCode(qrCodeText, QRCodeGenerator.ECCLevel.Q);
+            QRCode qrCode = new QRCode(qrCodeData);
+            qrCodeImageBitmap = qrCode.GetGraphic(20);
+            double widthResolutionFactor = System.Windows.Forms.Screen.PrimaryScreen.Bounds.Width / SystemParameters.PrimaryScreenWidth;
+            double heightResolutionFactor = System.Windows.Forms.Screen.PrimaryScreen.Bounds.Height / SystemParameters.PrimaryScreenHeight;
+            var dpiX = ((BitmapSource)qrCodeImage.Source).DpiX;
+            var dpiY = ((BitmapSource)qrCodeImage.Source).DpiY;
+            var qrCodeSize = new System.Drawing.Size((int)Math.Round((dpiX * 1.5) * widthResolutionFactor), (int)Math.Round((dpiY * 1.5) * heightResolutionFactor));
+            var resizedQRCodeImageBitmap = new Bitmap(qrCodeImageBitmap, qrCodeSize);
+            System.Drawing.Image bitmapImage = resizedQRCodeImageBitmap;
+
+            bitmapImage.Save(Location, System.Drawing.Imaging.ImageFormat.Png);
+            /*
+            RenderTargetBitmap renderTargetBitmap = new RenderTargetBitmap(250,230,96,96, PixelFormats.Default);
+            renderTargetBitmap.Render(bitmapImage);
+            PngBitmapEncoder pngBitmapEncoder = new PngBitmapEncoder();
+            pngBitmapEncoder.Frames.Add(BitmapFrame.Create(renderTargetBitmap));
+            using (FileStream fileStream = new FileStream(Location, FileMode.Create))
+            {
+                pngBitmapEncoder.Save(fileStream);
+                fileStream.Flush();
+                fileStream.Close();
+            }*/
+        }
+
         private void Doc_PrintDocument(object sender)
         {
             PrintDocument pd = new PrintDocument();
             pd.PrintPage += Doc_PrintPage;
         }
 
+        private void Batch_Doc_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            var tempQRCodeFilename = qrCodeFilename;
+            Rectangle pageBounds = e.PageBounds;
+            double minPageWidthOrHeight = Math.Min((double)(pageBounds.Width / 100), (double)(pageBounds.Height / 100));
+            while (barcodesInSequenceList != null && printIndex < barcodesInSequenceList.Count)
+            {
+                tempQRCodeFilename = barcodesInSequenceList[printIndex];
+                ShowQRCode(barcodesInSequenceList[printIndex], QRCodeGenerator.ECCLevel.Q, tempQRCodeFilename);
+                SaveQRCodeToPNG(barcodesInSequenceList[printIndex], Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"), pageBounds, minPageWidthOrHeight);
+                System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, tempQRCodeFilename + ".png"));
+                System.Drawing.Point loc = new System.Drawing.Point(0, 0);
+                e.Graphics.DrawImage(img, loc);
+                string barcodeLabel = $"{barcodesInSequenceList[printIndex]}";
+                RectangleF buildingLabelBoundary = new RectangleF(0, 180, 200, 30);
+                StringFormat centerStringAlignment = new StringFormat();
+                centerStringAlignment.LineAlignment = StringAlignment.Center;
+                centerStringAlignment.Alignment = StringAlignment.Center;
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", 10), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+                e.Graphics.Flush();
+                /*var pageBounds = e.PageBounds;
+                var minPageWidthOrHeight = Math.Min((pageBounds.Width / 100), (pageBounds.Height / 100));
+                SaveQRCodeToPNG(barcodesInSequenceList[printIndex], Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"), pageBounds, minPageWidthOrHeight);
+                //Print image
+                System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
+                System.Drawing.Point loc = new System.Drawing.Point(0, 0);
+                e.Graphics.DrawImage(img, loc);
+                var bitmapX = minPageWidthOrHeight * 0;
+                var bitmapY = minPageWidthOrHeight * 90;
+                var bitmapWidth = minPageWidthOrHeight * 100;
+                var bitmapHeight = minPageWidthOrHeight * 15;
+                var bitmapFont = minPageWidthOrHeight * 5;
+                string barcodeLabel = $"{barcodesInSequenceList[printIndex]}";
+                RectangleF buildingLabelBoundary = new RectangleF(bitmapX, bitmapY, bitmapWidth, bitmapHeight);
+                StringFormat centerStringAlignment = new StringFormat();
+                centerStringAlignment.LineAlignment = StringAlignment.Center;
+                centerStringAlignment.Alignment = StringAlignment.Center;
+                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", bitmapFont), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+                e.Graphics.Flush();*/
+
+                printIndex += 1;
+                if (printIndex < barcodesInSequenceList.Count)
+                {
+                    e.HasMorePages = true;
+                    return;
+                }
+                else
+                {
+                    printIndex = 0;
+                    e.HasMorePages = false;
+                    barcodesInSequenceList = null;
+                    //ShowQRCode(DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3, QRCodeGenerator.ECCLevel.Q, qrCodeFilename);
+                    return;
+                }
+            }
+        }
+
         private void Doc_PrintPage(object sender, PrintPageEventArgs e)
         {
-            //Print image
             System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
             System.Drawing.Point loc = new System.Drawing.Point(-27, -20);
             e.Graphics.DrawImage(img, loc);
             string barcodeLabel = $"{DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3}";
-            RectangleF buildingLabelBoundary = new RectangleF(25, 180, 155, 20);
+            RectangleF buildingLabelBoundary = new RectangleF(0, 180, 200, 30);
             StringFormat centerStringAlignment = new StringFormat();
             centerStringAlignment.LineAlignment = StringAlignment.Center;
             centerStringAlignment.Alignment = StringAlignment.Center;
@@ -134,8 +244,30 @@ namespace DS7TrqCartSql
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
             e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", 10), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
-
             e.Graphics.Flush();
+            /*var pageBounds = e.PageBounds;
+            var minPageWidthOrHeight = Math.Min((pageBounds.Width / 100), (pageBounds.Height / 100));
+            SaveQRCodeToPNG(qrCodeTextBox.Text, Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"), pageBounds, minPageWidthOrHeight);
+            //Print image
+            System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
+            System.Drawing.Point loc = new System.Drawing.Point(0, 0);
+            e.Graphics.DrawImage(img, loc);
+            var bitmapX = minPageWidthOrHeight * 0;
+            var bitmapY = minPageWidthOrHeight * 90;
+            var bitmapWidth = minPageWidthOrHeight * 100;
+            var bitmapHeight = minPageWidthOrHeight * 15;
+            var bitmapFont = minPageWidthOrHeight * 5;
+            string barcodeLabel = $"{DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3}";
+            RectangleF buildingLabelBoundary = new RectangleF(bitmapX, bitmapY, bitmapWidth, bitmapHeight);
+            StringFormat centerStringAlignment = new StringFormat();
+            centerStringAlignment.LineAlignment = StringAlignment.Center;
+            centerStringAlignment.Alignment = StringAlignment.Center;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", bitmapFont), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+            e.Graphics.Flush();*/
         }
 
         public static System.Drawing.Bitmap BitmapSourceToBitmap2(BitmapSource srs)
@@ -180,7 +312,6 @@ namespace DS7TrqCartSql
 
         private void qrCodeTextBox_TextChanged(object sender, EventArgs e)
         {
-            ShowQRCode(qrCodeTextBox.Text, QRCodeGenerator.ECCLevel.Q, qrCodeTextBox.Text);
             var vin = qrCodeTextBox.Text;
             if (qrCodeTextBox.Text.Length > 0)
             {
