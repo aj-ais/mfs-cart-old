@@ -210,6 +210,7 @@ namespace DS7TrqCartSql
                 e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
                 e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", bitmapFont), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+
                 e.Graphics.Flush();*/
 
                 printIndex += 1;
@@ -267,6 +268,7 @@ namespace DS7TrqCartSql
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
             e.Graphics.DrawString(barcodeLabel, new Font("Times New Roman", bitmapFont), System.Drawing.Brushes.Black, buildingLabelBoundary, centerStringAlignment);
+
             e.Graphics.Flush();*/
         }
 

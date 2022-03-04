@@ -83,7 +83,7 @@ namespace DS7TrqCartWpf
                         select sequence.SeqID;
 
                     var arrSequences = seqIds.ToArray();
-                    if(arrSequences.Length > 0)
+                    if (arrSequences.Length > 0)
                     {
                         seqId = arrSequences[0];
                     }
@@ -95,13 +95,13 @@ namespace DS7TrqCartWpf
             return seqId;
         }
 
-        public bool LinqActivateSeqID(string seqId, string cat1Label = "", string cat4Label ="")
+        public bool LinqActivateSeqID(string seqId, string cat1Label = "", string cat4Label = "")
         {
             modDatabase.AppendLogString(string.Format("enter: LinqActivateSeqID() {0} {1} {2}", seqId, cat1Label, cat4Label));
 
-            int intseqId = 0; 
+            int intseqId = 0;
 
-            if(seqId.Length > 0)
+            if (seqId.Length > 0)
             {
                 try
                 {
@@ -125,10 +125,18 @@ namespace DS7TrqCartWpf
 
                         var recSequence = seqIds.SingleOrDefault();
 
-                        if(recSequence != null)
+                        if (recSequence != null)
                         {
 
                             intseqId = recSequence.SeqID;
+                            if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
+                            {
+                                string newQRCode = string.Copy(recSequence.Category3Label);
+                                App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(newQRCode, QRCoder.QRCodeGenerator.ECCLevel.Q, newQRCode);
+                                App.RunSeqCtrl.resetQRCodeText();
+                                App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
+                                App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                            }
                             SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
 
                             CurrSeqId = recSequence.SeqID;
@@ -140,11 +148,12 @@ namespace DS7TrqCartWpf
                         }
                     }
                 }
-                catch (Exception) {
-                    intseqId = 0; 
+                catch (Exception)
+                {
+                    intseqId = 0;
                 }
             }
-            if(intseqId <= 0)
+            if (intseqId <= 0)
             {
                 using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
                 {
@@ -160,14 +169,22 @@ namespace DS7TrqCartWpf
                             sequence.Category1Label,
                             sequence.Category2Label,
                             sequence.Category3Label,
-                            sequence.Category4Label, 
+                            sequence.Category4Label,
                             sequence.Description
                         };
 
                     var recSequence = seqIds.Take(1).SingleOrDefault();
-                    if(recSequence != null)
+                    if (recSequence != null)
                     {
                         intseqId = recSequence.SeqID;
+                        if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
+                        {
+                            string newQRCode = string.Copy(recSequence.Category3Label);
+                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(newQRCode, QRCoder.QRCodeGenerator.ECCLevel.Q, newQRCode);
+                            App.RunSeqCtrl.resetQRCodeText();
+                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
+                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                        }
                         SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
 
                         CurrSeqId = recSequence.SeqID;
@@ -228,7 +245,7 @@ namespace DS7TrqCartWpf
                 foreach (var aRec in seqWithSteps)
                 {
                     Step aStep = aRec.step;
-                    if(aStep.Step_ <= 0)
+                    if (aStep.Step_ <= 0)
                     {
                         continue;
                     }
@@ -243,7 +260,7 @@ namespace DS7TrqCartWpf
                     Steps[st].UPC = aStep.UPC;
                     Steps[st].FNA = aStep.FNA;
                     Steps[st].TorqueUnits = aStep.TorqueUnits;
-                    Steps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners??0);
+                    Steps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners ?? 0);
 
                     Steps[st].graph_trace = null; //new bool[Steps[st].nFastenersReqd];
 
@@ -281,7 +298,7 @@ namespace DS7TrqCartWpf
 
                     Steps[st].bParamsFromToolLib = false;
 
-                    Steps[st].PreFasThres = aStep.PreFasThres; 
+                    Steps[st].PreFasThres = aStep.PreFasThres;
 
                     Steps[st].ThresholdTk = aStep.ThresholdTk;
 
@@ -295,7 +312,7 @@ namespace DS7TrqCartWpf
 
                     Steps[st].TorqueFilter = aStep.Torque_Filter;
 
-                    Steps[st].CCW = aStep.CCW == true; 
+                    Steps[st].CCW = aStep.CCW == true;
 
 
                     Steps[st].ThresholdTk_WasChanged = false;
@@ -313,7 +330,8 @@ namespace DS7TrqCartWpf
                     if (myComm.GetPSetNumberFromStepSpec(fastenerSpec) > -1)
                     {
                         fastenerSpec = $"Torque Wrench {fastenerSpec}";
-                    } else
+                    }
+                    else
                     {
                         fastenerSpec = $"PSET {st} for Torque Wrench";
                     }
@@ -376,7 +394,7 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: ActivateRundownsDatabase() {0}", sBuildDataFile));
 
             Util.CheckCreateDbFileFromTemplate(sBuildDataFile, CartConfig.GenCfg.BuildDataPath + "DS7BuildData Template.accdb");
-            
+
             // Create a new Build database file if necessary
             //
             string sConnect = CartConfig.CONN_STR_PART1 + sBuildDataFile + CartConfig.CONN_STR_PART2;
@@ -386,7 +404,7 @@ namespace DS7TrqCartWpf
             var _with10 = MyProject.Forms.fAdo.RundownsDisplayCtl2;
             var _with11 = MyProject.Forms.fAdo.RundownsDisplayCtl3;
 
-            CurrSeqId_InBuild = CurrSeqId; 
+            CurrSeqId_InBuild = CurrSeqId;
 
             bool recordsetCreated = _with8.Recordset.ActiveConnection != null;
             try
@@ -645,16 +663,16 @@ namespace DS7TrqCartWpf
                 }
                 else
                 {
-                    bool done = false; 
+                    bool done = false;
                     for (short i = 1; i <= Seq.StepsTot && !done; i++)
                     {
                         if (Steps[i].StepId == StepId_R)
                         {
                             st = i;
-                            done = true; 
+                            done = true;
                         }
                     }
-                    if(!done)
+                    if (!done)
                     {
                         int iRecordcnt = 0;
                         adoRundownsRecset.MoveNext();
@@ -745,7 +763,7 @@ namespace DS7TrqCartWpf
                 }
 
 
-            NextRundown:
+                NextRundown:
 
 
                 adoRundownsRecset.MoveNext();
@@ -763,10 +781,10 @@ namespace DS7TrqCartWpf
                     adoRundownsRecset.MoveNext();
                     rundownCount++;
                 }
-            NextIteration:
+                NextIteration:
                 rundowndispalyCount++;
                 continue;
-            NextIteration1:
+                NextIteration1:
                 rundowndispalyCount++;
                 break;
 
@@ -873,12 +891,12 @@ namespace DS7TrqCartWpf
         {
             modDatabase.AppendLogString(string.Format("enter: ExtractProgramsFromSequences() {0} {1} {2}", "!", "!", "!"));
             List<string> aList = new List<string>();
-            int nTries = 2; 
-            if(CartConfig.CurrCfg.SeqLibRemoteSQLfile == CartConfig.CurrCfg.SeqLibSQLfile)
+            int nTries = 2;
+            if (CartConfig.CurrCfg.SeqLibRemoteSQLfile == CartConfig.CurrCfg.SeqLibSQLfile)
             {
-                nTries = 1; 
+                nTries = 1;
             }
-            for(int nCount = 0; nCount < nTries; ++nCount)
+            for (int nCount = 0; nCount < nTries; ++nCount)
             {
                 try
                 {
@@ -897,12 +915,12 @@ namespace DS7TrqCartWpf
                         }
                     }
 
-                    nCount = nTries; 
+                    nCount = nTries;
                 }
                 catch (Exception ex)
                 {
-                    CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile; 
-                    if(nCount > 0)
+                    CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
+                    if (nCount > 0)
                     {
                         DisplayException(ex);
                     }
@@ -916,14 +934,14 @@ namespace DS7TrqCartWpf
         {
             modDatabase.AppendLogString(string.Format("enter: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
 
-            List<string>[] aList = new List<string>[2] { 
-                new List<string>(), 
+            List<string>[] aList = new List<string>[2] {
+                new List<string>(),
                 new List<string> ()
             };
 
-            List < Tuple<string, DateTime> >[] aListOfTuples = new List<Tuple<string, DateTime>>[2] { 
-                new List<Tuple<string, DateTime>>(), 
-                new List<Tuple<string, DateTime>>() 
+            List<Tuple<string, DateTime>>[] aListOfTuples = new List<Tuple<string, DateTime>>[2] {
+                new List<Tuple<string, DateTime>>(),
+                new List<Tuple<string, DateTime>>()
             };
 
             int nCount = 0;
@@ -932,10 +950,10 @@ namespace DS7TrqCartWpf
                 nCount = 1;
             }
 
-            string[] connectString = new string[2] { 
-                CartConfig.CurrCfg.SeqLibRemoteSQLfile, 
-                CartConfig.CurrCfg.SeqLibSQLfile 
-            }; 
+            string[] connectString = new string[2] {
+                CartConfig.CurrCfg.SeqLibRemoteSQLfile,
+                CartConfig.CurrCfg.SeqLibSQLfile
+            };
 
             for (; nCount < 2; ++nCount)
             {
@@ -966,7 +984,7 @@ namespace DS7TrqCartWpf
                 }
                 catch (Exception ex)
                 {
-                    aList[nCount].Clear(); 
+                    aList[nCount].Clear();
                     if (nCount > 0)
                     {
                         DisplayException(ex);
@@ -979,21 +997,21 @@ namespace DS7TrqCartWpf
                 }
             }
 
-            if(aListOfTuples[0].Count() > 0)
+            if (aListOfTuples[0].Count() > 0)
             {
-                foreach(var aRemote in aListOfTuples[0])
+                foreach (var aRemote in aListOfTuples[0])
                 {
                     var aLocal = aListOfTuples[1].Find(a => a.Item1 == aRemote.Item1);
-                    if(aLocal != null)
+                    if (aLocal != null)
                     {
-                        if(aLocal.Item2 >= aRemote.Item2)
+                        if (aLocal.Item2 >= aRemote.Item2)
                         {
-                            aListOfTuples[1].Remove(aLocal); 
+                            aListOfTuples[1].Remove(aLocal);
                         }
                     }
                     else
                     {
-                        aListOfTuples[1].Add(aRemote); 
+                        aListOfTuples[1].Add(aRemote);
                     }
                 }
             }
@@ -1004,7 +1022,102 @@ namespace DS7TrqCartWpf
 
             modDatabase.AppendLogString(string.Format("exit: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
 
-            return aList[0].Count() > 0? aList[0]: aList[1];
+            return aList[0].Count() > 0 ? aList[0] : aList[1];
+        }
+
+        public List<string> ExtractBarcodesFromSequences(string sProgram)
+        {
+            modDatabase.AppendLogString(string.Format("enter: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
+
+            List<string>[] aList = new List<string>[2] {
+                new List<string>(),
+                new List<string> ()
+            };
+
+            List<Tuple<string, DateTime>>[] aListOfTuples = new List<Tuple<string, DateTime>>[2] {
+                new List<Tuple<string, DateTime>>(),
+                new List<Tuple<string, DateTime>>()
+            };
+
+            int nCount = 0;
+            if (CartConfig.CurrCfg.SeqLibRemoteSQLfile == CartConfig.CurrCfg.SeqLibSQLfile)
+            {
+                nCount = 1;
+            }
+
+            string[] connectString = new string[2] {
+                CartConfig.CurrCfg.SeqLibRemoteSQLfile,
+                CartConfig.CurrCfg.SeqLibSQLfile
+            };
+
+            for (; nCount < 2; ++nCount)
+            {
+                try
+                {
+                    using (var ctx = new DS7CartSequencesDataContext(connectString[nCount]))
+                    {
+                        ctx.Log = Console.Out;
+                        var seqs =
+                            from sequence in ctx.Sequences
+                            where sequence.Category1Label == sProgram
+                            join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            orderby sequence.Category4Label
+                            select new
+                            {
+                                sequence.Category3Label,
+                                sequence.ModificationDate
+                            };
+
+                        foreach (var label in seqs.Distinct())
+                        {
+                            aList[nCount].Add(label.Category3Label);
+                            aListOfTuples[nCount].Add(new Tuple<string, DateTime>(label.Category3Label, Convert.ToDateTime(label.ModificationDate)));
+                        }
+                    }
+
+                    aList[nCount] = aList[nCount].Distinct().ToList();
+                }
+                catch (Exception ex)
+                {
+                    aList[nCount].Clear();
+                    if (nCount > 0)
+                    {
+                        DisplayException(ex);
+                        CartConfig.CurrCfg.SeqLibSQLfile = CartConfig.CurrCfg.SeqLibRemoteSQLfile;
+                    }
+                    else
+                    {
+                        CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
+                    }
+                }
+            }
+
+            if (aListOfTuples[0].Count() > 0)
+            {
+                foreach (var aRemote in aListOfTuples[0])
+                {
+                    var aLocal = aListOfTuples[1].Find(a => a.Item1 == aRemote.Item1);
+                    if (aLocal != null)
+                    {
+                        if (aLocal.Item2 >= aRemote.Item2)
+                        {
+                            aListOfTuples[1].Remove(aLocal);
+                        }
+                    }
+                    else
+                    {
+                        aListOfTuples[1].Add(aRemote);
+                    }
+                }
+            }
+
+            if (aListOfTuples[1].Count() > 0 && CartConfig.CurrCfg.SeqLibSQLfile != CartConfig.CurrCfg.SeqLibRemoteSQLfile)
+            {
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
+
+            return aList[0].Count() > 0 ? aList[0] : aList[1];
         }
 
         public bool BuildFileLock()
