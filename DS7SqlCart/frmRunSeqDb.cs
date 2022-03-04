@@ -129,6 +129,14 @@ namespace DS7TrqCartWpf
                         {
 
                             intseqId = recSequence.SeqID;
+                            if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
+                            {
+                                string newQRCode = string.Copy(recSequence.Category3Label);
+                                App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(newQRCode, QRCoder.QRCodeGenerator.ECCLevel.Q, newQRCode);
+                                App.RunSeqCtrl.resetQRCodeText();
+                                App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
+                                App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                            }
                             SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
 
                             CurrSeqId = recSequence.SeqID;
@@ -168,6 +176,14 @@ namespace DS7TrqCartWpf
                     if(recSequence != null)
                     {
                         intseqId = recSequence.SeqID;
+                        if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
+                        {
+                            string newQRCode = string.Copy(recSequence.Category3Label);
+                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(newQRCode, QRCoder.QRCodeGenerator.ECCLevel.Q, newQRCode);
+                            App.RunSeqCtrl.resetQRCodeText();
+                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
+                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                        }
                         SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
 
                         CurrSeqId = recSequence.SeqID;
