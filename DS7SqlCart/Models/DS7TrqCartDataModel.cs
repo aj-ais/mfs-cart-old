@@ -870,6 +870,10 @@ namespace DS7TrqCartWpf
         {
             if (PropertyChanged != null)
             {
+                if (!IsTriggered)
+                {
+                    App.MainWindow.isScanning = false;
+                }
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
             }
         }

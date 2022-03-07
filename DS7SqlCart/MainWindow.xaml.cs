@@ -28,6 +28,7 @@ namespace DS7TrqCartWpf
         internal ATimerTracker tracker;
         internal AQRCodeWindowTracker qRCodeWindowTracker;
         internal TabItem lastSelectedTabItem = null;
+        internal bool isScanning = false;
         public MainWindow()
         {
             App.AppInit(); 
@@ -206,6 +207,10 @@ namespace DS7TrqCartWpf
             bool shouldOpenQRCodeWindow = Keyboard.FocusedElement != App.RunSeqCtrl.qrCodeScanTextBox && ((!qRCodeWindowTracker.IsTriggered && Keyboard.FocusedElement.GetType().Name != "TextBox") || (qRCodeWindowTracker.IsTriggered && (Keyboard.FocusedElement == App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox || Keyboard.FocusedElement.GetType().Name != "TextBox")));
             if (shouldOpenQRCodeWindow)
             {
+                if (!isScanning)
+                {
+                    isScanning = true;
+                }
                 tracker.IsTriggered = false;
                 var currentFocusedElement = Keyboard.FocusedElement;
                 currentFocusedElement.Focusable = false;
@@ -245,6 +250,10 @@ namespace DS7TrqCartWpf
                     }
                 } else */if (shouldOpenQRCodeWindow)
                 {
+                    if (!isScanning)
+                    {
+                        isScanning = true;
+                    }
                     tracker.IsTriggered = false;
                     var currentFocusedElement = Keyboard.FocusedElement;
                     currentFocusedElement.Focusable = false;

@@ -179,6 +179,10 @@ namespace DS7TrqCartWpf
                 int seqId = LingGetSeqIdFromCategory3Label(cat3Label);
                 if(seqId != -1)
                 {
+                    if (App.MainWindow.isScanning)
+                    {
+                        App.MainWindow.isScanning = false;
+                    }
                     if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
                     {
                         var vin = cat3Label;

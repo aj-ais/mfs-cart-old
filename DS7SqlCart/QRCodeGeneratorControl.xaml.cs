@@ -34,6 +34,10 @@ namespace DS7TrqCartSql
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             SetupQRCodeScan();
+            if (!DS7TrqCartWpf.App.MainWindow.isScanning)
+            {
+                qrCodeTextBox.Text = DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3;
+            }
         }
 
         public void SetupQRCodeScan()
@@ -106,6 +110,9 @@ namespace DS7TrqCartSql
         {
             if (qrCodeFilename != null)
             {
+                string qrCodeToLoad = string.Copy(DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3);
+                ShowQRCode(qrCodeToLoad, QRCodeGenerator.ECCLevel.Q, qrCodeToLoad);
+                qrCodeFilename = qrCodeToLoad;
                 SaveImageToPNG(qrCodeImage, Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
                 var qrCodePNGImage = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
                 PrintDocument pd = new PrintDocument();
@@ -173,12 +180,12 @@ namespace DS7TrqCartSql
             {
                 tempQRCodeFilename = barcodesInSequenceList[printIndex];
                 ShowQRCode(barcodesInSequenceList[printIndex], QRCodeGenerator.ECCLevel.Q, tempQRCodeFilename);
-                SaveQRCodeToPNG(barcodesInSequenceList[printIndex], Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"), pageBounds, minPageWidthOrHeight);
+                SaveQRCodeToPNG(barcodesInSequenceList[printIndex], Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, tempQRCodeFilename + ".png"), pageBounds, minPageWidthOrHeight);
                 System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, tempQRCodeFilename + ".png"));
                 System.Drawing.Point loc = new System.Drawing.Point(0, 0);
                 e.Graphics.DrawImage(img, loc);
                 string barcodeLabel = $"{barcodesInSequenceList[printIndex]}";
-                RectangleF buildingLabelBoundary = new RectangleF(0, 180, 200, 30);
+                RectangleF buildingLabelBoundary = new RectangleF(0, 175, 200, 30);
                 StringFormat centerStringAlignment = new StringFormat();
                 centerStringAlignment.LineAlignment = StringAlignment.Center;
                 centerStringAlignment.Alignment = StringAlignment.Center;
@@ -236,7 +243,7 @@ namespace DS7TrqCartSql
             System.Drawing.Point loc = new System.Drawing.Point(-27, -20);
             e.Graphics.DrawImage(img, loc);
             string barcodeLabel = $"{DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3}";
-            RectangleF buildingLabelBoundary = new RectangleF(0, 180, 200, 30);
+            RectangleF buildingLabelBoundary = new RectangleF(0, 175, 200, 30);
             StringFormat centerStringAlignment = new StringFormat();
             centerStringAlignment.LineAlignment = StringAlignment.Center;
             centerStringAlignment.Alignment = StringAlignment.Center;
