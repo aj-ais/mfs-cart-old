@@ -20,6 +20,6 @@
         <Image Height="200" Width="200" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" x:Name="qrCodeImage"></Image>
         <TextBox Height="20" Width="200" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="qrCodeTextBox" TextChanged="qrCodeTextBox_TextChanged"></TextBox>
         <Button Height="20" Width="75" Grid.Row="2" Grid.Column="0" x:Name="qrCodePrintButton" Click="printButton_Click" Content="Print"/>
-        <!--<Button Height="20" Width="75" Grid.Row="2" Grid.Column="1" x:Name="qrCodeBatchPrintButton" Click="batchPrintButton_Click" Content="Batch Print"/>-->
+        <Button Height="20" Width="75" Grid.Row="2" Grid.Column="1" x:Name="qrCodeBatchPrintButton" Click="batchPrintButton_Click" Content="Batch Print"/>
     </Grid>
 </Window>

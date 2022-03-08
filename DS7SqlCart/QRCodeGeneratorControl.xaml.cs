@@ -147,7 +147,7 @@ namespace DS7TrqCartSql
             double heightResolutionFactor = System.Windows.Forms.Screen.PrimaryScreen.Bounds.Height / SystemParameters.PrimaryScreenHeight;
             var dpiX = ((BitmapSource)qrCodeImage.Source).DpiX;
             var dpiY = ((BitmapSource)qrCodeImage.Source).DpiY;
-            var qrCodeSize = new System.Drawing.Size((int)Math.Round((dpiX * 1.5) * widthResolutionFactor), (int)Math.Round((dpiY * 1.5) * heightResolutionFactor));
+            var qrCodeSize = new System.Drawing.Size((int)Math.Round((dpiX * 1.75) * widthResolutionFactor), (int)Math.Round((dpiY * 1.75) * heightResolutionFactor));
             var resizedQRCodeImageBitmap = new Bitmap(qrCodeImageBitmap, qrCodeSize);
             System.Drawing.Image bitmapImage = resizedQRCodeImageBitmap;
 
@@ -176,13 +176,17 @@ namespace DS7TrqCartSql
             var tempQRCodeFilename = qrCodeFilename;
             Rectangle pageBounds = e.PageBounds;
             double minPageWidthOrHeight = Math.Min((double)(pageBounds.Width / 100), (double)(pageBounds.Height / 100));
+            double widthResolutionFactor = System.Windows.Forms.Screen.PrimaryScreen.Bounds.Width / SystemParameters.PrimaryScreenWidth;
+            double heightResolutionFactor = System.Windows.Forms.Screen.PrimaryScreen.Bounds.Height / SystemParameters.PrimaryScreenHeight;
+            var dpiX = ((BitmapSource)qrCodeImage.Source).DpiX;
+            var dpiY = ((BitmapSource)qrCodeImage.Source).DpiY;
             while (barcodesInSequenceList != null && printIndex < barcodesInSequenceList.Count)
             {
                 tempQRCodeFilename = barcodesInSequenceList[printIndex];
                 ShowQRCode(barcodesInSequenceList[printIndex], QRCodeGenerator.ECCLevel.Q, tempQRCodeFilename);
                 SaveQRCodeToPNG(barcodesInSequenceList[printIndex], Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, tempQRCodeFilename + ".png"), pageBounds, minPageWidthOrHeight);
                 System.Drawing.Image img = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, tempQRCodeFilename + ".png"));
-                System.Drawing.Point loc = new System.Drawing.Point(0, 0);
+                System.Drawing.Point loc = new System.Drawing.Point((int)Math.Round(dpiX * 0.15), 0);
                 e.Graphics.DrawImage(img, loc);
                 string barcodeLabel = $"{barcodesInSequenceList[printIndex]}";
                 RectangleF buildingLabelBoundary = new RectangleF(0, 175, 200, 30);
