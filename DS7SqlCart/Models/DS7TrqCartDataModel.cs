@@ -587,6 +587,10 @@ namespace DS7TrqCartWpf
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(String propertyName)
         {
+            if (propertyName == "IPAddressList" && App.RunSeqCtrl != null)
+            {
+                App.RunSeqCtrl.DownloadParameters(RunSeqControl.NOT_AUDIT, false);
+            }
             //PropertyChanged?.BeginInvoke(this, new PropertyChangedEventArgs(propertyName), null, null);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
             //if (PropertyChanged != null)
