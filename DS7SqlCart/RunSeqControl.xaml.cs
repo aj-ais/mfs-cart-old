@@ -38,7 +38,7 @@ namespace DS7TrqCartWpf
         const bool NEW_STEP = true;
         const bool NOT_NEW_STEP = false;
         const bool CHECK_CURRENT_STEP_ONLY = true;
-        const bool NOT_AUDIT = false;
+        public const bool NOT_AUDIT = false;
         const bool DO_NOT_FORCE_NEW_STEP = false;
 
         private DS7TrqCartDataModel _ds7TrqCartDataModel;
@@ -1195,7 +1195,7 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
         }
 
-        private bool DownloadParameters(bool bIsAudit, bool bAuxTrig)
+        public bool DownloadParameters(bool bIsAudit, bool bAuxTrig)
         {
             modDatabase.AppendLogString(string.Format("enter: DownloadParameters() {0} {1}", bIsAudit, bAuxTrig));
             bool functionReturnValue = false;
@@ -1294,6 +1294,10 @@ namespace DS7TrqCartWpf
             {
                 msg = "Error = " + strReturnString;
                 Result = (int)VsMainErrors.VS_NO_DEVICE_AVAILABLE;
+                if (Conversion.Val(strReturnString) == 1)
+                {
+                    return DownloadParameters(NOT_AUDIT, false);
+                }
             }
 
             Dispatcher.BeginInvoke(new Action(() =>
