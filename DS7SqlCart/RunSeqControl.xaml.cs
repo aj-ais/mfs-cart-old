@@ -1047,13 +1047,17 @@ namespace DS7TrqCartWpf
                 //Seq.
                 iFast1st = (short)(Seq.sRerunFastNo);
                 iFastLast = (short)Seq.sRerunFastNo;
+
+                FastData[iFast1st].bWaitingForRerun = true;
+                FastData[iFast1st].bFastHasRundowns = false;
+                FastData[iFast1st].bAuditWasRead = false;
             }
 
             Steps[Seq.Step_Renamed].nFastenersDone = GetNumFastenersDone(Seq.Step_Renamed);
 
             _ds7TrqCartDataModel.StepTable[Seq.Step_Renamed - 1].Done = Steps[Seq.Step_Renamed].nFastenersDone.ToString(); 
 
-            SetCurrFastFromProgram(1, Seq.Step_Renamed); 
+            SetCurrFastFromProgram(Seq.SeqOpt.RerunOption == Convert.ToInt16(CartConfig.RerunOptions.RERUNALLFASTENER) ? (short)1 : iFast1st, Seq.Step_Renamed); 
 
             SeqEx_HandleStartOfNewStep();
         }
