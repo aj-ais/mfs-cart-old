@@ -1025,7 +1025,7 @@ namespace DS7TrqCartWpf
             return aList[0].Count() > 0 ? aList[0] : aList[1];
         }
 
-        public List<string> ExtractBarcodesFromSequences(string sProgram)
+        public List<string> ExtractBarcodesFromSequences(string sProgram, bool allBarcodes = false)
         {
             modDatabase.AppendLogString(string.Format("enter: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
 
@@ -1050,44 +1050,89 @@ namespace DS7TrqCartWpf
                 CartConfig.CurrCfg.SeqLibSQLfile
             };
 
-            for (; nCount < 2; ++nCount)
+            if (allBarcodes)
             {
-                try
+                for (; nCount < 2; ++nCount)
                 {
-                    using (var ctx = new DS7CartSequencesDataContext(connectString[nCount]))
+                    try
                     {
-                        ctx.Log = Console.Out;
-                        var seqs =
-                            from sequence in ctx.Sequences
-                            where sequence.Category1Label == sProgram
-                            join step in ctx.Steps on sequence.SeqID equals step.SeqID
-                            orderby sequence.Category4Label
-                            select new
-                            {
-                                sequence.Category3Label,
-                                sequence.ModificationDate
-                            };
-
-                        foreach (var label in seqs.Distinct())
+                        using (var ctx = new DS7CartSequencesDataContext(connectString[nCount]))
                         {
-                            aList[nCount].Add(label.Category3Label);
-                            aListOfTuples[nCount].Add(new Tuple<string, DateTime>(label.Category3Label, Convert.ToDateTime(label.ModificationDate)));
+                            ctx.Log = Console.Out;
+                            var seqs =
+                                from sequence in ctx.Sequences
+                                orderby sequence.Category4Label
+                                select new
+                                {
+                                    sequence.Category3Label,
+                                    sequence.ModificationDate
+                                };
+
+                            foreach (var label in seqs.Distinct())
+                            {
+                                aList[nCount].Add(label.Category3Label);
+                                aListOfTuples[nCount].Add(new Tuple<string, DateTime>(label.Category3Label, Convert.ToDateTime(label.ModificationDate)));
+                            }
+                        }
+
+                        aList[nCount] = aList[nCount].Distinct().ToList();
+                    }
+                    catch (Exception ex)
+                    {
+                        aList[nCount].Clear();
+                        if (nCount > 0)
+                        {
+                            DisplayException(ex);
+                            CartConfig.CurrCfg.SeqLibSQLfile = CartConfig.CurrCfg.SeqLibRemoteSQLfile;
+                        }
+                        else
+                        {
+                            CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
                         }
                     }
-
-                    aList[nCount] = aList[nCount].Distinct().ToList();
                 }
-                catch (Exception ex)
+                return aList[0].Count() > 0 ? aList[0] : aList[1];
+            } else
+            {
+                for (; nCount < 2; ++nCount)
                 {
-                    aList[nCount].Clear();
-                    if (nCount > 0)
+                    try
                     {
-                        DisplayException(ex);
-                        CartConfig.CurrCfg.SeqLibSQLfile = CartConfig.CurrCfg.SeqLibRemoteSQLfile;
+                        using (var ctx = new DS7CartSequencesDataContext(connectString[nCount]))
+                        {
+                            ctx.Log = Console.Out;
+                            var seqs =
+                                from sequence in ctx.Sequences
+                                where sequence.Category1Label == sProgram
+                                join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                                orderby sequence.Category4Label
+                                select new
+                                {
+                                    sequence.Category3Label,
+                                    sequence.ModificationDate
+                                };
+
+                            foreach (var label in seqs.Distinct())
+                            {
+                                aList[nCount].Add(label.Category3Label);
+                                aListOfTuples[nCount].Add(new Tuple<string, DateTime>(label.Category3Label, Convert.ToDateTime(label.ModificationDate)));
+                            }
+                        }
+
+                        aList[nCount] = aList[nCount].Distinct().ToList();
                     }
-                    else
+                    catch (Exception ex)
                     {
-                        CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
+                        aList[nCount].Clear();
+                        if (nCount > 0)
+                        {
+                            DisplayException(ex);
+                            CartConfig.CurrCfg.SeqLibSQLfile = CartConfig.CurrCfg.SeqLibRemoteSQLfile;
+                        }
+                        else
+                        {
+                            CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
+                        }
                     }
                 }
             }

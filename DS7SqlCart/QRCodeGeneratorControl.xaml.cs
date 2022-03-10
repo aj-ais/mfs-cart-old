@@ -23,6 +23,7 @@ namespace DS7TrqCartSql
         private string qrCodeFilename = null;
         private Bitmap qrCodeImageBitmap = null;
         private List<string> barcodesInSequenceList = null;
+        private List<string> allBarcodes = DS7TrqCartWpf.App.RunSeqCtrl.ExtractBarcodesFromSequences(DS7TrqCartWpf.App.RunSeqCtrl.cmbProgram.Text, true);
         private int printIndex = 0;
         public QRCodeGeneratorControl()
         {
@@ -328,7 +329,20 @@ namespace DS7TrqCartSql
             var vin = qrCodeTextBox.Text;
             if (qrCodeTextBox.Text.Length > 0)
             {
-                DS7TrqCartWpf.App.RunSeqCtrl.myComm.onGet_SeqIdFromCategory3Label(vin);
+                var filteredBarcodes = new List<string>();
+                var selectedBarcode = vin;
+                foreach (string barcode in allBarcodes)
+                {
+                    if (qrCodeTextBox.Text.ToLower().Contains(barcode.ToLower()))
+                    {
+                        filteredBarcodes.Add(barcode);
+                    }
+                }
+                if (filteredBarcodes.Count > 0)
+                {
+                    selectedBarcode = filteredBarcodes[0];
+                }
+                DS7TrqCartWpf.App.RunSeqCtrl.myComm.onGet_SeqIdFromCategory3Label(selectedBarcode);
             }
         }
 
