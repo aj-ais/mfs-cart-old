@@ -1132,7 +1132,7 @@ namespace DS7Cart
                         modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2} {3}", obj.N, obj.isNOProt, obj.selectAnyway, obj.pset));
                         string msg = "";
                         int err = 0;
-                        if (ToolLib.ToolInfo[obj.N].intCurrentStepNumber != Seq.Step_Renamed)
+                        if (!ToolLib.ToolInfo[obj.N].strToolName.Contains("DeltaWrench"))
                         {
                             msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt);
                         }

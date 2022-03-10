@@ -647,7 +647,26 @@ namespace DS7TrqCartWpf
         {
             if (propertyName == "IPAddressList" && App.RunSeqCtrl != null)
             {
-                App.RunSeqCtrl.DownloadParameters(RunSeqControl.NOT_AUDIT, false);
+                lock (App.RunSeqCtrl.Seq) // Lock(Seq)
+                {
+                    App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+
+                    App.RunSeqCtrl.Seq.bDownloadInProcess = true;
+
+                    if (!App.RunSeqCtrl.DownloadParameters(RunSeqControl.NOT_AUDIT, false))
+                    {
+                        App.RunSeqCtrl.Seq.bDownloadInProcess = false;
+                        App.RunSeqCtrl.UpdateStatusAndInstr("Paused: Invalid parameters for step.", "");
+                        App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_PAUSED_ON_INVALID_PARAMETERS;
+                    }
+                    else
+                    {
+                        if (App.RunSeqCtrl.Seq.State != (short)DS7Cart.States.STATE_WAITING_FOR_RUNDOWN)
+                        {
+                            App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+                        }
+                    }
+                }
             }
             //PropertyChanged?.BeginInvoke(this, new PropertyChangedEventArgs(propertyName), null, null);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

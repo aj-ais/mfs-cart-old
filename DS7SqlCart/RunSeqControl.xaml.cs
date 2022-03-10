@@ -1195,7 +1195,7 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("exit: SeqEx_HandleStartOfNewStep() {0} {1}", "!", "!"));
         }
 
-        public bool DownloadParameters(bool bIsAudit, bool bAuxTrig)
+        public bool DownloadParameters(bool bIsAudit, bool bAuxTrig, bool repeatDownload = true)
         {
             modDatabase.AppendLogString(string.Format("enter: DownloadParameters() {0} {1}", bIsAudit, bAuxTrig));
             bool functionReturnValue = false;
@@ -1294,9 +1294,9 @@ namespace DS7TrqCartWpf
             {
                 msg = "Error = " + strReturnString;
                 Result = (int)VsMainErrors.VS_NO_DEVICE_AVAILABLE;
-                if (Conversion.Val(strReturnString) == 1)
+                if (Conversion.Val(strReturnString) == 1 && repeatDownload)
                 {
-                    return DownloadParameters(NOT_AUDIT, false);
+                    return DownloadParameters(NOT_AUDIT, false, false);
                 }
             }
 
