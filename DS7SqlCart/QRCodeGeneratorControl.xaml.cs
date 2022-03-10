@@ -107,19 +107,23 @@ namespace DS7TrqCartSql
         }
 
         // Print the file.
-        private void printButton_Click(object sender, EventArgs e)
+        async private void printButton_Click(object sender, EventArgs e)
         {
             if (qrCodeFilename != null)
             {
                 string qrCodeToLoad = string.Copy(DS7TrqCartWpf.App.RunSeqCtrl.CurrSeqCat3);
                 ShowQRCode(qrCodeToLoad, QRCodeGenerator.ECCLevel.Q, qrCodeToLoad);
                 qrCodeFilename = qrCodeToLoad;
-                SaveImageToPNG(qrCodeImage, Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
-                var qrCodePNGImage = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
-                PrintDocument pd = new PrintDocument();
-                pd.DocumentName = "My QR Code";
-                pd.PrintPage += Doc_PrintPage;
-                pd.Print();
+                await System.Threading.Tasks.Task.Run(() =>
+                {
+                    System.Threading.Thread.Sleep(1000);
+                    SaveImageToPNG(qrCodeImage, Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
+                    var qrCodePNGImage = System.Drawing.Image.FromFile(Path.Combine(DS7Cart.CartConfig.GenCfg.BarcodeDataPath, qrCodeFilename + ".png"));
+                    PrintDocument pd = new PrintDocument();
+                    pd.DocumentName = "My QR Code";
+                    pd.PrintPage += Doc_PrintPage;
+                    pd.Print();
+                });
                 DS7TrqCartWpf.App.MainWindow.qRCodeWindowTracker.IsTriggered = false;
             }
         }
