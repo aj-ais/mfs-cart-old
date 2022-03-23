@@ -11742,7 +11742,7 @@
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.5.2"
+        "ProductVersion" = "8:1.5.3"
         "Manufacturer" = "8:Soft(on)Wire LLC"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -12084,7 +12084,7 @@
                             "ContextData" = "8:"
                             "Attributes" = "3:0"
                             "Setting" = "3:2"
-                            "Value" = "8:The installer will guide you through the steps required to install [ProductName] 1.5.2 on your computer."
+                            "Value" = "8:The installer will guide you through the steps required to install [ProductName] 1.5.3 on your computer."
                             "DefaultValue" = "8:#1203"
                             "UsePlugInResources" = "11:TRUE"
                             }
@@ -12376,7 +12376,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_9730504B885747D28294A9566CDDEA03"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Release\\FBCart.exe"
+            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Debug\\FBCart.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -12404,7 +12404,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D0D77C3DD3FA48ED834AA57A489AFC68"
             {
-            "SourcePath" = "8:..\\x64\\Release\\XSoftOpen.dll"
+            "SourcePath" = "8:..\\x64\\Debug\\XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
