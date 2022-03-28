@@ -1423,7 +1423,7 @@ namespace DS7TrqCartWpf
             {
                 var numberedStringComparer = new NumberedStringComparer();
                 var directoryExists = Steps[Seq.Step_Renamed].ImageFilePath != null && Directory.Exists(Steps[Seq.Step_Renamed].ImageFilePath);
-                List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", nFasteners + 1).ToList();
+                List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", Seq.Fast).ToList();
                 fastenerFileNames.Sort(numberedStringComparer);
                 string aPath = fastenerFileNames[Seq.Fast - 1];
                 if (_ds7TrqCartDataModel.FastenerImage != aPath)
