@@ -309,6 +309,7 @@ namespace DS7TrqCartWpf
             }
             short iFDat = Steps[Seq.Step_Renamed].iFast1st;
             short nFasteners = Steps[Seq.Step_Renamed].nFastenersReqd;
+            short totalFasteners = (short)(Steps[Seq.Step_Renamed].nFastenersReqd + Steps[Seq.Step_Renamed].nFastenersDone);
 
             ObservableCollection<FastTableModel> newTable = new ObservableCollection<FastTableModel>(); 
 
@@ -414,7 +415,7 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.FastTable = newTable;
 
-            if (Seq.Fast > 0)
+            if (Seq.Fast > 0 && Seq.Fast < totalFasteners)
             {
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
@@ -1064,6 +1065,7 @@ namespace DS7TrqCartWpf
             short iFast1st = 0;
             short ifast = 0;
             short iFastLast = 0;
+            short fastenerToSelect = (short)(iFast1st + Seq.Fast);
 
             iFast1st = (short)Steps[Seq.Step_Renamed].iFast1st;
             ifast = (short)(Steps[Seq.Step_Renamed].nFastenersReqd - 1);
@@ -1103,7 +1105,7 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.StepTable[Seq.Step_Renamed - 1].Done = Steps[Seq.Step_Renamed].nFastenersDone.ToString(); 
 
-            SetCurrFastFromProgram(Seq.SeqOpt.RerunOption == Convert.ToInt16(CartConfig.RerunOptions.RERUNALLFASTENER) ? (short)1 : iFast1st, Seq.Step_Renamed); 
+            SetCurrFastFromProgram(Seq.SeqOpt.RerunOption == Convert.ToInt16(CartConfig.RerunOptions.RERUNALLFASTENER) ? (short)1 : fastenerToSelect, Seq.Step_Renamed); 
 
             SeqEx_HandleStartOfNewStep();
         }
