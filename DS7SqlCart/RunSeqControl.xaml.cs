@@ -313,6 +313,7 @@ namespace DS7TrqCartWpf
             }
             short iFDat = Steps[Seq.Step_Renamed].iFast1st;
             short nFasteners = Steps[Seq.Step_Renamed].nFastenersReqd;
+            short totalFasteners = (short)(Steps[Seq.Step_Renamed].nFastenersReqd + Steps[Seq.Step_Renamed].nFastenersDone);
 
             ObservableCollection<FastTableModel> newTable = new ObservableCollection<FastTableModel>(); 
 
@@ -418,17 +419,22 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.FastTable = newTable;
 
-            if (Seq.Fast > 0)
+            if (Seq.Fast > 0 && Seq.Fast < totalFasteners)
             {
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
 
             var numberedStringComparer = new NumberedStringComparer();
+            var shouldSelectFastener = Seq.Fast < totalFasteners;
+            var fastenerToSelect = Seq.Fast > totalFasteners ? Seq.Fast - totalFasteners : Seq.Fast - 1;
             var directoryExists = Steps[Seq.Step_Renamed].ImageFilePath != null &&  Directory.Exists(Steps[Seq.Step_Renamed].ImageFilePath);
-            List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", nFasteners + 1).ToList();
+            List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", totalFasteners).ToList();
             fastenerFileNames.Sort(numberedStringComparer);
-            _ds7TrqCartDataModel.FastenerImageBase = Steps[Seq.Step_Renamed].ImageFilePath;
-            _ds7TrqCartDataModel.FastenerImage = fastenerFileNames[Seq.Fast - 1];
+            if (shouldSelectFastener)
+            {
+                _ds7TrqCartDataModel.FastenerImageBase = Steps[Seq.Step_Renamed].ImageFilePath;
+                _ds7TrqCartDataModel.FastenerImage = fastenerFileNames[fastenerToSelect];
+            }
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
         }
@@ -1018,6 +1024,7 @@ namespace DS7TrqCartWpf
             short iFast1st = 0;
             short ifast = 0;
             short iFastLast = 0;
+            short fastenerToSelect = (short)(iFast1st + Seq.Fast);
 
             iFast1st = (short)Steps[Seq.Step_Renamed].iFast1st;
             ifast = (short)(Steps[Seq.Step_Renamed].nFastenersReqd - 1);
@@ -1057,7 +1064,7 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.StepTable[Seq.Step_Renamed - 1].Done = Steps[Seq.Step_Renamed].nFastenersDone.ToString(); 
 
-            SetCurrFastFromProgram(Seq.SeqOpt.RerunOption == Convert.ToInt16(CartConfig.RerunOptions.RERUNALLFASTENER) ? (short)1 : iFast1st, Seq.Step_Renamed); 
+            SetCurrFastFromProgram(Seq.SeqOpt.RerunOption == Convert.ToInt16(CartConfig.RerunOptions.RERUNALLFASTENER) ? (short)1 : fastenerToSelect, Seq.Step_Renamed); 
 
             SeqEx_HandleStartOfNewStep();
         }
@@ -1426,17 +1433,23 @@ namespace DS7TrqCartWpf
             }
             Seq.sRerunFastNo = Seq.iFastCurr;
             short nFasteners = Steps[Seq.Step_Renamed].nFastenersReqd;
+            short totalFasteners = (short)(Steps[Seq.Step_Renamed].nFastenersReqd + Steps[Seq.Step_Renamed].nFastenersDone);
 
             Dispatcher.BeginInvoke((Action)delegate ()
             {
+                var shouldSelectFastener = Seq.Fast < totalFasteners;
+                var fastenerToSelect = Seq.Fast > totalFasteners ? Seq.Fast - totalFasteners - 1 : Seq.Fast - 1;
                 var numberedStringComparer = new NumberedStringComparer();
                 var directoryExists = Steps[Seq.Step_Renamed].ImageFilePath != null && Directory.Exists(Steps[Seq.Step_Renamed].ImageFilePath);
-                List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", Seq.Fast).ToList();
+                List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", totalFasteners).ToList();
                 fastenerFileNames.Sort(numberedStringComparer);
-                string aPath = fastenerFileNames[Seq.Fast - 1];
-                if (_ds7TrqCartDataModel.FastenerImage != aPath)
+                if (shouldSelectFastener)
                 {
-                    _ds7TrqCartDataModel.FastenerImage = aPath;
+                    string aPath = fastenerFileNames[fastenerToSelect];
+                    if (_ds7TrqCartDataModel.FastenerImage != aPath)
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = aPath;
+                    }
                 }
             });
 
