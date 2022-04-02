@@ -600,7 +600,7 @@ namespace DS7TrqCartWpf
         private void StoreRundownResults2Db(ref short Sp)
         {
             modDatabase.AppendLogString(string.Format("enter: StoreRundownResults2Db() {0} {1} {2}", Sp, "!", "!"));
-            if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+            /*if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
             {
                 if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
                 {
@@ -609,7 +609,7 @@ namespace DS7TrqCartWpf
                         return;
                     }
                 }
-            }
+            }*/
 
             try
             {

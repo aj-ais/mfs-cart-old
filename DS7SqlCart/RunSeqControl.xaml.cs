@@ -732,7 +732,7 @@ namespace DS7TrqCartWpf
                     GetRundownData(Sp);
 
 
-                    if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+                    /*if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
                     {
                         if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
                         {
@@ -741,7 +741,7 @@ namespace DS7TrqCartWpf
                                 return;
                             }
                         }
-                    }
+                    }*/
 
 
                     Steps[Seq.Step_Renamed].nFastenersDone = GetNumFastenersDone(Seq.Step_Renamed);
