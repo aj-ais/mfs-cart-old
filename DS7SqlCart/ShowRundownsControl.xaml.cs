@@ -235,7 +235,7 @@ namespace DS7TrqCartWpf
                             waldingerTableToExport.Rows.Add(
                                 rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
-                                rundownRow.Category4Label,
+                                rundownRow.Barcode,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
                                 Math.Round(rundownRow.PeakTorque ?? 0, 2),
@@ -421,7 +421,7 @@ namespace DS7TrqCartWpf
                             waldingerTableToExport.Rows.Add(
                                 rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
-                                rundownRow.Category4Label,
+                                rundownRow.Barcode,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
                                 Math.Round(rundownRow.PeakTorque ?? 0, 2),
