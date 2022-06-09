@@ -23,9 +23,10 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
 
-        <Grid Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" >
+        <Grid Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" >
             <Grid.RowDefinitions>
                 <RowDefinition/>
                 <RowDefinition/>
@@ -35,21 +36,35 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
                 <ColumnDefinition/>
+                <ColumnDefinition/>
 
             </Grid.ColumnDefinitions>
 
-            <CheckBox x:Name="chkAutoStep" Grid.Row="0" Grid.Column="0" Content="Auto Step" IsChecked="{Binding SeqOptions.IsAutoStep}" Click="Clicked"/>
-            <CheckBox x:Name="chkMultipleToolsSelect" Grid.Row="1" Grid.Column="0" Content="Multiple Tools Select" IsChecked="{Binding SeqOptions.ISMultipleToolsSelect}" Click="Clicked"/>
-            <CheckBox x:Name="chkDoLogTraces" Grid.Row="2" Grid.Column="0" Content="Log Traces" IsChecked="{Binding SeqOptions.IsDoLogTraces}" Click="Clicked"/>
-            <CheckBox x:Name="chkAllowReruns" Grid.Row="0" Grid.Column="1" Content="Allow Reruns" IsChecked="{Binding SeqOptions.IsAllowreruns}" Click="Clicked"/>
-            <CheckBox x:Name="chkAutoRerun" Grid.Row="1" Grid.Column="1" Content="Auto Rerun" IsChecked="{Binding SeqOptions.IsAllowAutoRun}" Click="Clicked"/>
-            <RadioButton x:Name="radioRerun1" Grid.Row="2" Grid.Column="1" Content="Rerun button reruns 1 fastener" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerun1Faster}" Click="Clicked"/>
-            <RadioButton x:Name="radioRerunAll" Grid.Row="3" Grid.Column="1" Content="Rerun button reruns all in Step" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerunAllInSteps}" Click="Clicked"/>
+            <CheckBox x:Name="chkAutoStep" Grid.Row="0" Grid.Column="1" Content="Auto Step" IsChecked="{Binding SeqOptions.IsAutoStep}" Click="Clicked"/>
+            <CheckBox x:Name="chkMultipleToolsSelect" Grid.Row="1" Grid.Column="1" Content="Multiple Tools Select" IsChecked="{Binding SeqOptions.ISMultipleToolsSelect}" Click="Clicked"/>
+            <CheckBox x:Name="chkDoLogTraces" Grid.Row="2" Grid.Column="1" Content="Log Traces" IsChecked="{Binding SeqOptions.IsDoLogTraces}" Click="Clicked"/>
+            <CheckBox x:Name="chkAllowReruns" Grid.Row="0" Grid.Column="2" Content="Allow Reruns" IsChecked="{Binding SeqOptions.IsAllowreruns}" Click="Clicked"/>
+            <CheckBox x:Name="chkAutoRerun" Grid.Row="1" Grid.Column="2" Content="Auto Rerun" IsChecked="{Binding SeqOptions.IsAllowAutoRun}" Click="Clicked"/>
+            <RadioButton x:Name="radioRerun1" Grid.Row="2" Grid.Column="2" Content="Rerun button reruns 1 fastener" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerun1Faster}" Click="Clicked"/>
+            <RadioButton x:Name="radioRerunAll" Grid.Row="3" Grid.Column="2" Content="Rerun button reruns all in Step" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerunAllInSteps}" Click="Clicked"/>
         </Grid>
 
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="DSTR Controllers" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="DSTR Tool Map" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
         <!--<ScrollViewer  Grid.Row="1" Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
-        <DataGrid Name="grdDSTRControllers" Grid.Row="2" Grid.Column="0"
+        <DataGrid Name="grdDSTRTool" Grid.Row="2" Grid.Column="0"
+                AutoGenerateColumns="False"    
+                ItemsSource="{Binding Path=DSTRToolCollection}"    
+                CanUserResizeRows="False"    
+                CanUserAddRows="True" CellEditEnding="GrdDSTRTools_CellEditEnding">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Tool Serial" Binding="{Binding Path=ToolSerial}" Width="120"/>
+                <DataGridTextColumn Header="Max Torque" Binding="{Binding Path=MaxTorque}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="DSTR Controllers" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
+        <!--<ScrollViewer  Grid.Row="1" Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
+        <DataGrid Name="grdDSTRControllers" Grid.Row="2" Grid.Column="1"
                 AutoGenerateColumns="False"    
                 ItemsSource="{Binding Path=DSTRControllerCollection}"    
                 CanUserResizeRows="False"    
@@ -62,10 +77,10 @@
             </DataGrid.Columns>
         </DataGrid>
         <!--</ScrollViewer>-->
-        <TextBlock Grid.Row="1" Grid.Column="1" Text="OP Controllers" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="1" Grid.Column="2" Text="OP Controllers" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
         <!--<ScrollViewer  Grid.Row="1" Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
 
-        <DataGrid Name="grdOPControllers"    Grid.Row="2" Grid.Column="1"
+        <DataGrid Name="grdOPControllers"    Grid.Row="2" Grid.Column="2"
                 AutoGenerateColumns="False"    
                 ItemsSource="{Binding Path=OPControllerCollection}"    
                 CanUserResizeRows="False"    
@@ -77,7 +92,7 @@
         </DataGrid>
         <!--</ScrollViewer>-->
 
-        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Vertical">
             <Button x:Name="btnApply" Content="Apply"  Width="80" Height="30" Click="btnApply_Click" Margin="10" IsEnabled="False" Template="{Binding Source={StaticResource RectangleButton}}"/>
             <Button x:Name="btnClose" Content="Close" Width="80" Height="30" Click="btnClose_Click" Margin="10" Visibility="Hidden"/>
         </StackPanel>

@@ -18,6 +18,7 @@ namespace DS7TrqCartWpf
         StatusSymbolsModel statusSymbols;
         SequenceOptions seqOptions;
 
+        ObservableCollection<DSTRTools> dstrTools;
         ObservableCollection<DSTRControllers> dstrControllers;
         ObservableCollection<OPControllers> opControllers;
 
@@ -207,6 +208,19 @@ namespace DS7TrqCartWpf
         //        }
         //    }
         //}
+
+        public ObservableCollection<DSTRTools> DSTRToolCollection
+        {
+            get
+            {
+                return dstrTools;
+            }
+            set
+            {
+                dstrTools = value;
+                OnPropertyChanged("DSTRToolCollection");
+            }
+        }
 
         public ObservableCollection<DSTRControllers> DSTRControllerCollection
         {
@@ -638,6 +652,7 @@ namespace DS7TrqCartWpf
             RundownsTable = new DataTable();
 
             seqOptions = new SequenceOptions();
+            dstrTools = new ObservableCollection<DSTRTools>();
             dstrControllers = new ObservableCollection<DSTRControllers>();
             opControllers = new ObservableCollection<OPControllers>();
         }
@@ -689,6 +704,14 @@ namespace DS7TrqCartWpf
 
         public void InitializeRunOptions()
         {
+            DSTRToolCollection.Clear();
+
+            foreach (var tool in DS7Cart.CartConfig.listDSTR_Tools)
+            {
+                var toolDSTR = (DS7Cart.CartConfig.OPTool)tool;
+                DSTRToolCollection.Add(new DSTRTools { ToolSerial = tool.ToolSerial, MaxTorque = toolDSTR.MaxTorque });
+            }
+
             DSTRControllerCollection.Clear();
 
             foreach (var addr in DS7Cart.CartConfig.listDSTR_IPAddresses)
@@ -838,6 +861,27 @@ namespace DS7TrqCartWpf
             }
         }
         protected Action updateDependencies = (Action)delegate () {}; 
+    }
+
+    public class DSTRTools : INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(String propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+        public string ToolSerial { get; set; }
+        double _max_torque;
+        public double MaxTorque
+        {
+            get { return _max_torque; }
+            set
+            {
+                _max_torque = value;
+                Dispatcher.CurrentDispatcher.BeginInvoke(updateDependencies);
+            }
+        }
+        protected Action updateDependencies = (Action)delegate () { };
     }
 
     public class DSTRControllers : OPControllers

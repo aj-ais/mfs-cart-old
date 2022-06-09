@@ -32,6 +32,13 @@ namespace DS7Cart
         public static string sComputerName;
         public static string strPathFromBrowseForFolder;
 
+        public class OPTool
+        {
+            public string ToolSerial { get; set; }
+            public double MaxTorque { get; set; }
+            public int index { get; set; }
+        }
+
         public class ControllerAddressBase
         {
             public string IPAddress { get; set; }
@@ -44,6 +51,7 @@ namespace DS7Cart
             public string Options { get; set; }
         }
 
+        public static List<OPTool> listDSTR_Tools = new List<OPTool>();
         public static List<ControllerAddressBase> listDSTR_IPAddresses = new List<ControllerAddressBase>();
         public static List<ControllerAddressBase> listOPIPAddresses = new List<ControllerAddressBase>();
 
@@ -336,6 +344,7 @@ namespace DS7Cart
         //
         public const string DEBUG_SHOW_INTERSTEP_TIME = "DebugShowInterStepTime";
 
+        public const string DSTR_TOOLS = "DSTR_Tools";
         public const string DSTR_IP_ADDRESSES = "DSTR_IP_Addresses";
         public const string OP_IP_ADDRESSES = "OP_IP_Addresses";
 
@@ -723,7 +732,18 @@ namespace DS7Cart
             CurrCfg.SeqLibSQLfile = GenCfg.SeqLibSQLfile;
             CurrCfg.SeqLibRemoteSQLfile = GenCfg.SeqLibRemoteSQLfile;
 
+            string strDSTR_Tools = Interaction.GetSetting(settingsKey, ConfigSECTION, DSTR_TOOLS);
+            if (string.IsNullOrEmpty(strDSTR_Tools))
+            {
+                GenCfg.AutoUpdateLib = false;
+                strDSTR_Tools = "15C93310:18.5";
+                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_TOOLS, strDSTR_Tools);
+            }
 
+            if (INI.GetKeyValueWithUpdate(DSTR_TOOLS, "", ref strDSTR_Tools))
+            {
+                Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_TOOLS, strDSTR_Tools);
+            }
 
 
             string strDSTR_IPAddresses = Interaction.GetSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES);
@@ -737,6 +757,21 @@ namespace DS7Cart
             if (INI.GetKeyValueWithUpdate(DSTR_IP_ADDRESSES, "", ref strDSTR_IPAddresses))
             {
                 Interaction.SaveSetting(settingsKey, ConfigSECTION, DSTR_IP_ADDRESSES, strDSTR_IPAddresses);
+            }
+
+            if (strDSTR_Tools.ToUpper() != "NONE")
+            {
+                var toolsList = strDSTR_Tools.Split(new char[] { ',' });
+                foreach (var tool in toolsList)
+                {
+                    var toolExList = tool.Split(new char[] { ':' });
+                    double max_torque = 0;
+                    if (toolExList.Length > 1)
+                    {
+                        double.TryParse(toolExList[1], out max_torque);
+                    }
+                    listDSTR_Tools.Add(new OPTool() { ToolSerial = toolExList[0], MaxTorque = max_torque });
+                }
             }
 
             if (strDSTR_IPAddresses.ToUpper() != "NONE")
