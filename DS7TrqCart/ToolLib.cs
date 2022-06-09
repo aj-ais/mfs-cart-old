@@ -18,6 +18,7 @@ namespace DS7Cart
 		public struct ToolInfoType
 		{
 			public string strToolName;
+			public string strToolSerial;
             public int intToolType;
 
 			public string strSpNumber;

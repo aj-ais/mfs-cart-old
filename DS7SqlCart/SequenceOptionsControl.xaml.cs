@@ -89,9 +89,55 @@ namespace DS7TrqCartWpf
             Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.MultiToolsSelectName, multiToolsSelect);
             CartConfig.INI.WriteEntryKeyValue(CartConfig.MultiToolsSelectName, "", multiToolsSelect);
 
+            StringBuilder tools = new StringBuilder();
             StringBuilder addresses = new StringBuilder();
+            CartConfig.listDSTR_Tools.Clear();
             CartConfig.listDSTR_IPAddresses.Clear();
             CartConfig.listOPIPAddresses.Clear();
+
+            foreach (var arow in model.DSTRToolCollection)
+            {
+                if (arow.ToolSerial != null)
+                {
+                    string toolSerial = arow.ToolSerial;
+                    if (!string.IsNullOrEmpty(toolSerial))
+                    {
+                        arow.ToolSerial = toolSerial;
+                    }
+
+                    string smax_torque = arow.MaxTorque.ToString();
+                    double max_torque = 0;
+                    if (!string.IsNullOrEmpty(smax_torque))
+                    {
+                        double.TryParse(smax_torque, out max_torque);
+                        if (max_torque <= 0)
+                        {
+                            max_torque = -1;
+                        }
+                        arow.MaxTorque = max_torque;
+                    }
+
+                    if (!string.IsNullOrEmpty(toolSerial))
+                    {
+                        CartConfig.listDSTR_Tools.Add(new CartConfig.OPTool() { ToolSerial = toolSerial, MaxTorque = max_torque });
+                        if (max_torque > 0)
+                        {
+                            toolSerial += ':' + max_torque.ToString();
+                        }
+                        tools.Append(tools.Length > 0 ? (',' + toolSerial) : toolSerial);
+                    }
+                }
+            }
+            if (tools.Length == 0)
+            {
+                tools.Append("NONE");
+            }
+
+            string strDSTR_TOOLS = tools.ToString();
+            Interaction.SaveSetting(settingsKey, CartConfig.ConfigSECTION, CartConfig.DSTR_TOOLS, addresses.ToString());
+            CartConfig.INI.WriteEntryKeyValue(CartConfig.DSTR_TOOLS, "", strDSTR_TOOLS);
+
+            tools.Clear();
 
             foreach (var arow in model.DSTRControllerCollection)
             {
@@ -211,6 +257,12 @@ namespace DS7TrqCartWpf
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
             OnCloseControl?.Invoke(this, new CloseEventArgs());
+        }
+
+        private void GrdDSTRTools_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+        {
+            btnApply.IsEnabled = true;
+            MainWindow.UpdateSecurityTimer();
         }
 
         private void GrdDSTRControllers_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)

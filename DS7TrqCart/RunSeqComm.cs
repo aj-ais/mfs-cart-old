@@ -412,10 +412,26 @@ namespace DS7Cart
 
                     toolinfo.strIPAddress = infoData.IPAddress;
                     toolinfo.strToolName = strToolName;
+                    toolinfo.strToolSerial = obj.tool_serialnumber.TrimEnd();
 
                     toolinfo.intToolType = obj.tool_type;
                     toolinfo.sngMaxTorque = obj.tool_max_torque;
                     toolinfo.sngMaxTorque /= (float)100.0;
+
+                    if (CartConfig.listDSTR_Tools.Count > 0)
+                    {
+                        float maxTorque = toolinfo.sngMaxTorque;
+                        List<CartConfig.OPTool> maxOPTools = CartConfig.listDSTR_Tools.Where(t => t.ToolSerial == toolinfo.strToolSerial).ToList();
+                        if (maxOPTools.Count > 0)
+                        {
+                            float derivedMaxTorque = (float)maxOPTools.DefaultIfEmpty().Max(m => m.MaxTorque);
+                            if (derivedMaxTorque > maxTorque)
+                            {
+                                toolinfo.sngMaxTorque = derivedMaxTorque;
+                            }
+                        }
+                    }
+
                     toolinfo.sngMinTorque = toolinfo.sngMaxTorque * 0.01f;
 
                     if (obj.gear_ratio == 0 && obj.error == 79)
