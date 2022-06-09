@@ -193,7 +193,7 @@ namespace DS7Cart
 
 
 
-        private string SendAppData(ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings, int producerIndex, int spindleNumber, bool isNOProt)
+        private string SendAppData(ref XCoreNet.XCOREAPI_BASIC_APPLICATION_SETTINGS AppSettings, int producerIndex, int spindleNumber, bool isNOProt, bool isQShield)
         {
             string rv;
             if (isNOProt)
@@ -202,6 +202,7 @@ namespace DS7Cart
             }
             else
             {
+                AppSettings.isQShield = isQShield;
                 rv = SendAppDataOP(producerIndex, spindleNumber, ref AppSettings);
             }
 
@@ -1110,9 +1111,11 @@ namespace DS7Cart
                     if(Strings.InStr(ToolLib.ToolInfo[i].strToolName, "DeltaWrench") != 0)
                     {
                         ToolLib.ToolInfo[i].intCurrentStepNumber = Seq.Step_Renamed; // do not download, the PSet is preprogrammed on Desoutter wrench. 
+                        pset = GetPSetNumberFromStepSpec(Seq.Step_Renamed);
+                    } else
+                    {
+                        pset = 1;
                     }
-
-                    pset = GetPSetNumberFromStepSpec(Seq.Step_Renamed);
                     
                     if (pset == -1)
                     {
@@ -1132,9 +1135,10 @@ namespace DS7Cart
                         modDatabase.AppendLogString(string.Format("enter: Thread((delegate (object j)) {0} {1} {2} {3}", obj.N, obj.isNOProt, obj.selectAnyway, obj.pset));
                         string msg = "";
                         int err = 0;
-                        if (!ToolLib.ToolInfo[obj.N].strToolName.Contains("DeltaWrench"))
+                        bool downloadingQShield = ToolLib.ToolInfo[obj.N].sngMaxSpeed == 0;
+                        if (Microsoft.VisualBasic.Strings.InStr(ToolLib.ToolInfo[obj.N].strToolName, "DeltaWrench") == 0)
                         {
-                            msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt);
+                            msg = SendAppData(ref obj.A, ToolLib.ToolInfo[obj.N].intHostIndex, Convert.ToInt32(Conversion.Val(ToolLib.ToolInfo[obj.N].strSpNumber)), obj.isNOProt, downloadingQShield);
                         }
                         err = (int)Conversion.Val(msg); 
                         if (err == 0)

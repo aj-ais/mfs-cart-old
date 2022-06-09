@@ -187,10 +187,13 @@ namespace XCoreNet {
 		int iStartingBackOffSpeed; /**< Starting Backoff speed [rpm] */
 		int iBackOffMaxTorque;     /**< max. torque in backoff as percentage of cal. torque */
 
+		bool isQShield;
+
 		XCOREAPI_BASIC_APPLICATION_SETTINGS() {
 			eStrategy = iAngleLowLimit = iShutOffAngle = iAngleHighLimit = iBackoffSpeed = iStartingBackOffSpeed = iBackOffMaxTorque = 0;
 			flRemFastTorqueLimit = flTqHighLimit = flTqTurnOffStage2 = flTqLowLimit = flTqThreshold = flTqTurnOffStage1 = flTqTrigger = 0;
 			iStage1Speed = iStage2Speed = 0;
+			isQShield = false;
 		}
 
 	};
