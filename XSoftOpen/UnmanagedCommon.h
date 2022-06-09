@@ -149,6 +149,7 @@ typedef struct _ST_CORE_BASIC_APPLICATION_SETTINGS {
 	int iBackoffSpeed;        /**< Backoff speed [rpm] */
 	int iStartingBackOffSpeed; /**< Starting Backoff speed [rpm] */
 	int iBackOffMaxTorque;     /**< max. torque in backoff as percentage of cal. torque */
+	bool isQShield;
 } ST_CORE_BASIC_APPLICATION_SETTINGS;
 
 

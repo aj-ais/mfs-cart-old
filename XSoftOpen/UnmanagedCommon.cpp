@@ -710,6 +710,8 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 		}
 
 		mid7414Obj->_mid = 7414;
+		mid7414Obj->_length = 256;
+		mid7414Obj->_revision = 1;
 		Process_SpecificRequest(producer, spindleNumber, *mid7414Obj, err);
 		mid7413Obj->_mid = 7413;
 	}
