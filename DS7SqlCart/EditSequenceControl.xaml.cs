@@ -161,7 +161,7 @@ namespace DS7TrqCartWpf
 
         private void OnModelChanges(object sender, PropertyChangedEventArgs e)
         {
-            if(sender != null)
+           if(sender != null)
             {
                 INotifyPropertyChanged aModel = null;
                 try
@@ -278,6 +278,7 @@ namespace DS7TrqCartWpf
                 model.PreFastThresholdTq = fRunSeqForm.FmtTorque(PreFasThres);
 
                 string TorqueUnits = aStep.TorqueUnits.ToString();
+                model.TorqueUnit = TorqueUnits;
                 LoadTorqueUnits(ref TorqueUnits);
 
                 App.CurrEdit_Step = aStep.Step_; 
@@ -308,6 +309,7 @@ namespace DS7TrqCartWpf
                 model.PreFastThresholdTq = string.Empty;
                 
                 string nm = "Nm";
+                model.TorqueUnit = nm;
                 LoadTorqueUnits(ref nm);
 
             }
@@ -613,6 +615,7 @@ namespace DS7TrqCartWpf
             model.TargetAngle = "0";
             model.LowAngle = "0";
             model.PreFastThresholdTq = "0.5";
+            model.TorqueUnit = "Nm";
 
             //model.PropertyChanged += OnModelChanges;
 
@@ -774,6 +777,7 @@ namespace DS7TrqCartWpf
             model.CtrlRefTorque = ClipBoard.ControlRefTq.ToString();
 
             cmbTorqueUnits.Text = ClipBoard.TqUnits.ToString();
+            model.TorqueUnit = ClipBoard.TqUnits.ToString();
 
             model.DownShiftSpeed = ClipBoard.DownshiftSpeed.ToString();
             model.DownShiftTorque = ClipBoard.DownshiftTq.ToString();
@@ -974,6 +978,13 @@ namespace DS7TrqCartWpf
             model.TorqueUnits.Add("lb-in");
             model.TorqueUnits.Add("oz-in");
             //model.PropertyChanged += OnModelChanges;
+            cmbTorqueUnits.SelectionChanged += OnComboBoxModelChanges;
+        }
+
+        private void OnComboBoxModelChanges(object sender, SelectionChangedEventArgs e)
+        {
+            model.HasChanged = true;
+            UpdateEditButtons();
         }
 
         private void txtUPC_KeyDown(object sender, KeyEventArgs e)

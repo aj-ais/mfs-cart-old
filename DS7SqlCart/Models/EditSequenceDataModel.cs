@@ -61,6 +61,7 @@ namespace DS7TrqCartWpf
         private string rundownSpeed;
         private string preFastThresholdTq;
         private ObservableCollection<string> torqueUnits;
+        private string torqueUnit;
 
         private bool angleEnabled;
         private bool leftHandTightening;
@@ -466,6 +467,19 @@ namespace DS7TrqCartWpf
                 preFastThresholdTq = value;
                 OnPropertyChanged("PreFastThresholdTq");
 
+            }
+        }
+
+        public string TorqueUnit
+        {
+            get
+            {
+                return torqueUnit;
+            }
+            set
+            {
+                torqueUnit = value;
+                OnPropertyChanged("TorqueUnit");
             }
         }
 

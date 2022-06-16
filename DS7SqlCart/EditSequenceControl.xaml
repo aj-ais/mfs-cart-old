@@ -69,8 +69,8 @@
 
                 </Grid.RowDefinitions>
 
-                <Button x:Name="btnAdd" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0,5,2" Height="25" Content="Add" VerticalAlignment="Bottom" Click="BtnAdd_Click"/>
-                <Button x:Name="btnInsert" Grid.Row="0" Grid.Column="1" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Insert" Click="BtnInsert_Click"/>
+                <!--<Button x:Name="btnAdd" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0,5,2" Height="25" Content="Add" VerticalAlignment="Bottom" Click="BtnAdd_Click"/>-->
+                <Button x:Name="btnInsert" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Insert" Click="BtnInsert_Click"/>
 
                 <Button x:Name="btnCut" Grid.Row="1" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Cut" Click="BtnCut_Click"/>
                 <Button x:Name="btnCopy" Grid.Row="1" Grid.Column="1" FontWeight="DemiBold" Margin="5,3,5,2" Content="Copy" Click="BtnCopy_Click"/>
