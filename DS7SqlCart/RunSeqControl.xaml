@@ -97,7 +97,6 @@
             <Grid Margin="5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="60"/>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
@@ -127,23 +126,6 @@
 
                 <Grid Grid.Column="1">
                     <Grid.RowDefinitions>
-                        <RowDefinition/>
-                        <RowDefinition/>
-                        <RowDefinition/>
-                    </Grid.RowDefinitions>
-                    <Border Grid.Row="0" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5">
-                        <TextBlock x:Name="tbStep1" Text="{Binding Step}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0"/>
-                    </Border>
-                    <Border Grid.Row="1" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5">
-                        <TextBlock x:Name="tbFast1" Text="{Binding Fast}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0"/>
-                    </Border>
-                    <Border Grid.Row="2" Grid.Column="0" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3" Margin="5">
-                        <TextBlock x:Name="tbNm" Text="{Binding NM}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0"/>
-                    </Border>
-                </Grid>
-
-                <Grid Grid.Column="2">
-                    <Grid.RowDefinitions>
                         <RowDefinition Height="40"/>
                         <RowDefinition/>
                     </Grid.RowDefinitions>
@@ -157,7 +139,7 @@
                     </Border>
                 </Grid>
 
-                <Grid Grid.Column="3">
+                <Grid Grid.Column="2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="40"/>
                         <RowDefinition/>
@@ -207,24 +189,24 @@
                 SelectionChanged="stepTable_SelectionChanged">
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="#" Binding="{Binding Path=Step}" IsReadOnly="True" Width="30*"/>
+                    <DataGridTextColumn Header="#" Binding="{Binding Path=Step}" IsReadOnly="True" Width="15*"/>
                     <DataGridTextColumn Header="Description" Binding="{Binding Path=Description}" IsReadOnly="True" Width="110*"/>
-                    <DataGridTextColumn Header="Count" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="45*"/>
-                    <DataGridTextColumn Header="Done" Binding="{Binding Path=Done}" IsReadOnly="True" Width="45*"/>
-                    <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" Width="45*"/>
+                    <DataGridTextColumn Header="Count" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="30*"/>
+                    <DataGridTextColumn Header="Done" Binding="{Binding Path=Done}" IsReadOnly="True" Width="30*"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" Width="65*"/>
 
                 </DataGrid.Columns>
                 <DataGrid.RowStyle>
                     <Style TargetType="{x:Type DataGridRow}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="#FFACAC0E" />
+                                <Setter Property="Background" Value="DeepSkyBlue" />
                             </Trigger>
-                            <DataTrigger Binding="{Binding Status}" Value="Not Run">
-                                <Setter Property="Background" Value="#FF00DCFF" />
+                            <DataTrigger Binding="{Binding Status}" Value="None Done">
+                                <Setter Property="Background" Value="White" />
                             </DataTrigger>
-                            <DataTrigger Binding="{Binding Status}" Value="Partial">
-                                <Setter Property="Background" Value="#FFFFA200" />
+                            <DataTrigger Binding="{Binding Status}" Value="Partially Done">
+                                <Setter Property="Background" Value="Yellow" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Status}" Value="Complete">
                                 <Setter Property="Background" Value="#FF0CFF00" />
@@ -236,13 +218,13 @@
                     <Style TargetType="{x:Type DataGridCell}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="#FFACAC0E" />
+                                <Setter Property="Background" Value="DeepSkyBlue" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
                 </DataGrid.CellStyle>
                 <DataGrid.Resources>
-                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FFACAC0E"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="DeepSkyBlue"/>
                 </DataGrid.Resources>
             </DataGrid>
             <Image Grid.Row="0" Grid.Column="1" Source="{Binding Path=FastenerImage}"/>
@@ -278,7 +260,7 @@
                     <Style TargetType="{x:Type DataGridRow}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="#FFACAC0E" />
+                                <Setter Property="Background" Value="DeepSkyBlue" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -287,13 +269,13 @@
                     <Style TargetType="{x:Type DataGridCell}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="#FFACAC0E" />
+                                <Setter Property="Background" Value="DeepSkyBlue" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
                 </DataGrid.CellStyle>
                 <DataGrid.Resources>
-                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FFACAC0E"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="DeepSkyBlue"/>
                 </DataGrid.Resources>
             </DataGrid>
             <!--</ScrollViewer>-->
