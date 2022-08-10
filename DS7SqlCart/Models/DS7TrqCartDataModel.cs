@@ -764,10 +764,34 @@ namespace DS7TrqCartWpf
         public string ReqId { get { return _ReqId; } set { _ReqId = value; NotifyPropertyChanged("ReqId"); } }
 
         private string _Done;
-        public string Done { get { return _Done; } set { _Done = value; NotifyPropertyChanged("Done"); } }
+        public string Done { get { return _Done; } set { 
+                _Done = value;
+                short done;
+                bool parsedDone = short.TryParse(_Done, out done);
+                short req;
+                bool parsedReq = short.TryParse(_ReqId, out req);
+                if (parsedDone && parsedReq && done > 0)
+                {
+                    if (done < req)
+                    {
+                        Status = "Partial";
+                    } else if (done == req)
+                    {
+                        Status = "Complete";
+                    }
+                } else
+                {
+                    Status = "Not Run";
+                }
+                NotifyPropertyChanged("Done"); 
+            } 
+        }
 
         private string _stepDone; 
         public string StepDone { get { return _stepDone; } set { _stepDone = value; NotifyPropertyChanged("StepDone"); } }
+
+        private string _status;
+        public string Status { get { return _status; } set { _status = value; NotifyPropertyChanged("Status"); } }
     }
 
     public class FastTableModel

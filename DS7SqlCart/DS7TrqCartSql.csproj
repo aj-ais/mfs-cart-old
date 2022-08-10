@@ -582,6 +582,9 @@
   <ItemGroup>
     <Resource Include="yachtwheelrudder.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>copy /Y "$(ProjectDir)"..\DS7TrqCart\bin\DS7Singleton.* "$(ProjectDir)"$(OutDir)*.*

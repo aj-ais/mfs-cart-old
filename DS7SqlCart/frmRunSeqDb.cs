@@ -454,6 +454,8 @@ namespace DS7TrqCartWpf
                     }
 
                     string description = string.Format("{0}{1}{2} {3} {4} {5}{6}{7}", aStep.Description, Environment.NewLine, aStep.UPC, aStep.FNA, aStep.TargetTorque, aStep.TorqueUnits, Environment.NewLine, fastenerSpec);
+                    short fastenersDone = Steps[stepDoneCount].nFastenersDone;
+                    short? fastenersReq = aStep.NumberOfFasteners;
 
                     StepTable.Add(new StepTableModel
                     {
@@ -461,7 +463,8 @@ namespace DS7TrqCartWpf
                         Description = description.TrimEnd(),
                         PartNumber = aStep.FastenerPartNum.Trim(),
                         ReqId = $"{aStep.NumberOfFasteners:D}",
-                        Done = Steps[stepDoneCount].nFastenersDone > 0 ? Steps[stepDoneCount].nFastenersDone.ToString() : null
+                        Done = fastenersDone > 0 ? Steps[stepDoneCount].nFastenersDone.ToString() : null,
+                        Status = "Not Run"
                     });
 
                     stepDoneCount++;

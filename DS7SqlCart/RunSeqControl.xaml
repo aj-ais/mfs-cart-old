@@ -210,31 +210,28 @@
                 SelectionChanged="stepTable_SelectionChanged">
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="30*"/>
-                    <DataGridTextColumn Binding="{Binding Path=Description}" IsReadOnly="True" Width="70*">
-                        <DataGridTextColumn.HeaderTemplate>
-                            <DataTemplate>
-                                <TextBox Text="DESCRIPTION" TextWrapping="Wrap" KeyDown="Description_KeyDown" LostFocus="Description_LostFocus" IsEnabled="True" BorderBrush="AliceBlue" TextAlignment="Left" MinWidth="20"/>
-                            </DataTemplate>
-                        </DataGridTextColumn.HeaderTemplate>
-                    </DataGridTextColumn>
-                    <DataGridTextColumn Header="Reqd #" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="45*"/>
-                    <DataGridTextColumn Header="Done #" Binding="{Binding Path=Done}" IsReadOnly="True" Width="45*"/>
-                    <!--<DataGridTextColumn Header="Step Done" Binding="{Binding Path=StepDone}" IsReadOnly="True" Width="120"/>-->
-                    <DataGridTemplateColumn Header="Step Done" Width="110*">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Image Source="{Binding Path=StepDone}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="#" Binding="{Binding Path=Step}" IsReadOnly="True" Width="30*"/>
+                    <DataGridTextColumn Header="Description" Binding="{Binding Path=Description}" IsReadOnly="True" Width="110*"/>
+                    <DataGridTextColumn Header="Count" Binding="{Binding Path=ReqId}" IsReadOnly="True" Width="45*"/>
+                    <DataGridTextColumn Header="Done" Binding="{Binding Path=Done}" IsReadOnly="True" Width="45*"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Path=Status}" Width="45*"/>
+
                 </DataGrid.Columns>
                 <DataGrid.RowStyle>
                     <Style TargetType="{x:Type DataGridRow}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="DeepSkyBlue" />
+                                <Setter Property="Background" Value="Yellow" />
                             </Trigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Not Run">
+                                <Setter Property="Background" Value="#FF00DCFF" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Partial">
+                                <Setter Property="Background" Value="#FFFFA200" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="Complete">
+                                <Setter Property="Background" Value="#FF0CFF00" />
+                            </DataTrigger>
                         </Style.Triggers>
                     </Style>
                 </DataGrid.RowStyle>
@@ -272,7 +269,7 @@
                     <Style TargetType="{x:Type DataGridRow}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="DeepSkyBlue" />
+                                <Setter Property="Background" Value="Yellow" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
