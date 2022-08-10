@@ -139,7 +139,7 @@ namespace DS7TrqCartWpf
             {
                 Dispatcher.BeginInvoke((Action)delegate ()
                 {
-                    tbTay.Visibility = Steps[Seq.Step_Renamed].bAngleEnabled ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+                    //tbTay.Visibility = Steps[Seq.Step_Renamed].bAngleEnabled ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
                 });
             };
 

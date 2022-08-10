@@ -112,10 +112,7 @@
                         <ColumnDefinition Width="2*"/>
                     </Grid.ColumnDefinitions>
 
-                    <Border Background="LightGray" Grid.Row="0" Grid.Column="0" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
-                        <TextBlock x:Name="tbTay" Text="{Binding Tay}" Background="#FF8000" FontWeight="Bold" HorizontalAlignment="Center" Foreground="Black" FontSize="18" VerticalAlignment="Center"/>
-                    </Border>
-                    <Border Grid.Row="0" Grid.Column="1" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
+                    <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Background="{Binding Source={StaticResource HeadingBackground}}" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
                         <TextBlock x:Name="tbStatus" Text="{Binding Status}" Background="{Binding StatusBackground}" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                     </Border>
                     <Border Background="LightGray" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" CornerRadius="3">
@@ -221,7 +218,7 @@
                     <Style TargetType="{x:Type DataGridRow}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="Yellow" />
+                                <Setter Property="Background" Value="#FFACAC0E" />
                             </Trigger>
                             <DataTrigger Binding="{Binding Status}" Value="Not Run">
                                 <Setter Property="Background" Value="#FF00DCFF" />
@@ -235,6 +232,18 @@
                         </Style.Triggers>
                     </Style>
                 </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="{x:Type DataGridCell}">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True" >
+                                <Setter Property="Background" Value="#FFACAC0E" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FFACAC0E"/>
+                </DataGrid.Resources>
             </DataGrid>
             <Image Grid.Row="0" Grid.Column="1" Source="{Binding Path=FastenerImage}"/>
             <!--</ScrollViewer>-->
@@ -269,7 +278,7 @@
                     <Style TargetType="{x:Type DataGridRow}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="Yellow" />
+                                <Setter Property="Background" Value="#FFACAC0E" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
@@ -278,13 +287,13 @@
                     <Style TargetType="{x:Type DataGridCell}">
                         <Style.Triggers>
                             <Trigger Property="IsSelected" Value="True" >
-                                <Setter Property="Background" Value="DeepSkyBlue" />
+                                <Setter Property="Background" Value="#FFACAC0E" />
                             </Trigger>
                         </Style.Triggers>
                     </Style>
                 </DataGrid.CellStyle>
                 <DataGrid.Resources>
-                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="DeepSkyBlue"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FFACAC0E"/>
                 </DataGrid.Resources>
             </DataGrid>
             <!--</ScrollViewer>-->
