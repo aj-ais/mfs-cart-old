@@ -683,6 +683,7 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 			mid7414Obj->_Mintorque = std::max(appl.flTqLowLimit, appl.flTqTurnOffStage2 * 0.88f) * 100;
 			mid7414Obj->_SafetyAbortangle = (appl.iAngleHighLimit * 1.01f) * 10;
 			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqTurnOffStage2 * 0.6f), appl.flTqTurnOffStage2 * 0.3f) * 100;
+			mid7414Obj->_Rotationdirection = appl.clockwiseRotation ? std::string("CW") : std::string("CC");
 			break;
 		case CORE_BASIC_STRATEGY_11_50:
 			mid7414Obj->_Targetangle = appl.iShutOffAngle * 10;
@@ -691,6 +692,7 @@ void Process_SendPSetLimitsDSTR(ASubscriptionStatus& st, int producer, int spind
 			mid7414Obj->_Maxtorque = appl.flTqHighLimit * 100;
 			mid7414Obj->_Mintorque = appl.flTqLowLimit * 100;
 			mid7414Obj->_Anglethreshold = std::max(std::min(appl.flTqThreshold, appl.flTqLowLimit * 0.45f), appl.flTqLowLimit * 0.075f) * 100;
+			mid7414Obj->_Rotationdirection = appl.clockwiseRotation ? std::string("CW") : std::string("CC");
 			break;
 		}
 

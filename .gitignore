@@ -341,3 +341,5 @@ healthchecksdb
 /DS7SqlCart/Images/Iconefier
 /vscartInstaller/SQLEXPR_x64_2014_ENU
 *.exe
+
+**/desktop.ini

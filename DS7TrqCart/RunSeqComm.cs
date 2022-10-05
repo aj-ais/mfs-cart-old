@@ -1067,6 +1067,8 @@ namespace DS7Cart
             //Second statge for backoff reverse. Controller controls time of speed switch
             BasicAppSettings.iBackoffSpeed = 90 * intDir;
 
+            BasicAppSettings.clockwiseRotation = Steps[Seq.Step_Renamed].CCW == false;
+
             double Torque = 0;
 
             for (i = 0; i <= ToolLib.ToolsTot; ++i)
