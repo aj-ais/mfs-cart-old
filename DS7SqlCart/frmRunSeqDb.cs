@@ -816,6 +816,14 @@ namespace DS7TrqCartWpf
 
             UpdateCurrentBuildAndSeq();
 
+            List<string> program_list = ExtractProgramsFromSequences();
+            List<string> assembly_list = ExtractStationsFromSequences();
+
+            if (program_list.Count() == 0 || assembly_list.Count() == 0)
+            {
+                ClearStepAndFastTableData(program_list, assembly_list);
+            }
+
             Seq.State = (short)States.STATE_STOPPED;
 
             UpdateDisplayForCurrentState();
@@ -905,13 +913,23 @@ namespace DS7TrqCartWpf
                         ctx.Log = Console.Out;
                         var seqs =
                             from sequence in ctx.Sequences
-                            where sequence.Category4Label != ""
+                            where sequence.Category4Label != "" && sequence.Category1Label.Contains(SelBuild)
                             join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            orderby sequence.Category1Label
                             select sequence.Category1Label;
 
-                        foreach (var label in seqs.Distinct().OrderBy(label => label))
+                        List<string> category1Labels = new List<string>();
+
+                        foreach (var label in seqs)
                         {
-                            aList.Add(label);
+                            if (category1Labels.Contains(label))
+                            {
+                                continue;
+                            } else
+                            {
+                                category1Labels.Add(label);
+                                aList.Add(label);
+                            }
                         }
                     }
 
@@ -927,6 +945,60 @@ namespace DS7TrqCartWpf
                 }
             }
             modDatabase.AppendLogString(string.Format("exit: ExtractProgramsFromSequences() {0} {1} {2}", "!", "!", "!"));
+            return aList;
+        }
+
+        public List<string> ExtractStationsFromSequences()
+        {
+            modDatabase.AppendLogString(string.Format("enter: ExtractStationsFromSequences() {0} {1} {2}", "!", "!", "!"));
+            List<string> aList = new List<string>();
+            int nTries = 2;
+            if (CartConfig.CurrCfg.SeqLibRemoteSQLfile == CartConfig.CurrCfg.SeqLibSQLfile)
+            {
+                nTries = 1;
+            }
+            for (int nCount = 0; nCount < nTries; ++nCount)
+            {
+                try
+                {
+                    using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibRemoteSQLfile))
+                    {
+                        ctx.Log = Console.Out;
+                        var seqs =
+                            from sequence in ctx.Sequences
+                            where sequence.Category4Label != "" && sequence.Category1Label.Contains(SelBuild) && CurrSeqCat1 != "" && sequence.Category1Label == SelProgram
+                            join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            orderby sequence.Category1Label
+                            select sequence.Category4Label;
+
+                        List<string> category4Labels = new List<string>();
+
+                        foreach (var label in seqs)
+                        {
+                            if (category4Labels.Contains(label))
+                            {
+                                continue;
+                            }
+                            else
+                            {
+                                category4Labels.Add(label);
+                                aList.Add(label);
+                            }
+                        }
+                    }
+
+                    nCount = nTries;
+                }
+                catch (Exception ex)
+                {
+                    CartConfig.CurrCfg.SeqLibRemoteSQLfile = CartConfig.CurrCfg.SeqLibSQLfile;
+                    if (nCount > 0)
+                    {
+                        DisplayException(ex);
+                    }
+                }
+            }
+            modDatabase.AppendLogString(string.Format("exit: ExtractStationsFromSequences() {0} {1} {2}", "!", "!", "!"));
             return aList;
         }
 

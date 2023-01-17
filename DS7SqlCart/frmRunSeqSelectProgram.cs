@@ -162,6 +162,14 @@ namespace DS7TrqCartWpf
                     SetFormForSelectedBuild();
                 }
             }
+            Dispatcher.Invoke((Action)delegate () {
+                List<string> program_list = ExtractProgramsFromSequences();
+                List<string> assembly_list = ExtractStationsFromSequences();
+                if (CurrBuild != SelBuild || program_list.Count() == 0 || assembly_list.Count() == 0)
+                {
+                    InvokeSelectSequenceByMID150(); // it should make CurrSeqCat1 = SelProgram
+                }
+            });
             modDatabase.AppendLogString("exit: cboBuildNamesSelectedIndexChanged()");
         }
 
@@ -184,7 +192,18 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.ProgramNames = programNames;
 
+            if (_ds7TrqCartDataModel.ProgramNames.Count == 0)
+            {
+                // SetCurrSeqCat("", "", "", "");
+                CurrSeqCat1 = "";
+            }
+
             SelProgram = CurrSeqCat1;
+
+            if (SelProgram == "" && _ds7TrqCartDataModel.ProgramNames.Count > 0)
+            {
+                SelProgram = _ds7TrqCartDataModel.ProgramNames[0];
+            }
 
             for (short i = 0; i < _ds7TrqCartDataModel.ProgramNames.Count; ++i)
             {
@@ -198,8 +217,60 @@ namespace DS7TrqCartWpf
             if (_ds7TrqCartDataModel.ProgramNames.Count > 0)
             {
                 _ds7TrqCartDataModel.SelectedProgramName = _ds7TrqCartDataModel.ProgramNames[0];
+                SelProgram = _ds7TrqCartDataModel.SelectedProgramName;
             }
+            CurrSeqCat1 = SelProgram;
+            UpdateStationsList();
             modDatabase.AppendLogString("exit: UpdateProgramsList()");
+        }
+
+        private void UpdateStationsList()
+        {
+            modDatabase.AppendLogString("enter: UpdateStationsList()");
+
+            var assemblyStationNames = new ObservableCollection<string>();
+            List<string> aList = ExtractStationsFromSequences();
+
+            foreach (var str in aList)
+            {
+                if (string.IsNullOrEmpty(str))
+                {
+                    continue;
+                }
+                assemblyStationNames.Add(str);
+            }
+
+            _ds7TrqCartDataModel.AssemblyStations = assemblyStationNames;
+
+            if (_ds7TrqCartDataModel.AssemblyStations.Count == 0)
+            {
+                CurrSeqCat4 = "";
+                _ds7TrqCartDataModel.FastTable.Clear();
+            }
+
+            SelStation = CurrSeqCat4;
+
+            if (SelStation == "" && _ds7TrqCartDataModel.AssemblyStations.Count > 0)
+            {
+                SelStation = _ds7TrqCartDataModel.AssemblyStations[0];
+            }
+
+            for (short i = 0; i < _ds7TrqCartDataModel.AssemblyStations.Count; ++i)
+            {
+                if (_ds7TrqCartDataModel.AssemblyStations[i] == SelStation)
+                {
+                    _ds7TrqCartDataModel.SelectedAssemblyStationName = SelStation;
+                    return;
+                }
+            }
+
+            if (_ds7TrqCartDataModel.AssemblyStations.Count > 0)
+            {
+                _ds7TrqCartDataModel.SelectedAssemblyStationName = _ds7TrqCartDataModel.AssemblyStations[0];
+                SelStation = _ds7TrqCartDataModel.SelectedAssemblyStationName;
+            }
+            CurrSeqCat4 = SelStation;
+            modDatabase.AppendLogString("exit: UpdateStationsList()");
         }
 
         public void OnSequencesSelectedIndexChanged(string aNewSelection = "")

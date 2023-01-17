@@ -148,19 +148,6 @@ namespace DS7TrqCartWpf
             toolsNetPlaceholder.Child = App.iPAddressListCtrl;
         }
 
-        private void cmbBuildNames_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter)
-            {
-                if (cboBuildNamesValidating())
-                {
-                    cboBuildNamesLeave();
-                }
-                //DS7TrqCartWpf.App.MainWindow.tracker.IsTriggered = false;
-                //e.Handled = true;
-            }
-        }
-
         private void Description_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
         {
             switch (e.Key)
@@ -313,7 +300,7 @@ namespace DS7TrqCartWpf
 
             ObservableCollection<FastTableModel> newTable = new ObservableCollection<FastTableModel>(); 
 
-            for (int fastRowCount = 0; fastRowCount < nFasteners; fastRowCount++)
+            for (int fastRowCount = 0; fastRowCount < nFasteners && CurrSeqCat4 != ""; fastRowCount++)
             {
                 FastTableModel fastData = new FastTableModel();
 
@@ -415,7 +402,7 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.FastTable = newTable;
 
-            if (Seq.Fast > 0 && Seq.Fast < totalFasteners)
+            if (Seq.Fast > 0 && Seq.Fast < totalFasteners && _ds7TrqCartDataModel.FastTable.Count() > 0)
             {
                 fastTable.SelectedIndex = Seq.Fast - 1;
             }
@@ -444,7 +431,7 @@ namespace DS7TrqCartWpf
                 _ds7TrqCartDataModel.FastenerImageBase = AppDomain.CurrentDomain.BaseDirectory + $"Images\\MSB_CB_Panel_Torque_Display\\";
                 _ds7TrqCartDataModel.FastenerImage = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
             }
-            else
+            else if (_ds7TrqCartDataModel.FastTable.Count() > 0)
             {
                 string fastener_bolt_default_image_path = $"{CartConfig.GenCfg.ImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
                 string fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.ImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
@@ -452,7 +439,7 @@ namespace DS7TrqCartWpf
                 if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
                 {
                     _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
-                } 
+                }
                 else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
                 {
                     _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
@@ -475,6 +462,10 @@ namespace DS7TrqCartWpf
                         _ds7TrqCartDataModel.FastenerImage = null;
                     }
                 }
+            }
+            else
+            {
+                _ds7TrqCartDataModel.FastenerImage = null;
             }
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
@@ -1511,7 +1502,7 @@ namespace DS7TrqCartWpf
                     }
                 } else
                 {
-                    if (_ds7TrqCartDataModel.FastenerImage != aPath)
+                    if (_ds7TrqCartDataModel.FastenerImage != aPath && _ds7TrqCartDataModel.FastenerImage != null)
                     {
                         _ds7TrqCartDataModel.FastenerImage = aPath;
                     }
@@ -1993,6 +1984,20 @@ namespace DS7TrqCartWpf
             }
         }
 
+        private void ClearStepAndFastTableData(List<string> program_list, List<string> assembly_list)
+        {
+            _ds7TrqCartDataModel.StepTable.Clear();
+            _ds7TrqCartDataModel.FastTable.Clear();
+            if (program_list.Count() == 0)
+            {
+                CurrSeqCat1 = "";
+            }
+            if (assembly_list.Count() == 0)
+            {
+                CurrSeqCat4 = "";
+            }
+        }
+
         private void AdjustForGMStrategy(short st)
         {
             double HiLoRange;
@@ -2403,16 +2408,6 @@ namespace DS7TrqCartWpf
             modCommunicationStatus.pboolOPToolEnabled = oldOPToolEnabled;
         }
 
-        private void cmbBuildNames_LostFocus(object sender, RoutedEventArgs e)
-        {
-            modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_LostFocus() {0} {1}", "!", "!"));
-            if (cboBuildNamesValidating())
-            {
-                cboBuildNamesLeave();
-            }
-            modDatabase.AppendLogString(string.Format("exit: cmbBuildNames_LostFocus() {0} {1}", "!", "!"));
-        }
-
         public void stepTable_LostFocus(object sender, RoutedEventArgs e)
         {
             modDatabase.AppendLogString(string.Format("enter: stepTable_LostFocus() {0} {1}", "!", "!"));
@@ -2464,9 +2459,7 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: cmbBuildNames_SelectionChanged() {0} {1}", "!", "!"));
             if (_ds7TrqCartDataModel.BuildNames.Count > 0 && _ds7TrqCartDataModel.SelectedBuildName != null)
             {
-                if(++cmbBuildNames_counter == 1)
-                {
-                    var obj = Task.Run(async () =>
+                var obj = Task.Run(async () =>
                     {
                         int j = 0;
                         while (j++ < 15)
@@ -2483,7 +2476,6 @@ namespace DS7TrqCartWpf
                             cboBuildNamesSelectedIndexChanged();
                         });
                     });
-                }
             }
             modDatabase.AppendLogString(string.Format("exit: cmbBuildNames_SelectionChanged() {0} {1}", "!", "!"));
         }
