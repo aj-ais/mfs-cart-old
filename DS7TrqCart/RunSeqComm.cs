@@ -1571,7 +1571,14 @@ namespace DS7Cart
                     else
                     {
                         cat1Label = groups[1].Value;
-                        cat4Label = $"{groups[2].Value}-{groups[3].Value}";
+                        if (groups[2].Value.Length == 0 && groups[3].Value.Length == 0)
+                        {
+                            cat4Label = "";
+                        }
+                        else
+                        {
+                            cat4Label = $"{groups[2].Value}-{groups[3].Value}";
+                        }
                     }
                 }
             }

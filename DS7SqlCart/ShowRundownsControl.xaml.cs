@@ -477,14 +477,21 @@ namespace DS7TrqCartWpf
         {
             modDatabase.CreateNewLogFile("Selection");
             modDatabase.AppendLogString(string.Format("enter: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+            buildingLabel = "";
             if (cmbAssemblyStations.SelectedItem == null)
             {
                 ((ComboBox)sender).SelectedIndex = App.RunSeqCtrl.cmbProgram.SelectedIndex;
-                buildingLabel = ((ComboBox)sender).SelectedItem.ToString();
+                if (((ComboBox)sender).SelectedItem != null)
+                {
+                    buildingLabel = ((ComboBox)sender).SelectedItem.ToString();
+                }
             }
             else
             {
-                buildingLabel = cmbProgram.SelectedItem.ToString();
+                if (cmbProgram.SelectedItem != null)
+                {
+                    buildingLabel = cmbProgram.SelectedItem.ToString();
+                }
             }
             modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
         }
@@ -492,13 +499,20 @@ namespace DS7TrqCartWpf
         private void cmbAssemblyStations_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             modDatabase.AppendLogString(string.Format("enter: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
+            category4Label = "";
             if (cmbAssemblyStations.SelectedItem == null)
             {
                 ((ComboBox)sender).SelectedIndex = ((ComboBox)sender).Items.Count - 1;
-                category4Label = ((ComboBox)sender).SelectedItem.ToString();
+                if (((ComboBox)sender).SelectedItem != null)
+                {
+                    category4Label = ((ComboBox)sender).SelectedItem.ToString();
+                }
             } else
             {
-                category4Label = cmbAssemblyStations.SelectedItem.ToString();
+                if (cmbAssemblyStations.SelectedItem != null)
+                {
+                    category4Label = cmbAssemblyStations.SelectedItem.ToString();
+                }
             }
             App.RunSeqCtrl.OnStationsSelectedIndexChanged(category4Label);
             modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
