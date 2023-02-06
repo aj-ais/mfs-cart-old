@@ -585,7 +585,7 @@ namespace DS7TrqCartWpf
 
                         SetCurrFastFromProgram(NextFast, Seq.Step_Renamed);
 
-                        if (Steps[Seq.Step_Renamed].StepType == (short)CartConfig.StepTypeEnums.STEP_TYPE_STD_FASTENING)
+                        if (Steps.Count() > Seq.Step_Renamed && Steps[Seq.Step_Renamed].StepType == (short)CartConfig.StepTypeEnums.STEP_TYPE_STD_FASTENING)
                         {
                             SeqEx_StartProcessingForFastener(NEW_STEP, FastAction);
                         }

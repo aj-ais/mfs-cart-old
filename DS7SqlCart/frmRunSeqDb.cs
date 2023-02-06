@@ -363,16 +363,19 @@ namespace DS7TrqCartWpf
                     }
                     else
                     {
-                        BuildFastDataArray(DS7Cart.MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset, iFastData);
-
-                        modCommunicationStatus.pintOPSequenceSelected = CurrSeqId;
-
-                        for (st = 1; st <= Seq.StepsTot; st++)
+                        if (DS7Cart.MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset.State != 0)
                         {
-                            Steps[st].nFastenersDone = GetNumFastenersDone(st);
-                        }
+                            BuildFastDataArray(DS7Cart.MyProject.Forms.fAdo.RundownsDisplayCtl2.Recordset, iFastData);
 
-                        rc = true;
+                            modCommunicationStatus.pintOPSequenceSelected = CurrSeqId;
+
+                            for (st = 1; st <= Seq.StepsTot; st++)
+                            {
+                                Steps[st].nFastenersDone = GetNumFastenersDone(st);
+                            }
+
+                            rc = true;
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -406,7 +409,7 @@ namespace DS7TrqCartWpf
 
             CurrSeqId_InBuild = CurrSeqId;
 
-            bool recordsetCreated = _with8.Recordset.ActiveConnection != null;
+            bool recordsetCreated = _with8.Recordset.ActiveConnection != null && _with8.Recordset.State != 0;
             try
             {
                 if (recordsetCreated)
@@ -416,7 +419,7 @@ namespace DS7TrqCartWpf
             {
                 DisplayException(ex);
             }
-            recordsetCreated = _with9.Recordset.ActiveConnection != null;
+            recordsetCreated = _with9.Recordset.ActiveConnection != null && _with9.Recordset.State != 0;
             try
             {
                 if (recordsetCreated)
@@ -439,25 +442,27 @@ namespace DS7TrqCartWpf
                     _with8.Recordset.Close();
                 _with8.Refresh();
 
+                if (stepIDList != "")
+                {
+                    sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY [Step#] ASC, StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
-                sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY [Step#] ASC, StepID ASC, FastenerNum ASC, Timestamp DESC;";
+                    _with9.CommandType = ADODB.CommandTypeEnum.adCmdText;
+                    _with9.ConnectionString = sConnect;
+                    _with9.RecordSource = sRecSrc;
+                    _with9.CacheSize = 4096;
+                    if (_with9.Recordset.State != 0)
+                        _with9.Recordset.Close();
+                    _with9.Refresh();
 
-                _with9.CommandType = ADODB.CommandTypeEnum.adCmdText;
-                _with9.ConnectionString = sConnect;
-                _with9.RecordSource = sRecSrc;
-                _with9.CacheSize = 4096;
-                if (_with9.Recordset.State != 0)
-                    _with9.Recordset.Close();
-                _with9.Refresh();
+                    sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
-                sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
-
-                _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
-                _with10.ConnectionString = sConnect;
-                _with10.RecordSource = sRecSrc;
-                if (_with10.Recordset.State != 0)
-                    _with10.Recordset.Close();
-                _with10.Refresh();
+                    _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
+                    _with10.ConnectionString = sConnect;
+                    _with10.RecordSource = sRecSrc;
+                    if (_with10.Recordset.State != 0)
+                        _with10.Recordset.Close();
+                    _with10.Refresh();
+                }
 
                 sRecSrc = "SELECT * FROM Rundowns ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
@@ -648,14 +653,17 @@ namespace DS7TrqCartWpf
                 short St_R = Convert.ToInt16(adoRundownsRecset.Fields["Step#"].Value);
 
                 int StepId_R = Convert.ToInt32(adoRundownsRecset.Fields["StepID"].Value);
+
+                short FastNum = (short)adoRundownsRecset.Fields["FastenerNum"].Value;
+
                 int var = -1;
                 try
                 {
                     var = Steps[St_R].StepId;
                 }
-                catch (Exception ex)
+                catch
                 {
-                    MessageBox.Show(ex.Message);
+                    goto NextRundown;
                 }
                 if (var == StepId_R)
                 {
@@ -689,7 +697,6 @@ namespace DS7TrqCartWpf
                     }
                 }
 
-                short FastNum = (short)adoRundownsRecset.Fields["FastenerNum"].Value;
                 if (FastNum > Steps[st].nFastenersReqd)
                     goto NextRundown;
                 iFastData = (short)(Steps[st].iFast1st + FastNum - 1);

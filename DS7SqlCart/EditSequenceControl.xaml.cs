@@ -214,15 +214,18 @@ namespace DS7TrqCartWpf
 
                 foreach (var step in steps)
                 {
-                    model.EditStepTable.Add(new DS7TrqCartWpf.TableModel
+                    if (step != null)
                     {
-                        Step = step.Step_.ToString(),
-                        StepId = step.StepID.ToString(), 
-                        Fastener = step.FastenerPartNum.ToString(),
-                        Description = Regex.Replace(step.Description.ToString(), "[\r\n]+", "", RegexOptions.Compiled)
-                    });
+                        model.EditStepTable.Add(new DS7TrqCartWpf.TableModel
+                        {
+                            Step = step.Step_.ToString(),
+                            StepId = step.StepID.ToString(),
+                            Fastener = step.FastenerPartNum.ToString(),
+                            Description = Regex.Replace(step.Description.ToString(), "[\r\n]+", "", RegexOptions.Compiled)
+                        });
 
-                    maxStepNumber = Math.Max(maxStepNumber, step.Step_); 
+                        maxStepNumber = Math.Max(maxStepNumber, step.Step_);
+                    }
                 }
             }
             catch (Exception ex)
