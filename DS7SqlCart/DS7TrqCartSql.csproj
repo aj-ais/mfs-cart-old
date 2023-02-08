@@ -67,11 +67,16 @@
     <Reference Include="ClosedXML, Version=0.95.4.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\ClosedXML.0.95.4\lib\net46\ClosedXML.dll</HintPath>
     </Reference>
-    <Reference Include="DocumentFormat.OpenXml, Version=2.7.2.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
-      <HintPath>..\packages\DocumentFormat.OpenXml.2.7.2\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.19.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.19.0\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
     </Reference>
     <Reference Include="ExcelNumberFormat, Version=1.0.10.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
       <HintPath>..\packages\ExcelNumberFormat.1.0.10\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.PowerPoint, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\packages\Microsoft.Office.Interop.PowerPoint.15.0.4420.1018\lib\netstandard2.0\Microsoft.Office.Interop.PowerPoint.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Vbe.Interop.Forms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -176,6 +181,12 @@
       <DependentUpon>DS7CartSequences.dbml</DependentUpon>
     </Compile>
     <Compile Include="Ds7Delegates.cs" />
+    <Compile Include="fAdo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="fAdo.designer.cs">
+      <DependentUpon>fAdo.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmRunSeqComm.cs" />
     <Compile Include="GlobalSuppressions.cs" />
     <Compile Include="modCommunicationStatus.cs" />
@@ -186,12 +197,6 @@
     <Compile Include="Models\EditSequenceDataModel.cs" />
     <Compile Include="EnterNewBuildAndSeqControl.xaml.cs">
       <DependentUpon>EnterNewBuildAndSeqControl.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="..\DS7TrqCart\fAdo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="..\DS7TrqCart\fAdo.designer.cs">
-      <DependentUpon>..\DS7TrqCart\fAdo.cs</DependentUpon>
     </Compile>
     <Compile Include="frmRunSeqDb.cs" />
     <Compile Include="frmRunSeqSelectProgram.cs" />
@@ -305,8 +310,8 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <EmbeddedResource Include="..\DS7TrqCart\fAdo.resX">
-      <DependentUpon>..\DS7TrqCart\fAdo.cs</DependentUpon>
+    <EmbeddedResource Include="fAdo.resX">
+      <DependentUpon>fAdo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -370,15 +375,6 @@
       <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
       <VersionMajor>2</VersionMajor>
       <VersionMinor>8</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="Microsoft.Office.Interop.PowerPoint">
-      <Guid>{91493440-5A91-11CF-8700-00AA0060263B}</Guid>
-      <VersionMajor>2</VersionMajor>
-      <VersionMinor>12</VersionMinor>
       <Lcid>0</Lcid>
       <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>
@@ -581,6 +577,21 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="yachtwheelrudder.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="History\DS7BuildData Template.accdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Sequence\DS7CartSequences.mdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Sequence\DS7CARTSEQUENCES_log.ldf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DependentUpon>DS7CartSequences.mdf</DependentUpon>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
