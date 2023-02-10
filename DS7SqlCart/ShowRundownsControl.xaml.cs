@@ -47,7 +47,7 @@ namespace DS7TrqCartWpf
         }
 
         DataTable rundownsTable = null;
-        DataTable cupertinoTable = null;
+        DataTable electricalTable = null;
 
         string buildingLabel = "";
         string category4Label = "";
@@ -98,7 +98,7 @@ namespace DS7TrqCartWpf
 
             XLWorkbook wb = new XLWorkbook();
 
-            var ws = wb.Worksheets.Add("Cupertino");
+            var ws = wb.Worksheets.Add("Electrical");
 
             ws.Cell("A1").Value = "Electrical Torque Report Sheet";
             ws.Range("A1:I1").Row(1).Merge();
@@ -113,17 +113,17 @@ namespace DS7TrqCartWpf
             rngTitle = ws.Range("B2");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
-            string cupertino_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
-            cupertinoTable = rundownsTable.Select(cupertino_query).Length > 0 ? rundownsTable.Select(cupertino_query).CopyToDataTable() : null;
+            string electrical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
+            electricalTable = rundownsTable.Select(electrical_query).Length > 0 ? rundownsTable.Select(electrical_query).CopyToDataTable() : null;
 
-            DataTable cupertinoTableToExport = null;
+            DataTable electricalTableToExport = null;
 
-            bool addedCupertinoRows = false;
+            bool addedElectricalRows = false;
 
-            if (cupertinoTable != null)
+            if (electricalTable != null)
             {
-                var filteredCupertinoTableQuery =
-                    from rundown in cupertinoTable.AsEnumerable()
+                var filteredElectricalTableQuery =
+                    from rundown in electricalTable.AsEnumerable()
                     where rundown.Field<bool>("Good") == true
 
                     group rundown by new
@@ -147,18 +147,18 @@ namespace DS7TrqCartWpf
                         Good = g.Key.Good
                     };
 
-                if (filteredCupertinoTableQuery.Count() > 0)
+                if (filteredElectricalTableQuery.Count() > 0)
                 {
-                    DataTable filteredCupertinoTable = new DataTable();
-                    filteredCupertinoTable.Columns.Add("RundownId");
-                    filteredCupertinoTable.Columns.Add("SeqId");
-                    filteredCupertinoTable.Columns.Add("Step#");
-                    filteredCupertinoTable.Columns.Add("FastenerNum");
-                    filteredCupertinoTable.Columns.Add("Timestamp");
-                    filteredCupertinoTable.Columns.Add("Good");
-                    foreach (var rundownRow in filteredCupertinoTableQuery)
+                    DataTable filteredElectricalTable = new DataTable();
+                    filteredElectricalTable.Columns.Add("RundownId");
+                    filteredElectricalTable.Columns.Add("SeqId");
+                    filteredElectricalTable.Columns.Add("Step#");
+                    filteredElectricalTable.Columns.Add("FastenerNum");
+                    filteredElectricalTable.Columns.Add("Timestamp");
+                    filteredElectricalTable.Columns.Add("Good");
+                    foreach (var rundownRow in filteredElectricalTableQuery)
                     {
-                        filteredCupertinoTable.Rows.Add(
+                        filteredElectricalTable.Rows.Add(
                             rundownRow.RundownId,
                             rundownRow.SeqId,
                             rundownRow.StepNumber,
@@ -168,9 +168,9 @@ namespace DS7TrqCartWpf
                         );
                     }
 
-                    var cupertinoTableQuery =
-                        from rundown in cupertinoTable.AsEnumerable()
-                        join filteredRundown in filteredCupertinoTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                    var electricalTableQuery =
+                        from rundown in electricalTable.AsEnumerable()
+                        join filteredRundown in filteredElectricalTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
                         orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
                         select new
                         {
@@ -218,21 +218,21 @@ namespace DS7TrqCartWpf
                             YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
                         };
 
-                    if (cupertinoTableQuery.Count() > 0)
+                    if (electricalTableQuery.Count() > 0)
                     {
-                        cupertinoTableToExport = new DataTable();
-                        cupertinoTableToExport.Columns.Add("Fastener #");
-                        cupertinoTableToExport.Columns.Add("Equipment / Gear Tag");
-                        cupertinoTableToExport.Columns.Add("Description");
-                        cupertinoTableToExport.Columns.Add("Time Stamp");
-                        cupertinoTableToExport.Columns.Add("Peak / Final Torque (Actual)");
-                        cupertinoTableToExport.Columns.Add("Final Angle");
-                        cupertinoTableToExport.Columns.Add("Pass / Fail");
-                        cupertinoTableToExport.Columns.Add("Torque Units");
-                        cupertinoTableToExport.Columns.Add("Target Torque");
-                        foreach (var rundownRow in cupertinoTableQuery)
+                        electricalTableToExport = new DataTable();
+                        electricalTableToExport.Columns.Add("Fastener #");
+                        electricalTableToExport.Columns.Add("Equipment / Gear Tag");
+                        electricalTableToExport.Columns.Add("Description");
+                        electricalTableToExport.Columns.Add("Time Stamp");
+                        electricalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        electricalTableToExport.Columns.Add("Final Angle");
+                        electricalTableToExport.Columns.Add("Pass / Fail");
+                        electricalTableToExport.Columns.Add("Torque Units");
+                        electricalTableToExport.Columns.Add("Target Torque");
+                        foreach (var rundownRow in electricalTableQuery)
                         {
-                            cupertinoTableToExport.Rows.Add(
+                            electricalTableToExport.Rows.Add(
                                 rundownRow.FastenerNum,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
@@ -244,16 +244,16 @@ namespace DS7TrqCartWpf
                                 rundownRow.TargetTorque
                             );
                         }
-                        ws.Cell("A4").InsertTable(cupertinoTableToExport);
+                        ws.Cell("A4").InsertTable(electricalTableToExport);
                         rngTitle = ws.Range("A4:I4");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
-                        addedCupertinoRows = true;
+                        addedElectricalRows = true;
                     }
                 }
             }
 
-            if (addedCupertinoRows)
+            if (addedElectricalRows)
             {
                 string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
@@ -274,10 +274,10 @@ namespace DS7TrqCartWpf
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
 
             XLWorkbook wb = new XLWorkbook();
-            string cupertino_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
-            cupertinoTable = rundownsTable.Select(cupertino_query).Length > 0 ? rundownsTable.Select(cupertino_query).CopyToDataTable() : null;
+            string electrical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
+            electricalTable = rundownsTable.Select(electrical_query).Length > 0 ? rundownsTable.Select(electrical_query).CopyToDataTable() : null;
 
-            var ws = wb.Worksheets.Add("Cupertino");
+            var ws = wb.Worksheets.Add("Electrical");
 
             ws.Cell("A1").Value = "Electrical Torque Report Sheet";
             ws.Range("A1:I1").Row(1).Merge();
@@ -297,14 +297,14 @@ namespace DS7TrqCartWpf
             rngTitle = ws.Range("B2:B3");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
-            DataTable cupertinoTableToExport = null;
+            DataTable electricalTableToExport = null;
 
-            bool addedCupertinoRows = false;
+            bool addedElecticalRows = false;
 
-            if (cupertinoTable != null)
+            if (electricalTable != null)
             {
-                var filteredCupertinoTableQuery =
-                    from rundown in cupertinoTable.AsEnumerable()
+                var filteredElectricalTableQuery =
+                    from rundown in electricalTable.AsEnumerable()
                     where rundown.Field<bool>("Good") == true 
                     && rundown.Field<string>("Category4Label") == category4Label
                     group rundown by new
@@ -328,18 +328,18 @@ namespace DS7TrqCartWpf
                         Good = g.Key.Good
                     };
 
-                if (filteredCupertinoTableQuery.Count() > 0)
+                if (filteredElectricalTableQuery.Count() > 0)
                 {
-                    DataTable filteredCupertinoTable = new DataTable();
-                    filteredCupertinoTable.Columns.Add("RundownId");
-                    filteredCupertinoTable.Columns.Add("SeqId");
-                    filteredCupertinoTable.Columns.Add("Step#");
-                    filteredCupertinoTable.Columns.Add("FastenerNum");
-                    filteredCupertinoTable.Columns.Add("Timestamp");
-                    filteredCupertinoTable.Columns.Add("Good");
-                    foreach (var rundownRow in filteredCupertinoTableQuery)
+                    DataTable filteredElectricalTable = new DataTable();
+                    filteredElectricalTable.Columns.Add("RundownId");
+                    filteredElectricalTable.Columns.Add("SeqId");
+                    filteredElectricalTable.Columns.Add("Step#");
+                    filteredElectricalTable.Columns.Add("FastenerNum");
+                    filteredElectricalTable.Columns.Add("Timestamp");
+                    filteredElectricalTable.Columns.Add("Good");
+                    foreach (var rundownRow in filteredElectricalTableQuery)
                     {
-                        filteredCupertinoTable.Rows.Add(
+                        filteredElectricalTable.Rows.Add(
                             rundownRow.RundownId,
                             rundownRow.SeqId,
                             rundownRow.StepNumber,
@@ -349,9 +349,9 @@ namespace DS7TrqCartWpf
                         );
                     }
 
-                    var cupertinoTableQuery =
-                        from rundown in cupertinoTable.AsEnumerable()
-                        join filteredRundown in filteredCupertinoTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                    var electricalTableQuery =
+                        from rundown in electricalTable.AsEnumerable()
+                        join filteredRundown in filteredElectricalTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
                         orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
                         select new
                         {
@@ -399,21 +399,21 @@ namespace DS7TrqCartWpf
                             YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
                         };
 
-                    if (cupertinoTableQuery.Count() > 0)
+                    if (electricalTableQuery.Count() > 0)
                     {
-                        cupertinoTableToExport = new DataTable();
-                        cupertinoTableToExport.Columns.Add("Fastener #");
-                        cupertinoTableToExport.Columns.Add("Equipment / Gear Tag");
-                        cupertinoTableToExport.Columns.Add("Description");
-                        cupertinoTableToExport.Columns.Add("Time Stamp");
-                        cupertinoTableToExport.Columns.Add("Peak / Final Torque (Actual)");
-                        cupertinoTableToExport.Columns.Add("Final Angle");
-                        cupertinoTableToExport.Columns.Add("Pass / Fail");
-                        cupertinoTableToExport.Columns.Add("Torque Units");
-                        cupertinoTableToExport.Columns.Add("Target Torque");
-                        foreach (var rundownRow in cupertinoTableQuery)
+                        electricalTableToExport = new DataTable();
+                        electricalTableToExport.Columns.Add("Fastener #");
+                        electricalTableToExport.Columns.Add("Equipment / Gear Tag");
+                        electricalTableToExport.Columns.Add("Description");
+                        electricalTableToExport.Columns.Add("Time Stamp");
+                        electricalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        electricalTableToExport.Columns.Add("Final Angle");
+                        electricalTableToExport.Columns.Add("Pass / Fail");
+                        electricalTableToExport.Columns.Add("Torque Units");
+                        electricalTableToExport.Columns.Add("Target Torque");
+                        foreach (var rundownRow in electricalTableQuery)
                         {
-                            cupertinoTableToExport.Rows.Add(
+                            electricalTableToExport.Rows.Add(
                                 rundownRow.FastenerNum,
                                 rundownRow.Category4Label,
                                 rundownRow.Description,
@@ -425,16 +425,16 @@ namespace DS7TrqCartWpf
                                 rundownRow.TargetTorque
                             );
                         }
-                        ws.Cell("A5").InsertTable(cupertinoTableToExport);
+                        ws.Cell("A5").InsertTable(electricalTableToExport);
                         rngTitle = ws.Range("A5:I5");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
-                        addedCupertinoRows = true;
+                        addedElecticalRows = true;
                     }
                 }
             }
 
-            if (addedCupertinoRows)
+            if (addedElecticalRows)
             {
                 string regexSearch = new string(System.IO.Path.GetInvalidFileNameChars()) + new string(System.IO.Path.GetInvalidFileNameChars());
                 System.Text.RegularExpressions.Regex r = new System.Text.RegularExpressions.Regex(string.Format("[{0}]", System.Text.RegularExpressions.Regex.Escape(regexSearch)));
@@ -447,7 +447,7 @@ namespace DS7TrqCartWpf
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
-            } else if (!addedCupertinoRows)
+            } else if (!addedElecticalRows)
             {
                 MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
                                          "Rundown Export",
