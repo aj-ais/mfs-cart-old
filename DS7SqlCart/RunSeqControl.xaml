@@ -202,10 +202,10 @@
                             <Trigger Property="IsSelected" Value="True" >
                                 <Setter Property="Background" Value="DeepSkyBlue" />
                             </Trigger>
-                            <DataTrigger Binding="{Binding Status}" Value="None Done">
+                            <DataTrigger Binding="{Binding Status}" Value="0 Complete">
                                 <Setter Property="Background" Value="White" />
                             </DataTrigger>
-                            <DataTrigger Binding="{Binding Status}" Value="Partially Done">
+                            <DataTrigger Binding="{Binding Status}" Value="Partially Complete">
                                 <Setter Property="Background" Value="Yellow" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Status}" Value="Complete">

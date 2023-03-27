@@ -464,7 +464,7 @@ namespace DS7TrqCartWpf
                         PartNumber = aStep.FastenerPartNum.Trim(),
                         ReqId = $"{aStep.NumberOfFasteners:D}",
                         Done = fastenersDone > 0 ? Steps[stepDoneCount].nFastenersDone.ToString() : null,
-                        Status = "None Done"
+                        Status = "0 Complete"
                     });
 
                     stepDoneCount++;

@@ -774,14 +774,14 @@ namespace DS7TrqCartWpf
                 {
                     if (done < req)
                     {
-                        Status = "Partially Done";
+                        Status = "Partially Complete";
                     } else if (done == req)
                     {
                         Status = "Complete";
                     }
                 } else
                 {
-                    Status = "None Done";
+                    Status = "0 Complete";
                 }
                 NotifyPropertyChanged("Done"); 
             } 
