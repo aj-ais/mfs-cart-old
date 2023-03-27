@@ -1,0 +1,288 @@
+
+Get-WmiObject win32_logicaldisk -ComputerName Alpha -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }}|Format-Table -AutoSize 
+
+Get-WmiObject win32_logicaldisk -ComputerName $Servername -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total SIze";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }}
+
+
+
+Import-Module -name microsoft.powershell.management -verbose
+
+
+Powershell 7 is based on .Net Core and .Net Core does not support WMI. You will have to use CIM instead.
+
+
+
+Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }}|Format-Table -AutoSize 
+
+Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }}
+
+
+
+Install-Module -Name SqlServer
+
+Import-Module -name SqlServer -verbose
+
+
+
+
+
+$dp = Get-CimInstance win32_logicaldisk |  Where-Object {$_.drivetype -eq 3}
+
+$dp = Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }}
+
+
+
+
+
+
+
+
+$params = @{'server'='(LocalDB)\MSSQLLocalDB';'Database'='C:\PROGRAMDATA\DS7CART\SEQUENCE\DS7CARTSEQUENCES_ProgramData.MDF'}
+
+$SERVER = 'Alpha'
+
+$dp.foreach({
+$devId = $_.DeviceID
+$volName = $_.VolumeName
+$frSpace = $_.FreeSpace
+$totSpace = $_.Size
+
+$totSpace=[math]::Round(($totSpace/1073741824),2)
+$frSpace=[Math]::Round(($frSpace/1073741824),2)
+$usedSpace = $totSpace - $frspace
+$usedSpace=[Math]::Round($usedSpace,2)
+
+$sqlInsert = "INSERT INTO [tbl_PosHdisk](SystemName, DeviceID, VolumeName, TotalSize, FreeSize) VALUES ('$SERVER','$devId','$volName',$totSpace,$usedSpace)"
+Invoke-sqlcmd @params -Query $sqlInsert
+})
+
+
+
+Invoke-Sqlcmd @params -Query "SELECT  * FROM tbl_PosHdisk" | format-table -AutoSize
+
+
+
+
+
+
+
+
+$filePath = 'C:\ProgramData\DS7Cart\Sequence\'
+$connectionString = "Data Source=(LocalDB)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=5;AttachDbFilename=$($filePath)DS7CARTSEQUENCES.MDF"
+
+
+$insert = "INSERT INTO [tbl_PosHdisk](SystemName, DeviceID, VolumeName, TotalSize, FreeSize) VALUES ('{0}','{1}','{2}','{3}','{4}')"
+
+ 
+ 
+Try {
+	$conn = New-Object System.Data.SqlClient.SqlConnection($connectionString)
+	$conn.Open()
+	
+	$cmd = $conn.CreateCommand()
+	
+	$dp.foreach({
+		$cmd.CommandText = $insert -f $_.SystemName, $_.DeviceID, $_.VolumeName, $_.TotalSize, $_.FreeSize
+		$cmd.ExecuteNonQuery()
+	})
+
+	$conn.Close()
+}
+Catch {
+	Throw $_
+}
+
+Invoke-Sqlcmd @params -Query "SELECT  * FROM tbl_PosHdisk" | format-table -AutoSize
+
+
+
+
+
+
+
+Function Out-DataTable 
+{
+	$dt = new-object Data.datatable  
+	$First = $true  
+
+	foreach ($item in $input) {
+		$DR = $dt.NewRow()  
+		$Item.PsObject.get_properties() | foreach {  
+			if ($first) {  
+				$Col = new-object Data.DataColumn
+				
+				$Col.ColumnName = $_.Name.ToString()  
+				$DT.Columns.Add($Col)       
+			}  
+			if ($_.value -eq $null) {  
+				$DR.Item($_.Name) = "[empty]"  
+			}  
+			elseif ($_.IsArray) {  
+				$DR.Item($_.Name) =[string]::Join($_.value ,";")  
+			}  
+			else {  
+				$DR.Item($_.Name) = $_.value  
+			}  
+		}  
+		$dt.Rows.Add($DR)  
+		$First = $false  
+	} 
+
+	return @(,($dt))
+ 
+}
+
+
+$dp = Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }}
+
+
+$filePath = 'C:\ProgramData\DS7Cart\Sequence\'
+$connectionString = "Data Source=(LocalDB)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=5;AttachDbFilename=$($filePath)DS7CARTSEQUENCES.MDF"
+
+
+$dt = $dp | Out-DataTable
+
+$bulkCopy = new-object ("Data.SqlClient.SqlBulkCopy") $connectionString
+
+$bulkCopy.DestinationTableName = "tbl_PosHdisk"
+$bulkCopy.WriteToServer($dt)
+
+
+Invoke-Sqlcmd @params -Query "SELECT  * FROM tbl_PosHdisk" | format-table -AutoSize
+
+
+
+
+
+
+
+
+$json = Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }} | ConvertTo-Json
+ 
+$json | Out-File \\Alpha\c$\DS7Cart\DiskSpace.JSON 
+
+
+
+SELECT t.* FROM OPENROWSET(BULK N'\\Alpha\c$\DS7Cart\DiskSpace.JSON', SINGLE_CLOB) AS JSON
+CROSS APPLY OPENJSON(BulkColumn) WITH(
+		Server NVARCHAR(10),   
+		DeviceID NVARCHAR(20),
+		VolumeName NVARCHAR(20),
+		[Total SIze] DECIMAL(5,2),
+		[Free Size] DECIMAL(5,2)
+) AS t
+
+
+
+
+
+
+
+
+Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }} |ConvertTo-Xml -as String -NoTypeInformation|`
+Set-Content -path \\Alpha\c$\DS7Cart\DiskSpace.xml
+
+
+CREATE TABLE tbl_XMLDisk
+(
+XMLData XML,
+)
+ 
+INSERT INTO tbl_XMLDisk(XMLData)
+	SELECT CONVERT(XML, BulkColumn) AS BulkColumn
+	FROM OPENROWSET(BULK 'c:\DS7Cart\DiskSpace.xml', SINGLE_BLOB) AS x;
+
+SELECT XMLData FROM tbl_XMLDisk
+	SELECT 
+		p.value('(./Property)[1]', 'VARCHAR(20)') AS SystemName,
+		p.value('(./Property)[2]', 'VARCHAR(30)') AS DeviceID,
+		p.value('(./Property)[3]', 'VARCHAR(30)') AS VolumeName,
+		p.value('(./Property)[4]', 'int') AS [Total SIze],
+		p.value('(./Property)[5]', 'int') AS [Free Size]
+	FROM tbl_XMLDisk 
+CROSS APPLY XMLData.nodes('/Objects/Object') t(p)
+
+	
+
+
+
+
+
+
+
+
+Get-CimInstance win32_logicaldisk -Filter "Drivetype=3" |`
+select  SystemName,DeviceID,VolumeName,@{Label="Total Size";Expression={$_.Size / 1gb -as [int] }},@{Label="Free Size";Expression={$_.freespace / 1gb -as [int] }} | ConvertTo-Csv -NoTypeInformation|`
+Set-Content -path \\Alpha\c$\DS7Cart\DiskSpace.csv
+
+CREATE TABLE tbl_CSVDisk
+(
+[SystemName] VARCHAR(40),
+[DeviceID] VARCHAR(40),
+[VolumeName] VARCHAR(40),
+[TotalSize] VARCHAR(40),
+[FreeSize] VARCHAR(40)
+)
+ 
+--Load the data into the SQL table starting with 2 row, comma(‘,’) as delimiter and newline as 
+--rowseparator
+ 
+BULK INSERT tbl_CSVDisk FROM 'c:\DS7Cart\DiskSpace.csv'
+WITH
+(
+FIRSTROW = 2,
+FIELDTERMINATOR = ',',
+ROWTERMINATOR = '\n'
+)
+
+--Check the content of the table.
+SELECT REPLACE(systemName,'"','') systemName,
+REPLACE([DeviceID],'"','') [DeviceID],
+REPLACE([VolumeName],'"','') [VolumeName],
+REPLACE([TotalSize],'"','') [TotalSize],
+REPLACE([FreeSize],'"','') [FreeSize]
+ 
+FROM tbl_CSVDisk
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$obj = get-content \\Alpha\c$\DS7Cart\plex-parts-list.json | convertfrom-json
+
+get-member -inputobject $obj.components[0]
+$obj.components[0].schemas
+
+get-member -inputobject $obj.components[0].schemas
+get-member -inputobject $obj.components[0].schemas[0].PartGroupsResponse
+get-member -inputobject $obj.components[0].schemas[0].PartGroupsResponse.properties.Description
+
+get-member -inputobject $obj.paths[0].'/v1/PartList/PartGroups'.get
+get-member -inputobject $obj.paths[0].'/v1/PartList/PartGroups'.get.responses.'200'.content
+get-member -inputobject $obj.paths[0].'/v1/PartList/PartGroups'.get.responses.'200'.content.'application/json'.example
+
+
+
+NoteProperties are generic properties that are created by Powershell (as opposed to properties that are inherited from a specific dotnet object type).
+Properties of PS custom objects will be NoteProperty, as will the properties of objects created with Import-CSV, or created by using Select-Object and specifying properties to select.
+
+

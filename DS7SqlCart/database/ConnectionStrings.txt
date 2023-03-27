@@ -1,0 +1,17 @@
+
+
+Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=D:\Projects\SOURCESSVN\AADGraphics\AADGraphics\AADData.mdf;Integrated Security=True
+Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=D:\PROJECTS\DS7CART\DS7WPFCART\DATABASE\DS7CARTSEQUENCES.MDF;Integrated Security=True;Connect Timeout=30;Encrypt=False;TrustServerCertificate=False;ApplicationIntent=ReadWrite;MultiSubnetFailover=False
+
+Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Connect Timeout=30;Encrypt=False;TrustServerCertificate=False;ApplicationIntent=ReadWrite;MultiSubnetFailover=False
+
+
+(localdb)\MSSQLLocalDB
+
+
+Microsoft.SqlServer.SqlManagementObjects 
+
+
+@"D:\Projects\DS7Cart\DS7WpfCart\database\DS7CartSequences.mdf"
+
+

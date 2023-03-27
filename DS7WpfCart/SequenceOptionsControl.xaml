@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="DS7TrqCartWpf.SequenceOptionsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DS7TrqCartWpf"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="600">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+            <RowDefinition Height="70"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" >
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+
+            </Grid.ColumnDefinitions>
+
+            <CheckBox x:Name="chkAutoStep" Grid.Row="0" Grid.Column="0" Content="Auto Step" IsChecked="{Binding SeqOptions.IsAutoStep}" Click="Clicked"/>
+            <CheckBox x:Name="chkMultipleToolsSelect" Grid.Row="1" Grid.Column="0" Content="Multiple Tools Select" IsChecked="{Binding SeqOptions.ISMultipleToolsSelect}" Click="Clicked"/>
+            <CheckBox x:Name="chkDoLogTraces" Grid.Row="2" Grid.Column="0" Content="Log Traces" IsChecked="{Binding SeqOptions.IsDoLogTraces}" Click="Clicked"/>
+            <CheckBox x:Name="chkAllowReruns" Grid.Row="0" Grid.Column="1" Content="Allow Reruns" IsChecked="{Binding SeqOptions.IsAllowreruns}" Click="Clicked"/>
+            <CheckBox x:Name="chkAutoRerun" Grid.Row="1" Grid.Column="1" Content="Auto Rerun" IsChecked="{Binding SeqOptions.IsAllowAutoRun}" IsEnabled="{Binding SeqOptions.CanEnableAllowAutoRerun}" Click="Clicked"/>
+            <RadioButton x:Name="radioRerun1" Grid.Row="2" Grid.Column="1" Content="Rerun button reruns 1 fastener" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerun1Faster}" Click="Clicked"/>
+            <RadioButton x:Name="radioRerunAll" Grid.Row="3" Grid.Column="1" Content="Rerun button reruns all in Step" GroupName="rerun" IsChecked="{Binding SeqOptions.IsAllowRerunAllInSteps}" Click="Clicked"/>
+        </Grid>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="ATG Controllers" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
+        <!--<ScrollViewer  Grid.Row="1" Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
+        <DataGrid Name="grdATGControllers" Grid.Row="2" Grid.Column="0"
+                AutoGenerateColumns="False"    
+                ItemsSource="{Binding Path=ATGControllerCollection}"    
+                CanUserResizeRows="False"    
+                CanUserAddRows="True" CellEditEnding="GrdATGControllers_CellEditEnding">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="150"/>
+                <DataGridTextColumn Header="Options" Binding="{Binding Path=Options}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!--</ScrollViewer>-->
+        <TextBlock Grid.Row="1" Grid.Column="1" Text="OP Controllers" FontSize="24" FontWeight="DemiBold" VerticalAlignment="Center"/>
+        <!--<ScrollViewer  Grid.Row="1" Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Margin="10,5,0,5"    >-->
+
+        <DataGrid Name="grdOPControllers"    Grid.Row="2" Grid.Column="1"
+                AutoGenerateColumns="False"    
+                ItemsSource="{Binding Path=OPControllerCollection}"    
+                CanUserResizeRows="False"    
+                CanUserAddRows="True" CellEditEnding="GrdATGControllers_CellEditEnding" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="IP Address" Binding="{Binding Path=IpAddress}" Width="150"/>
+                <DataGridTextColumn Header="Port(Optional, 4545 def)" Binding="{Binding Path=Port}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!--</ScrollViewer>-->
+
+        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+            <Button x:Name="btnApply" Content="Apply"  Width="80" Height="30" Click="btnApply_Click" Margin="10" IsEnabled="False" Template="{Binding Source={StaticResource RectangleButton}}"/>
+            <Button x:Name="btnClose" Content="Close" Width="80" Height="30" Click="btnClose_Click" Margin="10" Visibility="Hidden"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

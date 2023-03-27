@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DS7CARTSEQUENCES" Class="DS7CartSequencesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\DATABASE\DS7CARTSEQUENCES.MDF;Integrated Security=True;Connect Timeout=30" SettingsObjectName="DS7TrqCartWpf.Properties.Settings" SettingsPropertyName="DS7CARTSEQUENCESConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Sequences" Member="Sequences">
+    <Type Name="Sequence">
+      <Column Name="SeqID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(128)" CanBeNull="true" />
+      <Column Name="Category1Label" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Category2Label" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Category3Label" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Category4Label" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TorqueUnits" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Picture" Type="System.String" DbType="NVarChar(128)" CanBeNull="true" />
+      <Column Name="CreatorName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreationDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ModificationDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Association Name="Sequence_Step" Member="Steps" ThisKey="SeqID" OtherKey="SeqID" Type="Step" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Steps" Member="Steps">
+    <Type Name="Step">
+      <Column Name="StepID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SeqID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Step#" Member="Step_" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="NumberOfFasteners" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="FastenerPartNum" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TargetTorque" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="HighTqLim" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="LowTqLim" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="ThresholdTk" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="CtlRefTq" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="DownShiftTk" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="DownShiftSpd" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="RunDownSpd" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="[Torque Filter]" Member="Torque_Filter" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="AngleEnable" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TargetAng" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Ang_H" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Ang_L" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="PreFasThres" Type="System.Single" DbType="Real" CanBeNull="true" />
+      <Column Name="CCW" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TorqueUnits" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="UPC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FNA" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SSMA_TimeStamp" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+      <Column Name="ImageFilePath" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Association Name="Sequence_Step" Member="Sequence" ThisKey="SeqID" OtherKey="SeqID" Type="Sequence" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

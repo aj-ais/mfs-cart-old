@@ -1,0 +1,7 @@
+
+SSMA requires DAO component installed. 
+DAO comes with access runtime engine, but SSMA is not compatible with MS Office 365. 
+
+The solution is to install SSMA (x86), and MS Office 365 (x64). 
+SSMA will be looking for (x86) access engine. It will be possible to install (x86) access engine 2010. 
+

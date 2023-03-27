@@ -1,0 +1,24 @@
+
+Example 1: convert 2 lines below 
+## Batch count - 0 = Off, 1 = Pset, 2 = Fieldbus, 3 = Ethernet/Serial
+03=00103 04=001 UINT 06=000 07=0000 08=1 
+
+to 
+03=00103 04=001 UINT 06=000 07=0000 08=1  ## Batch count - 0 = Off, 1 = Pset, 2 = Fieldbus, 3 = Ethernet/Serial
+
+Find:
+(.*)(?=\r\n03=)\r\n(.*)$
+Replace with:
+\2 \1
+
+
+
+Find from the begin of the line from 2 to 5 words following by 2 spaces and then upper case char
+^((\b\w+\b *){2,5})  ([A-Z])
+
+and insert a new line in place of two spaces. 
+\1\r\n\3
+
+
+^(\d{5})\,\"(\w+)\"\,\"(.+)\"$
+std::string \2\; // \1 \3

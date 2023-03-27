@@ -1,0 +1,267 @@
+﻿<Window x:Class="DS7TrqCartWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DS7TrqCartWpf"
+        mc:Ignorable="d"
+        Title="MFS CART" Height="700" MinWidth="800" MinHeight="600" Width="1024" WindowStyle="ThreeDBorderWindow" WindowState="Maximized" Background="#1B4F72" Loaded="Window_Loaded" Closed="Window_Closed">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="TimerTrackerDataTemplate" DataType="local:ATimerTracker">
+                <StackPanel Orientation="Horizontal">
+                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Security Mode" Foreground="White"/>
+                    <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center" Background="{Binding Path=AColor}">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="2" ScaleY="2" />
+                        </CheckBox.LayoutTransform>
+                    </CheckBox>
+                </StackPanel>
+            </DataTemplate>
+            <local:ATimerTracker x:Key="timerTracker" IsTriggered="False"></local:ATimerTracker>
+            <DataTemplate x:Key="QRCodeWindowTrackerDataTemplate" DataType="local:AQRCodeWindowTracker">
+                <StackPanel Orientation="Horizontal">
+                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Show QR Code Window" Foreground="White"/>
+                    <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center"  Background="{Binding Path=AColor}">
+                        <CheckBox.LayoutTransform>
+                            <ScaleTransform ScaleX="2" ScaleY="2" />
+                        </CheckBox.LayoutTransform>
+                    </CheckBox>
+                </StackPanel>
+            </DataTemplate>
+            <local:AQRCodeWindowTracker x:Key="qrCodeWindowTracker" IsTriggered="False"></local:AQRCodeWindowTracker>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="405*"/>
+            <RowDefinition Height="206*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10" x:Name="leftMenuPlaceholder"/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Menu Grid.Row="0" Grid.Column="3" Width="80" Height="30" HorizontalAlignment="Right" Margin="0,15,19.6,15" x:Name="mnuOptions" Background="Transparent" Visibility="Visible">
+            <MenuItem Height="{Binding Height, ElementName=mnuOptions}" Width="{Binding Width, ElementName=mnuOptions}" Background="Transparent" >
+                <MenuItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Options" VerticalAlignment="Center" Foreground="White"/>
+                        <Image Width="20" Height="20" Margin="5,0,0,0" Source="Images\Options.PNG" />
+                    </StackPanel>
+                </MenuItem.Header>
+                <MenuItem x:Name="mnuSequences" Header="Options" Click="mnuSequences_Click" />
+                <MenuItem x:Name="mnuParameterChanges" Header="Parameter Changes" Click="mnuParameterChanges_Click" />
+                <MenuItem x:Name="mnuShowRundowns" Header="Show Rundowns" Click="mnuShowRundowns_Click" />
+
+                <MenuItem x:Name="mnuExitApplication" Header="Exit" Click="btnExitApplication_Click" />
+
+            </MenuItem>
+        </Menu>
+
+        <Grid x:Name="titleGrid" Grid.Row="0" Grid.Column="2" Height="60" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70*"/>
+                <!--<RowDefinition Height="30*"/>-->
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250*"/>
+                <ColumnDefinition Width="250*"/>
+                <ColumnDefinition Width="250*"/>
+                <ColumnDefinition Width="101*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="title" Text="MFS CART" Grid.Row="0" Grid.Column="0" Foreground="#FFFFFF" FontWeight="DemiBold" FontSize="20" Margin="35,10,0,0"/>
+            <!--<Image x:Name="imgLogo" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="40,0,0,0.0" Width="60" Height="60" HorizontalAlignment="Left"/>-->
+            <Button x:Name="securedAccess" Grid.Row="0" Grid.Column="1" Content="{Binding Source={StaticResource timerTracker}}" ContentTemplate="{StaticResource TimerTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}" Width="148"/>
+            <Button x:Name="qrCodeCheckbox" Grid.Row="0" Grid.Column="2" Content="{Binding Source={StaticResource qrCodeWindowTracker}}" ContentTemplate="{StaticResource QRCodeWindowTrackerDataTemplate}" HorizontalAlignment="Right" Background="{Binding RelativeSource={RelativeSource FindAncestor, AncestorLevel=1, AncestorType=Grid}, Path=Background}" Width="208" Grid.ColumnSpan="2" Margin="0,0,-0.421,0"/>
+            <!--<Image x:Name="imgLogo_Copy" Grid.Row="0" Grid.Column="1" Source="Images\FacebookLogoMedium.png" Margin="39,0,0,0" Width="60" Height="60" HorizontalAlignment="Left"/>-->
+            <!--<Button x:Name="btnCollapseSideMenu"  Foreground="#FFFFFF" Grid.Row="1" Grid.Column="0" Style="{StaticResource TransparentStyle}" HorizontalAlignment="Right" Width="80" Click="btnCollapseSideMenu_Click">
+                <Button.Content>
+                    <Path Stretch="Fill" Fill="#FFFFFF" 
+                          Data="M 0,110 70,110 45,90 75,90 120,120 75,150 45,150 70,130 0,130 Z"
+                          HorizontalAlignment="Right"  Width="20" Height="12" Margin="0,0,2,0"
+                          RenderTransformOrigin=".5,.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="180" />
+                        </Path.RenderTransform>
+                    </Path>
+                </Button.Content>
+            </Button>-->
+            <!--<Button x:Name="btnExpandSideMenu"  Foreground="#FFFFFF" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource TransparentStyle}" Margin="0,10,0,0" Width="60" Click="btnExpandSideMenu_Click" Visibility="Visible" HorizontalAlignment="Center" HorizontalContentAlignment="Right">
+                <Button.Content>
+                    <StackPanel Orientation="Vertical" Width="25">
+                        <Border BorderThickness="2" BorderBrush="#FFFFFF" Margin="0,1.5"/>
+                        <Border BorderThickness="2" BorderBrush="#FFFFFF" Margin="0,1.5"/>
+                        <Border BorderThickness="2" BorderBrush="#FFFFFF" Margin="0,1.5"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>-->
+        </Grid>
+
+        <Grid Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3" x:Name="navigationMenuGrid" MinWidth="{Binding MinWidth, ElementName=leftMenuPlaceholder}" Margin="0,0,0,0.4" Grid.RowSpan="2" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <!--<ColumnDefinition Width="56*"/>
+                <ColumnDefinition Width="3*"/>-->
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Row="1" x:Name="grdMenu" VerticalAlignment="Stretch"  Margin="0,0.4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <!--<Button Grid.Row="0" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}" x:Name="btnBuild" Click="btnBuild_Click">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\Build.PNG" Width="40" Height="40"/>
+                            <TextBlock Text="Build" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button.Content>
+
+                </Button>-->
+
+                <!--<Button Grid.Row="1" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\Property.PNG" Width="40" Height="40"/>
+                            <TextBlock Text="Property" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>-->
+                <!--<Button Grid.Row="1" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}" Click="btnProgram_Click">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\Program.PNG" Width="40" Height="40"/>
+                            <TextBlock Text="Program" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button Grid.Row="2" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}" Click="btnStations_Click" x:Name="btnStations">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\Station.PNG" Width="40" Height="40"/>
+                            <TextBlock Text="Station" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>-->
+                <!--<Button Grid.Row="4" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}" Click="btnToolnet_Click" x:Name="btnToolNets">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\Station.PNG" Width="40" Height="40" Margin="-2,0,0,0"/>
+                            <TextBlock Text="Toolnet" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>-->
+                <!--<Button Grid.Row="3" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}" Click="btnShowRundowns_Click" x:Name="btnShowRundowns">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\ShowRundowns.PNG" Width="40" Height="40"/>
+                            <TextBlock Text="Show Rundowns" Margin="5,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button.Content>
+
+                </Button>-->
+                <!--<Menu Grid.Row="4" Grid.Column="0" Height="30" HorizontalAlignment="Stretch" Margin="0,0,0,0" x:Name="mnuPrograms" Background="Transparent">
+                <MenuItem Height="{Binding Height, ElementName=mnuStations}" Background="Transparent" ItemsSource="{Binding ProgramNames}" Click="ProgramsMenuItem_Click" >
+                    <MenuItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="\Images\Program.PNG" Width="40" Height="40" Margin="-10,0,0,0"/>
+                            <TextBlock Text="Programs" VerticalAlignment="Center" Foreground="#5DADE2" FontSize="16"/>
+                        </StackPanel>
+                    </MenuItem.Header>
+                    -->
+                <!--<MenuItem x:Name="mnuSequences" Header="Sequences" Click="mnuSequences_Click" />
+                    <MenuItem x:Name="mnuExitApplication" Header="Exit" Click="btnExitApplication_Click" />-->
+                <!--
+
+                </MenuItem>
+            </Menu>-->
+                <!--<Button Grid.Row="5" Grid.Column="0" Height="50" Foreground="#5DADE2" FontSize="16" Style="{StaticResource TransparentStyle}" Click="btnStations_Click" x:Name="btnStations">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="\Images\Station.PNG" Width="40" Height="40"/>
+                        <TextBlock Text="Station" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button.Content>
+
+            </Button>-->
+                <!--<Menu Grid.Row="5" Grid.Column="0" Height="30" HorizontalAlignment="Stretch" Margin="0,0,0,0" x:Name="mnuStations" Background="Transparent">
+                    <MenuItem Height="{Binding Height, ElementName=mnuStations}" Background="Transparent" ItemsSource="{Binding AssemblyStations}" Click="StationMenuItem_Click" >
+                        <MenuItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="\Images\Station.PNG" Width="40" Height="40" Margin="-10,0,0,0"/>
+                                <TextBlock Text="Stations" VerticalAlignment="Center" Foreground="#5DADE2" FontSize="16"/>
+                            </StackPanel>
+                        </MenuItem.Header>
+                        -->
+                <!--<MenuItem x:Name="mnuSequences" Header="Sequences" Click="mnuSequences_Click" />
+                    <MenuItem x:Name="mnuExitApplication" Header="Exit" Click="btnExitApplication_Click" />-->
+                <!--
+
+                    </MenuItem>
+                </Menu>-->
+
+
+
+            </Grid>
+        </Grid>
+
+        <GridSplitter Grid.Column="1" Grid.Row="1"  Background="Gray" VerticalAlignment="Stretch"
+                       ResizeDirection="Columns" Panel.ZIndex="1" Width="4" ResizeBehavior="PreviousAndNext" Grid.RowSpan="2"/>
+        <DockPanel x:Name="placeholder" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Background="#fff" Grid.RowSpan="2">
+        </DockPanel>
+        <TabControl x:Name="tabPlaceholder" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Background="#fff" Grid.RowSpan="2" Visibility="Collapsed" SelectionChanged="tabPlaceholder_SelectionChanged">
+            <TabItem x:Name="tabItemRunSeqControlPlaceholder" Header="Run Sequence Control">
+            </TabItem>
+            <TabItem x:Name="tabItemSequences" Visibility="Collapsed">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+                        <TextBlock Text="Sequences" HorizontalAlignment="Left"/>
+                        <Button x:Name="btnSequencesClose" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                                Content="X" FontWeight="DemiBold" HorizontalAlignment="Right" HorizontalContentAlignment="Right" 
+                                Margin="20,0,0,0" Width="15" FontStretch="Normal" ToolTip="Close" Click="btnSequencesClose_Click"/>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+            <TabItem x:Name="tabItemPermanentSequences" Visibility="Collapsed">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+                        <TextBlock Text="Parameter Changes" HorizontalAlignment="Left"/>
+                        <Button x:Name="btnParameterSequencesClose" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                                Content="X" FontWeight="DemiBold" HorizontalAlignment="Right" HorizontalContentAlignment="Right" 
+                                Margin="20,0,0,0" Width="15" FontStretch="Normal" ToolTip="Close" Click="btnParameterSequencesClose_Click"/>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+            <TabItem x:Name="tabItemShowRundowns" Visibility="Collapsed">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+                        <TextBlock Text="Show Rundowns" HorizontalAlignment="Left"/>
+                        <Button x:Name="btnShowRundownsClose" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                                Content="X" FontWeight="DemiBold" HorizontalAlignment="Right" HorizontalContentAlignment="Right" 
+                                Margin="20,0,0,0" Width="15" FontStretch="Normal" ToolTip="Close" Click="btnShowRundownsClose_Click"/>
+                    </StackPanel>
+                </TabItem.Header>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
