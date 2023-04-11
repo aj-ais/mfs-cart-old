@@ -135,7 +135,8 @@ namespace DS7Cart
         // # of good rundowns completed
         public short nFastenersDone;
 
-        public bool CCW; 
+        public bool CCW;
+        public bool Archived;
 
         public object PreFasThres;
         public bool PreFasThres_WasChanged;
@@ -239,6 +240,7 @@ namespace DS7Cart
         public object JogSpeed;
         public object JogTime;
         public object CCW;
+        public object Archive;
         public object AngleEna;
         public object HighAngLim;
         public object TargetAng;

@@ -9,7 +9,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace DS7TrqCartWpf
+namespace DS7TrqCartSql
 {
 	using System.Data.Linq;
 	using System.Data.Linq.Mapping;
@@ -463,6 +463,8 @@ namespace DS7TrqCartWpf
 		
 		private System.Nullable<bool> _CCW;
 		
+		private bool _Archived;
+		
 		private string _TorqueUnits;
 		
 		private string _UPC;
@@ -519,6 +521,8 @@ namespace DS7TrqCartWpf
     partial void OnPreFasThresChanged();
     partial void OnCCWChanging(System.Nullable<bool> value);
     partial void OnCCWChanged();
+    partial void OnArchivedChanging(bool value);
+    partial void OnArchivedChanged();
     partial void OnTorqueUnitsChanging(string value);
     partial void OnTorqueUnitsChanged();
     partial void OnUPCChanging(string value);
@@ -955,6 +959,26 @@ namespace DS7TrqCartWpf
 					this._CCW = value;
 					this.SendPropertyChanged("CCW");
 					this.OnCCWChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Archived", DbType="Bit NOT NULL", UpdateCheck=UpdateCheck.Never)]
+		public bool Archived
+		{
+			get
+			{
+				return this._Archived;
+			}
+			set
+			{
+				if ((this._Archived != value))
+				{
+					this.OnArchivedChanging(value);
+					this.SendPropertyChanging();
+					this._Archived = value;
+					this.SendPropertyChanged("Archived");
+					this.OnArchivedChanged();
 				}
 			}
 		}

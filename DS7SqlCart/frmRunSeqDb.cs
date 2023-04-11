@@ -19,6 +19,7 @@ using DS7Cart;
 using System.Windows.Controls;
 using System.Windows;
 using System.Collections.ObjectModel;
+using DS7TrqCartSql;
 
 namespace DS7TrqCartWpf
 {
@@ -229,7 +230,7 @@ namespace DS7TrqCartWpf
                     from sequence in ctx.Sequences
                     where sequence.SeqID == intseqId
                     join step in ctx.Steps on sequence.SeqID equals step.SeqID
-                    where step.Step_ > 0
+                    where step.Step_ > 0 && step.Archived == false
                     orderby sequence.SeqID, step.Step_
                     select new { sequence, step };
 
@@ -313,6 +314,7 @@ namespace DS7TrqCartWpf
                     Steps[st].TorqueFilter = aStep.Torque_Filter;
 
                     Steps[st].CCW = aStep.CCW == true;
+                    Steps[st].Archived = aStep.Archived == true;
 
 
                     Steps[st].ThresholdTk_WasChanged = false;
@@ -338,21 +340,24 @@ namespace DS7TrqCartWpf
 
                     string description = string.Format("{0}{1}{2} {3} {4} {5}{6}{7}", aStep.Description, Environment.NewLine, aStep.UPC, aStep.FNA, aStep.TargetTorque, aStep.TorqueUnits, Environment.NewLine, fastenerSpec);
 
-                    StepTable.Add(new StepTableModel
+                    if (!Steps[st].Archived)
                     {
-                        Step = $"{aStep.Step_:D}",
-                        Description = description.TrimEnd(),
-                        PartNumber = aStep.FastenerPartNum.Trim(),
-                        ReqId = $"{aStep.NumberOfFasteners:D}",
-                        Done = Steps[stepDoneCount].nFastenersDone > 0 ? Steps[stepDoneCount].nFastenersDone.ToString() : null
-                    });
+                        StepTable.Add(new StepTableModel
+                        {
+                            Step = $"{aStep.Step_:D}",
+                            Description = description.TrimEnd(),
+                            PartNumber = aStep.FastenerPartNum.Trim(),
+                            ReqId = $"{aStep.NumberOfFasteners:D}",
+                            Done = Steps[stepDoneCount].nFastenersDone > 0 ? Steps[stepDoneCount].nFastenersDone.ToString() : null
+                        });
 
-                    stepDoneCount++;
+                        stepDoneCount++;
 
-                    Steps[st].iFast1st = iFastData;
-                    iFastData = (short)(iFastData + Steps[st].nFastenersReqd);
+                        Steps[st].iFast1st = iFastData;
+                        iFastData = (short)(iFastData + Steps[st].nFastenersReqd);
 
-                    ++st;
+                        ++st;
+                    }
                 }
 
                 try
@@ -444,7 +449,7 @@ namespace DS7TrqCartWpf
 
                 if (stepIDList != "")
                 {
-                    sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY [Step#] ASC, StepID ASC, FastenerNum ASC, Timestamp DESC;";
+                    sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND [StepID] IN (" + stepIDList + ") ORDER BY [Step#] ASC, StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
                     _with9.CommandType = ADODB.CommandTypeEnum.adCmdText;
                     _with9.ConnectionString = sConnect;
@@ -454,7 +459,7 @@ namespace DS7TrqCartWpf
                         _with9.Recordset.Close();
                     _with9.Refresh();
 
-                    sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND StepID IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
+                    sRecSrc = "SELECT * FROM Rundowns WHERE [SeqID] = " + Conversion.Str(CurrSeqId_InBuild) + " AND [StepID] IN (" + stepIDList + ") ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
                     _with10.CommandType = ADODB.CommandTypeEnum.adCmdText;
                     _with10.ConnectionString = sConnect;
@@ -608,7 +613,7 @@ namespace DS7TrqCartWpf
                 ctx.Log = Console.Out;
                 var steps =
                     from step in ctx.Steps
-                    where step.Step_ > 0 && step.SeqID == intCurrSeqId
+                    where step.Step_ > 0 && step.SeqID == intCurrSeqId && step.Archived == false
                     orderby step.Step_
                     select step.StepID;
 
@@ -922,6 +927,7 @@ namespace DS7TrqCartWpf
                             from sequence in ctx.Sequences
                             where sequence.Category4Label != "" && sequence.Category1Label.Contains(SelBuild)
                             join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            where step.Archived == false
                             orderby sequence.Category1Label
                             select sequence.Category1Label;
 
@@ -975,6 +981,7 @@ namespace DS7TrqCartWpf
                             from sequence in ctx.Sequences
                             where sequence.Category4Label != "" && sequence.Category1Label.Contains(SelBuild) && CurrSeqCat1 != "" && sequence.Category1Label == SelProgram
                             join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            where step.Archived == false
                             orderby sequence.Category1Label
                             select sequence.Category4Label;
 
@@ -1045,6 +1052,7 @@ namespace DS7TrqCartWpf
                             from sequence in ctx.Sequences
                             where sequence.Category1Label == sProgram
                             join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                            where step.Archived == false
                             orderby sequence.Category4Label
                             select new
                             {
@@ -1184,6 +1192,7 @@ namespace DS7TrqCartWpf
                                 from sequence in ctx.Sequences
                                 where sequence.Category1Label == sProgram
                                 join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                                where step.Archived == false
                                 orderby sequence.Category4Label
                                 select new
                                 {

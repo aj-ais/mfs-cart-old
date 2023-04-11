@@ -18,6 +18,7 @@ using System.Windows.Shapes;
 using Microsoft.VisualBasic.Compatibility.VB6;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using DS7TrqCartSql;
 
 namespace DS7TrqCartWpf
 {
@@ -117,8 +118,38 @@ namespace DS7TrqCartWpf
 
                     var aStep =
                         from step in ctx.Steps
-                        where step.Step_ == App.CurrEdit_Step && step.SeqID == App.CurrEdit_SeqId
+                        where step.Step_ == App.CurrEdit_Step && step.SeqID == App.CurrEdit_SeqId && step.Archived == false
                         select step;
+
+                    int selectedStep_ = 1;
+
+                    int numberOfSteps =
+                        (from step in ctx.Steps
+                        where step.SeqID == App.CurrEdit_SeqId
+                        select step).Count();
+
+                    while (aStep.Count() == 0 && selectedStep_ < numberOfSteps)
+                    {
+                        aStep =
+                        from step in ctx.Steps
+                        where step.Step_ == selectedStep_ && step.SeqID == App.CurrEdit_SeqId && step.Archived == false
+                        select step;
+
+                        selectedStep_ += 1;
+                    }
+
+                    if (aStep.Count() == 1)
+                    {
+                        App.CurrEdit_Step = selectedStep_;
+                    }
+                    else
+                    {
+                        aStep =
+                            from step in ctx.Steps
+                            where step.Step_ == 1 && step.SeqID == App.CurrEdit_SeqId
+                            select step;
+                        App.CurrEdit_Step = 1;
+                    }
 
                     bSeqHasSteps = aStep.Count() > 0;
 
@@ -195,7 +226,7 @@ namespace DS7TrqCartWpf
                 ctx.Log = Console.Out;
                 var steps =
                     from step in ctx.Steps
-                    where step.Step_ > 0 && step.SeqID == App.CurrEdit_SeqId
+                    where step.Step_ > 0 && step.SeqID == App.CurrEdit_SeqId && step.Archived == false
                     orderby step.Step_
                     select step;
 
@@ -204,7 +235,7 @@ namespace DS7TrqCartWpf
 
         }
 
-        void LoadData(System.Linq.IQueryable<Step> steps)
+        void LoadData(System.Linq.IQueryable<Step> steps, bool loadArchived = true)
         {
             maxStepNumber = 0; 
             //model.PropertyChanged -= OnModelChanges;
@@ -214,7 +245,7 @@ namespace DS7TrqCartWpf
 
                 foreach (var step in steps)
                 {
-                    if (step != null)
+                    if (step != null  && ((!loadArchived && step.Archived == false) || loadArchived))
                     {
                         model.EditStepTable.Add(new DS7TrqCartWpf.TableModel
                         {
@@ -271,6 +302,8 @@ namespace DS7TrqCartWpf
                 model.RundownSpeed = Conversion.Str(aStep.RunDownSpd.ToString());
                 bool ccw = Convert.ToBoolean(aStep.CCW);
                 model.LeftHandTightening = ccw;
+                bool archive = Convert.ToBoolean(aStep.Archived);
+                model.Archived = archive;
                 bool AngleEnable = Convert.ToBoolean(aStep.AngleEnable);
                 model.AngleEnabled = AngleEnable;
 
@@ -304,6 +337,7 @@ namespace DS7TrqCartWpf
                 model.DownShiftTorque = string.Empty;
                 model.RundownSpeed = string.Empty;
                 model.LeftHandTightening = false;
+                model.Archived = false;
                 model.AngleEnabled = false;
 
                 model.HighAngle = string.Empty;
@@ -371,6 +405,8 @@ namespace DS7TrqCartWpf
                             from step in ctx.Steps
                             where step.Step_ == selectedStep_ && step.SeqID == App.CurrEdit_SeqId
                             select step;
+
+                        App.CurrEdit_Step = selectedStep_;
 
                         LoadStep(aStep.SingleOrDefault());
                     }
@@ -526,6 +562,8 @@ namespace DS7TrqCartWpf
                 aStep.Torque_Filter = 3;
                 short chkCCW = Convert.ToInt16(model.LeftHandTightening);
                 aStep.CCW = Util.CheckboxToBoolean(ref chkCCW);
+                short chkArchive = Convert.ToInt16(model.Archived);
+                aStep.Archived = Util.CheckboxToBoolean(ref chkArchive);
                 short chkAngleEna = Convert.ToInt16(model.AngleEnabled);
                 aStep.AngleEnable = Util.CheckboxToBoolean(ref chkAngleEna);
                 aStep.Ang_H = Convert.ToInt16(model.HighAngle);
@@ -613,6 +651,7 @@ namespace DS7TrqCartWpf
             model.DownShiftTorque = "2.0";
             model.RundownSpeed = "100";
             model.LeftHandTightening = false;
+            model.Archived = false;
             model.AngleEnabled = false;
             model.HighAngle = "999";
             model.TargetAngle = "0";
@@ -754,6 +793,7 @@ namespace DS7TrqCartWpf
             ClipBoard.DownshiftTq = model.DownShiftTorque;
             ClipBoard.RundownSpeed = model.RundownSpeed;
             ClipBoard.CCW = model.LeftHandTightening;
+            ClipBoard.Archive = model.Archived;
             ClipBoard.AngleEna = model.AngleEnabled;
             ClipBoard.HighAngLim = model.HighAngle;
             ClipBoard.TargetAng = model.TargetAngle;
@@ -785,7 +825,8 @@ namespace DS7TrqCartWpf
             model.DownShiftSpeed = ClipBoard.DownshiftSpeed.ToString();
             model.DownShiftTorque = ClipBoard.DownshiftTq.ToString();
             model.RundownSpeed = ClipBoard.RundownSpeed.ToString();
-            model.LeftHandTightening = (ClipBoard.CCW as IConvertible).ToBoolean(null); 
+            model.LeftHandTightening = (ClipBoard.CCW as IConvertible).ToBoolean(null);
+            model.Archived = (ClipBoard.Archive as IConvertible).ToBoolean(null);
             model.AngleEnabled = (ClipBoard.AngleEna as IConvertible).ToBoolean(null); 
             model.HighAngle = ClipBoard.HighAngLim.ToString();
             model.TargetAngle = ClipBoard.TargetAng.ToString();

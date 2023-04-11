@@ -65,6 +65,7 @@ namespace DS7TrqCartWpf
 
         private bool angleEnabled;
         private bool leftHandTightening;
+        private bool archived;
 
         private bool hasChanged;
         public bool HasChanged
@@ -530,6 +531,20 @@ namespace DS7TrqCartWpf
             {
                 leftHandTightening = value;
                 OnPropertyChanged("LeftHandTightening");
+
+            }
+        }
+
+        public bool Archived
+        {
+            get
+            {
+                return archived;
+            }
+            set
+            {
+                archived = value;
+                OnPropertyChanged("Archived");
 
             }
         }

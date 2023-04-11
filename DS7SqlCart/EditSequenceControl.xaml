@@ -71,7 +71,7 @@
 
                 <!--<Button x:Name="btnAdd" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0,5,2" Height="25" Content="Add" VerticalAlignment="Bottom" Click="BtnAdd_Click"/>-->
                 <Button x:Name="btnInsert" Grid.Row="0" Grid.Column="0" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Insert" Click="BtnInsert_Click"/>
-                
+
                 <Button x:Name="btnCopy" Grid.Row="1" Grid.Column="0" FontWeight="DemiBold" Margin="5,3,5,2" Content="Copy" Click="BtnCopy_Click"/>
                 <Button x:Name="btnPaste" Grid.Row="1" Grid.Column="1" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Paste" Click="BtnPaste_Click"/>
                 <Button x:Name="btnRestore" Grid.Row="1" Grid.Column="2" FontWeight="DemiBold" Margin="5,0" Height="25" Content="Restore" Click="BtnRestore_Click"/>
@@ -179,6 +179,9 @@
 
                         <TextBlock Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="2"  Text="Left-hand Tightening" VerticalAlignment="Center" Margin="5,0"/>
                         <CheckBox Grid.Row="9" Grid.Column="5" x:Name="chkLhsTightening" VerticalAlignment="Center" IsChecked="{Binding LeftHandTightening}"/>
+
+                        <TextBlock Grid.Row="10" Grid.Column="3" Grid.ColumnSpan="2"  Text="Archive Step" VerticalAlignment="Center" Margin="5,0"/>
+                        <CheckBox Grid.Row="10" Grid.Column="5" x:Name="chkArchive" VerticalAlignment="Center" IsChecked="{Binding Archived}"/>
                     </Grid>
                 </TabItem>
                 <TabItem Header="Extra">

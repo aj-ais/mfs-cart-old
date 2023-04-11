@@ -13,7 +13,7 @@
             </ResourceDictionary.MergedDictionaries>
             <DataTemplate x:Key="TimerTrackerDataTemplate" DataType="local:ATimerTracker">
                 <StackPanel Orientation="Horizontal">
-                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Security Mode" Foreground="White"/>
+                    <Label Margin ="3,5,3,5" Content="Security Mode" Foreground="White"/>
                     <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center" Background="{Binding Path=AColor}">
                         <CheckBox.LayoutTransform>
                             <ScaleTransform ScaleX="2" ScaleY="2" />
@@ -24,7 +24,7 @@
             <local:ATimerTracker x:Key="timerTracker" IsTriggered="False"></local:ATimerTracker>
             <DataTemplate x:Key="QRCodeWindowTrackerDataTemplate" DataType="local:AQRCodeWindowTracker">
                 <StackPanel Orientation="Horizontal">
-                    <Label Margin ="3,5,3,5" Background="{Binding Path=DefaultColor}" Content="Show QR Code Window" Foreground="White"/>
+                    <Label Margin ="3,5,3,5" Content="Show QR Code Window" Foreground="White"/>
                     <CheckBox IsChecked="{Binding Path=IsTriggered, Mode=TwoWay}" VerticalAlignment="Center"  Background="{Binding Path=AColor}">
                         <CheckBox.LayoutTransform>
                             <ScaleTransform ScaleX="2" ScaleY="2" />
