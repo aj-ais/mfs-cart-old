@@ -118,7 +118,7 @@ namespace DS7TrqCartWpf
 
                     var aStep =
                         from step in ctx.Steps
-                        where step.Step_ == App.CurrEdit_Step && step.SeqID == App.CurrEdit_SeqId && step.Archived == false
+                        where step.Step_ == App.CurrEdit_Step && step.SeqID == App.CurrEdit_SeqId
                         select step;
 
                     int selectedStep_ = 1;
@@ -132,7 +132,7 @@ namespace DS7TrqCartWpf
                     {
                         aStep =
                         from step in ctx.Steps
-                        where step.Step_ == selectedStep_ && step.SeqID == App.CurrEdit_SeqId && step.Archived == false
+                        where step.Step_ == selectedStep_ && step.SeqID == App.CurrEdit_SeqId
                         select step;
 
                         selectedStep_ += 1;

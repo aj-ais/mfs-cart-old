@@ -43,6 +43,7 @@ namespace DS7Cart
         public Action onIdentifierDownloadCallback;
         public Action onSendCartStepParameters;
         public Action<short> onSelectPsetByMID18;
+        public Action<float, float, string, string> synchrStoreRundownResultsDebug;
         public Action<float, float, string, int, string> synchrStoreRundownResults;
         public Action<string, string, string> onActivateSeqId; 
 
@@ -493,6 +494,7 @@ namespace DS7Cart
             myOP.Set_OnRequest2SendPSetNumbersDelegate(OnRequest2SendPSetNumbers);
             myOP.Set_OnStartCommunicationsDelegate(OnStartCommunications);
             myOP.Set_OnStopCommunicationsDelegate(OnStopCommunications);
+            // myOP.Set_OnRundownResultsDebug(OnRundownResultDebug);
             myOP.Set_OnRundownResults(OnRundownResult);
             myOP.Set_OnApplicationAlarmDelegate(OnApplicationAlarm);
             myOP.Set_OnApplicationAlarmStatusDelegate(OnApplicationAlarmStatus);
@@ -812,6 +814,20 @@ namespace DS7Cart
             Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
             modDatabase.AppendLogString(string.Format("exit: OnRequest2SendPSetNumbers() {0} {1} {2}", connector, subscriber, "!"));
             return rv;
+        }
+
+        public bool OnRundownResultDebug(float torque, float angle, string timestamp)
+        {
+            modDatabase.CreateNewLogFile("ResultDebug");
+            modDatabase.AppendLogString(string.Format("enter: OnRundownResultDebug() {0} {1} {2}", "!", "!", "!"));
+            var obj = Task.Run(() =>
+            {
+                PutRundownResultsDebug(torque, angle, timestamp, out float sngTorque, out float sngAngle, out string strTimeStamp); // also increments and decrements pintBackgroundCommunications
+                onUpdateControls_evNewRundown(sngTorque, sngAngle, strTimeStamp);
+            });
+
+            modDatabase.AppendLogString(string.Format("exit: OnRundownResultDebug() {0} {1} {2}", "!", "!", "!"));
+            return !obj.IsCanceled;
         }
 
         public bool OnRundownResult(int connector, int subscriber, XCOREAPI_SPINDLE_FCRDRESULT result)
@@ -1394,6 +1410,74 @@ namespace DS7Cart
 
             return "";
 
+        }
+
+        public void PutRundownResultsDebug(float torque, float angle, string timestamp)
+        {
+            while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
+            {
+                Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+                Thread.Sleep(10);
+            }
+
+            modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", "1", "!", "!"));
+
+            float torq = (float)ConvertTorqueFromNm(torque, Steps[Seq.Step_Renamed].TorqueUnits);
+            float angl = angle;
+            string tmst = timestamp;
+
+            //Bit 1 Rundown angle max shut off
+            //Bit 2 Rundown angle min shut off
+            //Bit 3 Torque max shut off
+            //Bit 4 Angle max shut off
+            //Bit 5 Self - tap torque max shut off
+            //Bit 6 Self - tap torque min shut off
+            //Bit 7 Prevail torque max shut off
+            //Bit 8 Prevail torque min shut off
+            //Bit 9 Prevail torque compensate overflow
+            //Bit 10 Current monitoring max shut off
+            //Bit 11 Post view torque min torque shut off
+            //Bit 12 Post view torque max torque shut off
+            //Bit 13 Post view torque Angle too small
+            //Bit 14 Trigger lost
+            //Bit 15 Torque less than target
+            //Bit 16 Tool hot
+            //Bit 17 Multistage abort
+            //Bit 18 Rehit
+            //Bit 19 DS measure failed
+            //Bit 20 Current limit reached
+            //Bit 21 End Time out shutoff
+            //Bit 22 Remove fastener limit exceeded
+            //Bit 23 Disable drive
+            //Bit 24 Transducer lost
+            //Bit 25 Transducer shorted
+            //Bit 26 Transducer corrupt
+            //Bit 27 Sync timeout
+            //Bit 28 Dynamic current monitoring min
+            //Bit 29 Dynamic current monitoring max
+            //Bit 30 Angle max monitor
+            //Bit 31 Yield nut off
+            //Bit 32 Yield too few samples
+
+
+            onSet_pstrToolSerial("12345");
+
+
+            if (CartConfig.pbolDisplayData2Grid == true)
+            {
+                int iCurrFast = Seq.Fast;
+                int iCurrStep = Seq.Step_Renamed;
+
+                modCommunicationStatus.pboolOPToolEnabled = true;
+
+                synchrStoreRundownResultsDebug(torq, angl, tmst, "1");
+
+                modCommunicationStatus.pboolOPToolEnabled = false;
+            }
+
+            modDatabase.AppendLogString(string.Format("releasing gate: PutRundownResults() {0} {1} {2}", "1", "!", "!"));
+            Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
+            modDatabase.AppendLogString(string.Format("exit: PutRundownResults() {0} {1} {2}", "1", "!", "!"));
         }
 
         public void PutRundownResults(XCoreNet.XCOREAPI_SPINDLE_FCRDRESULT res, out float sngTorque, out float sngAngle, out string strTimeStamp, string pstrToolModel_Spindle)

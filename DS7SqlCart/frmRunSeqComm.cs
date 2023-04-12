@@ -154,6 +154,20 @@ namespace DS7TrqCartWpf
                 });
             };
 
+            myComm.synchrStoreRundownResultsDebug = delegate (float sngTorque, float sngAngle, string strTimeStamp, string pstrToolModel_Spindle)
+            {
+                Dispatcher.Invoke((Action)delegate () {
+                    InvokeToolRuntimeControls();
+
+                    StoreRundownResult2FastDataDebug(sngTorque, sngAngle, strTimeStamp, pstrToolModel_Spindle);
+
+                    SeqEx_Main((short)EventCodes.EVCODE_NEW_CYCLECOUNT);
+
+                    LoadFastTableCrossThread();
+
+                });
+            };
+
             myComm.synchrStoreRundownResults = delegate (float sngTorque, float sngAngle, string strTimeStamp, int resBits, string pstrToolModel_Spindle)
             {
                 Dispatcher.Invoke((Action)delegate () {

@@ -379,6 +379,7 @@ namespace DS7TrqCartWpf
                                 Steps[st].nFastenersDone = GetNumFastenersDone(st);
                             }
 
+                            Seq.bStepEnableOn = Steps[Seq.Step_Renamed].nFastenersDone != Steps[Seq.Step_Renamed].nFastenersReqd;
                             rc = true;
                         }
                     }

@@ -752,7 +752,7 @@ namespace DS7TrqCartWpf
 
             }
         }
-        void SeqEx_STATE_WAITING_FOR_RUNDOWN(short EventCode)
+        void SeqEx_STATE_WAITING_FOR_RUNDOWN(short EventCode, bool debug = false)
         {
             switch (EventCode)
             {
@@ -761,16 +761,22 @@ namespace DS7TrqCartWpf
 
                     short Sp = Steps[Seq.Step_Renamed].Sp;
 
-                    GetRundownData(Sp);
-
-
-                    if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+                    if (debug)
                     {
-                        if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
+                        GetDebugRundownData(out float sngTorque, out float sngAngle, out string sngTimestamp);
+                        myComm.synchrStoreRundownResultsDebug(sngTorque, sngAngle, sngTimestamp, "1");
+                    } else
+                    {
+                        GetRundownData(Sp);
+
+                        if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
                         {
-                            if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
+                            if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
                             {
-                                return;
+                                if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
+                                {
+                                    return;
+                                }
                             }
                         }
                     }
@@ -788,6 +794,10 @@ namespace DS7TrqCartWpf
 
 
                     object[] myArray = new object[1];
+                    if (debug && Steps[Seq.Step_Renamed].Sp == 0)
+                    {
+                        Steps[Seq.Step_Renamed].Sp = 1;
+                    }
                     myArray[0] = Steps[Seq.Step_Renamed].Sp;
                     Dispatcher.Invoke(new StoreRunDownresultsDelegate(StoreRundownResults2Db), myArray);
 
@@ -847,7 +857,7 @@ namespace DS7TrqCartWpf
 
             }
         }
-        public void SeqEx_Main(short EventCode)
+        public void SeqEx_Main(short EventCode, bool debug = false)
         {
             modDatabase.AppendLogString(string.Format("enter: SeqEx_Main() {0} {1}", Seq.State.ToString(), ((EventCodes)EventCode).ToString()));
 
@@ -888,7 +898,7 @@ namespace DS7TrqCartWpf
                     break;
 
                 case (short)States.STATE_WAITING_FOR_RUNDOWN:
-                    SeqEx_STATE_WAITING_FOR_RUNDOWN(EventCode);
+                    SeqEx_STATE_WAITING_FOR_RUNDOWN(EventCode, debug);
                     break;
 
 
@@ -919,6 +929,82 @@ namespace DS7TrqCartWpf
         private void BeepForReject()
         {
             Interaction.Beep();
+        }
+        private void GetDebugRundownData(out float sngTorque, out float sngAngle, out string sngTimestamp)
+        {
+            modDatabase.AppendLogString(string.Format("enter: GetRundownData() {0}", 1));
+            short i = 0;
+
+            i = Seq.iFastCurr;
+
+            FastData[i].bIsRerun = FastData[i].bFastHasRundowns | FastData[i].bWaitingForRerun;
+
+            FastData[i].bFastHasRundowns = true;
+            FastData[i].bWaitingForRerun = false;
+
+            Random random = new Random();
+
+            float torqueMin = Convert.ToSingle(Steps[Seq.Step_Renamed].LowTqLim);
+
+            float torqueMax = Convert.ToSingle(Steps[Seq.Step_Renamed].HighTqLim);
+
+            int angleMin = Convert.ToInt32(Steps[Seq.Step_Renamed].LowTqLim);
+
+            int angleMax = Convert.ToInt32(Steps[Seq.Step_Renamed].HighTqLim);
+
+
+            FastData[i].ToolSerialNum = 12345;
+
+
+            FastData[i].PeakTorque = sngTorque = (float) (random.NextDouble() * (torqueMax - torqueMin) + torqueMin);
+
+
+            FastData[i].FinalAngle = sngAngle = random.Next(angleMin + 1, angleMax - 1);
+
+
+            sngTimestamp = DateTime.Now.ToString("M/d/yyyy h:mm:ss tt");
+
+
+            FastData[i].HighTqLim = Steps[Seq.Step_Renamed].HighTqLim;
+
+
+            FastData[i].TargetTorque = Steps[Seq.Step_Renamed].TargetTorque;
+
+
+            FastData[i].LowTqLim = Steps[Seq.Step_Renamed].LowTqLim;
+
+
+            FastData[i].ThresholdTk = Steps[Seq.Step_Renamed].ThresholdTk;
+
+
+            FastData[i].CtlRefTq = Steps[Seq.Step_Renamed].CtlRefTq;
+
+
+            FastData[i].DownShiftTk = Steps[Seq.Step_Renamed].DownShiftTk;
+
+
+            FastData[i].RunDownSpd = Steps[Seq.Step_Renamed].RunDownSpd;
+
+
+            FastData[i].DownShiftSpd = Steps[Seq.Step_Renamed].DownShiftSpd;
+
+
+            FastData[i].TorqueFilter = Steps[Seq.Step_Renamed].TorqueFilter;
+
+
+            FastData[i].TargetAng = Steps[Seq.Step_Renamed].TargetAng;
+
+
+            FastData[i].Ang_H = Steps[Seq.Step_Renamed].Ang_H;
+
+
+            FastData[i].Ang_L = Steps[Seq.Step_Renamed].Ang_L;
+
+            FastData[i].CycleGood = true;
+
+            FastData[i].CycleStatus = "Good";
+
+            modDatabase.AppendLogString(string.Format("exit: GetDebugRundownData() {0}", 1));
         }
 
         private void GetRundownData(short Sp)
@@ -1895,6 +1981,7 @@ namespace DS7TrqCartWpf
                         btnStart.IsEnabled = false;
 
                         Seq.bUserCanChangeStepOrFast = false;
+                        Seq.bStepEnableOn = true;
                         break;
 
                     case (short)States.STATE_STOPPED:
@@ -1904,6 +1991,7 @@ namespace DS7TrqCartWpf
                         btnStart.IsEnabled = true;
 
                         Seq.bUserCanChangeStepOrFast = true;
+                        Seq.bStepEnableOn = false;
                         break;
 
                     case (short)States.STATE_WAITING_FOR_USER_TO_START_STEP:
@@ -1917,6 +2005,7 @@ namespace DS7TrqCartWpf
                         btnStart.IsEnabled = true;
 
                         Seq.bUserCanChangeStepOrFast = true;
+                        Seq.bStepEnableOn = false;
                         break;
 
                     case (short)States.STATE_PAUSED_ON_INVALID_TOOL_SPEC:
@@ -1928,6 +2017,7 @@ namespace DS7TrqCartWpf
                         btnStart.IsEnabled = true;
 
                         Seq.bUserCanChangeStepOrFast = true;
+                        Seq.bStepEnableOn = false;
                         break;
 
                     case (short)States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD:
@@ -1946,6 +2036,7 @@ namespace DS7TrqCartWpf
                         }
 
                         Seq.bUserCanChangeStepOrFast = false;
+                        Seq.bStepEnableOn = false;
                         break;
 
 
@@ -1960,6 +2051,7 @@ namespace DS7TrqCartWpf
                         btnStart.IsEnabled = true;
 
                         Seq.bUserCanChangeStepOrFast = true;
+                        Seq.bStepEnableOn = true;
                         break;
 
 
@@ -2105,6 +2197,104 @@ namespace DS7TrqCartWpf
 
                 dataTable.Rows.Add(dataRow);
             }
+        }
+
+        private void StoreRundownResult2FastDataDebug(float sngTorque, float sngAngle, string strDateTime, string pstrToolModel_Spindle)
+        {
+            modDatabase.AppendLogString(string.Format("enter: StoreRundownResult2FastData() {0} {1}", strDateTime, pstrToolModel_Spindle));
+            string strTorqueStatus = null;
+
+            string bTorqueStatus = "False";
+
+            short Sp = 1;
+
+            RunSeqData.SpData[Sp - 1].strDateTimeNew = strDateTime;
+
+            RunSeqData.SpData[Sp - 1].PeakTorque.Value = sngTorque;
+
+            RunSeqData.SpData[Sp - 1].FinalAngle.Value = sngAngle;
+
+            RunSeqData.SpData[Sp - 1].ToolSerialNum.Value = pstrToolSerial;
+
+
+
+            GetCycleStatusFromResultValues(Seq.Step_Renamed, sngTorque, sngAngle, ref strTorqueStatus, ref bTorqueStatus);
+
+            RunSeqData.SpData[Sp - 1].TimeStamp.Value = strDateTime;
+
+            RunSeqData.SpData[Sp - 1].CycleGood.Value = bTorqueStatus;
+
+            RunSeqData.SpData[Sp - 1].CycleStatus.Value = strTorqueStatus;
+
+            RunSeqData.SpData[Sp - 1].ToolModel.Value = pstrToolModel_Spindle;
+
+            short i = Seq.iFastCurr;
+            FastData[i].bIsRerun = FastData[i].bFastHasRundowns | FastData[i].bWaitingForRerun;
+
+
+            FastData[i].bFastHasRundowns = true;
+            FastData[i].bWaitingForRerun = false;
+
+
+
+            FastData[i].ToolSerialNum = "12345";
+
+
+            FastData[i].PeakTorque = sngTorque;
+
+
+            FastData[i].FinalAngle = sngAngle;
+
+            FastData[i].HighTqLim = Steps[Seq.Step_Renamed].HighTqLim;
+
+
+            FastData[i].TargetTorque = Steps[Seq.Step_Renamed].TargetTorque;
+
+
+            FastData[i].LowTqLim = Steps[Seq.Step_Renamed].LowTqLim;
+
+
+            FastData[i].ThresholdTk = Steps[Seq.Step_Renamed].ThresholdTk;
+
+
+            FastData[i].CtlRefTq = Steps[Seq.Step_Renamed].CtlRefTq;
+
+
+            FastData[i].DownShiftTk = Steps[Seq.Step_Renamed].DownShiftTk;
+
+
+            FastData[i].RunDownSpd = Steps[Seq.Step_Renamed].RunDownSpd;
+
+
+            FastData[i].DownShiftSpd = Steps[Seq.Step_Renamed].DownShiftSpd;
+
+
+            FastData[i].TorqueFilter = Steps[Seq.Step_Renamed].TorqueFilter;
+
+
+            FastData[i].TargetAng = Steps[Seq.Step_Renamed].TargetAng;
+
+
+            FastData[i].Ang_H = Steps[Seq.Step_Renamed].Ang_H;
+
+
+            FastData[i].Ang_L = Steps[Seq.Step_Renamed].Ang_L;
+
+
+            if (Convert.ToBoolean(RunSeqData.SpData[Sp - 1].CycleGood.Value) != false)
+            {
+                FastData[i].CycleGood = true;
+            }
+            else
+            {
+                FastData[i].CycleGood = false;
+            }
+
+
+
+            FastData[i].CycleStatus = RunSeqData.SpData[Sp - 1].CycleStatus.Value;
+
+            modDatabase.AppendLogString(string.Format("exit: StoreRundownResult2FastDataDebug() {0} {1}", strDateTime, pstrToolModel_Spindle));
         }
 
         private void StoreRundownResult2FastData(float sngTorque, float sngAngle, string strDateTime, int resBits, string pstrToolModel_Spindle)
@@ -2274,7 +2464,8 @@ namespace DS7TrqCartWpf
                 return;
             if(RunSeqComm.sendAppData_threadsStarted > 0)
             {
-                int s = Steps[Seq.Step_Renamed].Step_; 
+                int s = Steps[Seq.Step_Renamed].Step_;
+                Seq.bStepEnableOn = Steps[Seq.Step_Renamed].nFastenersDone != Steps[Seq.Step_Renamed].nFastenersReqd;
 
                 for (int x = 0; x < _ds7TrqCartDataModel.StepTable.Count(); ++x)
                 {
@@ -2406,6 +2597,16 @@ namespace DS7TrqCartWpf
             modCommunicationStatus.pboolOPToolEnabled = true;
             SeqEx_Main((short)EventCodes.EVCODE_RERUN_PRESSED);
             modCommunicationStatus.pboolOPToolEnabled = oldOPToolEnabled;
+        }
+
+        private void btnRunRundown_Click(object sender, RoutedEventArgs e)
+        {
+            modDatabase.AppendLogString(string.Format("enter: btnRunRundown_Click() {0} {1}", "!", "!"));
+            if (Seq.bStepEnableOn)
+            {
+                SeqEx_Main((short)EventCodes.EVCODE_NEW_CYCLECOUNT, true);
+            }
+            modDatabase.AppendLogString(string.Format("exit: btnRunRundown_Click() {0} {1}", "!", "!"));
         }
 
         public void stepTable_LostFocus(object sender, RoutedEventArgs e)

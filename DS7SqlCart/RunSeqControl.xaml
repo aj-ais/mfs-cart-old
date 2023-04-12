@@ -32,11 +32,12 @@
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <Border BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" Margin="5,10" CornerRadius="3" Width="170" HorizontalAlignment="Left">
+                <Border BorderBrush="{Binding Source={StaticResource DefaultBorderColor}}" BorderThickness="1" Margin="5,10" CornerRadius="3" Width="250" HorizontalAlignment="Left">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="15*"/>
-                            <ColumnDefinition Width="15*"/>
+                            <ColumnDefinition Width="85*"/>
+                            <ColumnDefinition Width="85*"/>
+                            <ColumnDefinition Width="80*"></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <Button x:Name="btnStart" Grid.Column="0" Template="{Binding Source={StaticResource RoundButtonWithImage}}" Margin="5,5,15,9" Click="btnStart_Click" ToolTip="{Binding RunButtonText}">
                         </Button>
@@ -44,6 +45,7 @@
                         <Button x:Name="btnRerun" Grid.Column="1" Template="{Binding Source={StaticResource RerunButtonWithImage}}" IsEnabled="{Binding Path=SeqOptions.IsAllowreruns}" Margin="5,5,15,9" Click="btnRerun_Click" ToolTip="Rerun">
                         </Button>
                         <TextBlock Visibility="Visible" Grid.Column="1" Grid.Row="1" Text="Rerun" FontSize="9" VerticalAlignment="Bottom" HorizontalAlignment="Right" Foreground="Navy"/>
+                        <Button x:Name="btnRunRundown" Grid.Column="3" Grid.Row="1" Content="Run Rundown" HorizontalAlignment="Center" VerticalAlignment="Center" Click="btnRunRundown_Click"/>
 
                     </Grid>
                 </Border>

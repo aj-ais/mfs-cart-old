@@ -418,6 +418,8 @@ namespace XSoftOpen {
 
 	public delegate bool OnRequest2SendPSetNumbersDelegate(int connector_index, int subscriber_index, array<short>^% psets);
 
+	public delegate bool OnRundownResultsDebugDelegate();
+
 	public delegate bool OnRundownResultsDelegate(int connector_index, int subscriber_index, XCOREAPI_SPINDLE_FCRDRESULT^ result);
 
 	public delegate bool OnGetDbDataDelegate(XCOREAPI_SPINDLE_FCRDRESULT^% result, double oleAutomationDate);
@@ -495,6 +497,7 @@ namespace XSoftOpen {
 		void Set_OnSelectPSetDelegate(OnSelectPSetDelegate^ onSelectPSet);
 		void Set_OnRequest2SendPSetNumbersDelegate(OnRequest2SendPSetNumbersDelegate^ onRequest2SendPSetNumbers);
 		void Set_OnLogEventDelegate(OnLogEventDelegate^ onSelectPSet);
+		void Set_OnRundownResultsDebug(OnRundownResultsDebugDelegate^ onRundownResultsDebug);
 		void Set_OnRundownResults(OnRundownResultsDelegate^ onRundownResults);
 		void Set_OnGetDbDataDelegate(OnGetDbDataDelegate^ onGetDbData); 
 
@@ -538,6 +541,7 @@ namespace XSoftOpen {
 
 		OnLogEventDelegate^ onLogEvent; 
 
+		OnRundownResultsDebugDelegate^ onRundownResultsDebug = nullptr;
 		OnRundownResultsDelegate^ onRundownResults = nullptr;
 		OnGetDbDataDelegate^ onGetDbData = nullptr;
 

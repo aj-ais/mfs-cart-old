@@ -608,19 +608,27 @@ namespace DS7TrqCartWpf
                 {
                     App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
 
-                    App.RunSeqCtrl.Seq.bDownloadInProcess = true;
+                    if (App.RunSeqCtrl.Seq.bStepEnableOn)
+                    {
+                        App.RunSeqCtrl.Seq.bDownloadInProcess = true;
 
-                    if (!App.RunSeqCtrl.DownloadParameters(RunSeqControl.NOT_AUDIT, false))
-                    {
-                        App.RunSeqCtrl.Seq.bDownloadInProcess = false;
-                        App.RunSeqCtrl.UpdateStatusAndInstr("Paused: Invalid parameters for step.", "");
-                        App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_PAUSED_ON_INVALID_PARAMETERS;
-                    }
-                    else
-                    {
-                        if (App.RunSeqCtrl.Seq.State != (short)DS7Cart.States.STATE_WAITING_FOR_RUNDOWN)
+                        if (!App.RunSeqCtrl.DownloadParameters(RunSeqControl.NOT_AUDIT, false))
                         {
-                            App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+                            App.RunSeqCtrl.Seq.bDownloadInProcess = false;
+                            App.RunSeqCtrl.UpdateStatusAndInstr("Paused: Invalid parameters for step.", "");
+                            App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_PAUSED_ON_INVALID_PARAMETERS;
+                        }
+                        else
+                        {
+                            if (App.RunSeqCtrl.Seq.State != (short)DS7Cart.States.STATE_WAITING_FOR_RUNDOWN)
+                            {
+                                App.RunSeqCtrl.Seq.State = (short)DS7Cart.States.STATE_WAITING_FOR_PARAMETER_DOWNLOAD;
+                            }
+                        }
+
+                        if (App.RunSeqCtrl.Seq.bDownloadInProcess)
+                        {
+                            App.RunSeqCtrl.Seq.bDownloadInProcess = false;
                         }
                     }
                 }
