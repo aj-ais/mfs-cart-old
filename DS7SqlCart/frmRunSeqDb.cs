@@ -491,6 +491,107 @@ namespace DS7TrqCartWpf
         }
 
 
+        private void StoreRundownResults2DbDebug(ref short Sp)
+        {
+            modDatabase.AppendLogString(string.Format("enter: StoreRundownResults2Db() {0} {1} {2}", Sp, "!", "!"));
+            try
+            {
+                MyProject.Forms.fAdo.RundownsStorageCtl = MyProject.Forms.fAdo.RundownsStorageCtl;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.AddNew();
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["SeqId"].Value = CurrSeqId_InBuild;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Step#"].Value = Seq.Step_Renamed;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["StepID"].Value = Steps[Seq.Step_Renamed].StepId;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["FastenerNum"].Value = Seq.Fast;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Barcode"].Value = CurrSeqCat3;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Category4Label"].Value = CurrSeqCat4;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Description"].Value = Steps[Seq.Step_Renamed].Desc;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["TorqueUnits"].Value = Steps[Seq.Step_Renamed].TorqueUnits;
+
+                object CurrTimeStamp = DateAndTime.Now;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Timestamp"].Value = CurrTimeStamp;
+
+
+                if (RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].CycleCount.Value == null)
+                    RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].CycleCount.Value = 1;
+                else if (Convert.ToInt32(RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].CycleCount.Value.ToString()) < -2)
+                    RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].CycleCount.Value = 1;
+
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["CycleCount"].Value = RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].CycleCount.Value;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["IsRerun"].Value = FastData[Seq.iFastCurr].bIsRerun;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["PeakTorque"].Value = RunSeqData.SpData[Sp - 1].PeakTorque.Value;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["FinalAngle"].Value = RunSeqData.SpData[Sp - 1].FinalAngle.Value;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Good"].Value = RunSeqData.SpData[Sp - 1].CycleGood.Value;
+
+
+                string sTemp = Seq.LastGraphFile;
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["GraphFile"].Value = sTemp;
+
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["ToolModelNum"].Value = RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].ToolModel.Value;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["ToolSerialNum"].Value = RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].ToolSerialNum.Value;
+
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["HighTqLim"].Value = Steps[Seq.Step_Renamed].HighTqLim;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["TargetTorque"].Value = Steps[Seq.Step_Renamed].TargetTorque;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["LowTqLim"].Value = Steps[Seq.Step_Renamed].LowTqLim;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["ThresholdTk"].Value = Steps[Seq.Step_Renamed].ThresholdTk;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["CtlRefTq"].Value = Steps[Seq.Step_Renamed].CtlRefTq;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["DownShiftTk"].Value = Steps[Seq.Step_Renamed].DownShiftTk;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["RunDownSpd"].Value = Steps[Seq.Step_Renamed].RunDownSpd;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["DownShiftSpd"].Value = Steps[Seq.Step_Renamed].DownShiftSpd;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Torque Filter"].Value = Steps[Seq.Step_Renamed].TorqueFilter;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["TargetAng"].Value = Steps[Seq.Step_Renamed].TargetAng;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Ang_H"].Value = Steps[Seq.Step_Renamed].Ang_H;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["Ang_L"].Value = Steps[Seq.Step_Renamed].Ang_L;
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["AngleEnable"].Value = Steps[Seq.Step_Renamed].bAngleEnabled;
+                if (Steps[Seq.Step_Renamed].bAngleEnabled)
+                {
+                    MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Fields["PreFasThres"].Value = Steps[Seq.Step_Renamed].PreFasThres;
+                }
+
+                MyProject.Forms.fAdo.RundownsStorageCtl.Recordset.Update();
+
+                RunSeqData.SpData[Sp - 1].strDateTimeStored = RunSeqData.SpData[Sp - 1].strDateTimeNew;
+
+
+                FastData[Seq.iFastCurr].TimeStamp = CurrTimeStamp;
+
+
+                FastData[Seq.iFastCurr].CycleCount = RunSeqData.SpData[Steps[Seq.Step_Renamed].Sp - 1].CycleCount.Value;
+
+                // The new rundown invalidates any earlier audit operation
+                //
+                FastData[Seq.iFastCurr].bAuditWasRead = false;
+                FastData[Seq.iFastCurr].bAuditNotWritten = false;
+            }
+
+            catch (Exception ex)
+            {
+                DisplayException(ex);
+            }
+
+            modDatabase.AppendLogString(string.Format("exit: StoreRundownResults2Db() {0} {1} {2}", Sp, "!", "!"));
+        }
+
+
         private void StoreRundownResults2Db(ref short Sp)
         {
             modDatabase.AppendLogString(string.Format("enter: StoreRundownResults2Db() {0} {1} {2}", Sp, "!", "!"));

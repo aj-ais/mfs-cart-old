@@ -74,6 +74,8 @@ namespace DS7TrqCartWpf
 
         public delegate void UpdateRundownDelegate(bool tr);
 
+        private static object _rundownAccessLockObject = new object();
+
         public SeqExecInfoType PropSeq { get { return Seq; } }
         public bool bShowRundowns;
 
@@ -758,58 +760,68 @@ namespace DS7TrqCartWpf
             {
 
                 case (short)EventCodes.EVCODE_NEW_CYCLECOUNT:
-
-                    short Sp = Steps[Seq.Step_Renamed].Sp;
-
-                    if (debug)
+                    lock(_rundownAccessLockObject)
                     {
-                        GetDebugRundownData(out float sngTorque, out float sngAngle, out string sngTimestamp);
-                        myComm.synchrStoreRundownResultsDebug(sngTorque, sngAngle, sngTimestamp, "1");
-                    } else
-                    {
-                        GetRundownData(Sp);
 
-                        if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+                        short Sp = Steps[Seq.Step_Renamed].Sp;
+
+                        if (debug)
                         {
-                            if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
+                            GetDebugRundownData();
+                        }
+                        else
+                        {
+                            GetRundownData(Sp);
+
+                            if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
                             {
-                                if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
+                                if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
                                 {
-                                    return;
+                                    if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
+                                    {
+                                        return;
+                                    }
                                 }
                             }
                         }
+
+
+                        Steps[Seq.Step_Renamed].nFastenersDone = GetNumFastenersDone(Seq.Step_Renamed);
+
+                        Dispatcher.Invoke(new UpdateRundownDelegate(UpdateRundownInfo), true);
+
+
+                        SeqEx_UpdateSequenceComplete();
+
+                        if (!FastData[Seq.iFastCurr].CycleGood)
+                            HandleBadRundown();
+
+
+                        object[] myArray = new object[1];
+                        if (debug && Steps[Seq.Step_Renamed].Sp == 0)
+                        {
+                            Steps[Seq.Step_Renamed].Sp = 1;
+                        }
+                        myArray[0] = Steps[Seq.Step_Renamed].Sp;
+
+                        if (debug)
+                        {
+                            Dispatcher.Invoke(new StoreRunDownresultsDelegate(StoreRundownResults2DbDebug), myArray);
+                        } else
+                        {
+                            Dispatcher.Invoke(new StoreRunDownresultsDelegate(StoreRundownResults2Db), myArray);
+                        }
+
+                        if (Seq.SeqOpt.DelayBetRunDwns > 0)
+                        {
+                            UpdateStatusAndInstr("", "Delaying between rundowns", "Yellow");
+                            Seq.State = (short)States.STATE_DELAYING_BETWEEN_RUNDOWNS;
+                            UpdateDisplayForCurrentState();
+                            return;
+                        }
+
+                        SeqEx_GoToNextFastener(DO_NOT_FORCE_NEW_STEP);
                     }
-
-
-                    Steps[Seq.Step_Renamed].nFastenersDone = GetNumFastenersDone(Seq.Step_Renamed);
-
-                    Dispatcher.Invoke(new UpdateRundownDelegate(UpdateRundownInfo), true);
-
-
-                    SeqEx_UpdateSequenceComplete();
-
-                    if (!FastData[Seq.iFastCurr].CycleGood)
-                        HandleBadRundown();
-
-
-                    object[] myArray = new object[1];
-                    if (debug && Steps[Seq.Step_Renamed].Sp == 0)
-                    {
-                        Steps[Seq.Step_Renamed].Sp = 1;
-                    }
-                    myArray[0] = Steps[Seq.Step_Renamed].Sp;
-                    Dispatcher.Invoke(new StoreRunDownresultsDelegate(StoreRundownResults2Db), myArray);
-
-                    if (Seq.SeqOpt.DelayBetRunDwns > 0)
-                    {
-                        UpdateStatusAndInstr("", "Delaying between rundowns", "Yellow");
-                        Seq.State = (short)States.STATE_DELAYING_BETWEEN_RUNDOWNS;
-                        UpdateDisplayForCurrentState();
-                        return;
-                    }
-
-                    SeqEx_GoToNextFastener(DO_NOT_FORCE_NEW_STEP);
                     break;
 
 
@@ -930,7 +942,7 @@ namespace DS7TrqCartWpf
         {
             Interaction.Beep();
         }
-        private void GetDebugRundownData(out float sngTorque, out float sngAngle, out string sngTimestamp)
+        private void GetDebugRundownData(int Sp = 1)
         {
             modDatabase.AppendLogString(string.Format("enter: GetRundownData() {0}", 1));
             short i = 0;
@@ -942,7 +954,7 @@ namespace DS7TrqCartWpf
             FastData[i].bFastHasRundowns = true;
             FastData[i].bWaitingForRerun = false;
 
-            Random random = new Random();
+            /*Random random = new Random();
 
             float torqueMin = Convert.ToSingle(Steps[Seq.Step_Renamed].LowTqLim);
 
@@ -950,19 +962,24 @@ namespace DS7TrqCartWpf
 
             int angleMin = Convert.ToInt32(Steps[Seq.Step_Renamed].LowTqLim);
 
-            int angleMax = Convert.ToInt32(Steps[Seq.Step_Renamed].HighTqLim);
+            int angleMax = Convert.ToInt32(Steps[Seq.Step_Renamed].HighTqLim);*/
 
 
             FastData[i].ToolSerialNum = 12345;
 
 
-            FastData[i].PeakTorque = sngTorque = (float) (random.NextDouble() * (torqueMax - torqueMin) + torqueMin);
+            //FastData[i].PeakTorque = sngTorque = (float) (random.NextDouble() * (torqueMax - torqueMin) + torqueMin);
 
 
-            FastData[i].FinalAngle = sngAngle = random.Next(angleMin + 1, angleMax - 1);
+            //FastData[i].FinalAngle = sngAngle = random.Next(angleMin + 1, angleMax - 1);
 
 
-            sngTimestamp = DateTime.Now.ToString("M/d/yyyy h:mm:ss tt");
+            //sngTimestamp = DateTime.Now.ToString("M/d/yyyy h:mm:ss tt");
+
+            FastData[i].PeakTorque = RunSeqData.SpData[Sp - 1].PeakTorque.Value;
+
+
+            FastData[i].FinalAngle = RunSeqData.SpData[Sp - 1].FinalAngle.Value;
 
 
             FastData[i].HighTqLim = Steps[Seq.Step_Renamed].HighTqLim;
@@ -2604,7 +2621,25 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString(string.Format("enter: btnRunRundown_Click() {0} {1}", "!", "!"));
             if (Seq.bStepEnableOn)
             {
-                SeqEx_Main((short)EventCodes.EVCODE_NEW_CYCLECOUNT, true);
+                Seq.bStepEnableOn = false;
+                Random random = new Random();
+
+                float torqueMin = Convert.ToSingle(Steps[Seq.Step_Renamed].LowTqLim);
+
+                float torqueMax = Convert.ToSingle(Steps[Seq.Step_Renamed].HighTqLim);
+
+                int angleMin = Convert.ToInt32(Steps[Seq.Step_Renamed].LowTqLim);
+
+                int angleMax = Convert.ToInt32(Steps[Seq.Step_Renamed].HighTqLim);
+
+                float torque = (float)(random.NextDouble() * (torqueMax - torqueMin) + torqueMin);
+
+                float angle = random.Next(angleMin + 1, angleMax - 1);
+
+                string timestamp = DateTime.Now.ToString("M/d/yyyy h:mm:ss tt");
+
+                _ = myComm.OnRundownResultDebug(torque, angle, timestamp);
+                Seq.bStepEnableOn = true;
             }
             modDatabase.AppendLogString(string.Format("exit: btnRunRundown_Click() {0} {1}", "!", "!"));
         }

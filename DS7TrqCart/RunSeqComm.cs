@@ -54,8 +54,20 @@ namespace DS7Cart
 
         public static string[] pstrSpindlesIsUsed = new string[128]; // is used for Disable; 888 - if OP, else spindle number from ToolInfo, or 777 - if not used. 
 
+        private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(1);
 
-
+        public async Task ExecuteSynchronously(Func<Task> func)
+        {
+            await _semaphore.WaitAsync();
+            try
+            {
+                await func();
+            }
+            finally
+            {
+                _semaphore.Release();
+            }
+        }
 
         private void RunIdle()
         {
@@ -816,18 +828,18 @@ namespace DS7Cart
             return rv;
         }
 
-        public bool OnRundownResultDebug(float torque, float angle, string timestamp)
+        public async Task<bool> OnRundownResultDebug(float torque, float angle, string timestamp)
         {
             modDatabase.CreateNewLogFile("ResultDebug");
             modDatabase.AppendLogString(string.Format("enter: OnRundownResultDebug() {0} {1} {2}", "!", "!", "!"));
-            var obj = Task.Run(() =>
-            {
+            await ExecuteSynchronously(() => {
                 PutRundownResultsDebug(torque, angle, timestamp, out float sngTorque, out float sngAngle, out string strTimeStamp); // also increments and decrements pintBackgroundCommunications
                 onUpdateControls_evNewRundown(sngTorque, sngAngle, strTimeStamp);
+                return Task.CompletedTask;
             });
 
             modDatabase.AppendLogString(string.Format("exit: OnRundownResultDebug() {0} {1} {2}", "!", "!", "!"));
-            return !obj.IsCanceled;
+            return true;
         }
 
         public bool OnRundownResult(int connector, int subscriber, XCOREAPI_SPINDLE_FCRDRESULT result)
@@ -1412,7 +1424,7 @@ namespace DS7Cart
 
         }
 
-        public void PutRundownResultsDebug(float torque, float angle, string timestamp)
+        public void PutRundownResultsDebug(float torque, float angle, string timestamp, out float sngTorque, out float sngAngle, out string sngTimestamp)
         {
             while (Interlocked.Increment(ref modCommunicationStatus.pintBackgroundCommunications) > 1)
             {
@@ -1422,9 +1434,9 @@ namespace DS7Cart
 
             modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", "1", "!", "!"));
 
-            float torq = (float)ConvertTorqueFromNm(torque, Steps[Seq.Step_Renamed].TorqueUnits);
-            float angl = angle;
-            string tmst = timestamp;
+            float torq = sngTorque = torque;
+            float angl = sngAngle = angle;
+            string tmst = sngTimestamp = timestamp;
 
             //Bit 1 Rundown angle max shut off
             //Bit 2 Rundown angle min shut off
@@ -1462,18 +1474,14 @@ namespace DS7Cart
 
             onSet_pstrToolSerial("12345");
 
+            int iCurrFast = Seq.Fast;
+            int iCurrStep = Seq.Step_Renamed;
 
-            if (CartConfig.pbolDisplayData2Grid == true)
-            {
-                int iCurrFast = Seq.Fast;
-                int iCurrStep = Seq.Step_Renamed;
+            modCommunicationStatus.pboolOPToolEnabled = true;
 
-                modCommunicationStatus.pboolOPToolEnabled = true;
+            synchrStoreRundownResultsDebug(torq, angl, tmst, "1");
 
-                synchrStoreRundownResultsDebug(torq, angl, tmst, "1");
-
-                modCommunicationStatus.pboolOPToolEnabled = false;
-            }
+            modCommunicationStatus.pboolOPToolEnabled = false;
 
             modDatabase.AppendLogString(string.Format("releasing gate: PutRundownResults() {0} {1} {2}", "1", "!", "!"));
             Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);

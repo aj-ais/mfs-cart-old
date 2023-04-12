@@ -161,7 +161,7 @@ namespace DS7TrqCartWpf
 
                     StoreRundownResult2FastDataDebug(sngTorque, sngAngle, strTimeStamp, pstrToolModel_Spindle);
 
-                    SeqEx_Main((short)EventCodes.EVCODE_NEW_CYCLECOUNT);
+                    SeqEx_Main((short)EventCodes.EVCODE_NEW_CYCLECOUNT, true);
 
                     LoadFastTableCrossThread();
 
