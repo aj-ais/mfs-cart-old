@@ -766,7 +766,7 @@ namespace DS7Cart
             }
             modDatabase.AppendLogString(string.Format("enter: OnEnableTool() {0} {1} {2}", connector, subscriber, "!"));
             doInvoke((Action)delegate () {
-                modCommunicationStatus.pboolOPToolEnabled = true;
+                modCommunicationStatus.pboolOPToolEnabled = DS7TrqCartWpf.App.RunSeqCtrl.Seq.bStepEnableOn;
                 EnableTool();
                 modDatabase.AppendLogString(string.Format("releasing gate: OnEnableTool() {0} {1} {2}", connector, subscriber, "!"));
                 Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
@@ -785,7 +785,7 @@ namespace DS7Cart
             modDatabase.AppendLogString(string.Format("enter: OnDisableTool() {0} {1} {2}", connector, subscriber, "!"));
             doInvoke((Action)delegate () {
                 DisableTool();
-                modCommunicationStatus.pboolOPToolEnabled = false;
+                modCommunicationStatus.pboolOPToolEnabled = DS7TrqCartWpf.App.RunSeqCtrl.Seq.bStepEnableOn;
                 modDatabase.AppendLogString(string.Format("releasing gate: OnDisableTool() {0} {1} {2}", connector, subscriber, "!"));
                 Interlocked.Decrement(ref modCommunicationStatus.pintBackgroundCommunications);
             });

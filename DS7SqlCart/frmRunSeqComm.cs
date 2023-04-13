@@ -24,7 +24,10 @@ namespace DS7TrqCartWpf
             return myComm.DisableTool();
         }
 
-
+        public string EnableTool()
+        {
+            return myComm.EnableTool();
+        }
 
         public bool SelectSequenceByMID150(string identificator)
         {

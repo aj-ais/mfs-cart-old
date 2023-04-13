@@ -380,6 +380,12 @@ namespace DS7TrqCartWpf
                             }
 
                             Seq.bStepEnableOn = Steps[Seq.Step_Renamed].nFastenersDone != Steps[Seq.Step_Renamed].nFastenersReqd;
+                            int fastener_index = Convert.ToInt32(Seq.Fast - 1);
+                            int fastener_table_count = _ds7TrqCartDataModel.FastTable.Count();
+                            if (fastener_table_count > 0 && fastener_index >= 0 && fastener_index <= fastener_table_count)
+                            {
+                                Seq.bStepEnableOn = _ds7TrqCartDataModel.FastTable[fastener_index].OK != checkmarksmallimage;
+                            }
                             rc = true;
                         }
                     }
