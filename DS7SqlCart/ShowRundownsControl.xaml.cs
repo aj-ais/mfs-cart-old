@@ -68,7 +68,7 @@ namespace DS7TrqCartWpf
             {
                 rundownsTable.Clear();
 
-                MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.Requery();
+                App.RunSeqCtrl.RefreshRundownTable(MyProject.Forms.fAdo.RundownsDisplayCtl3);
 
                 LoadData();
             }
@@ -82,7 +82,13 @@ namespace DS7TrqCartWpf
         void LoadData()
         {
             System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(rundownsTable, MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset);
+
+            if ((ADODB.ObjectStateEnum)App.RunSeqCtrl.rundownRecordset.State == ADODB.ObjectStateEnum.adStateClosed)
+            {
+                App.RunSeqCtrl.rundownRecordset.Open(); // Open the recordset
+            }
+
+            oleAdapter.Fill(rundownsTable, App.RunSeqCtrl.rundownRecordset);
 
             rundownsTable.Rows.Add(rundownsTable.NewRow());
         }
@@ -94,7 +100,7 @@ namespace DS7TrqCartWpf
 
         private void GenerateExcelDataTables()
         {
-            int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
+            int records = App.RunSeqCtrl.rundownRecordset.RecordCount;
 
             XLWorkbook wb = new XLWorkbook();
             var ws = wb.Worksheets.Add("Waldinger");
@@ -128,6 +134,7 @@ namespace DS7TrqCartWpf
                     group rundown by new
                     {
                         SeqId = rundown.Field<int?>("SeqId"),
+                        StepId = rundown.Field<int?>("StepID"),
                         StepNumber = rundown.Field<short?>("Step#"),
                         FastenerNum = rundown.Field<short?>("FastenerNum"),
                         Good = rundown.Field<bool>("Good")
@@ -140,11 +147,39 @@ namespace DS7TrqCartWpf
                     {
                         RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
                         SeqId = g.Key.SeqId,
+                        StepId = g.Key.StepId,
                         StepNumber = g.Key.StepNumber,
                         FastenerNum = g.Key.FastenerNum,
                         Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
                         Good = g.Key.Good
                     };
+
+                List<Tuple<int, int>> archived_step_ids = new List<Tuple<int, int>>();
+
+                using (var ctx = new DS7TrqCartSql.DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+                {
+                    ctx.Log = Console.Out;
+                    var steps =
+                        from step in ctx.Steps
+                        where step.Step_ > 0 && step.Archived == false
+                        orderby step.Step_
+                        select new
+                        {
+                            step.StepID,
+                            step.Step_,
+                            step.Archived
+                        };
+
+                    foreach (var Step in steps)
+                    {
+                        if (Step.Archived == true)
+                        {
+                            archived_step_ids.Add(Tuple.Create(Step.StepID, Step.Step_));
+                        }
+                    }
+                }
+
+                filteredWaldingerTableQuery = filteredWaldingerTableQuery.Where(result => !archived_step_ids.Any(tuple => tuple.Item1 == result.StepId && tuple.Item2 == result.StepNumber));
 
                 if (filteredWaldingerTableQuery.Count() > 0)
                 {
@@ -272,7 +307,7 @@ namespace DS7TrqCartWpf
 
         private void GenerateSequenceExcelDataTables()
         {
-            int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
+            int records = App.RunSeqCtrl.rundownRecordset.RecordCount;
 
             XLWorkbook wb = new XLWorkbook();
 

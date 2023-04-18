@@ -72,6 +72,8 @@ namespace DS7TrqCartWpf
         // Current GM torque strategy
         public short CurrStrategy;
 
+        public ADODB.Recordset rundownRecordset = new ADODB.Recordset();
+
         public delegate void UpdateRundownDelegate(bool tr);
 
         private static object _rundownAccessLockObject = new object();

@@ -58,6 +58,8 @@ namespace DS7TrqCartWpf
                 sAdoCtlName = "RundownsDisplayCtl3";
                 MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.Close();
 
+                rundownRecordset.Close();
+
                 MyProject.Forms.fAdo.Close();
 
 
@@ -484,13 +486,7 @@ namespace DS7TrqCartWpf
 
                 sRecSrc = "SELECT * FROM Rundowns ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
 
-                _with11.CommandType = ADODB.CommandTypeEnum.adCmdText;
-                _with11.ConnectionString = sConnect;
-                _with11.RecordSource = sRecSrc;
-                if (_with11.Recordset.State != 0)
-                    _with11.Recordset.Close();
-                _with11.Refresh();
-
+                RefreshRundownTable(_with11);
             }
             catch (Exception ex)
             {
@@ -502,6 +498,91 @@ namespace DS7TrqCartWpf
             return true;
         }
 
+        public void RefreshRundownTable(VB.Compatibility.VB6.ADODC _with11_original)
+        {
+            var _with11 = new ADODB.Recordset();
+            _with11.CursorLocation = ADODB.CursorLocationEnum.adUseClient;
+            string sBuildDataFile = CartConfig.GenCfg.BuildDataPath + CurrBuild + ".DS7BuildData.accdb";
+            string sConnect = CartConfig.CONN_STR_PART1 + sBuildDataFile + CartConfig.CONN_STR_PART2;
+            string sRecSrc = "SELECT * FROM Rundowns ORDER BY StepID ASC, FastenerNum ASC, Timestamp DESC;";
+
+            List<Tuple<int, int>> archived_step_ids = new List<Tuple<int, int>>();
+
+            using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+            {
+                ctx.Log = Console.Out;
+                var steps =
+                    from step in ctx.Steps
+                    where step.Step_ > 0
+                    orderby step.Step_
+                    select new
+                    {
+                        step.StepID,
+                        step.Step_,
+                        step.Archived
+                    };
+
+                foreach (var Step in steps)
+                {
+                    if (Step.Archived == true)
+                    {
+                        archived_step_ids.Add(Tuple.Create(Step.StepID, Step.Step_));
+                    }
+                }
+            }
+
+            _with11_original.CommandType = ADODB.CommandTypeEnum.adCmdText;
+            _with11_original.ConnectionString = sConnect;
+            _with11_original.RecordSource = sRecSrc;
+            if (_with11_original.Recordset.State != 0)
+                _with11_original.Recordset.Close();
+            _with11_original.Refresh();
+
+            int recordCount = _with11_original.Recordset.RecordCount;
+
+            if (_with11.State == (int)ADODB.ObjectStateEnum.adStateClosed)
+            {
+                _with11.Open(sRecSrc, sConnect, ADODB.CursorTypeEnum.adOpenDynamic, ADODB.LockTypeEnum.adLockOptimistic, -1);
+            }
+
+            int counter = 0;
+
+            // loop through the original Recordset and copy only the desired records to the new Recordset
+            if (!_with11.EOF)
+            {
+                _with11.MoveFirst();
+            }
+            while (!_with11.EOF && counter < recordCount)
+            {
+                bool shouldDelete = false;
+                foreach (Tuple<int, int> step in archived_step_ids)
+                {
+                    if (Convert.ToInt32(_with11.Fields["StepID"].Value) == step.Item1 && Convert.ToInt32(_with11.Fields["Step#"].Value) == step.Item2)
+                    {
+                        shouldDelete = true;
+                        break;
+                    }
+                }
+                if (shouldDelete)
+                {
+                    _with11.Delete();
+                }
+
+                _with11.MoveNext();
+                counter += 1;
+            }
+
+            if (_with11_original.Recordset.State == (int)ADODB.ObjectStateEnum.adStateOpen)
+            {
+                _with11_original.Recordset.Close();
+            }
+            if (_with11.State == (int)ADODB.ObjectStateEnum.adStateOpen)
+            {
+                _with11.Close();
+            }
+
+            App.RunSeqCtrl.rundownRecordset = _with11;
+        }
 
         private void StoreRundownResults2DbDebug(ref short Sp)
         {
