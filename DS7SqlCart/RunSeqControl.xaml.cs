@@ -768,19 +768,20 @@ namespace DS7TrqCartWpf
                         if (debug)
                         {
                             GetDebugRundownData();
+                            Sp = 1;
                         }
                         else
                         {
                             GetRundownData(Sp);
+                        }
 
-                            if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+                        if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+                        {
+                            if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
                             {
-                                if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
+                                if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
                                 {
-                                    if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
-                                    {
-                                        return;
-                                    }
+                                    return;
                                 }
                             }
                         }
@@ -946,6 +947,10 @@ namespace DS7TrqCartWpf
         {
             modDatabase.AppendLogString(string.Format("enter: GetRundownData() {0}", 1));
             short i = 0;
+
+            string stored_timestamp = DateTime.Now.AddSeconds(-1).ToString("M/d/yyyy h:mm:ss tt");
+
+            RunSeqData.SpData[Sp - 1].strDateTimeStored = stored_timestamp;
 
             i = Seq.iFastCurr;
 

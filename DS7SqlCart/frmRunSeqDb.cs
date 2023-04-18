@@ -374,12 +374,18 @@ namespace DS7TrqCartWpf
 
                             modCommunicationStatus.pintOPSequenceSelected = CurrSeqId;
 
+                            int current_step_index = Seq.StepsTot;
+
                             for (st = 1; st <= Seq.StepsTot; st++)
                             {
                                 Steps[st].nFastenersDone = GetNumFastenersDone(st);
+                                if (Steps[st].nFastenersDone != Steps[st].nFastenersReqd && current_step_index != st)
+                                {
+                                    current_step_index = st;
+                                }
                             }
 
-                            Seq.bStepEnableOn = Steps[Seq.Step_Renamed].nFastenersDone != Steps[Seq.Step_Renamed].nFastenersReqd;
+                            Seq.bStepEnableOn = Steps[current_step_index].nFastenersDone != Steps[current_step_index].nFastenersReqd;
                             int fastener_index = Convert.ToInt32(Seq.Fast - 1);
                             int fastener_table_count = _ds7TrqCartDataModel.FastTable.Count();
                             if (fastener_table_count > 0 && fastener_index >= 0 && fastener_index <= fastener_table_count)
@@ -500,6 +506,17 @@ namespace DS7TrqCartWpf
         private void StoreRundownResults2DbDebug(ref short Sp)
         {
             modDatabase.AppendLogString(string.Format("enter: StoreRundownResults2Db() {0} {1} {2}", Sp, "!", "!"));
+            if (RunSeqData.SpData[Sp - 1].strDateTimeNew != null)
+            {
+                if (RunSeqData.SpData[Sp - 1].strDateTimeStored != null)
+                {
+                    if (RunSeqData.SpData[Sp - 1].strDateTimeNew == RunSeqData.SpData[Sp - 1].strDateTimeStored)
+                    {
+                        return;
+                    }
+                }
+            }
+
             try
             {
                 MyProject.Forms.fAdo.RundownsStorageCtl = MyProject.Forms.fAdo.RundownsStorageCtl;
