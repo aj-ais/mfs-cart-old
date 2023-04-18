@@ -2304,7 +2304,6 @@ namespace DS7TrqCartWpf
 
             FastData[i].Ang_L = Steps[Seq.Step_Renamed].Ang_L;
 
-
             if (Convert.ToBoolean(RunSeqData.SpData[Sp - 1].CycleGood.Value) != false)
             {
                 FastData[i].CycleGood = true;
@@ -2635,9 +2634,9 @@ namespace DS7TrqCartWpf
 
                 float torqueMax = Convert.ToSingle(Steps[Seq.Step_Renamed].HighTqLim);
 
-                int angleMin = Convert.ToInt32(Steps[Seq.Step_Renamed].LowTqLim);
+                int angleMin = Convert.ToInt32(Steps[Seq.Step_Renamed].Ang_L);
 
-                int angleMax = Convert.ToInt32(Steps[Seq.Step_Renamed].HighTqLim);
+                int angleMax = Convert.ToInt32(Steps[Seq.Step_Renamed].Ang_H);
 
                 float torque = (float)(random.NextDouble() * (torqueMax - torqueMin) + torqueMin);
 
