@@ -47,7 +47,7 @@ namespace DS7TrqCartWpf
         }
 
         DataTable rundownsTable = null;
-        DataTable waldingerTable = null;
+        DataTable mechanicalTable = null;
 
         string buildingLabel = "";
         string category4Label = "";
@@ -97,7 +97,7 @@ namespace DS7TrqCartWpf
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
 
             XLWorkbook wb = new XLWorkbook();
-            var ws = wb.Worksheets.Add("Waldinger");
+            var ws = wb.Worksheets.Add("Mechanical");
 
             ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
             ws.Range("A1:J1").Row(1).Merge();
@@ -112,17 +112,17 @@ namespace DS7TrqCartWpf
             rngTitle = ws.Range("B2");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
-            string waldinger_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
-            waldingerTable = rundownsTable.Select(waldinger_query).Length > 0 ? rundownsTable.Select(waldinger_query).CopyToDataTable() : null;
+            string mechanical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
+            mechanicalTable = rundownsTable.Select(mechanical_query).Length > 0 ? rundownsTable.Select(mechanical_query).CopyToDataTable() : null;
 
-            DataTable waldingerTableToExport = null;
+            DataTable mechanicalTableToExport = null;
 
-            bool addedWaldingerRows = false;
+            bool addedMechanicalRows = false;
 
-            if (waldingerTable != null)
+            if (mechanicalTable != null)
             {
-                var filteredWaldingerTableQuery =
-                    from rundown in waldingerTable.AsEnumerable()
+                var filteredMechanicalTableQuery =
+                    from rundown in mechanicalTable.AsEnumerable()
                     where rundown.Field<bool>("Good") == true
                     && rundown.Field<string>("Description").Contains("FinalTrq.")
                     group rundown by new
@@ -146,18 +146,18 @@ namespace DS7TrqCartWpf
                         Good = g.Key.Good
                     };
 
-                if (filteredWaldingerTableQuery.Count() > 0)
+                if (filteredMechanicalTableQuery.Count() > 0)
                 {
-                    DataTable filteredWaldingerTable = new DataTable();
-                    filteredWaldingerTable.Columns.Add("RundownId");
-                    filteredWaldingerTable.Columns.Add("SeqId");
-                    filteredWaldingerTable.Columns.Add("Step#");
-                    filteredWaldingerTable.Columns.Add("FastenerNum");
-                    filteredWaldingerTable.Columns.Add("Timestamp");
-                    filteredWaldingerTable.Columns.Add("Good");
-                    foreach (var rundownRow in filteredWaldingerTableQuery)
+                    DataTable filteredMechanicalTable = new DataTable();
+                    filteredMechanicalTable.Columns.Add("RundownId");
+                    filteredMechanicalTable.Columns.Add("SeqId");
+                    filteredMechanicalTable.Columns.Add("Step#");
+                    filteredMechanicalTable.Columns.Add("FastenerNum");
+                    filteredMechanicalTable.Columns.Add("Timestamp");
+                    filteredMechanicalTable.Columns.Add("Good");
+                    foreach (var rundownRow in filteredMechanicalTableQuery)
                     {
-                        filteredWaldingerTable.Rows.Add(
+                        filteredMechanicalTable.Rows.Add(
                             rundownRow.RundownId,
                             rundownRow.SeqId,
                             rundownRow.StepNumber,
@@ -167,9 +167,9 @@ namespace DS7TrqCartWpf
                         );
                     }
 
-                    var waldingerTableQuery =
-                        from rundown in waldingerTable.AsEnumerable()
-                        join filteredRundown in filteredWaldingerTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                    var mechanicalTableQuery =
+                        from rundown in mechanicalTable.AsEnumerable()
+                        join filteredRundown in filteredMechanicalTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
                         orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
                         select new
                         {
@@ -217,22 +217,23 @@ namespace DS7TrqCartWpf
                             YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
                         };
 
-                    if (waldingerTableQuery.Count() > 0)
+                    if (mechanicalTableQuery.Count() > 0)
                     {
-                        waldingerTableToExport = new DataTable();
-                        waldingerTableToExport.Columns.Add("Flange #");
-                        waldingerTableToExport.Columns.Add("Fastener #");
-                        waldingerTableToExport.Columns.Add("Flange # - System Abreviation - Size");
-                        waldingerTableToExport.Columns.Add("Family");
-                        waldingerTableToExport.Columns.Add("Time Stamp");
-                        waldingerTableToExport.Columns.Add("Peak / Final Torque (Actual)");
-                        waldingerTableToExport.Columns.Add("Final Angle");
-                        waldingerTableToExport.Columns.Add("Pass / Fail");
-                        waldingerTableToExport.Columns.Add("Torque Units");
-                        waldingerTableToExport.Columns.Add("Target Torque");
-                        foreach (var rundownRow in waldingerTableQuery)
+                        mechanicalTableToExport = new DataTable();
+                        mechanicalTableToExport.Columns.Add("Flange #");
+                        mechanicalTableToExport.Columns.Add("Fastener #");
+                        mechanicalTableToExport.Columns.Add("Flange # - System Abreviation - Size");
+                        mechanicalTableToExport.Columns.Add("Family");
+                        mechanicalTableToExport.Columns.Add("Time Stamp");
+                        mechanicalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        mechanicalTableToExport.Columns.Add("Final Angle");
+                        mechanicalTableToExport.Columns.Add("Pass / Fail");
+                        mechanicalTableToExport.Columns.Add("Torque Units");
+                        mechanicalTableToExport.Columns.Add("Target Torque");
+                        mechanicalTableToExport.Columns.Add("Tool Serial #");
+                        foreach (var rundownRow in mechanicalTableQuery)
                         {
-                            waldingerTableToExport.Rows.Add(
+                            mechanicalTableToExport.Rows.Add(
                                 rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
                                 rundownRow.Barcode,
@@ -242,19 +243,20 @@ namespace DS7TrqCartWpf
                                 rundownRow.FinalAngle,
                                 rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TargetTorque
+                                rundownRow.TargetTorque,
+                                rundownRow.ToolSerialNum
                             );
                         }
-                        ws.Cell("A4").InsertTable(waldingerTableToExport);
-                        rngTitle = ws.Range("A4:J4");
+                        ws.Cell("A4").InsertTable(mechanicalTableToExport);
+                        rngTitle = ws.Range("A4:K4");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
-                        addedWaldingerRows = true;
+                        addedMechanicalRows = true;
                     }
                 }
             }
 
-            if (addedWaldingerRows)
+            if (addedMechanicalRows)
             {
                 string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
@@ -276,7 +278,7 @@ namespace DS7TrqCartWpf
 
             XLWorkbook wb = new XLWorkbook();
 
-            var ws = wb.Worksheets.Add("Cupertino");
+            var ws = wb.Worksheets.Add("Mechanical");
 
             ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
             ws.Range("A1:J1").Row(1).Merge();
@@ -296,17 +298,17 @@ namespace DS7TrqCartWpf
             rngTitle = ws.Range("B2:B3");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
-            string waldinger_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
-            waldingerTable = rundownsTable.Select(waldinger_query).Length > 0 ? rundownsTable.Select(waldinger_query).CopyToDataTable() : null;
+            string mechanical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
+            mechanicalTable = rundownsTable.Select(mechanical_query).Length > 0 ? rundownsTable.Select(mechanical_query).CopyToDataTable() : null;
 
-            DataTable waldingerTableToExport = null;
+            DataTable mechanicalTableToExport = null;
 
-            bool addedWaldingerRows = false;
+            bool addedMechanicalRows = false;
 
-            if (waldingerTable != null)
+            if (mechanicalTable != null)
             {
-                var filteredWaldingerTableQuery =
-                    from rundown in waldingerTable.AsEnumerable()
+                var filteredMechanicalTableQuery =
+                    from rundown in mechanicalTable.AsEnumerable()
                     where rundown.Field<bool>("Good") == true 
                     && rundown.Field<string>("Description").Contains("FinalTrq.")
                     && rundown.Field<string>("Category4Label") == category4Label
@@ -332,18 +334,18 @@ namespace DS7TrqCartWpf
                         Good = g.Key.Good
                     };
 
-                if (filteredWaldingerTableQuery.Count() > 0)
+                if (filteredMechanicalTableQuery.Count() > 0)
                 {
-                    DataTable filteredWaldingerTable = new DataTable();
-                    filteredWaldingerTable.Columns.Add("RundownId");
-                    filteredWaldingerTable.Columns.Add("SeqId");
-                    filteredWaldingerTable.Columns.Add("Step#");
-                    filteredWaldingerTable.Columns.Add("FastenerNum");
-                    filteredWaldingerTable.Columns.Add("Timestamp");
-                    filteredWaldingerTable.Columns.Add("Good");
-                    foreach (var rundownRow in filteredWaldingerTableQuery)
+                    DataTable filteredMechanicalTable = new DataTable();
+                    filteredMechanicalTable.Columns.Add("RundownId");
+                    filteredMechanicalTable.Columns.Add("SeqId");
+                    filteredMechanicalTable.Columns.Add("Step#");
+                    filteredMechanicalTable.Columns.Add("FastenerNum");
+                    filteredMechanicalTable.Columns.Add("Timestamp");
+                    filteredMechanicalTable.Columns.Add("Good");
+                    foreach (var rundownRow in filteredMechanicalTableQuery)
                     {
-                        filteredWaldingerTable.Rows.Add(
+                        filteredMechanicalTable.Rows.Add(
                             rundownRow.RundownId,
                             rundownRow.SeqId,
                             rundownRow.StepNumber,
@@ -353,9 +355,9 @@ namespace DS7TrqCartWpf
                         );
                     }
 
-                    var waldingerTableQuery =
-                        from rundown in waldingerTable.AsEnumerable()
-                        join filteredRundown in filteredWaldingerTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
+                    var mechanicalTableQuery =
+                        from rundown in mechanicalTable.AsEnumerable()
+                        join filteredRundown in filteredMechanicalTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
                         orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
                         select new
                         {
@@ -403,22 +405,23 @@ namespace DS7TrqCartWpf
                             YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
                         };
 
-                    if (waldingerTableQuery.Count() > 0)
+                    if (mechanicalTableQuery.Count() > 0)
                     {
-                        waldingerTableToExport = new DataTable();
-                        waldingerTableToExport.Columns.Add("Flange #");
-                        waldingerTableToExport.Columns.Add("Fastener #");
-                        waldingerTableToExport.Columns.Add("Flange # - System Abbreviation - Size");
-                        waldingerTableToExport.Columns.Add("Family");
-                        waldingerTableToExport.Columns.Add("Time Stamp");
-                        waldingerTableToExport.Columns.Add("Peak / Final Torque (Actual)");
-                        waldingerTableToExport.Columns.Add("Final Angle");
-                        waldingerTableToExport.Columns.Add("Pass / Fail");
-                        waldingerTableToExport.Columns.Add("Torque Units");
-                        waldingerTableToExport.Columns.Add("Target Torque");
-                        foreach (var rundownRow in waldingerTableQuery)
+                        mechanicalTableToExport = new DataTable();
+                        mechanicalTableToExport.Columns.Add("Flange #");
+                        mechanicalTableToExport.Columns.Add("Fastener #");
+                        mechanicalTableToExport.Columns.Add("Flange # - System Abbreviation - Size");
+                        mechanicalTableToExport.Columns.Add("Family");
+                        mechanicalTableToExport.Columns.Add("Time Stamp");
+                        mechanicalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        mechanicalTableToExport.Columns.Add("Final Angle");
+                        mechanicalTableToExport.Columns.Add("Pass / Fail");
+                        mechanicalTableToExport.Columns.Add("Torque Units");
+                        mechanicalTableToExport.Columns.Add("Target Torque");
+                        mechanicalTableToExport.Columns.Add("Tool Serial #");
+                        foreach (var rundownRow in mechanicalTableQuery)
                         {
-                            waldingerTableToExport.Rows.Add(
+                            mechanicalTableToExport.Rows.Add(
                                 rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
                                 rundownRow.Barcode,
@@ -428,19 +431,20 @@ namespace DS7TrqCartWpf
                                 rundownRow.FinalAngle,
                                 rundownRow.Good ? "Pass" : "Fail",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TargetTorque
+                                rundownRow.TargetTorque,
+                                rundownRow.ToolSerialNum
                             );
                         }
-                        ws.Cell("A5").InsertTable(waldingerTableToExport);
-                        rngTitle = ws.Range("A5:J5");
+                        ws.Cell("A5").InsertTable(mechanicalTableToExport);
+                        rngTitle = ws.Range("A5:K5");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
-                        addedWaldingerRows = true;
+                        addedMechanicalRows = true;
                     }
                 }
             }
 
-            if (addedWaldingerRows)
+            if (addedMechanicalRows)
             {
                 string regexSearch = new string(System.IO.Path.GetInvalidFileNameChars()) + new string(System.IO.Path.GetInvalidFileNameChars());
                 System.Text.RegularExpressions.Regex r = new System.Text.RegularExpressions.Regex(string.Format("[{0}]", System.Text.RegularExpressions.Regex.Escape(regexSearch)));
@@ -453,7 +457,7 @@ namespace DS7TrqCartWpf
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
-            } else if (!addedWaldingerRows)
+            } else if (!addedMechanicalRows)
             {
                 MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
                                          "Rundown Export",
