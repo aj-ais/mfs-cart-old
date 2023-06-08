@@ -58,7 +58,7 @@
     <StartupObject />
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>yachtwheelrudder.ico</ApplicationIcon>
+    <ApplicationIcon>ETCLogo.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="adodb, Version=7.0.3300.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
@@ -183,9 +183,7 @@
       <DependentUpon>DS7CartSequences.dbml</DependentUpon>
     </Compile>
     <Compile Include="Ds7Delegates.cs" />
-    <Compile Include="fAdo.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="fAdo.cs" />
     <Compile Include="fAdo.designer.cs">
       <DependentUpon>fAdo.cs</DependentUpon>
     </Compile>
@@ -578,12 +576,10 @@
     <Resource Include="Images\FacebookLogoMedium.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="yachtwheelrudder.ico" />
-  </ItemGroup>
-  <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="ETCLogo.ico" />
     <Content Include="History\DS7BuildData Template.accdb">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

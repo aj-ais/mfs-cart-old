@@ -561,12 +561,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_5516188A74714EEABE716E22117767B0"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_57376DA70E882447FA98C422C99E73A8"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1455,6 +1449,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_91EED8BC233C40FEA6064E0821E3775F"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_93C74F41C2794786B0E38C00C1396FDC"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -1541,12 +1541,6 @@
         {
         "MsmKey" = "8:_9AC7D9DE4DF05ACF7A2FF48F3F33E826"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_9B6370CEF3C84D63859F3E2238A2D319"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1805,12 +1799,6 @@
         {
         "MsmKey" = "8:_C57DBDE89B909C31CB75FC51AAAC40F9"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C595F421469141B38A17588DC0D122E3"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -5033,26 +5021,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5516188A74714EEABE716E22117767B0"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\lion.png"
-            "TargetName" = "8:lion.png"
-            "Tag" = "8:"
-            "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_57376DA70E882447FA98C422C99E73A8"
             {
             "AssemblyRegister" = "3:1"
@@ -6695,6 +6663,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_91EED8BC233C40FEA6064E0821E3775F"
+            {
+            "SourcePath" = "8:..\\..\\..\\..\\Downloads\\ETCLogo.ico"
+            "TargetName" = "8:ETCLogo.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_93C74F41C2794786B0E38C00C1396FDC"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F3.PNG"
@@ -7094,26 +7082,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9B6370CEF3C84D63859F3E2238A2D319"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\yachtwheelrudder.ico"
-            "TargetName" = "8:yachtwheelrudder.ico"
-            "Tag" = "8:"
-            "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_9BAE6BD79FE27D101E707C3955FE4CFA"
@@ -8191,26 +8159,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C595F421469141B38A17588DC0D122E3"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\lionEx.png"
-            "TargetName" = "8:lionEx.png"
-            "Tag" = "8:"
-            "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C9B8EF5DC721A3DFE62B418BF91A30C4"
@@ -9927,7 +9875,7 @@
         "Keywords" = "8:"
         "ARPCOMMENTS" = "8:"
         "ARPURLINFOABOUT" = "8:"
-        "ARPPRODUCTICON" = "8:_9B6370CEF3C84D63859F3E2238A2D319"
+        "ARPPRODUCTICON" = "8:_91EED8BC233C40FEA6064E0821E3775F"
         "ARPIconIndex" = "3:0"
         "SearchPath" = "8:"
         "UseSystemSearchPath" = "11:TRUE"
@@ -10119,7 +10067,7 @@
             "Target" = "8:_9730504B885747D28294A9566CDDEA03"
             "Folder" = "8:_ED1660637AC34025BCB3B53FA67CD0B3"
             "WorkingFolder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Icon" = "8:_9B6370CEF3C84D63859F3E2238A2D319"
+            "Icon" = "8:_91EED8BC233C40FEA6064E0821E3775F"
             "Feature" = "8:"
             }
         }
