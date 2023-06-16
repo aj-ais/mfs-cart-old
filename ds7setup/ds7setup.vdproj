@@ -21,7 +21,25 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_0356C9E02FE94119931639FD8196C535"
+        "MsmKey" = "8:_03001694B35E4396BD462E3781A29551"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_03A6516D7EB5453EBF6EBA6C7B32E725"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_053151D9AD8841CCBDA5EE1811D6D3FB"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_05FAF36D2F804DFF8D564A9AAFB1E58A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -33,8 +51,26 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_0700BDF42DF54773A87AC23E27ACBCEF"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_07286164E7B7DBE0751048698359CC6A"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_073EA0F8343D421CAE1DAA7C99FAE4A2"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_0755FE072C4E4FDE99177E0FCEA03F6C"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -63,12 +99,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_0906CAD543134C31BD068DDD9B8CCB24"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_0A81822A4BB259DB7CC59C2388872C7D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -93,14 +123,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_0D518741D4F1B1717AD4A0C2EA7D37FD"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_0D207F87D8E44D388D39A0E598A3402B"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_0D81A859AC50438D87396CCB9CA47F44"
-        "OwnerKey" = "8:_UNDEFINED"
+        "MsmKey" = "8:_0D518741D4F1B1717AD4A0C2EA7D37FD"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -141,6 +171,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_137DC985FB8F4AB783D91C7C2966E3B1"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_14A081875BB2CD0121AFDA1EB508AE82"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -153,14 +189,38 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_15240EC483D24FFC99D7BD94EF059C79"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_153E6AFD70B44262B58EB4FAE4FEF08A"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_171B7A0733D8CF3EEC4EF2AEF6F1D603"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
+        "MsmKey" = "8:_172FD0F21828467989247D5C509D5F96"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_18957E3D1953DC2EA778AB83036DE32B"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_1986DD62FDFA4A4EA1E6D578313ECAAB"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -177,6 +237,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_1C241A70BE95488BA1F91BC8FDE2482B"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_1C75DD62CC625387B265F39B4FA77F2A"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
@@ -189,7 +255,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_1EE438B382584DA98303BD0A0697A67C"
+        "MsmKey" = "8:_1EE66839FF994D41979A99CF3DD22211"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -213,19 +279,13 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_24454E2B0C84475BBD1562CD44CA11DB"
+        "MsmKey" = "8:_26274C4AA9B34F95B3C3DE7B82BE8425"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_246FF8454592CF8038F9B0AF5D552911"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_24799878C23F4B4C911CA3D007F7FA98"
+        "MsmKey" = "8:_26500F152F3B44568E2AB49A0CF4822C"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -267,7 +327,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_2AA4A18B33154A1F995A5C1EC5D5818C"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_2AFC378523D94C819C343E9788866F5E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_2C10CFFF48774D57AA3447AAF3FD9F41"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -309,14 +381,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_324A4C717D0F8FA3C42C1825275B58D6"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_30E5790FA7D542F98F0D9672D6ACF867"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_32755AD04DBB40F0A240A461D9B4A280"
-        "OwnerKey" = "8:_UNDEFINED"
+        "MsmKey" = "8:_324A4C717D0F8FA3C42C1825275B58D6"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -345,7 +417,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_348ABCCAA40745FA962FE31FD9F97F46"
+        "MsmKey" = "8:_35415ACB515A46A9821673441D5DA53C"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -381,7 +453,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_3B2AB7F0576941819C066A3EB4CB4894"
+        "MsmKey" = "8:_3A0816D75B5F4D46AE76BCB748D9A171"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -401,12 +473,6 @@
         {
         "MsmKey" = "8:_3BF646934AD07E08F812176179D6823D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_3CB302F97B7744D2A57534C5AF2C6DB7"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -435,6 +501,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_3F6EEE3B1E53431F924C3E52DBC7DBDE"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_3FF3B4F0D918992CA86C3EE9BFB28CD3"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -443,12 +515,6 @@
         {
         "MsmKey" = "8:_41A62ADA6E6A0C075A1990E6AB43340A"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_41A7FD9BAD7A4BE6991BE18F8B0D8851"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -465,19 +531,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_44937C4817304D43A5E91BE7EA28D35A"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_47629AF9ABBDE896F84FDA977D62DC8A"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_47CF6AD62E494B45B199914E378BA243"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_492B6790285145879185FEA35C5EE52E"
+        "MsmKey" = "8:_48842C426E02491B97E4980DEFB96407"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -490,6 +556,12 @@
         "Entry"
         {
         "MsmKey" = "8:_4A8AA91D2111E3A4940976ABC8EE55B0"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_4ACAA405991524F0ED7397CB2639003D"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -525,13 +597,25 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_51877398600C44798B03180E3E09260A"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_5193D2AEFCFA4092A8E8C6CCA1586E4F"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_51A629188C094E659DA3ECE789D9AF5A"
+        "MsmKey" = "8:_51A97A948F3D4CFAB9B27E62EA85DE20"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_52E4AB78958D48C3802EFBD775111F5C"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -561,6 +645,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_557FAC177DFE45A8845154FA9D259F5E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_57376DA70E882447FA98C422C99E73A8"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -573,7 +663,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_5786B2DC74364E319BDCA8BB8DADAEF4"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_57C1AA62DE8E4C2D9B21833E98DDB0D5"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_57D789E4519C4A778DEFE70465FBB0D1"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -587,12 +689,6 @@
         {
         "MsmKey" = "8:_5ADCA948C9C7981B1A65C2D1FB91F2A2"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_5B30A59CD2704C05A81DD581B0B6361E"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -627,13 +723,31 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_60D4CAECCD59454E9A767383C3B063A3"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_616D8A80A2EC453B9F45DB940A3736A6"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_617EB77D6289AC34AF1657CBB64762AC"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_6221DF151EB542D19BEB0F38496A1BB1"
+        "MsmKey" = "8:_62712796095945B2A83BF43ABA1F2801"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_63DCCFD5630048C8B2519E48E2C1CD79"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -675,6 +789,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_68A970956F024E1FA9060A3B8D9DF744"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_69305D1BA46A4B84A4440E036E9706C3"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -682,6 +802,12 @@
         "Entry"
         {
         "MsmKey" = "8:_696C1A6E90984948B08437B33DF8F71A"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_69C74734A3664DF9A05239829AE80E6D"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -705,6 +831,18 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_707677A9F9834D99937CBF886EA61569"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_7096C4523F6C4203913D2D239A25E84B"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_70AEB3DAA77E4CA8A18832BA48E5A72F"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -713,12 +851,6 @@
         {
         "MsmKey" = "8:_70EE7B27D1D8913C171860CF973AE1BA"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_716B401EBD044F93A8B2386277C85D7E"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -771,13 +903,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_79458679C3064EF29AC1695369E009CC"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_795197A636C5E2A27F4AAE98CD997CC5"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_7AA5B773C8594C12869E997C4EE19169"
+        "MsmKey" = "8:_7C7BF9BE204F49679A755CCDDA4DAD3D"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -791,6 +929,12 @@
         {
         "MsmKey" = "8:_7D430B92848C83A2ACADECE77835B1D8"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_7DC4CFBA4D8D4F72ABFC24A178A92832"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -837,8 +981,20 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_84A0C367F3C54B718BC703883D295F77"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_8510A6C66AABC309635C88F7196913EB"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_8626506EF178464AA5B49BEE7F02F83D"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1413,6 +1569,24 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_8AA3B33ED13944C4A7717E1F083D15C5"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_8C142B1B87BE4F7A94F062BC046B3890"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_8C3505B495FF4410B363D065B755E447"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_8C660F9A92F977A0C92BE2ACA403F423"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1443,19 +1617,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_90B16366E97E44E29A05C543BE48E722"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_91EED8BC233C40FEA6064E0821E3775F"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_93C74F41C2794786B0E38C00C1396FDC"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1515,12 +1677,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_978DF78672B142D589CC4BCC729A7DF0"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_97B1D56ECC5692FF8CC504CF5C5A76A0"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1557,6 +1713,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_9BD57A741CB14238803C9499903A1AF4"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_9F489A94D0EEA54C94757451C85F1FB7"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1571,6 +1733,12 @@
         {
         "MsmKey" = "8:_A062CFB0E8738E02A77600E548B3D27C"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_A3B27D5579364986A53AEC2FD640EA25"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1601,6 +1769,18 @@
         {
         "MsmKey" = "8:_A42524FEB06846A346FF2CD474C20B02"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_A52C4B87A8F94155867CB2E4F2BC3F3F"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_A5A82829649944F0A9947C11325314D1"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1665,14 +1845,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_AE717DBE8E6F47338E950828703CBBAA"
-        "OwnerKey" = "8:_UNDEFINED"
+        "MsmKey" = "8:_AE74E60F4F23755D2445E40F4F2C539B"
+        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_AE74E60F4F23755D2445E40F4F2C539B"
-        "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmKey" = "8:_AE969A7CA3D34F69B06F90DAA3A9D3E3"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1683,7 +1863,13 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_B113C5AAABC04BE894BEA9D6A242D758"
+        "MsmKey" = "8:_B2D83E2FA7E8406AB2C9A961C21182F2"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_B4CD050DF67B4988AB95C965BD2CFF27"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1707,7 +1893,13 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_B7F4DDD4B9E140D484F0CFC538D3A997"
+        "MsmKey" = "8:_B7075386EEAB4C4AA253304AE53BA196"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_B7A11955D0AF46F49A27F145D9EC5D31"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1725,13 +1917,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_B9BCC1F709EE42318491431EB9BD74B0"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_B9E7215633C54596BED6F8FB69369396"
+        "MsmKey" = "8:_BABE3C696DCE47F7B3E48EE11381FA94"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1743,19 +1929,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_BB88B59A7D544F2BBBFB108F02C1BCF3"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_BBF82E4641C24B9899FC029A20B00442"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_BC169AEDBF3B46668766C157EDC4E737"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_BC82DFFB866042229D39E83B9A5DC30A"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_BE65FA49FE4646D581D5A818881729B1"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1773,12 +1959,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_C0CC556A3E3243C3A9AE1132A77E55D6"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_C31C6F8B8C759409FF1BA41531934B6F"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -1787,6 +1967,12 @@
         {
         "MsmKey" = "8:_C32D8DA59ED64ADEA7BA77CB28EFF608"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C351ADB979894E3D9489D6D55D5F7575"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1803,13 +1989,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_C743A35A1F50448ABEB2D61A563033CE"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_C9B8EF5DC721A3DFE62B418BF91A30C4"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_CA7A23F375134AF2BBE9CB91EA0D73F9"
+        "MsmKey" = "8:_CA03E08FA01740639461CE50DCFF59E9"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1821,7 +2013,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_CD2EE7ED8F5145FBB558E65A9484D78D"
+        "MsmKey" = "8:_CD739033975946D989E100608F6ADA23"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1851,6 +2043,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_D35F2E472DEA43AAA57D328F769981C7"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_D51D5069D80FAADCAD06BD59E6D38365"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
@@ -1859,18 +2057,6 @@
         {
         "MsmKey" = "8:_D51D5069D80FAADCAD06BD59E6D38365"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_D5AA0DFF79ED4E5D885CEA9C816D9863"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_D761482C0E084191B7434BB0D46BCB5B"
-        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1889,6 +2075,12 @@
         {
         "MsmKey" = "8:_D931A9F3460FAC600CB99D6FEA9D2830"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_D95EE4923923441680598F850DE8ABEF"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1917,14 +2109,32 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_DEB726D754A64788ABC1131BFA99BFF2"
+        "MsmKey" = "8:_DF04955AF1F5EA9791B6F0796B4118F3"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_DF122D2AE6DA4CEE84F8C76576FE943E"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_DF04955AF1F5EA9791B6F0796B4118F3"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmKey" = "8:_E08DBFDC4AA34366ADA9807DE45016EE"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_E18F9FA53DC24A2EB7B0D194553AB57E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_E2CA63C38BF443928F345D5A7CEF79D4"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1935,20 +2145,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_E31CE41E2584419FB342C39B5174B7A2"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_E37F0488B09F4E3F9989F7AA30514AE0"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_E5C9B1305B520EF31FE7D09B769D153B"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_E68A4EF6C63C41A2BA2B65837BAFC963"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1965,7 +2169,13 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_E961788AE60E4BCF8E4435250148DF32"
+        "MsmKey" = "8:_E824F700FAC049C9A901EEF759615D75"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_E98B2F5D87764DACA8A2B561BD06F26A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -1973,6 +2183,12 @@
         {
         "MsmKey" = "8:_EA13EA8F09A61C29BBE4C5FD1D6E6EA1"
         "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EA7A03C42D1D433F8A827A6E451A96E9"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2013,6 +2229,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_EE4AD1961B6A4F77A7F232608C5BE71E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_EE7333D1631C4062B6F429AB7B248C3D"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -2043,14 +2265,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_F26B933BC3984DC8B2E16F9556E2C856"
-        "OwnerKey" = "8:_UNDEFINED"
+        "MsmKey" = "8:_F2728A5DF52EA40A6A44E0003457BCD9"
+        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_F2728A5DF52EA40A6A44E0003457BCD9"
-        "OwnerKey" = "8:_A7C825EFE7DB142BA85F51BC73010430"
+        "MsmKey" = "8:_F2DA3EC305EF419CB40B0A54BC029008"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2067,7 +2289,19 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_F35D672AC4B04200B42F960A472FA61F"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_F36541C79DC949DE8596E8F5D8BCF08D"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_F4214BDA5A09438998B353A44214743A"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -2085,6 +2319,12 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_F52122055E75434995B6D72A92793D33"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_F5356C5DF4AC7C3945FA42FDE85B953B"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
         "MsmSig" = "8:_UNDEFINED"
@@ -2093,6 +2333,12 @@
         {
         "MsmKey" = "8:_F5A799C30804CA3D9E05325B1110AD68"
         "OwnerKey" = "8:_9730504B885747D28294A9566CDDEA03"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_F5FA63D13E294220927A719244F3185F"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2139,13 +2385,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_FC3CFC1E487646DAADDA1B4F7226CABA"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_FE910EA13CF0417F8A66F47FB4DE98D9"
+        "MsmKey" = "8:_FDFFE6915B2D46B9AE191115BBC5A3A1"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -2170,7 +2410,7 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_246FF8454592CF8038F9B0AF5D552911"
+        "OwnerKey" = "8:_4ACAA405991524F0ED7397CB2639003D"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -2785,12 +3025,72 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0356C9E02FE94119931639FD8196C535"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_03001694B35E4396BD462E3781A29551"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F7.PNG"
-            "TargetName" = "8:F7.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F8.png"
+            "TargetName" = "8:F8.png"
             "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_03A6516D7EB5453EBF6EBA6C7B32E725"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F10.png"
+            "TargetName" = "8:F10.png"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_053151D9AD8841CCBDA5EE1811D6D3FB"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F5.PNG"
+            "TargetName" = "8:F5.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_05FAF36D2F804DFF8D564A9AAFB1E58A"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F9.png"
+            "TargetName" = "8:F9.png"
+            "Tag" = "8:"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -2836,6 +3136,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0700BDF42DF54773A87AC23E27ACBCEF"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F2.png"
+            "TargetName" = "8:F2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_07286164E7B7DBE0751048698359CC6A"
             {
             "AssemblyRegister" = "3:1"
@@ -2865,6 +3185,46 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_073EA0F8343D421CAE1DAA7C99FAE4A2"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F1.PNG"
+            "TargetName" = "8:F1.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0755FE072C4E4FDE99177E0FCEA03F6C"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F1.PNG"
+            "TargetName" = "8:F1.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0795F7AB96398B2699FC5C3D5C9EB484"
@@ -2960,26 +3320,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0906CAD543134C31BD068DDD9B8CCB24"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F11.png"
-            "TargetName" = "8:F11.png"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0A81822A4BB259DB7CC59C2388872C7D"
             {
             "AssemblyRegister" = "3:1"
@@ -3073,6 +3413,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0D207F87D8E44D388D39A0E598A3402B"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F8.PNG"
+            "TargetName" = "8:F8.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0D518741D4F1B1717AD4A0C2EA7D37FD"
             {
             "AssemblyRegister" = "3:1"
@@ -3102,26 +3462,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0D81A859AC50438D87396CCB9CA47F44"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F9.PNG"
-            "TargetName" = "8:F9.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_0DDC69431688F3CCD50EDF6D043BE4B3"
@@ -3279,6 +3619,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_137DC985FB8F4AB783D91C7C2966E3B1"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\Regular Orientation\\F2.PNG"
+            "TargetName" = "8:F2.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A16464ADFCAB4987B7829C4F15AD4BDA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_14A081875BB2CD0121AFDA1EB508AE82"
             {
             "AssemblyRegister" = "3:1"
@@ -3341,6 +3701,46 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_15240EC483D24FFC99D7BD94EF059C79"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F4.png"
+            "TargetName" = "8:F4.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_153E6AFD70B44262B58EB4FAE4FEF08A"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F9.png"
+            "TargetName" = "8:F9.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_171B7A0733D8CF3EEC4EF2AEF6F1D603"
             {
             "AssemblyRegister" = "3:1"
@@ -3372,6 +3772,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_172FD0F21828467989247D5C509D5F96"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F6.PNG"
+            "TargetName" = "8:F6.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_18957E3D1953DC2EA778AB83036DE32B"
             {
             "AssemblyRegister" = "3:1"
@@ -3401,6 +3821,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_1986DD62FDFA4A4EA1E6D578313ECAAB"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F4.png"
+            "TargetName" = "8:F4.png"
+            "Tag" = "8:"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_199A1E75FCA093F3B1192D5EB9346708"
@@ -3465,6 +3905,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_1C241A70BE95488BA1F91BC8FDE2482B"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F12.png"
+            "TargetName" = "8:F12.png"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_1C75DD62CC625387B265F39B4FA77F2A"
             {
             "AssemblyRegister" = "3:1"
@@ -3527,12 +3987,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_1EE438B382584DA98303BD0A0697A67C"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_1EE66839FF994D41979A99CF3DD22211"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F2.PNG"
-            "TargetName" = "8:F2.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F1.png"
+            "TargetName" = "8:F1.png"
             "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -3629,12 +4089,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_24454E2B0C84475BBD1562CD44CA11DB"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_26274C4AA9B34F95B3C3DE7B82BE8425"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F7.PNG"
-            "TargetName" = "8:F7.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F10.png"
+            "TargetName" = "8:F10.png"
             "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -3649,43 +4109,12 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_246FF8454592CF8038F9B0AF5D552911"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_26500F152F3B44568E2AB49A0CF4822C"
             {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
-                "ScatterAssemblies"
-                {
-                    "_246FF8454592CF8038F9B0AF5D552911"
-                    {
-                    "Name" = "8:XSoftOpen.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:XSoftOpen.dll"
-            "TargetName" = "8:"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F6.png"
+            "TargetName" = "8:F6.png"
             "Tag" = "8:"
-            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_24799878C23F4B4C911CA3D007F7FA98"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\4Bolts_Flange_Torque_Display\\F3.PNG"
-            "TargetName" = "8:F3.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -3875,12 +4304,52 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2AA4A18B33154A1F995A5C1EC5D5818C"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F13.png"
+            "TargetName" = "8:F13.png"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2AFC378523D94C819C343E9788866F5E"
             {
             "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\MyRundownStorage\\Config\\ToolsNet.txt"
             "TargetName" = "8:ToolsNet.txt"
             "Tag" = "8:"
             "Folder" = "8:_A503C6D8884D46CB8473835B14B9D0E8"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2C10CFFF48774D57AA3447AAF3FD9F41"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F10.png"
+            "TargetName" = "8:F10.png"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -4028,6 +4497,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_30E5790FA7D542F98F0D9672D6ACF867"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F2.png"
+            "TargetName" = "8:F2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_324A4C717D0F8FA3C42C1825275B58D6"
             {
             "AssemblyRegister" = "3:1"
@@ -4057,26 +4546,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_32755AD04DBB40F0A240A461D9B4A280"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F5.PNG"
-            "TargetName" = "8:F5.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_32CF7B4EC58050C9DE26A1ED713AD454"
@@ -4172,12 +4641,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_348ABCCAA40745FA962FE31FD9F97F46"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_35415ACB515A46A9821673441D5DA53C"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F3.PNG"
-            "TargetName" = "8:F3.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F6.PNG"
+            "TargetName" = "8:F6.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -4305,12 +4774,12 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3B2AB7F0576941819C066A3EB4CB4894"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3A0816D75B5F4D46AE76BCB748D9A171"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F12.png"
-            "TargetName" = "8:F12.png"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F4.PNG"
+            "TargetName" = "8:F4.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -4374,26 +4843,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3CB302F97B7744D2A57534C5AF2C6DB7"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F3.PNG"
-            "TargetName" = "8:F3.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_3CCEB7CD724917534B94D963AFA628C3"
@@ -4489,6 +4938,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3F6EEE3B1E53431F924C3E52DBC7DBDE"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F10.png"
+            "TargetName" = "8:F10.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_3FF3B4F0D918992CA86C3EE9BFB28CD3"
             {
             "AssemblyRegister" = "3:1"
@@ -4551,12 +5020,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_41A7FD9BAD7A4BE6991BE18F8B0D8851"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4295D164C888418396A630821DABA63B"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F10.png"
-            "TargetName" = "8:F10.png"
+            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F3.PNG"
+            "TargetName" = "8:F3.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Folder" = "8:_12F9E3D38994418B8E5F57DE5F97C1FF"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -4571,12 +5040,12 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4295D164C888418396A630821DABA63B"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_44937C4817304D43A5E91BE7EA28D35A"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F3.PNG"
-            "TargetName" = "8:F3.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F7.PNG"
+            "TargetName" = "8:F7.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_12F9E3D38994418B8E5F57DE5F97C1FF"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -4622,30 +5091,10 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_47CF6AD62E494B45B199914E378BA243"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_48842C426E02491B97E4980DEFB96407"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F13.png"
-            "TargetName" = "8:F13.png"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_492B6790285145879185FEA35C5EE52E"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F13.png"
-            "TargetName" = "8:F13.png"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F8.png"
+            "TargetName" = "8:F8.png"
             "Tag" = "8:"
             "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
             "Condition" = "8:"
@@ -4707,6 +5156,37 @@
                     }
                 }
             "SourcePath" = "8:System.Collections.NonGeneric.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_4ACAA405991524F0ED7397CB2639003D"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:XSoftOpen, Version=0.0.0.0, Culture=neutral, processorArchitecture=AMD64"
+                "ScatterAssemblies"
+                {
+                    "_4ACAA405991524F0ED7397CB2639003D"
+                    {
+                    "Name" = "8:XSoftOpen.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -4857,6 +5337,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_51877398600C44798B03180E3E09260A"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F11.png"
+            "TargetName" = "8:F11.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5193D2AEFCFA4092A8E8C6CCA1586E4F"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\build.PNG"
@@ -4877,12 +5377,32 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_51A629188C094E659DA3ECE789D9AF5A"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_51A97A948F3D4CFAB9B27E62EA85DE20"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F8.PNG"
-            "TargetName" = "8:F8.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F5.PNG"
+            "TargetName" = "8:F5.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_52E4AB78958D48C3802EFBD775111F5C"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F12.png"
+            "TargetName" = "8:F12.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -5021,6 +5541,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_557FAC177DFE45A8845154FA9D259F5E"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F4.PNG"
+            "TargetName" = "8:F4.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_57376DA70E882447FA98C422C99E73A8"
             {
             "AssemblyRegister" = "3:1"
@@ -5072,12 +5612,52 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5786B2DC74364E319BDCA8BB8DADAEF4"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F9.png"
+            "TargetName" = "8:F9.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_57C1AA62DE8E4C2D9B21833E98DDB0D5"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F13.png"
             "TargetName" = "8:F13.png"
             "Tag" = "8:"
             "Folder" = "8:_12F9E3D38994418B8E5F57DE5F97C1FF"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_57D789E4519C4A778DEFE70465FBB0D1"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F5.png"
+            "TargetName" = "8:F5.png"
+            "Tag" = "8:"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -5152,26 +5732,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5B30A59CD2704C05A81DD581B0B6361E"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F4.PNG"
-            "TargetName" = "8:F4.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5BA391679D1142D2B0C6CAD07B007BB8"
@@ -5307,6 +5867,46 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_60D4CAECCD59454E9A767383C3B063A3"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F12.png"
+            "TargetName" = "8:F12.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_616D8A80A2EC453B9F45DB940A3736A6"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F11.png"
+            "TargetName" = "8:F11.png"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_617EB77D6289AC34AF1657CBB64762AC"
             {
             "AssemblyRegister" = "3:1"
@@ -5338,12 +5938,32 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_6221DF151EB542D19BEB0F38496A1BB1"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_62712796095945B2A83BF43ABA1F2801"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F9.PNG"
-            "TargetName" = "8:F9.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F12.png"
+            "TargetName" = "8:F12.png"
             "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_63DCCFD5630048C8B2519E48E2C1CD79"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F6.png"
+            "TargetName" = "8:F6.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -5544,6 +6164,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_68A970956F024E1FA9060A3B8D9DF744"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F1.png"
+            "TargetName" = "8:F1.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_69305D1BA46A4B84A4440E036E9706C3"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F6.PNG"
@@ -5570,6 +6210,26 @@
             "TargetName" = "8:bt-play2.png"
             "Tag" = "8:"
             "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_69C74734A3664DF9A05239829AE80E6D"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F3.png"
+            "TargetName" = "8:F3.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -5655,6 +6315,46 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_707677A9F9834D99937CBF886EA61569"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F13.png"
+            "TargetName" = "8:F13.png"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7096C4523F6C4203913D2D239A25E84B"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F7.png"
+            "TargetName" = "8:F7.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_70AEB3DAA77E4CA8A18832BA48E5A72F"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F10.png"
@@ -5704,26 +6404,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_716B401EBD044F93A8B2386277C85D7E"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F12.png"
-            "TargetName" = "8:F12.png"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_728A9B4CEC1F0443ECA5CB2291A4F31D"
@@ -5921,6 +6601,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_79458679C3064EF29AC1695369E009CC"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F11.png"
+            "TargetName" = "8:F11.png"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_795197A636C5E2A27F4AAE98CD997CC5"
             {
             "AssemblyRegister" = "3:1"
@@ -5952,12 +6652,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7AA5B773C8594C12869E997C4EE19169"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7C7BF9BE204F49679A755CCDDA4DAD3D"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F6.PNG"
-            "TargetName" = "8:F6.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F1.PNG"
+            "TargetName" = "8:F1.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -6032,6 +6732,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7DC4CFBA4D8D4F72ABFC24A178A92832"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F7.PNG"
+            "TargetName" = "8:F7.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_7DD33A18FF26E25689A59FDB85FD363D"
@@ -6251,6 +6971,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_84A0C367F3C54B718BC703883D295F77"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F8.PNG"
+            "TargetName" = "8:F8.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8510A6C66AABC309635C88F7196913EB"
             {
             "AssemblyRegister" = "3:1"
@@ -6280,6 +7020,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8626506EF178464AA5B49BEE7F02F83D"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F7.PNG"
+            "TargetName" = "8:F7.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8698A1C9B50DD3CE965940D4063E7790"
@@ -6488,6 +7248,66 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8AA3B33ED13944C4A7717E1F083D15C5"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F5.png"
+            "TargetName" = "8:F5.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8C142B1B87BE4F7A94F062BC046B3890"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\Regular Orientation\\F4.PNG"
+            "TargetName" = "8:F4.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A16464ADFCAB4987B7829C4F15AD4BDA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_8C3505B495FF4410B363D065B755E447"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F2.PNG"
+            "TargetName" = "8:F2.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_8C660F9A92F977A0C92BE2ACA403F423"
             {
             "AssemblyRegister" = "3:1"
@@ -6643,52 +7463,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_90B16366E97E44E29A05C543BE48E722"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F8.PNG"
-            "TargetName" = "8:F8.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_91EED8BC233C40FEA6064E0821E3775F"
             {
             "SourcePath" = "8:..\\..\\..\\..\\Downloads\\ETCLogo.ico"
             "TargetName" = "8:ETCLogo.ico"
             "Tag" = "8:"
             "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_93C74F41C2794786B0E38C00C1396FDC"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F3.PNG"
-            "TargetName" = "8:F3.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -6940,26 +7720,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_978DF78672B142D589CC4BCC729A7DF0"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F2.PNG"
-            "TargetName" = "8:F2.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_97B1D56ECC5692FF8CC504CF5C5A76A0"
             {
             "AssemblyRegister" = "3:1"
@@ -7146,6 +7906,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_9BD57A741CB14238803C9499903A1AF4"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F9.PNG"
+            "TargetName" = "8:F9.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_9F489A94D0EEA54C94757451C85F1FB7"
             {
             "AssemblyRegister" = "3:1"
@@ -7239,6 +8019,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A3B27D5579364986A53AEC2FD640EA25"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\Regular Orientation\\F1.PNG"
+            "TargetName" = "8:F1.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A16464ADFCAB4987B7829C4F15AD4BDA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A4117C8867DE4384A9F0DCB12B2B0022"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\checkmarkmedium.png"
@@ -7288,6 +8088,46 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A52C4B87A8F94155867CB2E4F2BC3F3F"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F1.png"
+            "TargetName" = "8:F1.png"
+            "Tag" = "8:"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A5A82829649944F0A9947C11325314D1"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F3.PNG"
+            "TargetName" = "8:F3.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A5F90E446E1CBEDE791BF4FBB7F1B262"
@@ -7569,26 +8409,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AE717DBE8E6F47338E950828703CBBAA"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F8.PNG"
-            "TargetName" = "8:F8.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_AE74E60F4F23755D2445E40F4F2C539B"
             {
             "AssemblyRegister" = "3:1"
@@ -7618,6 +8438,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AE969A7CA3D34F69B06F90DAA3A9D3E3"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F5.png"
+            "TargetName" = "8:F5.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_AEA90E440D6E1183411E7B268B0836CC"
@@ -7651,10 +8491,30 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B113C5AAABC04BE894BEA9D6A242D758"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B2D83E2FA7E8406AB2C9A961C21182F2"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F5.PNG"
-            "TargetName" = "8:F5.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\Regular Orientation\\F3.PNG"
+            "TargetName" = "8:F3.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A16464ADFCAB4987B7829C4F15AD4BDA"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B4CD050DF67B4988AB95C965BD2CFF27"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F8.png"
+            "TargetName" = "8:F8.png"
             "Tag" = "8:"
             "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
             "Condition" = "8:"
@@ -7753,10 +8613,30 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B7F4DDD4B9E140D484F0CFC538D3A997"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B7075386EEAB4C4AA253304AE53BA196"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F6.PNG"
-            "TargetName" = "8:F6.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\F2.png"
+            "TargetName" = "8:F2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B7A11955D0AF46F49A27F145D9EC5D31"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F3.png"
+            "TargetName" = "8:F3.png"
             "Tag" = "8:"
             "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
             "Condition" = "8:"
@@ -7835,32 +8715,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B9BCC1F709EE42318491431EB9BD74B0"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BABE3C696DCE47F7B3E48EE11381FA94"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F1.PNG"
-            "TargetName" = "8:F1.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B9E7215633C54596BED6F8FB69369396"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F9.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F9.PNG"
             "TargetName" = "8:F9.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -7906,52 +8766,52 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BB88B59A7D544F2BBBFB108F02C1BCF3"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F3.PNG"
+            "TargetName" = "8:F3.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BBF82E4641C24B9899FC029A20B00442"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\F7.png"
+            "TargetName" = "8:F7.png"
+            "Tag" = "8:"
+            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BC169AEDBF3B46668766C157EDC4E737"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\galaxy.png"
             "TargetName" = "8:galaxy.png"
             "Tag" = "8:"
             "Folder" = "8:_D821523857AF4A2D9A60DEB5AEFB6EC8"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BC82DFFB866042229D39E83B9A5DC30A"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F6.PNG"
-            "TargetName" = "8:F6.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_BE65FA49FE4646D581D5A818881729B1"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\4Bolts_Flange_Torque_Display\\F4.PNG"
-            "TargetName" = "8:F4.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -8028,26 +8888,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C0CC556A3E3243C3A9AE1132A77E55D6"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F11.png"
-            "TargetName" = "8:F11.png"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C31C6F8B8C759409FF1BA41531934B6F"
             {
             "AssemblyRegister" = "3:1"
@@ -8110,6 +8950,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C351ADB979894E3D9489D6D55D5F7575"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F6.png"
+            "TargetName" = "8:F6.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C51D094D582E4EB6A151D136B993B1D8"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F4.PNG"
@@ -8161,6 +9021,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_C743A35A1F50448ABEB2D61A563033CE"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\F1.png"
+            "TargetName" = "8:F1.png"
+            "Tag" = "8:"
+            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_C9B8EF5DC721A3DFE62B418BF91A30C4"
             {
             "AssemblyRegister" = "3:1"
@@ -8192,12 +9072,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CA7A23F375134AF2BBE9CB91EA0D73F9"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CA03E08FA01740639461CE50DCFF59E9"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F5.PNG"
-            "TargetName" = "8:F5.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\F5.png"
+            "TargetName" = "8:F5.png"
             "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -8243,12 +9123,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CD2EE7ED8F5145FBB558E65A9484D78D"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_CD739033975946D989E100608F6ADA23"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F2.PNG"
-            "TargetName" = "8:F2.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F3.PNG"
+            "TargetName" = "8:F3.PNG"
             "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -8345,6 +9225,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D35F2E472DEA43AAA57D328F769981C7"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F8.PNG"
+            "TargetName" = "8:F8.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D51D5069D80FAADCAD06BD59E6D38365"
             {
             "AssemblyRegister" = "3:1"
@@ -8374,46 +9274,6 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D5AA0DFF79ED4E5D885CEA9C816D9863"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\4Bolts_Flange_Torque_Display\\F1.PNG"
-            "TargetName" = "8:F1.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D761482C0E084191B7434BB0D46BCB5B"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F1.PNG"
-            "TargetName" = "8:F1.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_D78C152DAACA5B7D1AB40E84F796C2A2"
@@ -8507,6 +9367,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D95EE4923923441680598F850DE8ABEF"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F11.png"
+            "TargetName" = "8:F11.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DAD01CC63BADDAFBABBB385C13F59469"
@@ -8633,26 +9513,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DEB726D754A64788ABC1131BFA99BFF2"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F10.png"
-            "TargetName" = "8:F10.png"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_DF04955AF1F5EA9791B6F0796B4118F3"
             {
             "AssemblyRegister" = "3:1"
@@ -8682,6 +9542,86 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_DF122D2AE6DA4CEE84F8C76576FE943E"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F2.png"
+            "TargetName" = "8:F2.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E08DBFDC4AA34366ADA9807DE45016EE"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F2.PNG"
+            "TargetName" = "8:F2.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E18F9FA53DC24A2EB7B0D194553AB57E"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F13.png"
+            "TargetName" = "8:F13.png"
+            "Tag" = "8:"
+            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E2CA63C38BF443928F345D5A7CEF79D4"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F2.PNG"
+            "TargetName" = "8:F2.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_E2E43291D5BF620CAE2E2048F60038B7"
@@ -8715,46 +9655,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E31CE41E2584419FB342C39B5174B7A2"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\8Bolts_Flange_Torque_Display\\F4.PNG"
-            "TargetName" = "8:F4.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_FACED5522FDE448A9620FB4A9ADC348C"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E37F0488B09F4E3F9989F7AA30514AE0"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\4Bolts_Flange_Torque_Display\\F5.PNG"
-            "TargetName" = "8:F5.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_E5C9B1305B520EF31FE7D09B769D153B"
             {
             "AssemblyRegister" = "3:1"
@@ -8784,6 +9684,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E68A4EF6C63C41A2BA2B65837BAFC963"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F6.PNG"
+            "TargetName" = "8:F6.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E794B87D7DC144D38D6DE2FD116013F6"
@@ -8837,12 +9757,32 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E961788AE60E4BCF8E4435250148DF32"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E824F700FAC049C9A901EEF759615D75"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\Default_Bolts_Flange_Torque_Display\\F4.PNG"
-            "TargetName" = "8:F4.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F3.png"
+            "TargetName" = "8:F3.png"
             "Tag" = "8:"
             "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_E98B2F5D87764DACA8A2B561BD06F26A"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\F4.png"
+            "TargetName" = "8:F4.png"
+            "Tag" = "8:"
+            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -8886,6 +9826,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EA7A03C42D1D433F8A827A6E451A96E9"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F7.png"
+            "TargetName" = "8:F7.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EAAAFEDE3DFB40669FACD085FD618BBF"
@@ -9032,6 +9992,26 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EE4AD1961B6A4F77A7F232608C5BE71E"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F9.PNG"
+            "TargetName" = "8:F9.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_EE7333D1631C4062B6F429AB7B248C3D"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\10Bolts_Flange_Torque_Display\\F11.png"
@@ -9154,26 +10134,6 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F26B933BC3984DC8B2E16F9556E2C856"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F7.PNG"
-            "TargetName" = "8:F7.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F2728A5DF52EA40A6A44E0003457BCD9"
             {
             "AssemblyRegister" = "3:1"
@@ -9203,6 +10163,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F2DA3EC305EF419CB40B0A54BC029008"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F13.png"
+            "TargetName" = "8:F13.png"
+            "Tag" = "8:"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F312AF11FD01F3DEA50A58D44C20AFCB"
@@ -9267,12 +10247,52 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F35D672AC4B04200B42F960A472FA61F"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\F3.png"
+            "TargetName" = "8:F3.png"
+            "Tag" = "8:"
+            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F36541C79DC949DE8596E8F5D8BCF08D"
             {
             "SourcePath" = "8:..\\DS7SqlCart\\Sequence\\DS7CartSequences.mdf"
             "TargetName" = "8:DS7CartSequences.mdf"
             "Tag" = "8:"
             "Folder" = "8:_2229379F8C0D4F099D67712CC541CDEC"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F4214BDA5A09438998B353A44214743A"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\4Bolts_Flange_Torque_Display\\Regular Orientation\\F5.PNG"
+            "TargetName" = "8:F5.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A16464ADFCAB4987B7829C4F15AD4BDA"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -9316,6 +10336,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F52122055E75434995B6D72A92793D33"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\Regular Orientation\\F4.PNG"
+            "TargetName" = "8:F4.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_A5BFDEA7EACE40648E92E444EB2232F5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_F5356C5DF4AC7C3945FA42FDE85B953B"
@@ -9378,6 +10418,26 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F5FA63D13E294220927A719244F3185F"
+            {
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\8Bolts_Flange_Torque_Display\\Regular Orientation\\F5.PNG"
+            "TargetName" = "8:F5.PNG"
+            "Tag" = "8:"
+            "Folder" = "8:_BAFC3F53B3744F3285558394D82CB30A"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_F694368F0B1B4E20BC494CA9A5B670DE"
@@ -9586,32 +10646,12 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FC3CFC1E487646DAADDA1B4F7226CABA"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FDFFE6915B2D46B9AE191115BBC5A3A1"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\4Bolts_Flange_Torque_Display\\F2.PNG"
-            "TargetName" = "8:F2.PNG"
+            "SourcePath" = "8:C:\\ProgramData\\DS7Cart\\Images\\12Bolts_Flange_Torque_Display\\F4.png"
+            "TargetName" = "8:F4.png"
             "Tag" = "8:"
-            "Folder" = "8:_EA8F95DBA1FB4D5A9544308817AE3F62"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_FE910EA13CF0417F8A66F47FB4DE98D9"
-            {
-            "SourcePath" = "8:..\\DS7SqlCart\\Images\\Flange Images\\12Bolts_Flange_Torque_Display\\F1.PNG"
-            "TargetName" = "8:F1.PNG"
-            "Tag" = "8:"
-            "Folder" = "8:_DF336C48892B440E8E67131387E7A75D"
+            "Folder" = "8:_628894B8B53E434397FA107C4E797C6B"
             "Condition" = "8:"
             "Transitive" = "11:FALSE"
             "Vital" = "11:TRUE"
@@ -9736,6 +10776,17 @@
                             "Property" = "8:_F71379D4872B4CA885DDB2FDB9766CE6"
                                 "Folders"
                                 {
+                                    "{9EF0B969-E518-4E46-987F-47570745A589}:_A5BFDEA7EACE40648E92E444EB2232F5"
+                                    {
+                                    "Name" = "8:Regular Orientation"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "Condition" = "8:"
+                                    "Transitive" = "11:FALSE"
+                                    "Property" = "8:_D3BEF8020F574775A72B07F48CB7D3A5"
+                                        "Folders"
+                                        {
+                                        }
+                                    }
                                 }
                             }
                             "{9EF0B969-E518-4E46-987F-47570745A589}:_DF336C48892B440E8E67131387E7A75D"
@@ -9747,6 +10798,17 @@
                             "Property" = "8:_A5BD583DE7B74706A7D852F63F443B47"
                                 "Folders"
                                 {
+                                    "{9EF0B969-E518-4E46-987F-47570745A589}:_0CBDBA23A2A24699BFB43CE3E2383BD1"
+                                    {
+                                    "Name" = "8:Regular Orientation"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "Condition" = "8:"
+                                    "Transitive" = "11:FALSE"
+                                    "Property" = "8:_D1BED04738AB46D5A841112A45969526"
+                                        "Folders"
+                                        {
+                                        }
+                                    }
                                 }
                             }
                             "{9EF0B969-E518-4E46-987F-47570745A589}:_EA8F95DBA1FB4D5A9544308817AE3F62"
@@ -9758,6 +10820,17 @@
                             "Property" = "8:_D3905F80EDBD4AB488F4D5161F812504"
                                 "Folders"
                                 {
+                                    "{9EF0B969-E518-4E46-987F-47570745A589}:_A16464ADFCAB4987B7829C4F15AD4BDA"
+                                    {
+                                    "Name" = "8:Regular Orientation"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "Condition" = "8:"
+                                    "Transitive" = "11:FALSE"
+                                    "Property" = "8:_C1FEF7F49C614A4D9B4B4C9864ADD695"
+                                        "Folders"
+                                        {
+                                        }
+                                    }
                                 }
                             }
                             "{9EF0B969-E518-4E46-987F-47570745A589}:_FACED5522FDE448A9620FB4A9ADC348C"
@@ -9769,6 +10842,17 @@
                             "Property" = "8:_96ACE818F3F5433EB44E4FA4944F729A"
                                 "Folders"
                                 {
+                                    "{9EF0B969-E518-4E46-987F-47570745A589}:_BAFC3F53B3744F3285558394D82CB30A"
+                                    {
+                                    "Name" = "8:Regular Orientation"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "Condition" = "8:"
+                                    "Transitive" = "11:FALSE"
+                                    "Property" = "8:_F86CEF2578C943A1888AF3DE769613EB"
+                                        "Folders"
+                                        {
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -10499,7 +11583,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_9730504B885747D28294A9566CDDEA03"
             {
-            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Debug\\FBCart.exe"
+            "SourcePath" = "8:..\\DS7SqlCart\\obj\\Release\\FBCart.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"
@@ -10527,7 +11611,7 @@
             }
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D0D77C3DD3FA48ED834AA57A489AFC68"
             {
-            "SourcePath" = "8:..\\x64\\Debug\\XSoftOpen.dll"
+            "SourcePath" = "8:..\\x64\\Release\\XSoftOpen.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1D6A2CB28F5D4AFA840BE9972A9FFB21"

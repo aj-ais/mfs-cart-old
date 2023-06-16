@@ -58,7 +58,6 @@ namespace DS7TrqCartWpf
 
             rundownsTable = App.RunSeqModel.RundownsTable;
             DataContext = App.RunSeqModel;
-            buildingLabel = App.RunSeqCtrl.cmbProgram.Text;
             category4Label = App.RunSeqCtrl.cmbAssemblyStations.Text;
         }
 
@@ -108,7 +107,7 @@ namespace DS7TrqCartWpf
             ws.Cells("A2").Value = "Project / Building";
             rngTitle.Style.Font.Bold = true;
 
-            ws.Cells("B2").Value = cmbProgram.Text;
+            ws.Cells("B2").Value = App.RunSeqCtrl.CurrBuild;
             rngTitle = ws.Range("B2");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 

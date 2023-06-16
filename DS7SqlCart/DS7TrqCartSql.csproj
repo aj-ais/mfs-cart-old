@@ -183,7 +183,9 @@
       <DependentUpon>DS7CartSequences.dbml</DependentUpon>
     </Compile>
     <Compile Include="Ds7Delegates.cs" />
-    <Compile Include="fAdo.cs" />
+    <Compile Include="fAdo.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="fAdo.designer.cs">
       <DependentUpon>fAdo.cs</DependentUpon>
     </Compile>
