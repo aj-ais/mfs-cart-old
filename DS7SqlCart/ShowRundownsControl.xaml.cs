@@ -311,33 +311,36 @@ namespace DS7TrqCartWpf
 
             if (electricalTable != null)
             {
-                for (int i = 1; i < App.RunSeqCtrl.Steps.Length; i++)
+                for (short i = 1; i < App.RunSeqCtrl.Steps.Length; i++)
                 {
                     var step = App.RunSeqCtrl.Steps[i];
-                    int numberOfFastenersForStep = step.nFastenersReqd;
-                    DataTable filteredElectricalTable = GetFilteredElectricalTable(category4Label, step, numberOfFastenersForStep);
-
-                    // Create a new DataTable with the desired schema
-                    DataTable filteredElectricalTableWithSchema = new DataTable();
-                    foreach (DataColumn column in combinedTable.Columns)
+                    short numberOfFastenersForStep = step.nFastenersReqd;
+                    for (short j = 1; j <= numberOfFastenersForStep; j++)
                     {
-                        string columnName = column.ColumnName;
-                        Type columnType = column.DataType;
-                        filteredElectricalTableWithSchema.Columns.Add(columnName, columnType);
-                    }
+                        DataTable filteredElectricalTable = GetFilteredElectricalTable(category4Label, step, j);
 
-                    // Copy the data from filteredElectricalTable to the new table
-                    foreach (DataRow row in filteredElectricalTable.Rows)
-                    {
-                        DataRow newRow = filteredElectricalTableWithSchema.Rows.Add();
-                        foreach (DataColumn column in filteredElectricalTable.Columns)
+                        // Create a new DataTable with the desired schema
+                        DataTable filteredElectricalTableWithSchema = new DataTable();
+                        foreach (DataColumn column in combinedTable.Columns)
                         {
-                            newRow[column.ColumnName] = row[column.ColumnName];
+                            string columnName = column.ColumnName;
+                            Type columnType = column.DataType;
+                            filteredElectricalTableWithSchema.Columns.Add(columnName, columnType);
                         }
-                    }
 
-                    // Merge the tables
-                    combinedTable.Merge(filteredElectricalTableWithSchema);
+                        // Copy the data from filteredElectricalTable to the new table
+                        foreach (DataRow row in filteredElectricalTable.Rows)
+                        {
+                            DataRow newRow = filteredElectricalTableWithSchema.Rows.Add();
+                            foreach (DataColumn column in filteredElectricalTable.Columns)
+                            {
+                                newRow[column.ColumnName] = row[column.ColumnName];
+                            }
+                        }
+
+                        // Merge the tables
+                        combinedTable.Merge(filteredElectricalTableWithSchema);
+                    }
                 }
 
                 // Remove rows with empty or null SeqId values
@@ -456,11 +459,11 @@ namespace DS7TrqCartWpf
                                          MessageBoxImage.Warning);
             }
         }
-        private DataTable GetFilteredElectricalTable(string category4Label, StepInfoType aStep, int defaultFastenerNumber)
+        private DataTable GetFilteredElectricalTable(string category4Label, StepInfoType aStep, short defaultFastenerNumber)
         {
             DateTime defaultTimestamp = DateTime.Today;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
-            int defaultStepNumber = aStep.Step_;
+            short defaultStepNumber = (short)aStep.Step_;
             bool defaultGood = false;
 
             DataTable filteredElectricalTable = new DataTable();
@@ -471,71 +474,99 @@ namespace DS7TrqCartWpf
             filteredElectricalTable.Columns.Add("Timestamp", typeof(DateTime));
             filteredElectricalTable.Columns.Add("Good", typeof(bool));
 
-            var openRecordsQuery = from rundown in electricalTable.AsEnumerable()
-                                   where rundown.Field<string>("Category4Label") == category4Label
-                                   group rundown by new RundownInfo
-                                   {
-                                       SeqId = rundown.Field<int?>("SeqId"),
-                                       StepNumber = rundown.Field<int?>("Step#"),
-                                       FastenerNum = rundown.Field<int?>("FastenerNum"),
-                                       Good = rundown.Field<bool?>("Good")
-                                   } into g
-                                   orderby
-                                   g.Key.SeqId,
-                                   g.Key.StepNumber,
-                                   g.Key.FastenerNum
-                                   select new RundownInfo
-                                   {
-                                       RundownId = (int?)g.Max(p => p.Field<int?>("RundownId")) ?? 0,
-                                       SeqId = g.Key.SeqId ?? defaultSequenceId,
-                                       StepNumber = g.Key.StepNumber ?? defaultStepNumber,
-                                       FastenerNum = g.Key.FastenerNum ?? defaultFastenerNumber,
-                                       Timestamp = (DateTime?)g.Max(p => p.Field<DateTime?>("Timestamp")),
-                                       Good = g.Key.Good ?? defaultGood
-                                   };
-
-            var missingFastenersQuery = from num in Enumerable.Range(1, aStep.nFastenersReqd)
-                                        select new RundownInfo
-                                        {
-                                            RundownId = 0,
-                                            SeqId = defaultSequenceId,
-                                            StepNumber = defaultStepNumber,
-                                            FastenerNum = defaultFastenerNumber,
-                                            Timestamp = DateTime.Today,
-                                            Good = false
-                                        } into missingFastener
-                                        orderby missingFastener.SeqId,
-                                        missingFastener.StepNumber,
-                                        missingFastener.FastenerNum
-                                        select missingFastener;
-
-            var revisedQuery = openRecordsQuery
-                .Concat(missingFastenersQuery.Where(mf => !openRecordsQuery.Any(or => or.FastenerNum == mf.FastenerNum)))
-                .OrderBy(rundown => rundown.SeqId)
-                .ThenBy(rundown => rundown.StepNumber)
-                .ThenBy(rundown => rundown.FastenerNum)
-                .Select(rundown => new
-                {
-                    RundownId = rundown.RundownId,
-                    SeqId = rundown.SeqId,
-                    StepNumber = rundown.StepNumber,
-                    FastenerNum = rundown.FastenerNum,
-                    Timestamp = rundown.Timestamp,
-                    Good = rundown.Good
-                });
-
-            var finalQuery = revisedQuery.ToList();
-
-            foreach (var rundownRow in finalQuery)
+            try
             {
-                filteredElectricalTable.Rows.Add(
-                    rundownRow.RundownId,
-                    rundownRow.SeqId,
-                    rundownRow.StepNumber,
-                    rundownRow.FastenerNum,
-                    rundownRow.Timestamp,
-                    rundownRow.Good
-                );
+                var fastenerRundownRecordsQuery = from rundown in electricalTable.AsEnumerable()
+                                       where rundown.Field<string>("Category4Label") == category4Label
+                                       && rundown.Field<int?>("SeqId") == defaultSequenceId
+                                       && rundown.Field<short?>("Step#") == defaultStepNumber
+                                       && rundown.Field<short?>("FastenerNum") == defaultFastenerNumber
+                                       group rundown by new RundownInfo
+                                       {
+                                           SeqId = rundown.Field<int?>("SeqId"),
+                                           StepNumber = rundown.Field<short?>("Step#"),
+                                           FastenerNum = rundown.Field<short?>("FastenerNum"),
+                                           Good = rundown.Field<bool>("Good")
+                                       } into g
+                                       orderby g.Key.SeqId,
+                                       g.Key.StepNumber,
+                                       g.Key.FastenerNum
+                                       select new RundownInfo
+                                       {
+                                           RundownId = (int?)g.Max(p => p.Field<int?>("RundownId")) ?? 0,
+                                           SeqId = g.Key.SeqId ?? defaultSequenceId,
+                                           StepNumber = g.Key.StepNumber ?? defaultStepNumber,
+                                           FastenerNum = g.Key.FastenerNum ?? defaultFastenerNumber,
+                                           Timestamp = (DateTime?)g.Max(p => p.Field<DateTime?>("Timestamp")),
+                                           Good = defaultGood
+                                       };
+
+                var openRecordForFastenerQuery = from num in Enumerable.Range(defaultFastenerNumber, 1)
+                                            select new RundownInfo
+                                            {
+                                                RundownId = 0,
+                                                SeqId = defaultSequenceId,
+                                                StepNumber = defaultStepNumber,
+                                                FastenerNum = defaultFastenerNumber,
+                                                Timestamp = DateTime.Today,
+                                                Good = false
+                                            } into missingFastener
+                                            orderby missingFastener.SeqId,
+                                            missingFastener.StepNumber,
+                                            missingFastener.FastenerNum
+                                            select missingFastener;
+
+                var revisedQuery = fastenerRundownRecordsQuery
+                    .Concat(openRecordForFastenerQuery.Where(mf => !fastenerRundownRecordsQuery.Any(or => or.FastenerNum == mf.FastenerNum)))
+                    .OrderBy(rundown => rundown.SeqId)
+                    .ThenBy(rundown => rundown.StepNumber)
+                    .ThenBy(rundown => rundown.FastenerNum)
+                    .Select(rundown => new
+                    {
+                        RundownId = rundown.RundownId,
+                        SeqId = rundown.SeqId,
+                        StepNumber = rundown.StepNumber,
+                        FastenerNum = rundown.FastenerNum,
+                        Timestamp = rundown.Timestamp,
+                        Good = rundown.Good
+                    });
+
+                var finalQuery = fastenerRundownRecordsQuery
+                .OrderByDescending(rundown => rundown.Timestamp)
+                .Take(1)
+                .ToList();
+
+                var defaultRecords = openRecordForFastenerQuery.ToList();
+                var remainingCount = 1 - finalQuery.Count;
+
+                for (int i = 0; i < remainingCount; i++)
+                {
+                    if (i < fastenerRundownRecordsQuery.Count() && fastenerRundownRecordsQuery.ElementAt(i).Timestamp > finalQuery.Max(rundown => rundown.Timestamp))
+                    {
+                        finalQuery.Add(fastenerRundownRecordsQuery.ElementAt(i));
+                    }
+                    else
+                    {
+                        finalQuery.Add(defaultRecords.ElementAt(i));
+                    }
+                }
+
+                foreach (var rundownRow in finalQuery)
+                {
+                    filteredElectricalTable.Rows.Add(
+                        rundownRow.RundownId,
+                        rundownRow.SeqId,
+                        rundownRow.StepNumber,
+                        rundownRow.FastenerNum,
+                        rundownRow.Timestamp,
+                        rundownRow.Good
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle the exception (e.g., log it, display an error message)
+                Console.WriteLine($"An error occurred: {ex.Message}");
             }
 
             return filteredElectricalTable;
@@ -546,10 +577,10 @@ namespace DS7TrqCartWpf
         {
             public int RundownId { get; set; }
             public int? SeqId { get; set; }
-            public int? StepNumber { get; set; }
-            public int? FastenerNum { get; set; }
+            public short? StepNumber { get; set; }
+            public short? FastenerNum { get; set; }
             public DateTime? Timestamp { get; set; }
-            public bool? Good { get; set; }
+            public bool Good { get; set; }
         }
 
 
