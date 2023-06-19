@@ -311,12 +311,11 @@ namespace DS7TrqCartWpf
 
             if (electricalTable != null)
             {
-                DateTime today = DateTime.Today;
-
                 for (int i = 1; i < App.RunSeqCtrl.Steps.Length; i++)
                 {
-                    int numberOfFastenersForStep = App.RunSeqCtrl.Steps[i].nFastenersReqd;
-                    DataTable filteredElectricalTable = GetFilteredElectricalTable(category4Label, numberOfFastenersForStep);
+                    var step = App.RunSeqCtrl.Steps[i];
+                    int numberOfFastenersForStep = step.nFastenersReqd;
+                    DataTable filteredElectricalTable = GetFilteredElectricalTable(category4Label, step, numberOfFastenersForStep);
 
                     // Create a new DataTable with the desired schema
                     DataTable filteredElectricalTableWithSchema = new DataTable();
@@ -457,9 +456,13 @@ namespace DS7TrqCartWpf
                                          MessageBoxImage.Warning);
             }
         }
-
-        private DataTable GetFilteredElectricalTable(string category4Label, int numberOfFasteners)
+        private DataTable GetFilteredElectricalTable(string category4Label, StepInfoType aStep, int defaultFastenerNumber)
         {
+            DateTime defaultTimestamp = DateTime.Today;
+            int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
+            int defaultStepNumber = aStep.Step_;
+            bool defaultGood = false;
+
             DataTable filteredElectricalTable = new DataTable();
             filteredElectricalTable.Columns.Add("RundownId", typeof(int));
             filteredElectricalTable.Columns.Add("SeqId", typeof(int));
@@ -470,40 +473,36 @@ namespace DS7TrqCartWpf
 
             var openRecordsQuery = from rundown in electricalTable.AsEnumerable()
                                    where rundown.Field<string>("Category4Label") == category4Label
-                                   group rundown by new
+                                   group rundown by new RundownInfo
                                    {
                                        SeqId = rundown.Field<int?>("SeqId"),
-                                       StepNumber = rundown.Field<short?>("Step#"),
-                                       FastenerNum = rundown.Field<short?>("FastenerNum"),
-                                       Good = rundown.Field<bool>("Good")
+                                       StepNumber = rundown.Field<int?>("Step#"),
+                                       FastenerNum = rundown.Field<int?>("FastenerNum"),
+                                       Good = rundown.Field<bool?>("Good")
                                    } into g
                                    orderby
                                    g.Key.SeqId,
                                    g.Key.StepNumber,
                                    g.Key.FastenerNum
-                                   select new
+                                   select new RundownInfo
                                    {
                                        RundownId = (int?)g.Max(p => p.Field<int?>("RundownId")) ?? 0,
-                                       SeqId = g.Key.SeqId,
-                                       StepNumber = g.Key.StepNumber,
-                                       FastenerNum = g.Key.FastenerNum,
+                                       SeqId = g.Key.SeqId ?? defaultSequenceId,
+                                       StepNumber = g.Key.StepNumber ?? defaultStepNumber,
+                                       FastenerNum = g.Key.FastenerNum ?? defaultFastenerNumber,
                                        Timestamp = (DateTime?)g.Max(p => p.Field<DateTime?>("Timestamp")),
-                                       Good = g.Key.Good
+                                       Good = g.Key.Good ?? defaultGood
                                    };
 
-            var missingFastenersQuery = from num in Enumerable.Range(1, numberOfFasteners)
-                                        let existingFasteners = from rundown in openRecordsQuery
-                                                                where rundown.SeqId == num && rundown.StepNumber == num
-                                                                select rundown
-                                        let rundown = existingFasteners.FirstOrDefault()
-                                        select new
+            var missingFastenersQuery = from num in Enumerable.Range(1, aStep.nFastenersReqd)
+                                        select new RundownInfo
                                         {
-                                            RundownId = rundown?.RundownId ?? 0,
-                                            SeqId = num,
-                                            StepNumber = num,
-                                            FastenerNum = num,
-                                            Timestamp = rundown?.Timestamp ?? DateTime.Today,
-                                            Good = rundown?.Good ?? false
+                                            RundownId = 0,
+                                            SeqId = defaultSequenceId,
+                                            StepNumber = defaultStepNumber,
+                                            FastenerNum = defaultFastenerNumber,
+                                            Timestamp = DateTime.Today,
+                                            Good = false
                                         } into missingFastener
                                         orderby missingFastener.SeqId,
                                         missingFastener.StepNumber,
@@ -511,19 +510,19 @@ namespace DS7TrqCartWpf
                                         select missingFastener;
 
             var revisedQuery = openRecordsQuery
-                                .Concat(Enumerable.Empty<dynamic>().AsQueryable().Union(missingFastenersQuery))
-                                .OrderBy(rundown => rundown.SeqId)
-                                .ThenBy(rundown => rundown.StepNumber)
-                                .ThenBy(rundown => rundown.FastenerNum)
-                                .Select(rundown => new
-                                {
-                                    RundownId = rundown.RundownId,
-                                    SeqId = rundown.SeqId,
-                                    StepNumber = rundown.StepNumber,
-                                    FastenerNum = rundown.FastenerNum,
-                                    Timestamp = rundown.Timestamp,
-                                    Good = rundown.Good
-                                });
+                .Concat(missingFastenersQuery.Where(mf => !openRecordsQuery.Any(or => or.FastenerNum == mf.FastenerNum)))
+                .OrderBy(rundown => rundown.SeqId)
+                .ThenBy(rundown => rundown.StepNumber)
+                .ThenBy(rundown => rundown.FastenerNum)
+                .Select(rundown => new
+                {
+                    RundownId = rundown.RundownId,
+                    SeqId = rundown.SeqId,
+                    StepNumber = rundown.StepNumber,
+                    FastenerNum = rundown.FastenerNum,
+                    Timestamp = rundown.Timestamp,
+                    Good = rundown.Good
+                });
 
             var finalQuery = revisedQuery.ToList();
 
@@ -541,6 +540,18 @@ namespace DS7TrqCartWpf
 
             return filteredElectricalTable;
         }
+
+        // Custom class representing the rundown information
+        public class RundownInfo
+        {
+            public int RundownId { get; set; }
+            public int? SeqId { get; set; }
+            public int? StepNumber { get; set; }
+            public int? FastenerNum { get; set; }
+            public DateTime? Timestamp { get; set; }
+            public bool? Good { get; set; }
+        }
+
 
         private void DisplayErrorMessage(ref string Msg)
         {
