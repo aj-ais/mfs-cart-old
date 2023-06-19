@@ -302,107 +302,108 @@ namespace DS7TrqCartWpf
 
             DataTable mechanicalTableToExport = null;
 
+            DataTable combinedTable = new DataTable();
+            combinedTable.Columns.Add("RundownId");
+            combinedTable.Columns.Add("SeqId");
+            combinedTable.Columns.Add("Step#");
+            combinedTable.Columns.Add("FastenerNum");
+            combinedTable.Columns.Add("Timestamp");
+            combinedTable.Columns.Add("Good");
+
             bool addedMechanicalRows = false;
 
             if (mechanicalTable != null)
             {
-                var filteredMechanicalTableQuery =
-                    from rundown in mechanicalTable.AsEnumerable()
-                    where rundown.Field<bool>("Good") == true 
-                    && rundown.Field<string>("Description").Contains("FinalTrq.")
-                    && rundown.Field<string>("Category4Label") == category4Label
+                DateTime today = DateTime.Today;
 
-                    group rundown by new
-                    {
-                        SeqId = rundown.Field<int?>("SeqId"),
-                        StepNumber = rundown.Field<short?>("Step#"),
-                        FastenerNum = rundown.Field<short?>("FastenerNum"),
-                        Good = rundown.Field<bool>("Good")
-                    } into g
-                    orderby
-                    g.Key.SeqId,
-                    g.Key.StepNumber,
-                    g.Key.FastenerNum
-                    select new
-                    {
-                        RundownId = (int?)g.Max(p => p.Field<int>("RundownId")),
-                        SeqId = g.Key.SeqId,
-                        StepNumber = g.Key.StepNumber,
-                        FastenerNum = g.Key.FastenerNum,
-                        Timestamp = (DateTime?)g.Max(p => p.Field<DateTime>("Timestamp")),
-                        Good = g.Key.Good
-                    };
-
-                if (filteredMechanicalTableQuery.Count() > 0)
+                for (int i = 1; i < App.RunSeqCtrl.Steps.Length; i++)
                 {
-                    DataTable filteredMechanicalTable = new DataTable();
-                    filteredMechanicalTable.Columns.Add("RundownId");
-                    filteredMechanicalTable.Columns.Add("SeqId");
-                    filteredMechanicalTable.Columns.Add("Step#");
-                    filteredMechanicalTable.Columns.Add("FastenerNum");
-                    filteredMechanicalTable.Columns.Add("Timestamp");
-                    filteredMechanicalTable.Columns.Add("Good");
-                    foreach (var rundownRow in filteredMechanicalTableQuery)
+                    int numberOfFastenersForStep = App.RunSeqCtrl.Steps[i].nFastenersReqd;
+                    DataTable filteredMechanicalTable = GetFilteredMechanicalTable(category4Label, numberOfFastenersForStep);
+
+                    // Create a new DataTable with the desired schema
+                    DataTable filteredMechanicalTableWithSchema = new DataTable();
+                    foreach (DataColumn column in combinedTable.Columns)
                     {
-                        filteredMechanicalTable.Rows.Add(
-                            rundownRow.RundownId,
-                            rundownRow.SeqId,
-                            rundownRow.StepNumber,
-                            rundownRow.FastenerNum,
-                            rundownRow.Timestamp,
-                            rundownRow.Good
-                        );
+                        string columnName = column.ColumnName;
+                        Type columnType = column.DataType;
+                        filteredMechanicalTableWithSchema.Columns.Add(columnName, columnType);
                     }
 
-                    var mechanicalTableQuery =
-                        from rundown in mechanicalTable.AsEnumerable()
-                        join filteredRundown in filteredMechanicalTable.AsEnumerable() on new { RundownId = Convert.ToInt32(rundown.Field<int>("RundownId")) } equals new { RundownId = Convert.ToInt32(filteredRundown.ItemArray[0]) }
-                        orderby rundown.Field<int?>("SeqId"), rundown.Field<short?>("Step#"), rundown.Field<short?>("FastenerNum")
-                        select new
+                    // Copy the data from filteredMechanicalTable to the new table
+                    foreach (DataRow row in filteredMechanicalTable.Rows)
+                    {
+                        DataRow newRow = filteredMechanicalTableWithSchema.Rows.Add();
+                        foreach (DataColumn column in filteredMechanicalTable.Columns)
                         {
-                            RundownId = rundown.Field<int>("RundownId"),
-                            SeqId = rundown.Field<int?>("SeqId"),
-                            StepNumber = rundown.Field<short?>("Step#"),
-                            StepID = rundown.Field<int?>("StepID"),
-                            FastenerNum = rundown.Field<short?>("FastenerNum"),
-                            Barcode = rundown.Field<string>("Barcode"),
-                            Category4Label = rundown.Field<string>("Category4Label"),
-                            Description = rundown.Field<string>("Description"),
-                            Timestamp = rundown.Field<DateTime?>("Timestamp"),
-                            CycleCount = rundown.Field<int?>("CycleCount"),
-                            IsRerun = rundown.Field<bool>("IsRerun"),
-                            PeakTorque = rundown.Field<double?>("PeakTorque"),
-                            FinalAngle = rundown.Field<double?>("FinalAngle"),
-                            Good = rundown.Field<bool>("Good"),
-                            YieldPointTorque = rundown.Field<double?>("YieldPointTorque"),
-                            YieldPointAngle = rundown.Field<double?>("YieldPointAngle"),
-                            SelfTapTorque = rundown.Field<double?>("SelfTapTorque"),
-                            StopAngle = rundown.Field<double?>("StopAngle"),
-                            GraphFile = rundown.Field<string>("GraphFile"),
-                            ToolSerialNum = rundown.Field<string>("ToolSerialNum"),
-                            ToolModelNum = rundown.Field<string>("ToolModelNum"),
-                            TorqueUnits = rundown.Field<string>("TorqueUnits"),
-                            TorqueSpec = rundown.Field<double?>("TorqueSpec"),
-                            TargetTorque = rundown.Field<double?>("TargetTorque"),
-                            HighTqLim = rundown.Field<double?>("HighTqLim"),
-                            LowTqLim = rundown.Field<double?>("LowTqLim"),
-                            ThresholdTk = rundown.Field<double?>("ThresholdTk"),
-                            CtlRefTq = rundown.Field<double?>("CtlRefTq"),
-                            DownShiftTk = rundown.Field<double?>("DownShiftTk"),
-                            DownShiftSpd = rundown.Field<short?>("DownShiftSpd"),
-                            RunDownSpd = rundown.Field<short?>("RunDownSpd"),
-                            TorqueFilter = rundown.Field<short?>("Torque Filter"),
-                            AngleEnable = rundown.Field<bool?>("AngleEnable"),
-                            TargetAng = rundown.Field<short?>("TargetAng"),
-                            Ang_H = rundown.Field<short?>("Ang_H"),
-                            Ang_L = rundown.Field<short?>("Ang_L"),
-                            PreFasThres = rundown.Field<double?>("PreFasThres"),
-                            YieldTurnAngle = rundown.Field<short?>("YieldTurnAngle"),
-                            YieldDurationAngle = rundown.Field<short?>("YieldDurationAngle"),
-                            YieldRatio = rundown.Field<double?>("YieldRatio"),
-                            YieldSampleFreq = rundown.Field<short?>("YieldSampleFreq"),
-                            YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
-                        };
+                            newRow[column.ColumnName] = row[column.ColumnName];
+                        }
+                    }
+
+                    // Merge the tables
+                    combinedTable.Merge(filteredMechanicalTableWithSchema);
+                }
+
+                // Remove rows with empty or null SeqId values
+                combinedTable = combinedTable.AsEnumerable()
+                    .Where(row => !row.IsNull("SeqId") && !string.IsNullOrEmpty(row["SeqId"].ToString()))
+                    .CopyToDataTable();
+
+                DataView sortedView = combinedTable.DefaultView;
+                sortedView.Sort = "SeqId, [Step#], FastenerNum";
+                DataTable sortedTable = sortedView.ToTable();
+
+                var mechanicalTableQuery = from rundown in mechanicalTable.AsEnumerable()
+                                           join filteredRundown in sortedTable.AsEnumerable()
+                                               on rundown.Field<int>("RundownId") equals Convert.ToInt32(filteredRundown.ItemArray[0])
+                                           orderby rundown.Field<int?>("SeqId"),
+                                                   rundown.Field<short?>("Step#"),
+                                                   rundown.Field<short?>("FastenerNum")
+                                           select new
+                                           {
+                                               RundownId = rundown.Field<int>("RundownId"),
+                                               SeqId = rundown.Field<int?>("SeqId"),
+                                               StepNumber = rundown.Field<short?>("Step#"),
+                                               StepID = rundown.Field<int?>("StepID"),
+                                               FastenerNum = rundown.Field<short?>("FastenerNum"),
+                                               Barcode = rundown.Field<string>("Barcode"),
+                                               Category4Label = rundown.Field<string>("Category4Label"),
+                                               Description = rundown.Field<string>("Description"),
+                                               Timestamp = rundown.Field<DateTime?>("Timestamp"),
+                                               CycleCount = rundown.Field<int?>("CycleCount"),
+                                               IsRerun = rundown.Field<bool>("IsRerun"),
+                                               PeakTorque = rundown.Field<double?>("PeakTorque"),
+                                               FinalAngle = rundown.Field<double?>("FinalAngle"),
+                                               Good = rundown.Field<bool>("Good"),
+                                               YieldPointTorque = rundown.Field<double?>("YieldPointTorque"),
+                                               YieldPointAngle = rundown.Field<double?>("YieldPointAngle"),
+                                               SelfTapTorque = rundown.Field<double?>("SelfTapTorque"),
+                                               StopAngle = rundown.Field<double?>("StopAngle"),
+                                               GraphFile = rundown.Field<string>("GraphFile"),
+                                               ToolSerialNum = rundown.Field<string>("ToolSerialNum"),
+                                               ToolModelNum = rundown.Field<string>("ToolModelNum"),
+                                               TorqueUnits = rundown.Field<string>("TorqueUnits"),
+                                               TorqueSpec = rundown.Field<double?>("TorqueSpec"),
+                                               TargetTorque = rundown.Field<double?>("TargetTorque"),
+                                               HighTqLim = rundown.Field<double?>("HighTqLim"),
+                                               LowTqLim = rundown.Field<double?>("LowTqLim"),
+                                               ThresholdTk = rundown.Field<double?>("ThresholdTk"),
+                                               CtlRefTq = rundown.Field<double?>("CtlRefTq"),
+                                               DownShiftTk = rundown.Field<double?>("DownShiftTk"),
+                                               DownShiftSpd = rundown.Field<short?>("DownShiftSpd"),
+                                               RunDownSpd = rundown.Field<short?>("RunDownSpd"),
+                                               TorqueFilter = rundown.Field<short?>("Torque Filter"),
+                                               AngleEnable = rundown.Field<bool?>("AngleEnable"),
+                                               TargetAng = rundown.Field<short?>("TargetAng"),
+                                               Ang_H = rundown.Field<short?>("Ang_H"),
+                                               Ang_L = rundown.Field<short?>("Ang_L"),
+                                               PreFasThres = rundown.Field<double?>("PreFasThres"),
+                                               YieldTurnAngle = rundown.Field<short?>("YieldTurnAngle"),
+                                               YieldDurationAngle = rundown.Field<short?>("YieldDurationAngle"),
+                                               YieldRatio = rundown.Field<double?>("YieldRatio"),
+                                               YieldSampleFreq = rundown.Field<short?>("YieldSampleFreq"),
+                                               YieldSampleCt = rundown.Field<double?>("YieldSampleCt")
+                                           };
 
                     if (mechanicalTableQuery.Count() > 0)
                     {
@@ -425,10 +426,10 @@ namespace DS7TrqCartWpf
                                 rundownRow.FastenerNum,
                                 rundownRow.Barcode,
                                 rundownRow.Description,
-                                rundownRow.Timestamp,
+                                rundownRow.Timestamp ?? DateTime.MinValue,
                                 Math.Round(rundownRow.PeakTorque ?? 0, 2),
                                 rundownRow.FinalAngle,
-                                rundownRow.Good ? "Pass" : "Fail",
+                                rundownRow.Good ? "Pass" : "Open",
                                 rundownRow.TorqueUnits,
                                 rundownRow.TargetTorque,
                                 rundownRow.ToolSerialNum
@@ -440,7 +441,6 @@ namespace DS7TrqCartWpf
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedMechanicalRows = true;
                     }
-                }
             }
 
             if (addedMechanicalRows)
@@ -463,6 +463,90 @@ namespace DS7TrqCartWpf
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
             }
+        }
+
+        private DataTable GetFilteredMechanicalTable(string category4Label, int numberOfFasteners)
+        {
+            DataTable filteredMechanicalTable = new DataTable();
+            filteredMechanicalTable.Columns.Add("RundownId", typeof(int));
+            filteredMechanicalTable.Columns.Add("SeqId", typeof(int));
+            filteredMechanicalTable.Columns.Add("Step#", typeof(short));
+            filteredMechanicalTable.Columns.Add("FastenerNum", typeof(short));
+            filteredMechanicalTable.Columns.Add("Timestamp", typeof(DateTime));
+            filteredMechanicalTable.Columns.Add("Good", typeof(bool));
+
+            var openRecordsQuery = from rundown in mechanicalTable.AsEnumerable()
+                                   where rundown.Field<string>("Category4Label") == category4Label
+                                   group rundown by new
+                                   {
+                                       SeqId = rundown.Field<int?>("SeqId"),
+                                       StepNumber = rundown.Field<short?>("Step#"),
+                                       FastenerNum = rundown.Field<short?>("FastenerNum"),
+                                       Good = rundown.Field<bool>("Good")
+                                   } into g
+                                   orderby
+                                   g.Key.SeqId,
+                                   g.Key.StepNumber,
+                                   g.Key.FastenerNum
+                                   select new
+                                   {
+                                       RundownId = (int?)g.Max(p => p.Field<int?>("RundownId")) ?? 0,
+                                       SeqId = g.Key.SeqId,
+                                       StepNumber = g.Key.StepNumber,
+                                       FastenerNum = g.Key.FastenerNum,
+                                       Timestamp = (DateTime?)g.Max(p => p.Field<DateTime?>("Timestamp")),
+                                       Good = g.Key.Good
+                                   };
+
+            var missingFastenersQuery = from num in Enumerable.Range(1, numberOfFasteners)
+                                        let existingFasteners = from rundown in openRecordsQuery
+                                                                where rundown.SeqId == num && rundown.StepNumber == num
+                                                                select rundown
+                                        let rundown = existingFasteners.FirstOrDefault()
+                                        select new
+                                        {
+                                            RundownId = rundown?.RundownId ?? 0,
+                                            SeqId = num,
+                                            StepNumber = num,
+                                            FastenerNum = num,
+                                            Timestamp = rundown?.Timestamp ?? DateTime.Today,
+                                            Good = rundown?.Good ?? false
+                                        } into missingFastener
+                                        orderby missingFastener.SeqId,
+                                        missingFastener.StepNumber,
+                                        missingFastener.FastenerNum
+                                        select missingFastener;
+
+            var revisedQuery = openRecordsQuery
+                                .Concat(Enumerable.Empty<dynamic>().AsQueryable().Union(missingFastenersQuery))
+                                .OrderBy(rundown => rundown.SeqId)
+                                .ThenBy(rundown => rundown.StepNumber)
+                                .ThenBy(rundown => rundown.FastenerNum)
+                                .Select(rundown => new
+                                {
+                                    RundownId = rundown.RundownId,
+                                    SeqId = rundown.SeqId,
+                                    StepNumber = rundown.StepNumber,
+                                    FastenerNum = rundown.FastenerNum,
+                                    Timestamp = rundown.Timestamp,
+                                    Good = rundown.Good
+                                });
+
+            var finalQuery = revisedQuery.ToList();
+
+            foreach (var rundownRow in finalQuery)
+            {
+                filteredMechanicalTable.Rows.Add(
+                    rundownRow.RundownId,
+                    rundownRow.SeqId,
+                    rundownRow.StepNumber,
+                    rundownRow.FastenerNum,
+                    rundownRow.Timestamp,
+                    rundownRow.Good
+                );
+            }
+
+            return filteredMechanicalTable;
         }
 
         private void DisplayErrorMessage(ref string Msg)
