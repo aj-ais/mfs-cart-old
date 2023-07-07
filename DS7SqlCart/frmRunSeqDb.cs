@@ -329,6 +329,114 @@ namespace DS7TrqCartWpf
             return rc;
         }
 
+        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string category4Label)
+        {
+            if (category4Label == "")
+            {
+                category4Label = CurrSeqCat4;
+            }
+
+            using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+            {
+                ctx.Log = Console.Out;
+                var seqWithSteps =
+                    from sequence in ctx.Sequences
+                    where sequence.Category4Label == category4Label
+                    join step in ctx.Steps on sequence.SeqID equals step.SeqID
+                    where step.Step_ > 0
+                    orderby sequence.SeqID, step.Step_
+                    select new { sequence, step };
+
+                var StepTable = new ObservableCollection<StepTableModel>();
+
+                short TempStepsTot = (short)seqWithSteps.Count();
+
+                StepInfoType[] TempSteps = new StepInfoType[TempStepsTot + 1];
+
+                short st = 1;
+                foreach (var aRec in seqWithSteps)
+                {
+                    Step aStep = aRec.step;
+                    if (aStep.Step_ <= 0)
+                    {
+                        continue;
+                    }
+
+                    TempSteps[st].StepType = (short)CartConfig.StepTypeEnums.STEP_TYPE_STD_FASTENING;
+
+                    TempSteps[st].Desc = aStep.Description;
+                    TempSteps[st].StepId = aStep.StepID;
+                    TempSteps[st].Step_ = aStep.Step_;
+                    TempSteps[st].FastenerPartNum = aStep.FastenerPartNum;
+
+                    TempSteps[st].UPC = aStep.UPC;
+                    TempSteps[st].FNA = aStep.FNA;
+                    TempSteps[st].ImageFilePath = aStep.ImageFilePath;
+                    TempSteps[st].TorqueUnits = aStep.TorqueUnits;
+                    TempSteps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners ?? 0);
+
+                    TempSteps[st].graph_trace = null; //new bool[Steps[st].nFastenersReqd];
+
+                    TempSteps[st].ToolSpecMode = (short)ToolSpecEnums.TOOLSPECMODE_ANY_CAPABLE;
+
+                    TempSteps[st].bAngleEnabled = aStep.AngleEnable == true;
+
+
+                    TempSteps[st].nFastenersDone = 0;
+
+
+                    TempSteps[st].HighTqLim = aStep.HighTqLim;
+
+                    TempSteps[st].TargetTorque = aStep.TargetTorque;
+
+                    TempSteps[st].LowTqLim = aStep.LowTqLim;
+
+                    TempSteps[st].HighTqLim_WasChanged = false;
+                    TempSteps[st].TargetTorque_WasChanged = false;
+                    TempSteps[st].LowTqLim_WasChanged = false;
+
+                    TempSteps[st].TargetAng = aStep.TargetAng;
+                    TempSteps[st].TargetAng_WasChanged = false;
+
+                    TempSteps[st].Ang_H = aStep.Ang_H;
+                    TempSteps[st].Ang_H_WasChanged = false;
+
+                    TempSteps[st].Ang_L = aStep.Ang_L;
+                    TempSteps[st].Ang_L_WasChanged = false;
+
+                    TempSteps[st].bParamsFromToolLib = false;
+
+                    TempSteps[st].PreFasThres = aStep.PreFasThres;
+
+                    TempSteps[st].ThresholdTk = aStep.ThresholdTk;
+
+                    TempSteps[st].CtlRefTq = aStep.CtlRefTq;
+
+                    TempSteps[st].DownShiftTk = aStep.DownShiftTk;
+
+                    TempSteps[st].RunDownSpd = aStep.RunDownSpd;
+
+                    TempSteps[st].DownShiftSpd = aStep.DownShiftSpd;
+
+                    TempSteps[st].TorqueFilter = aStep.Torque_Filter;
+
+                    TempSteps[st].CCW = aStep.CCW == true;
+
+
+                    TempSteps[st].ThresholdTk_WasChanged = false;
+                    TempSteps[st].DownShiftTk_WasChanged = false;
+                    TempSteps[st].RunDownSpd_WasChanged = false;
+                    TempSteps[st].DownShiftSpd_WasChanged = false;
+                    TempSteps[st].TorqueFilter_WasChanged = false;
+                    TempSteps[st].CtlRefTq_WasChanged = false;
+
+                    ++st;
+                }
+
+                return TempSteps;
+            }
+        }
+
         public bool LinqBuildStepsAndDataArray(int intseqId)
         {
             modDatabase.AppendLogString(string.Format("enter: LinqBuildStepsAndDataArray() {0}", intseqId));
