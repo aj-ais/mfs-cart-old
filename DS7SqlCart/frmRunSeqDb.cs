@@ -254,7 +254,6 @@ namespace DS7TrqCartWpf
 
                     TempSteps[st].UPC = aStep.UPC;
                     TempSteps[st].FNA = aStep.FNA;
-                    TempSteps[st].ImageFilePath = aStep.ImageFilePath;
                     TempSteps[st].TorqueUnits = aStep.TorqueUnits;
                     TempSteps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners ?? 0);
 
