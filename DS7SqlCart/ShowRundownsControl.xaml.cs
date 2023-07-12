@@ -140,37 +140,7 @@ namespace DS7TrqCartWpf
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
                     StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(category4LabelsForProgram[k]);
-                    for (short i = 1; i < steps.Length; i++)
-                    {
-                        var step = steps[i];
-                        short numberOfFastenersForStep = step.nFastenersReqd;
-                        for (short j = 1; j <= numberOfFastenersForStep; j++)
-                        {
-                            DataTable filteredElectricalTable = GetFilteredElectricalTable(electricalTable, category4LabelsForProgram[k], step, j);
-
-                            // Create a new DataTable with the desired schema
-                            DataTable filteredElectricalTableWithSchema = new DataTable();
-                            foreach (DataColumn column in combinedTable.Columns)
-                            {
-                                string columnName = column.ColumnName;
-                                Type columnType = column.DataType;
-                                filteredElectricalTableWithSchema.Columns.Add(columnName, columnType);
-                            }
-
-                            // Copy the data from filteredElectricalTable to the new table
-                            foreach (DataRow row in filteredElectricalTable.Rows)
-                            {
-                                DataRow newRow = filteredElectricalTableWithSchema.Rows.Add();
-                                foreach (DataColumn column in filteredElectricalTable.Columns)
-                                {
-                                    newRow[column.ColumnName] = row[column.ColumnName];
-                                }
-                            }
-
-                            // Merge the tables
-                            combinedTable.Merge(filteredElectricalTableWithSchema);
-                        }
-                    }
+                    combinedTable.Merge(GetFilteredElectricalTableBySteps(electricalTable, category4LabelsForProgram[k], steps));
                 }
 
                 // Remove rows with empty or null SeqId values
@@ -413,6 +383,146 @@ namespace DS7TrqCartWpf
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
             }
+        }
+
+        private DataTable GetFilteredElectricalTableBySteps(DataTable mainTable, string category4Label, StepInfoType[] aSteps)
+        {
+            DataTable filteredElectricalTable = new DataTable();
+            filteredElectricalTable.Columns.Add("RundownId", typeof(int));
+            filteredElectricalTable.Columns.Add("Category4Label", typeof(string));
+            filteredElectricalTable.Columns.Add("SeqId", typeof(int));
+            filteredElectricalTable.Columns.Add("Step#", typeof(short));
+            filteredElectricalTable.Columns.Add("FastenerNum", typeof(short));
+            filteredElectricalTable.Columns.Add("Description", typeof(string));
+            filteredElectricalTable.Columns.Add("TorqueUnits", typeof(string));
+            filteredElectricalTable.Columns.Add("PeakTorque", typeof(double));
+            filteredElectricalTable.Columns.Add("FinalAngle", typeof(double));
+            filteredElectricalTable.Columns.Add("Timestamp", typeof(DateTime));
+            filteredElectricalTable.Columns.Add("Good", typeof(bool));
+            filteredElectricalTable.Columns.Add("TargetTorque", typeof(double));
+
+            var tupleList = new List<Tuple<DataTable, bool>>();
+
+            bool containsRundownData = false;
+
+            foreach (StepInfoType aStep in aSteps)
+            {
+                tupleList.Add(GetFilteredElectricalTableByStep(mainTable, category4Label, aStep, aStep.nFastenersReqd));
+                containsRundownData = tupleList.LastOrDefault().Item2;
+                filteredElectricalTable.Merge(tupleList.LastOrDefault().Item1);
+            }
+
+            if (!containsRundownData)
+            {
+                filteredElectricalTable = new DataTable();
+            }
+
+            return filteredElectricalTable;
+        }
+
+        private Tuple<DataTable, bool> GetFilteredElectricalTableByStep(DataTable mainTable, string category4Label, StepInfoType aStep, short fastenerNumberCount)
+        {
+            DateTime defaultTimestamp = DateTime.Now;
+            int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
+            short defaultStepNumber = (short)aStep.Step_;
+            string defaultStepUnits = aStep.TorqueUnits;
+            string defaultDescription = aStep.Desc;
+            double defaultTargetTorque = Convert.ToDouble(aStep.TargetTorque);
+
+            DataTable filteredElectricalTable = new DataTable();
+            filteredElectricalTable.Columns.Add("RundownId", typeof(int));
+            filteredElectricalTable.Columns.Add("Category4Label", typeof(string));
+            filteredElectricalTable.Columns.Add("SeqId", typeof(int));
+            filteredElectricalTable.Columns.Add("Step#", typeof(short));
+            filteredElectricalTable.Columns.Add("FastenerNum", typeof(short));
+            filteredElectricalTable.Columns.Add("Description", typeof(string));
+            filteredElectricalTable.Columns.Add("TorqueUnits", typeof(string));
+            filteredElectricalTable.Columns.Add("PeakTorque", typeof(double));
+            filteredElectricalTable.Columns.Add("FinalAngle", typeof(double));
+            filteredElectricalTable.Columns.Add("Timestamp", typeof(DateTime));
+            filteredElectricalTable.Columns.Add("Good", typeof(bool));
+            filteredElectricalTable.Columns.Add("TargetTorque", typeof(double));
+
+            var fastenerNumbers = Enumerable.Range(1, fastenerNumberCount).Select(i => (short)i).ToList();
+
+            bool containsRundownData = false;
+
+            try
+            {
+                var fastenerRundownRecordsQuery = from rundown in mainTable.AsEnumerable()
+                                  where rundown.Field<string>("Category4Label") == category4Label
+                                  && rundown.Field<short?>("Step#") == defaultStepNumber
+                                  && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
+                                  group rundown by rundown.Field<short?>("FastenerNum") into g
+                                  let latestRecord = g.OrderByDescending(r => r.Field<DateTime?>("Timestamp")).First()
+                                  select new RundownInfo
+                                  {
+                                      RundownId = latestRecord.Field<int?>("RundownId") ?? 0,
+                                      Category4Label = category4Label,
+                                      SeqId = latestRecord.Field<int?>("SeqId") ?? defaultSequenceId,
+                                      StepNumber = latestRecord.Field<short?>("Step#") ?? defaultStepNumber,
+                                      FastenerNum = latestRecord.Field<short?>("FastenerNum") ?? fastenerNumberCount,
+                                      Description = latestRecord.Field<string>("Description") ?? defaultDescription,
+                                      Timestamp = latestRecord.Field<DateTime?>("Timestamp") ?? defaultTimestamp,
+                                      TorqueUnits = latestRecord.Field<string>("TorqueUnits") ?? defaultStepUnits,
+                                      PeakTorque = latestRecord.Field<double?>("PeakTorque") ?? 0,
+                                      FinalAngle = latestRecord.Field<double?>("FinalAngle") ?? 0,
+                                      Good = latestRecord.Field<bool>("Good"),
+                                      TargetTorque = latestRecord.Field<double?>("TargetTorque") ?? defaultTargetTorque
+                                  };
+
+                var openRecordForFastenerQuery = from num in fastenerNumbers
+                                                 select new RundownInfo
+                                                 {
+                                                     RundownId = 0,
+                                                     Category4Label = category4Label,
+                                                     SeqId = defaultSequenceId,
+                                                     StepNumber = defaultStepNumber,
+                                                     FastenerNum = num,
+                                                     Description = defaultDescription,
+                                                     Timestamp = defaultTimestamp,
+                                                     TorqueUnits = defaultStepUnits,
+                                                     PeakTorque = 0,
+                                                     FinalAngle = 0,
+                                                     Good = false,
+                                                     TargetTorque = defaultTargetTorque
+                                                 } into missingFastener
+                                                 orderby missingFastener.SeqId,
+                                                 missingFastener.StepNumber,
+                                                 missingFastener.FastenerNum
+                                                 select missingFastener;
+
+                var combinedQuery = fastenerRundownRecordsQuery.Union(openRecordForFastenerQuery)
+                                               .GroupBy(r => r.FastenerNum)
+                                               .Select(g => g.First());
+
+                containsRundownData = fastenerRundownRecordsQuery.Count() > 0;
+
+                foreach (var rundownRow in combinedQuery)
+                {
+                    filteredElectricalTable.Rows.Add(
+                        rundownRow.RundownId,
+                        rundownRow.Category4Label,
+                        rundownRow.SeqId,
+                        rundownRow.StepNumber,
+                        rundownRow.FastenerNum,
+                        rundownRow.Description,
+                        rundownRow.TorqueUnits,
+                        rundownRow.PeakTorque,
+                        rundownRow.FinalAngle,
+                        rundownRow.Timestamp,
+                        rundownRow.Good,
+                        rundownRow.TargetTorque
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle the exception (e.g., log it, display an error message)
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
+            return Tuple.Create(filteredElectricalTable, containsRundownData);
         }
         private DataTable GetFilteredElectricalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
         {
