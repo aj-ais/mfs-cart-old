@@ -139,71 +139,42 @@ namespace DS7TrqCartWpf
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
                     StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(category4LabelsForProgram[k]);
-<<<<<<< HEAD
-                    for (short i = 1; i < steps.Length; i++)
-                    {
-                        var step = steps[i];
-                        short numberOfFastenersForStep = step.nFastenersReqd;
-                        for (short j = 1; j <= numberOfFastenersForStep; j++)
-                        {
-                            DataTable filteredMechanicalTable = GetFilteredMechanicalTable(mechanicalTable, category4LabelsForProgram[k], step, j);
-
-                            // Create a new DataTable with the desired schema
-                            DataTable filteredMechanicalTableWithSchema = new DataTable();
-                            foreach (DataColumn column in combinedTable.Columns)
-                            {
-                                string columnName = column.ColumnName;
-                                Type columnType = column.DataType;
-                                filteredMechanicalTableWithSchema.Columns.Add(columnName, columnType);
-                            }
-
-                            // Copy the data from filteredMechanicalTable to the new table
-                            foreach (DataRow row in filteredMechanicalTable.Rows)
-                            {
-                                DataRow newRow = filteredMechanicalTableWithSchema.Rows.Add();
-                                foreach (DataColumn column in filteredMechanicalTable.Columns)
-                                {
-                                    newRow[column.ColumnName] = row[column.ColumnName];
-                                }
-                            }
-
-                            // Merge the tables
-                            combinedTable.Merge(filteredMechanicalTableWithSchema);
-                        }
-                    }
-=======
-                    combinedTable.Merge(GetFilteredElectricalTableBySteps(electricalTable, category4LabelsForProgram[k], steps));
->>>>>>> 2d53ea9 (Got rundown reports generating all partials done within area)
+                    combinedTable.Merge(GetFilteredMechanicalTableBySteps(mechanicalTable, category4LabelsForProgram[k], steps));
                 }
 
-                // Remove rows with empty or null SeqId values
-                combinedTable = combinedTable.AsEnumerable()
-                    .Where(row => !row.IsNull("SeqId") && !string.IsNullOrEmpty(row["SeqId"].ToString()))
-                    .CopyToDataTable();
+                if (combinedTable.Rows.Count > 0)
+                {
+                    // Filter the rows based on the conditions
+                    IEnumerable<DataRow> filteredRows = combinedTable.AsEnumerable()
+                        .Where(row => !row.IsNull("SeqId") && !string.IsNullOrEmpty(row["SeqId"].ToString()));
 
-                DataView sortedView = combinedTable.DefaultView;
-                sortedView.Sort = "SeqId, Category4Label, [Step#], FastenerNum";
-                DataTable sortedTable = sortedView.ToTable();
-
+<<<<<<< HEAD
                 // Convert the sorted table to a list of RundownInfo objects
                 List<RundownInfo> mechanicalTableQuery = sortedTable.AsEnumerable()
                     .Select(row => new RundownInfo
+=======
+                    // Check if any rows exist
+                    if (filteredRows.Any())
+>>>>>>> f71508e (Got date range working for export by area)
                     {
-                        RundownId = row.Field<int>("RundownId"),
-                        Category4Label = row.Field<string>("Category4Label"),
-                        SeqId = row.Field<int>("SeqId"),
-                        StepNumber = row.Field<short?>("Step#"),
-                        FastenerNum = row.Field<short?>("FastenerNum"),
-                        Description = row.Field<string>("Description"),
-                        TorqueUnits = row.Field<string>("TorqueUnits"),
-                        PeakTorque = row.Field<double?>("PeakTorque"),
-                        FinalAngle = row.Field<double?>("FinalAngle"),
-                        Timestamp = row.Field<DateTime?>("Timestamp"),
-                        Good = row.Field<bool>("Good"),
-                        TargetTorque = row.Field<double?>("TargetTorque")
-                    })
-                    .ToList();
+                        // Convert the filtered rows to a new DataTable
+                        combinedTable = filteredRows.CopyToDataTable();
+                    }
+                    else
+                    {
+                        // Handle the case when no rows satisfy the conditions
+                        // For example, you can create a new empty DataTable
+                        combinedTable = new DataTable();
+                    }
+                }
+                else
+                {
+                    // Handle the case when combinedTable has no rows
+                    // For example, you can create a new empty DataTable
+                    combinedTable = new DataTable();
+                }
 
+<<<<<<< HEAD
                 if (mechanicalTableQuery.Count() > 0)
                 {
                     mechanicalTableToExport = new DataTable();
@@ -236,17 +207,83 @@ namespace DS7TrqCartWpf
                     rngTitle.Style.Font.Bold = true;
                     rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                     addedMechanicalRows = true;
+=======
+                if (combinedTable.Rows.Count > 0)
+                {
+                    DataView sortedView = combinedTable.DefaultView;
+                    sortedView.Sort = "SeqId, Category4Label, [Step#], FastenerNum";
+                    DataTable sortedTable = sortedView.ToTable();
+
+                    // Convert the sorted table to a list of RundownInfo objects
+                    List<RundownInfo> electricalTableQuery = sortedTable.AsEnumerable()
+                        .Select(row => new RundownInfo
+                        {
+                            RundownId = row.Field<int>("RundownId"),
+                            Category4Label = row.Field<string>("Category4Label"),
+                            SeqId = row.Field<int>("SeqId"),
+                            StepNumber = row.Field<short?>("Step#"),
+                            FastenerNum = row.Field<short?>("FastenerNum"),
+                            Description = row.Field<string>("Description"),
+                            TorqueUnits = row.Field<string>("TorqueUnits"),
+                            PeakTorque = row.Field<double?>("PeakTorque"),
+                            FinalAngle = row.Field<double?>("FinalAngle"),
+                            Timestamp = row.Field<DateTime?>("Timestamp"),
+                            Good = row.Field<bool>("Good"),
+                            TargetTorque = row.Field<double?>("TargetTorque")
+                        })
+                        .ToList();
+
+                    if (electricalTableQuery.Count() > 0)
+                    {
+                        electricalTableToExport = new DataTable();
+                        electricalTableToExport.Columns.Add("Fastener #");
+                        electricalTableToExport.Columns.Add("Equipment / Gear Tag");
+                        electricalTableToExport.Columns.Add("Description");
+                        electricalTableToExport.Columns.Add("Time Stamp");
+                        electricalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        electricalTableToExport.Columns.Add("Final Angle");
+                        electricalTableToExport.Columns.Add("Pass / Open");
+                        electricalTableToExport.Columns.Add("Torque Units");
+                        electricalTableToExport.Columns.Add("Target Torque");
+                        foreach (var rundownRow in electricalTableQuery)
+                        {
+                            electricalTableToExport.Rows.Add(
+                                rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                rundownRow.FinalAngle,
+                                rundownRow.Good ? "Pass" : "Open",
+                                rundownRow.TorqueUnits,
+                                rundownRow.TargetTorque
+                            );
+                        }
+                        ws.Cell("A4").InsertTable(electricalTableToExport);
+                        rngTitle = ws.Range("A4:I4");
+                        rngTitle.Style.Font.Bold = true;
+                        rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
+                        addedElectricalRows = true;
+                    }
+>>>>>>> f71508e (Got date range working for export by area)
                 }
             }
 
             if (addedMechanicalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
                 MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
+            }
+            else if (!addedElectricalRows)
+            {
+                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                                         "Rundown Export",
+                                         MessageBoxButton.OK,
+                                         MessageBoxImage.Warning);
             }
         }
 
@@ -281,8 +318,14 @@ namespace DS7TrqCartWpf
             rngTitle = ws.Range("B2:B3");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
+<<<<<<< HEAD
             string mechanical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             mechanicalTable = rundownsTable.Select(mechanical_query).Length > 0 ? rundownsTable.Select(mechanical_query).CopyToDataTable() : null;
+=======
+            DataTable electricalTableToExport = null;
+
+            bool addedElectricalRows = false;
+>>>>>>> f71508e (Got date range working for export by area)
 
             DataTable mechanicalTableToExport = null;
             DataTable combinedTable = new DataTable();
@@ -395,11 +438,19 @@ namespace DS7TrqCartWpf
                         rngTitle = ws.Range("A5:K5");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
+<<<<<<< HEAD
                         addedMechanicalRows = true;
                     }
             }
 
             if (addedMechanicalRows)
+=======
+                        addedElectricalRows = true;
+                    }
+            }
+
+            if (addedElectricalRows)
+>>>>>>> f71508e (Got date range working for export by area)
             {
                 string regexSearch = new string(System.IO.Path.GetInvalidFileNameChars()) + new string(System.IO.Path.GetInvalidFileNameChars());
                 System.Text.RegularExpressions.Regex r = new System.Text.RegularExpressions.Regex(string.Format("[{0}]", System.Text.RegularExpressions.Regex.Escape(regexSearch)));
@@ -412,7 +463,11 @@ namespace DS7TrqCartWpf
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
+<<<<<<< HEAD
             } else if (!addedMechanicalRows)
+=======
+            } else if (!addedElectricalRows)
+>>>>>>> f71508e (Got date range working for export by area)
             {
                 MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
                                          "Rundown Export",
@@ -421,24 +476,21 @@ namespace DS7TrqCartWpf
             }
         }
 
-<<<<<<< HEAD
-        private DataTable GetFilteredMechanicalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
-=======
-        private DataTable GetFilteredElectricalTableBySteps(DataTable mainTable, string category4Label, StepInfoType[] aSteps)
+        private DataTable GetFilteredMechanicalTableBySteps(DataTable mainTable, string category4Label, StepInfoType[] aSteps)
         {
-            DataTable filteredElectricalTable = new DataTable();
-            filteredElectricalTable.Columns.Add("RundownId", typeof(int));
-            filteredElectricalTable.Columns.Add("Category4Label", typeof(string));
-            filteredElectricalTable.Columns.Add("SeqId", typeof(int));
-            filteredElectricalTable.Columns.Add("Step#", typeof(short));
-            filteredElectricalTable.Columns.Add("FastenerNum", typeof(short));
-            filteredElectricalTable.Columns.Add("Description", typeof(string));
-            filteredElectricalTable.Columns.Add("TorqueUnits", typeof(string));
-            filteredElectricalTable.Columns.Add("PeakTorque", typeof(double));
-            filteredElectricalTable.Columns.Add("FinalAngle", typeof(double));
-            filteredElectricalTable.Columns.Add("Timestamp", typeof(DateTime));
-            filteredElectricalTable.Columns.Add("Good", typeof(bool));
-            filteredElectricalTable.Columns.Add("TargetTorque", typeof(double));
+            DataTable filteredMechanicalTable = new DataTable();
+            filteredMechanicalTable.Columns.Add("RundownId", typeof(int));
+            filteredMechanicalTable.Columns.Add("Category4Label", typeof(string));
+            filteredMechanicalTable.Columns.Add("SeqId", typeof(int));
+            filteredMechanicalTable.Columns.Add("Step#", typeof(short));
+            filteredMechanicalTable.Columns.Add("FastenerNum", typeof(short));
+            filteredMechanicalTable.Columns.Add("Description", typeof(string));
+            filteredMechanicalTable.Columns.Add("TorqueUnits", typeof(string));
+            filteredMechanicalTable.Columns.Add("PeakTorque", typeof(double));
+            filteredMechanicalTable.Columns.Add("FinalAngle", typeof(double));
+            filteredMechanicalTable.Columns.Add("Timestamp", typeof(DateTime));
+            filteredMechanicalTable.Columns.Add("Good", typeof(bool));
+            filteredMechanicalTable.Columns.Add("TargetTorque", typeof(double));
 
             var tupleList = new List<Tuple<DataTable, bool>>();
 
@@ -446,41 +498,42 @@ namespace DS7TrqCartWpf
 
             foreach (StepInfoType aStep in aSteps)
             {
-                tupleList.Add(GetFilteredElectricalTableByStep(mainTable, category4Label, aStep, aStep.nFastenersReqd));
+                tupleList.Add(GetFilteredMechanicalTableByStep(mainTable, category4Label, aStep, aStep.nFastenersReqd));
                 containsRundownData = tupleList.LastOrDefault().Item2;
-                filteredElectricalTable.Merge(tupleList.LastOrDefault().Item1);
+                filteredMechanicalTable.Merge(tupleList.LastOrDefault().Item1);
             }
 
             if (!containsRundownData)
             {
-                filteredElectricalTable = new DataTable();
+                filteredMechanicalTable = new DataTable();
             }
 
-            return filteredElectricalTable;
+            return filteredMechanicalTable;
         }
 
-        private Tuple<DataTable, bool> GetFilteredElectricalTableByStep(DataTable mainTable, string category4Label, StepInfoType aStep, short fastenerNumberCount)
+        private Tuple<DataTable, bool> GetFilteredMechanicalTableByStep(DataTable mainTable, string category4Label, StepInfoType aStep, short fastenerNumberCount)
         {
-            DateTime defaultTimestamp = DateTime.Now;
+            DateTime startDate = cmbStartDatePicker.SelectedDate ?? DateTime.MinValue;
+            DateTime endDate = DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
             short defaultStepNumber = (short)aStep.Step_;
             string defaultStepUnits = aStep.TorqueUnits;
             string defaultDescription = aStep.Desc;
             double defaultTargetTorque = Convert.ToDouble(aStep.TargetTorque);
 
-            DataTable filteredElectricalTable = new DataTable();
-            filteredElectricalTable.Columns.Add("RundownId", typeof(int));
-            filteredElectricalTable.Columns.Add("Category4Label", typeof(string));
-            filteredElectricalTable.Columns.Add("SeqId", typeof(int));
-            filteredElectricalTable.Columns.Add("Step#", typeof(short));
-            filteredElectricalTable.Columns.Add("FastenerNum", typeof(short));
-            filteredElectricalTable.Columns.Add("Description", typeof(string));
-            filteredElectricalTable.Columns.Add("TorqueUnits", typeof(string));
-            filteredElectricalTable.Columns.Add("PeakTorque", typeof(double));
-            filteredElectricalTable.Columns.Add("FinalAngle", typeof(double));
-            filteredElectricalTable.Columns.Add("Timestamp", typeof(DateTime));
-            filteredElectricalTable.Columns.Add("Good", typeof(bool));
-            filteredElectricalTable.Columns.Add("TargetTorque", typeof(double));
+            DataTable filteredMechanicalTable = new DataTable();
+            filteredMechanicalTable.Columns.Add("RundownId", typeof(int));
+            filteredMechanicalTable.Columns.Add("Category4Label", typeof(string));
+            filteredMechanicalTable.Columns.Add("SeqId", typeof(int));
+            filteredMechanicalTable.Columns.Add("Step#", typeof(short));
+            filteredMechanicalTable.Columns.Add("FastenerNum", typeof(short));
+            filteredMechanicalTable.Columns.Add("Description", typeof(string));
+            filteredMechanicalTable.Columns.Add("TorqueUnits", typeof(string));
+            filteredMechanicalTable.Columns.Add("PeakTorque", typeof(double));
+            filteredMechanicalTable.Columns.Add("FinalAngle", typeof(double));
+            filteredMechanicalTable.Columns.Add("Timestamp", typeof(DateTime));
+            filteredMechanicalTable.Columns.Add("Good", typeof(bool));
+            filteredMechanicalTable.Columns.Add("TargetTorque", typeof(double));
 
             var fastenerNumbers = Enumerable.Range(1, fastenerNumberCount).Select(i => (short)i).ToList();
 
@@ -492,7 +545,9 @@ namespace DS7TrqCartWpf
                                   where rundown.Field<string>("Category4Label") == category4Label
                                   && rundown.Field<short?>("Step#") == defaultStepNumber
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                  group rundown by rundown.Field<short?>("FastenerNum") into g
+                                  && rundown.Field<DateTime>("Timestamp") >= startDate
+                                  && rundown.Field<DateTime>("Timestamp") <= endDate
+                                                  group rundown by rundown.Field<short?>("FastenerNum") into g
                                   let latestRecord = g.OrderByDescending(r => r.Field<DateTime?>("Timestamp")).First()
                                   select new RundownInfo
                                   {
@@ -502,7 +557,7 @@ namespace DS7TrqCartWpf
                                       StepNumber = latestRecord.Field<short?>("Step#") ?? defaultStepNumber,
                                       FastenerNum = latestRecord.Field<short?>("FastenerNum") ?? fastenerNumberCount,
                                       Description = latestRecord.Field<string>("Description") ?? defaultDescription,
-                                      Timestamp = latestRecord.Field<DateTime?>("Timestamp") ?? defaultTimestamp,
+                                      Timestamp = latestRecord.Field<DateTime?>("Timestamp") ?? endDate,
                                       TorqueUnits = latestRecord.Field<string>("TorqueUnits") ?? defaultStepUnits,
                                       PeakTorque = latestRecord.Field<double?>("PeakTorque") ?? 0,
                                       FinalAngle = latestRecord.Field<double?>("FinalAngle") ?? 0,
@@ -519,7 +574,7 @@ namespace DS7TrqCartWpf
                                                      StepNumber = defaultStepNumber,
                                                      FastenerNum = num,
                                                      Description = defaultDescription,
-                                                     Timestamp = defaultTimestamp,
+                                                     Timestamp = endDate,
                                                      TorqueUnits = defaultStepUnits,
                                                      PeakTorque = 0,
                                                      FinalAngle = 0,
@@ -539,7 +594,7 @@ namespace DS7TrqCartWpf
 
                 foreach (var rundownRow in combinedQuery)
                 {
-                    filteredElectricalTable.Rows.Add(
+                    filteredMechanicalTable.Rows.Add(
                         rundownRow.RundownId,
                         rundownRow.Category4Label,
                         rundownRow.SeqId,
@@ -561,10 +616,10 @@ namespace DS7TrqCartWpf
                 Console.WriteLine($"An error occurred: {ex.Message}");
             }
 
-            return Tuple.Create(filteredElectricalTable, containsRundownData);
+            return Tuple.Create(filteredMechanicalTable, containsRundownData);
         }
-        private DataTable GetFilteredElectricalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
->>>>>>> 2d53ea9 (Got rundown reports generating all partials done within area)
+		
+        private DataTable GetFilteredMechanicalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
         {
             DateTime defaultTimestamp = DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
