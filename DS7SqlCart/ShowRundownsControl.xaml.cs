@@ -141,77 +141,107 @@ namespace DS7TrqCartWpf
                     combinedTable.Merge(GetFilteredMechanicalTableBySteps(mechanicalTable, category4LabelsForProgram[k], steps));
                 }
 
-                // Remove rows with empty or null SeqId values
-                combinedTable = combinedTable.AsEnumerable()
-                    .Where(row => !row.IsNull("SeqId") && !string.IsNullOrEmpty(row["SeqId"].ToString()))
-                    .CopyToDataTable();
-
-                DataView sortedView = combinedTable.DefaultView;
-                sortedView.Sort = "SeqId, Category4Label, [Step#], FastenerNum";
-                DataTable sortedTable = sortedView.ToTable();
-
-                // Convert the sorted table to a list of RundownInfo objects
-                List<RundownInfo> mechanicalTableQuery = sortedTable.AsEnumerable()
-                    .Select(row => new RundownInfo
-                    {
-
-                        RundownId = row.Field<int>("RundownId"),
-                        Category4Label = row.Field<string>("Category4Label"),
-                        SeqId = row.Field<int>("SeqId"),
-                        StepNumber = row.Field<short?>("Step#"),
-                        FastenerNum = row.Field<short?>("FastenerNum"),
-                        Description = row.Field<string>("Description"),
-                        TorqueUnits = row.Field<string>("TorqueUnits"),
-                        PeakTorque = row.Field<double?>("PeakTorque"),
-                        FinalAngle = row.Field<double?>("FinalAngle"),
-                        Timestamp = row.Field<DateTime?>("Timestamp"),
-                        Good = row.Field<bool>("Good"),
-                        TargetTorque = row.Field<double?>("TargetTorque")
-                    })
-                    .ToList();
-
-                if (mechanicalTableQuery.Count() > 0)
+                if (combinedTable.Rows.Count > 0)
                 {
-                    mechanicalTableToExport = new DataTable();
-                    mechanicalTableToExport.Columns.Add("Fastener #");
-                    mechanicalTableToExport.Columns.Add("Equipment / Gear Tag");
-                    mechanicalTableToExport.Columns.Add("Description");
-                    mechanicalTableToExport.Columns.Add("Time Stamp");
-                    mechanicalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
-                    mechanicalTableToExport.Columns.Add("Final Angle");
-                    mechanicalTableToExport.Columns.Add("Pass / Open");
-                    mechanicalTableToExport.Columns.Add("Torque Units");
-                    mechanicalTableToExport.Columns.Add("Target Torque");
-                    foreach (var rundownRow in mechanicalTableQuery)
+                    // Filter the rows based on the conditions
+                    IEnumerable<DataRow> filteredRows = combinedTable.AsEnumerable()
+                        .Where(row => !row.IsNull("SeqId") && !string.IsNullOrEmpty(row["SeqId"].ToString()));
+
+                    // Check if any rows exist
+                    if (filteredRows.Any())
                     {
-                        mechanicalTableToExport.Rows.Add(
-                            rundownRow.FastenerNum,
-                            rundownRow.Category4Label,
-                            rundownRow.Description,
-                            rundownRow.Timestamp,
-                            Math.Round(rundownRow.PeakTorque ?? 0, 2),
-                            rundownRow.FinalAngle,
-                            rundownRow.Good ? "Pass" : "Open",
-                            rundownRow.TorqueUnits,
-                            rundownRow.TargetTorque
-                        );
+                        // Convert the filtered rows to a new DataTable
+                        combinedTable = filteredRows.CopyToDataTable();
                     }
-                    ws.Cell("A4").InsertTable(mechanicalTableToExport);
-                    rngTitle = ws.Range("A4:I4");
-                    rngTitle.Style.Font.Bold = true;
-                    rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
-                    addedMechanicalRows = true;
+                    else
+                    {
+                        // Handle the case when no rows satisfy the conditions
+                        // For example, you can create a new empty DataTable
+                        combinedTable = new DataTable();
+                    }
+                }
+                else
+                {
+                    // Handle the case when combinedTable has no rows
+                    // For example, you can create a new empty DataTable
+                    combinedTable = new DataTable();
+                }
+
+                if (combinedTable.Rows.Count > 0)
+                {
+                    DataView sortedView = combinedTable.DefaultView;
+                    sortedView.Sort = "SeqId, Category4Label, [Step#], FastenerNum";
+                    DataTable sortedTable = sortedView.ToTable();
+
+                    // Convert the sorted table to a list of RundownInfo objects
+                    List<RundownInfo> mechanicalTableQuery = sortedTable.AsEnumerable()
+                        .Select(row => new RundownInfo
+                        {
+                            RundownId = row.Field<int>("RundownId"),
+                            Category4Label = row.Field<string>("Category4Label"),
+                            SeqId = row.Field<int>("SeqId"),
+                            StepNumber = row.Field<short?>("Step#"),
+                            FastenerNum = row.Field<short?>("FastenerNum"),
+                            Description = row.Field<string>("Description"),
+                            TorqueUnits = row.Field<string>("TorqueUnits"),
+                            PeakTorque = row.Field<double?>("PeakTorque"),
+                            FinalAngle = row.Field<double?>("FinalAngle"),
+                            Timestamp = row.Field<DateTime?>("Timestamp"),
+                            Good = row.Field<bool>("Good"),
+                            TargetTorque = row.Field<double?>("TargetTorque")
+                        })
+                        .ToList();
+
+                    if (mechanicalTableQuery.Count() > 0)
+                    {
+                        mechanicalTableToExport = new DataTable();
+                        mechanicalTableToExport.Columns.Add("Fastener #");
+                        mechanicalTableToExport.Columns.Add("Equipment / Gear Tag");
+                        mechanicalTableToExport.Columns.Add("Description");
+                        mechanicalTableToExport.Columns.Add("Time Stamp");
+                        mechanicalTableToExport.Columns.Add("Peak / Final Torque (Actual)");
+                        mechanicalTableToExport.Columns.Add("Final Angle");
+                        mechanicalTableToExport.Columns.Add("Pass / Open");
+                        mechanicalTableToExport.Columns.Add("Torque Units");
+                        mechanicalTableToExport.Columns.Add("Target Torque");
+                        foreach (var rundownRow in mechanicalTableQuery)
+                        {
+                            mechanicalTableToExport.Rows.Add(
+                                rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                rundownRow.FinalAngle,
+                                rundownRow.Good ? "Pass" : "Open",
+                                rundownRow.TorqueUnits,
+                                rundownRow.TargetTorque
+                            );
+                        }
+                        ws.Cell("A4").InsertTable(mechanicalTableToExport);
+                        rngTitle = ws.Range("A4:I4");
+                        rngTitle.Style.Font.Bold = true;
+                        rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
+                        addedMechanicalRows = true;
+                    }
                 }
             }
 
             if (addedMechanicalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
                 MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
+            }
+            else if (!addedMechanicalRows)
+            {
+                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                                         "Rundown Export",
+                                         MessageBoxButton.OK,
+                                         MessageBoxImage.Warning);
             }
         }
 
@@ -248,8 +278,6 @@ namespace DS7TrqCartWpf
 
             string mechanical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             mechanicalTable = rundownsTable.Select(mechanical_query).Length > 0 ? rundownsTable.Select(mechanical_query).CopyToDataTable() : null;
-
-            DataTable mechanicalTableToExport = null;
 
             DataTable combinedTable = new DataTable();
             combinedTable.Columns.Add("RundownId", typeof(int));
@@ -334,7 +362,7 @@ namespace DS7TrqCartWpf
 
                 if (mechanicalTableQuery.Count() > 0)
                     {
-                        mechanicalTableToExport = new DataTable();
+                        DataTable mechanicalTableToExport = new DataTable();
                         mechanicalTableToExport.Columns.Add("Fastener #");
                         mechanicalTableToExport.Columns.Add("Equipment / Gear Tag");
                         mechanicalTableToExport.Columns.Add("Description");
@@ -364,6 +392,7 @@ namespace DS7TrqCartWpf
                         rngTitle = ws.Range("A5:K5");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
+
                         addedMechanicalRows = true;
                     }
             }
@@ -427,7 +456,8 @@ namespace DS7TrqCartWpf
 
         private Tuple<DataTable, bool> GetFilteredMechanicalTableByStep(DataTable mainTable, string category4Label, StepInfoType aStep, short fastenerNumberCount)
         {
-            DateTime defaultTimestamp = DateTime.Now;
+            DateTime startDate = cmbStartDatePicker.SelectedDate ?? DateTime.MinValue;
+            DateTime endDate = DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
             short defaultStepNumber = (short)aStep.Step_;
             string defaultStepUnits = aStep.TorqueUnits;
@@ -458,7 +488,9 @@ namespace DS7TrqCartWpf
                                   where rundown.Field<string>("Category4Label") == category4Label
                                   && rundown.Field<short?>("Step#") == defaultStepNumber
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                  group rundown by rundown.Field<short?>("FastenerNum") into g
+                                  && rundown.Field<DateTime>("Timestamp") >= startDate
+                                  && rundown.Field<DateTime>("Timestamp") <= endDate
+                                                  group rundown by rundown.Field<short?>("FastenerNum") into g
                                   let latestRecord = g.OrderByDescending(r => r.Field<DateTime?>("Timestamp")).First()
                                   select new RundownInfo
                                   {
@@ -468,7 +500,7 @@ namespace DS7TrqCartWpf
                                       StepNumber = latestRecord.Field<short?>("Step#") ?? defaultStepNumber,
                                       FastenerNum = latestRecord.Field<short?>("FastenerNum") ?? fastenerNumberCount,
                                       Description = latestRecord.Field<string>("Description") ?? defaultDescription,
-                                      Timestamp = latestRecord.Field<DateTime?>("Timestamp") ?? defaultTimestamp,
+                                      Timestamp = latestRecord.Field<DateTime?>("Timestamp") ?? endDate,
                                       TorqueUnits = latestRecord.Field<string>("TorqueUnits") ?? defaultStepUnits,
                                       PeakTorque = latestRecord.Field<double?>("PeakTorque") ?? 0,
                                       FinalAngle = latestRecord.Field<double?>("FinalAngle") ?? 0,
@@ -485,7 +517,7 @@ namespace DS7TrqCartWpf
                                                      StepNumber = defaultStepNumber,
                                                      FastenerNum = num,
                                                      Description = defaultDescription,
-                                                     Timestamp = defaultTimestamp,
+                                                     Timestamp = endDate,
                                                      TorqueUnits = defaultStepUnits,
                                                      PeakTorque = 0,
                                                      FinalAngle = 0,
