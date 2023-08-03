@@ -487,8 +487,9 @@ namespace DS7TrqCartWpf
                                   where rundown.Field<string>("Category4Label") == category4Label
                                   && rundown.Field<short?>("Step#") == defaultStepNumber
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                  && rundown.Field<DateTime>("Timestamp") >= startDate
+                                  && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good") == false)
                                   && rundown.Field<DateTime>("Timestamp") <= endDate
+                                  && rundown.Field<bool>("Good") == false
                                                   group rundown by rundown.Field<short?>("FastenerNum") into g
                                   let latestRecord = g.OrderByDescending(r => r.Field<DateTime?>("Timestamp")).First()
                                   select new RundownInfo
