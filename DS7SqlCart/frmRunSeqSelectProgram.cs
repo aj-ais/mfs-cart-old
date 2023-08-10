@@ -229,6 +229,7 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString("enter: UpdateStationsList()");
 
             var assemblyStationNames = new ObservableCollection<string>();
+
             List<string> aList = ExtractStationsFromSequences();
 
             foreach (var str in aList)

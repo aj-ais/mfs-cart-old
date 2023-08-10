@@ -101,7 +101,129 @@ namespace DS7TrqCartWpf
 
             int intseqId = 0;
 
-            if (seqId.Length > 0)
+            try
+            {
+                using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+                {
+                    ctx.Log = Console.Out;
+                    var seqIds =
+                        from sequence in ctx.Sequences.AsEnumerable()
+                        where (sequence.Category4Label.Split('-').First().Equals(equipmentType))
+                        orderby sequence.SeqID
+                        select
+                        new
+                        {
+                            sequence.SeqID,
+                            sequence.Category1Label,
+                            sequence.Category2Label,
+                            sequence.Category3Label,
+                            sequence.Category4Label,
+                            sequence.Description
+                        };
+
+                    var recSequence = seqIds.Take(1).SingleOrDefault();
+                    if (recSequence != null)
+                    {
+                        intseqId = recSequence.SeqID;
+                        SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
+
+                        CurrSeqId = recSequence.SeqID;
+                        CurrSeq = recSequence.Description;
+                    }
+                    else if (equipmentType.Length > 0)
+                    {
+                        MessageBox.Show($"Impossible to select sequence with {equipmentType}\r\nDisregard current selection");
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                intseqId = 0;
+            }
+
+            bool rc = false;
+            try
+            {
+                rc = LinqBuildStepsAndDataArray(intseqId);
+            }
+            catch (Exception ex)
+            {
+                DisplayException(ex);
+            }
+
+            return rc;
+        }
+
+        public bool LinqActivateEquipment(string equipment)
+        {
+            modDatabase.AppendLogString(string.Format("enter: LinqActivateEquipment() {0} {1} {2}", equipment, "!", "!"));
+
+            int intseqId = 0;
+
+            try
+            {
+                using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+                {
+                    ctx.Log = Console.Out;
+                    var seqIds =
+                        from sequence in ctx.Sequences.AsEnumerable()
+                        where (sequence.Category4Label.Split('-').First().Equals(SelEquipmentType) && string.Join("-",sequence.Category4Label.Split('-').Skip(1)).Equals(equipment))
+                        orderby sequence.SeqID
+                        select
+                        new
+                        {
+                            sequence.SeqID,
+                            sequence.Category1Label,
+                            sequence.Category2Label,
+                            sequence.Category3Label,
+                            sequence.Category4Label,
+                            sequence.Description
+                        };
+
+                    var recSequence = seqIds.Take(1).SingleOrDefault();
+                    if (recSequence != null)
+                    {
+                        intseqId = recSequence.SeqID;
+                        SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
+
+                        CurrSeqId = recSequence.SeqID;
+                        CurrSeq = recSequence.Description;
+                    }
+                    else if (equipment.Length > 0)
+                    {
+                        MessageBox.Show($"Impossible to select sequence with {equipment}\r\nDisregard current selection");
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                intseqId = 0;
+            }
+
+            bool rc = false;
+            try
+            {
+                rc = LinqBuildStepsAndDataArray(intseqId);
+            }
+            catch (Exception ex)
+            {
+                DisplayException(ex);
+            }
+
+            return rc;
+        }
+
+        public bool LinqActivateSeqID(string seqId, string cat1Label = "", string cat4Label ="", string equipmentType ="", string equipment ="", RunSequenceDropdownType runSequenceDropdownType=RunSequenceDropdownType.AssemblyStations)
+        {
+            if (cat1Label.Equals("All"))
+            {
+                cat4Label = "All";
+            }
+            modDatabase.AppendLogString(string.Format("enter: LinqActivateSeqID() {0} {1} {2} {3} {4}", seqId, cat1Label, cat4Label, equipmentType, equipment));
+
+            int intseqId = 0; 
+
+            if(seqId.Length > 0)
             {
                 try
                 {
@@ -157,13 +279,26 @@ namespace DS7TrqCartWpf
             {
                 using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
                 {
-                    ctx.Log = Console.Out;
-                    var seqIds =
-                        from sequence in ctx.Sequences
-                        where (cat1Label.Length == 0 || sequence.Category1Label == cat1Label) && (cat4Label.Length == 0 || sequence.Category4Label == cat4Label)
-                        orderby sequence.SeqID
-                        select
-                        new
+                    using (var ctx = new DS7CartSequencesDataContext(CartConfig.CurrCfg.SeqLibSQLfile))
+                    {
+                        ctx.Log = Console.Out;
+                        var seqIds =
+                            from sequence in ctx.Sequences
+                            where (cat1Label.StartsWith("All") || cat4Label.StartsWith("All")) || (cat1Label.Length == 0 || sequence.Category1Label == cat1Label) && (cat4Label.Length == 0 || sequence.Category4Label == cat4Label)
+                            orderby sequence.SeqID
+                            select
+                            new
+                            {
+                                sequence.SeqID,
+                                sequence.Category1Label,
+                                sequence.Category2Label,
+                                sequence.Category3Label,
+                                sequence.Category4Label,
+                                sequence.Description
+                            };
+
+                        var recSequence = seqIds.Take(1).SingleOrDefault();
+                        if (recSequence != null)
                         {
                             sequence.SeqID,
                             sequence.Category1Label,
@@ -171,19 +306,10 @@ namespace DS7TrqCartWpf
                             sequence.Category3Label,
                             sequence.Category4Label,
                             sequence.Description
-                        };
-
-                    var recSequence = seqIds.Take(1).SingleOrDefault();
-                    if (recSequence != null)
-                    {
-                        intseqId = recSequence.SeqID;
-                        if (App.MainWindow.qRCodeWindowTracker.IsTriggered)
+                        }
+                        else if (!(cat1Label.StartsWith("All") || cat4Label.StartsWith("All")) && (cat1Label.Length > 0 || cat4Label.Length > 0))
                         {
-                            string newQRCode = string.Copy(recSequence.Category3Label);
-                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.ShowQRCode(newQRCode, QRCoder.QRCodeGenerator.ECCLevel.Q, newQRCode);
-                            App.RunSeqCtrl.resetQRCodeText();
-                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.qrCodeTextBox.Text = "";
-                            App.RunSeqCtrl.qrCodeGeneratorControlWindow.SetupQRCodeScan();
+                             MessageBox.Show($"Impossible to select {cat1Label}:{cat4Label}\r\nDisregard current selection");
                         }
                         SetCurrSeqCat(recSequence.Category1Label, recSequence.Category2Label, recSequence.Category3Label, recSequence.Category4Label);
 

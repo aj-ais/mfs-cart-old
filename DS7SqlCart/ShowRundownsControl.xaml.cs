@@ -17,6 +17,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Configuration;
+using System.Data.OleDb;
+
 
 namespace DS7TrqCartWpf
 {
@@ -48,9 +51,14 @@ namespace DS7TrqCartWpf
 
         DataTable rundownsTable = null;
         DataTable mechanicalTable = null;
+        bool firstTorqueScheduleRefresh = true;
 
         string buildingLabel = "";
         string category4Label = "";
+
+        List<string> torqueScheduleComboboxValues = new List<string>();
+        List<string> torqueNumberComboboxValues = new List<string>();
+
 
         public ShowRundownsControl()
         {
@@ -65,11 +73,14 @@ namespace DS7TrqCartWpf
         {
             try
             {
-                rundownsTable.Clear();
-
-                MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.Requery();
+                if (firstTorqueScheduleRefresh)
+                {
+                    refreshTorqueScheduleValues();
+                    firstTorqueScheduleRefresh = false;
+                }
 
                 LoadData();
+
             }
             catch (Exception ex)
             {
@@ -78,12 +89,149 @@ namespace DS7TrqCartWpf
             }
         }
 
+        private void refreshTorqueScheduleValues()
+        {
+            // Clear existing values
+            torqueScheduleComboboxValues.Clear();
+
+            string connectionString = ConfigurationManager.ConnectionStrings["DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString"].ToString();
+
+            using (OleDbConnection connection = new OleDbConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = "SELECT Barcode FROM [Rundowns]"; // Update with your table name
+
+                using (OleDbCommand command = new OleDbCommand(query, connection))
+                {
+                    using (OleDbDataReader reader = command.ExecuteReader())
+                    {
+                        HashSet<string> uniqueTransformedBarcodes = new HashSet<string>();
+
+                        while (reader.Read())
+                        {
+                            string barcode = reader["Barcode"].ToString();
+                            if (!string.IsNullOrEmpty(barcode))
+                            {
+                                string[] parts = barcode.Split('_');
+                                string transformedBarcode = parts.Length > 1 ? parts[0] + ", " + parts[1] : barcode;
+                                uniqueTransformedBarcodes.Add(transformedBarcode);
+                            }
+                        }
+
+                        torqueScheduleComboboxValues.AddRange(uniqueTransformedBarcodes);
+                    }
+                }
+            }
+
+            torqueScheduleComboboxValues.Insert(0, "All");
+
+            // Optionally, you can update the ComboBox with these values
+            cmbProgramShow.ItemsSource = torqueScheduleComboboxValues;
+            refreshTorqueNumberValues();
+        }
+
+        private void refreshTorqueNumberValues()
+        {
+            // Clear existing values
+            torqueNumberComboboxValues.Clear();
+
+            string connectionString = ConfigurationManager.ConnectionStrings["DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString"].ToString();
+
+            using (OleDbConnection connection = new OleDbConnection(connectionString))
+            {
+                connection.Open();
+
+                string selectedBarcode = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
+                StringBuilder queryBuilder = new StringBuilder("SELECT DISTINCT Category4Label FROM [Rundowns] WHERE 1=1 ");
+
+                if (!string.IsNullOrEmpty(selectedBarcode) && selectedBarcode != "All")
+                {
+                    queryBuilder.Append($"AND Barcode LIKE '{selectedBarcode}%' ");
+                }
+
+                string query = queryBuilder.ToString();
+
+                using (OleDbCommand command = new OleDbCommand(query, connection))
+                {
+                    using (OleDbDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string category4Label = reader["Category4Label"].ToString();
+                            if (!string.IsNullOrEmpty(category4Label))
+                            {
+                                torqueNumberComboboxValues.Add(category4Label);
+                            }
+                        }
+                    }
+                }
+            }
+
+            torqueNumberComboboxValues.Insert(0, "All");
+
+            // Update the ComboBox with these values
+            cmbAssemblyStationsShow.ItemsSource = null; // This line can be necessary to refresh the binding
+            cmbAssemblyStationsShow.ItemsSource = torqueNumberComboboxValues;
+            cmbAssemblyStationsShow.SelectedIndex = 0; // Optional: set the selected index to the first item
+        }
+
+
         void LoadData()
         {
-            System.Data.OleDb.OleDbDataAdapter oleAdapter = new System.Data.OleDb.OleDbDataAdapter();
-            oleAdapter.Fill(rundownsTable, MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset);
+            string connectionString = ConfigurationManager.ConnectionStrings["DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString"].ToString();
 
-            rundownsTable.Rows.Add(rundownsTable.NewRow());
+            using (OleDbConnection connection = new OleDbConnection(connectionString))
+            {
+                connection.Open();
+
+                string startDate = cmbStartDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
+                string endDate = cmbEndDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
+                string torqueSchedule = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
+                string torqueNumber = cmbAssemblyStationsShow.SelectedItem?.ToString();
+                string status = cmbStatus.Text;
+
+                StringBuilder queryBuilder = new StringBuilder("SELECT * FROM [Rundowns] WHERE 1=1 "); // Update with your table name
+
+                if (!string.IsNullOrEmpty(startDate))
+                {
+                    queryBuilder.Append($"AND Timestamp >= #{startDate}# ");
+                }
+
+                if (!string.IsNullOrEmpty(endDate))
+                {
+                    queryBuilder.Append($"AND Timestamp <= #{endDate}# ");
+                }
+
+                if (!string.IsNullOrEmpty(torqueSchedule) && torqueSchedule != "All")
+                {
+                    queryBuilder.Append($"AND Barcode LIKE '{torqueSchedule}%' ");
+                }
+
+                if (!string.IsNullOrEmpty(torqueNumber) && torqueNumber != "All")
+                {
+                    queryBuilder.Append($"AND Category4Label = '{torqueNumber}' ");
+                }
+
+                if (status == "Pass")
+                {
+                    queryBuilder.Append("AND Good = True ");
+                }
+                else if (status == "Open")
+                {
+                    queryBuilder.Append("AND Good = False ");
+                }
+
+                string query = queryBuilder.ToString();
+
+                using (OleDbDataAdapter adapter = new OleDbDataAdapter(query, connection))
+                {
+                    rundownsTable.Clear();
+                    adapter.Fill(rundownsTable);
+
+                    rundownsTable.Rows.Add(rundownsTable.NewRow());
+                }
+            }
         }
 
         private void btnExportToExcel_Click(object sender, RoutedEventArgs e)
@@ -93,7 +241,8 @@ namespace DS7TrqCartWpf
 
         private void GenerateExcelDataTables()
         {
-            int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
+            // int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
+            int records = rundownsTable.Rows.Count;
 
             XLWorkbook wb = new XLWorkbook();
             var ws = wb.Worksheets.Add("Mechanical");
@@ -107,7 +256,7 @@ namespace DS7TrqCartWpf
             ws.Cells("A2").Value = "Project / Building";
             rngTitle.Style.Font.Bold = true;
 
-            ws.Cells("B2").Value = App.RunSeqCtrl.CurrBuild;
+            ws.Cells("B2").Value = cmbProgramShow.Text;
             rngTitle = ws.Range("B2");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
@@ -135,7 +284,8 @@ namespace DS7TrqCartWpf
 
             if (mechanicalTable != null)
             {
-                List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(cmbProgram.Text);
+                // List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(cmbProgramShow.Text);
+                List<string> category4LabelsForProgram = torqueNumberComboboxValues.ToList();
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
                     StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(category4LabelsForProgram[k]);
@@ -272,8 +422,8 @@ namespace DS7TrqCartWpf
             ws.Cells("A3").Value = "Equipment / System";
             rngTitle.Style.Font.Bold = true;
 
-            ws.Cells("B2").Value = cmbProgram.Text;
-            ws.Cells("B3").Value = cmbAssemblyStations.Text;
+            ws.Cells("B2").Value = cmbProgramShow.Text;
+            ws.Cells("B3").Value = cmbAssemblyStationsShow.Text;
             rngTitle = ws.Range("B2:B3");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
 
@@ -750,50 +900,58 @@ namespace DS7TrqCartWpf
         {
             header.Text = "Data collected for Build = \"" + App.RunSeqCtrl.CurrBuild + "\"";
             RefreshDataTable();
-
         }
 
-        private void cmbProgram_SelectionChanged(object sender, SelectionChangedEventArgs e)
+
+        private void cmbProgram_SelectionChangedV2(object sender, SelectionChangedEventArgs e)
         {
-            modDatabase.CreateNewLogFile("Selection");
-            modDatabase.AppendLogString(string.Format("enter: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
-            buildingLabel = "";
-            if (cmbAssemblyStations.SelectedItem == null)
-            {
-                ((ComboBox)sender).SelectedIndex = App.RunSeqCtrl.cmbProgram.SelectedIndex;
-                if (((ComboBox)sender).SelectedItem != null)
-                {
-                    buildingLabel = ((ComboBox)sender).SelectedItem.ToString();
-                }
-            }
-            else
-            {
-                if (cmbProgram.SelectedItem != null) {
-                    buildingLabel = cmbProgram.SelectedItem.ToString();
-                }
-            }
-            modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+            // modDatabase.CreateNewLogFile("Selection");
+            // modDatabase.AppendLogString(string.Format("enter: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+            // buildingLabel = "";
+            // if (cmbAssemblyStations.SelectedItem == null)
+            // {
+            //     ((ComboBox)sender).SelectedIndex = App.RunSeqCtrl.cmbProgramShow.SelectedIndex;
+            //     if (((ComboBox)sender).SelectedItem != null)
+            //     {
+            //         buildingLabel = ((ComboBox)sender).SelectedItem.ToString();
+            //     }
+            // }
+            // else
+            // {
+            //     if (cmbProgramShow.SelectedItem != null)
+            //     {
+            //         buildingLabel = cmbProgramShow.SelectedItem.ToString();
+            //     }
+            // }
+
+            // Set the selected index of cmbAssemblyStationsShow to 0
+            // cmbAssemblyStationsShow.SelectedIndex = 0;
+
+            // modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
+            refreshTorqueNumberValues();
         }
 
-        private void cmbAssemblyStations_SelectionChanged(object sender, SelectionChangedEventArgs e)
+
+        private void cmbAssemblyStations_SelectionChangedV2(object sender, SelectionChangedEventArgs e)
         {
-            modDatabase.AppendLogString(string.Format("enter: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
-            category4Label = "";
-            if (cmbAssemblyStations.SelectedItem == null)
-            {
-                ((ComboBox)sender).SelectedIndex = ((ComboBox)sender).Items.Count - 1;
-                if (((ComboBox)sender).SelectedItem != null)
-                {
-                    category4Label = ((ComboBox)sender).SelectedItem.ToString();
-                }
-            } else
-            {
-                if (cmbAssemblyStations.SelectedItem != null)
-                {
-                    category4Label = cmbAssemblyStations.SelectedItem.ToString();
-                }
-            }
-            modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
+            // modDatabase.AppendLogString(string.Format("enter: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
+            // category4Label = "";
+            // if (cmbAssemblyStationsShow.SelectedItem == null)
+            // {
+            //     ((ComboBox)sender).SelectedIndex = ((ComboBox)sender).Items.Count - 1;
+            //     if (((ComboBox)sender).SelectedItem != null)
+            //     {
+            //         category4Label = ((ComboBox)sender).SelectedItem.ToString();
+            //     }
+            // } else
+            // {
+            //     if (cmbAssemblyStationsShow.SelectedItem != null)
+            //     {
+            //         category4Label = cmbAssemblyStationsShow.SelectedItem.ToString();
+            //     }
+            // }
+            // App.RunSeqCtrl.OnStationsSelectedIndexChanged(category4Label);
+            // modDatabase.AppendLogString(string.Format("exit: cmbAssemblyStations_SelectionChanged() {0} {1}", "!", "!"));
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)

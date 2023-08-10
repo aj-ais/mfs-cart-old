@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <configSections>
+  </configSections>
+  <connectionStrings>
+    <add name="DS7TrqCartWpf.Properties.Settings.DS7CARTSEQUENCESConnectionString" connectionString="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=D:\Projects\DS7Cart\DS7SqlCart\database\DS7CARTSEQUENCES.MDF;Integrated Security=True;Connect Timeout=30" providerName="System.Data.SqlClient"/>
+    <add name="DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString" connectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\ProgramData\DS7Cart\History\CCO6.DS7BuildData.accdb;Persist Security Info=False;"/>
+  </connectionStrings>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6.1"/>
+  </startup>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+<<<<<<< HEAD
+        <assemblyIdentity name="DocumentFormat.OpenXml" publicKeyToken="8fb06cb64d019a17" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-2.19.0.0" newVersion="2.19.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Security.Principal.Windows" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.3.0" newVersion="4.1.3.0" />
+=======
+        <assemblyIdentity name="System.Security.Principal.Windows" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"/>
+        <bindingRedirect oldVersion="0.0.0.0-4.1.3.0" newVersion="4.1.3.0"/>
+>>>>>>> c47eddb (Added end date and status filtering)
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
