@@ -219,6 +219,10 @@ namespace DS7TrqCartWpf
 
         public bool LinqActivateSeqID(string seqId, string cat1Label = "", string cat4Label ="", string equipmentType ="", string equipment ="", RunSequenceDropdownType runSequenceDropdownType=RunSequenceDropdownType.AssemblyStations)
         {
+            if (cat1Label.Equals("All"))
+            {
+                cat4Label = "All";
+            }
             modDatabase.AppendLogString(string.Format("enter: LinqActivateSeqID() {0} {1} {2} {3} {4}", seqId, cat1Label, cat4Label, equipmentType, equipment));
 
             int intseqId = 0; 
@@ -285,7 +289,7 @@ namespace DS7TrqCartWpf
                         ctx.Log = Console.Out;
                         var seqIds =
                             from sequence in ctx.Sequences
-                            where (cat1Label.Length == 0 || sequence.Category1Label == cat1Label) && (cat4Label.Length == 0 || sequence.Category4Label == cat4Label)
+                            where (cat1Label.StartsWith("All") || cat4Label.StartsWith("All")) || (cat1Label.Length == 0 || sequence.Category1Label == cat1Label) && (cat4Label.Length == 0 || sequence.Category4Label == cat4Label)
                             orderby sequence.SeqID
                             select
                             new
@@ -307,9 +311,9 @@ namespace DS7TrqCartWpf
                             CurrSeqId = recSequence.SeqID;
                             CurrSeq = recSequence.Description;
                         }
-                        else if (cat1Label.Length > 0 || cat4Label.Length > 0)
+                        else if (!(cat1Label.StartsWith("All") || cat4Label.StartsWith("All")) && (cat1Label.Length > 0 || cat4Label.Length > 0))
                         {
-                            MessageBox.Show($"Impossible to select {cat1Label}:{cat4Label}\r\nDisregard current selection");
+                             MessageBox.Show($"Impossible to select {cat1Label}:{cat4Label}\r\nDisregard current selection");
                         }
                     }
                 }
