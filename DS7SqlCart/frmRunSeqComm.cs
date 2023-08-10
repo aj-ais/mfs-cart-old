@@ -177,7 +177,7 @@ namespace DS7TrqCartWpf
 
             myComm.onActivateSeqId = delegate (string seqId, string cat1Label, string cat4Label)
             {
-                LinqActivateSeqID(seqId, cat1Label, cat4Label);
+                LinqActivateSeqID(seqId, cat1Label, cat4Label, cat4Label.Split('-').First());
             };
 
             myComm.onGet_SeqIdFromCategory3Label = (string cat3Label) => { 
