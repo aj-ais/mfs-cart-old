@@ -185,8 +185,8 @@ namespace DS7TrqCartWpf
             string rundownsConnectionString = App.RunSeqCtrl.GetRundownsConnectionString();
             string sequencesConnectionString = App.RunSeqCtrl.GetSequencesConnectionString();
 
-            string startDate = cmbStartDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
-            string endDate = cmbEndDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
+            DateTime? startDate = cmbStartDatePicker.SelectedDate?.Date.Add(new TimeSpan(23, 59, 59));
+            DateTime? endDate = cmbEndDatePicker.SelectedDate?.Date.Add(new TimeSpan(23, 59, 59));
             string torqueSchedule = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
             string torqueNumber = cmbAssemblyStationsShow.SelectedItem?.ToString();
             string status = cmbStatus.Text;
@@ -255,19 +255,19 @@ namespace DS7TrqCartWpf
                             // Case when both start and end dates are specified
                             if (startDate != null && endDate != null)
                             {
-                                return latestRundownTimestamp >= DateTime.Parse(startDate) && latestRundownTimestamp <= DateTime.Parse(endDate);
+                                return latestRundownTimestamp >= startDate.Value && latestRundownTimestamp <= endDate.Value;
                             }
 
                             // Case when only start date is specified
                             if (startDate != null && endDate == null)
                             {
-                                return latestRundownTimestamp >= DateTime.Parse(startDate);
+                                return latestRundownTimestamp >= startDate.Value;
                             }
 
                             // Case when only end date is specified
                             if (endDate != null && startDate == null)
                             {
-                                return latestRundownTimestamp <= DateTime.Parse(endDate);
+                                return latestRundownTimestamp <= endDate.Value;
                             }
 
                             return true; // No timestamp filtering
