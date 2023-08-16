@@ -587,6 +587,7 @@
     <Content Include="History\DS7BuildData Template.accdb">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Resource Include="Images\ETCLogo.ico" />
     <Content Include="Sequence\DS7CartSequences.mdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
