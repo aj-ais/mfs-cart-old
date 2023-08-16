@@ -20,6 +20,8 @@ using System.Windows.Shapes;
 using System.Configuration;
 using System.Data.OleDb;
 using System.IO;
+using System.Data.SqlClient;
+
 
 namespace DS7TrqCartWpf
 {
@@ -71,8 +73,8 @@ namespace DS7TrqCartWpf
 
         private void RefreshDataTable()
         {
-            try
-            {
+            //try
+            //{
                 if (firstTorqueScheduleRefresh)
                 {
                     refreshTorqueScheduleValues();
@@ -81,12 +83,12 @@ namespace DS7TrqCartWpf
 
                 LoadData();
 
-            }
-            catch (Exception ex)
-            {
-                string errmsg = "frmShowRundowns: RefreshDataTable: Failed to Requery RundownsDisplayCtl3." + Constants.vbCrLf + ex.Message;
-                DisplayErrorMessage(ref errmsg);
-            }
+            //}
+            //catch (Exception ex)
+            //{
+            //    string errmsg = "frmShowRundowns: RefreshDataTable: Failed to Requery RundownsDisplayCtl3." + Constants.vbCrLf + ex.Message;
+            //    DisplayErrorMessage(ref errmsg);
+            //}
         }
 
         private void refreshTorqueScheduleValues()
@@ -94,7 +96,7 @@ namespace DS7TrqCartWpf
             // Clear existing values
             torqueScheduleComboboxValues.Clear();
 
-            string connectionString = ConfigurationManager.ConnectionStrings["DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString"].ToString();
+            string connectionString = App.RunSeqCtrl.GetRundownsConnectionString();
 
             using (OleDbConnection connection = new OleDbConnection(connectionString))
             {
@@ -136,7 +138,7 @@ namespace DS7TrqCartWpf
             // Clear existing values
             torqueNumberComboboxValues.Clear();
 
-            string connectionString = ConfigurationManager.ConnectionStrings["DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString"].ToString();
+            string connectionString = App.RunSeqCtrl.GetRundownsConnectionString();
 
             using (OleDbConnection connection = new OleDbConnection(connectionString))
             {
@@ -179,60 +181,140 @@ namespace DS7TrqCartWpf
 
         void LoadData()
         {
-            string connectionString = ConfigurationManager.ConnectionStrings["DS7TrqCartWpf.Properties.Settings.NewDS7CARTSEQUENCESConnectionString"].ToString();
+            string rundownsConnectionString = App.RunSeqCtrl.GetRundownsConnectionString();
+            string sequencesConnectionString = App.RunSeqCtrl.GetSequencesConnectionString();
 
-            using (OleDbConnection connection = new OleDbConnection(connectionString))
+            string startDate = cmbStartDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
+            string endDate = cmbEndDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
+            string torqueSchedule = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
+            string torqueNumber = cmbAssemblyStationsShow.SelectedItem?.ToString();
+            string status = cmbStatus.Text;
+
+            DataTable rundownsData = new DataTable();
+            using (OleDbConnection connection = new OleDbConnection(rundownsConnectionString))
             {
                 connection.Open();
-
-                string startDate = cmbStartDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
-                string endDate = cmbEndDatePicker.SelectedDate?.ToString("MM/dd/yyyy");
-                string torqueSchedule = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
-                string torqueNumber = cmbAssemblyStationsShow.SelectedItem?.ToString();
-                string status = cmbStatus.Text;
-
-                StringBuilder queryBuilder = new StringBuilder("SELECT * FROM [Rundowns] WHERE 1=1 "); // Update with your table name
-
-                if (!string.IsNullOrEmpty(startDate))
+                using (OleDbDataAdapter adapter = new OleDbDataAdapter("SELECT * FROM [Rundowns]", connection))
                 {
-                    queryBuilder.Append($"AND Timestamp >= #{startDate}# ");
+                    adapter.Fill(rundownsData);
                 }
+            }
 
-                if (!string.IsNullOrEmpty(endDate))
+            using (SqlConnection seqConnection = new SqlConnection(sequencesConnectionString))
+            {
+                seqConnection.Open();
+                using (SqlCommand command = new SqlCommand("SELECT * FROM [Sequences]", seqConnection))
+                using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    queryBuilder.Append($"AND Timestamp <= #{endDate}# ");
-                }
+                    var sequencesData = new DataTable();
+                    sequencesData.Load(reader);
 
-                if (!string.IsNullOrEmpty(torqueSchedule) && torqueSchedule != "All")
-                {
-                    queryBuilder.Append($"AND Barcode LIKE '{torqueSchedule}%' ");
-                }
+                    var joinedData = from sequence in sequencesData.AsEnumerable()
+                                     join rundown in rundownsData.AsEnumerable()
+                                     on sequence.Field<string>("Category3Label") equals rundown.Field<string>("Barcode")
+                                     select new
+                                     {
+                                         Rundown = rundown,
+                                         Sequence = sequence
+                                     };
 
-                if (!string.IsNullOrEmpty(torqueNumber) && torqueNumber != "All")
-                {
-                    queryBuilder.Append($"AND Category4Label = '{torqueNumber}' ");
-                }
+                    var latestRundowns = joinedData
+                        .GroupBy(j =>
+                        {
+                            string barcode = j.Rundown.Field<string>("Barcode");
+                            int seqId = j.Rundown.Field<int>("SeqId");
+                            int stepNumber = j.Rundown.Field<short>("Step#");
+                            int stepID = j.Rundown.Field<int>("StepID");
+                            int fastenerNum = j.Rundown.Field<short>("FastenerNum");
+                            return new { Barcode = barcode, SeqId = seqId, StepNumber = stepNumber, StepID = stepID, FastenerNum = fastenerNum };
+                        })
+                        .Select(subGroup => subGroup.OrderByDescending(r => r.Rundown.Field<DateTime>("Timestamp"))
+                                                    .First());
 
-                if (status == "Pass")
-                {
-                    queryBuilder.Append("AND Good = True ");
-                }
-                else if (status == "Open")
-                {
-                    queryBuilder.Append("AND Good = False ");
-                }
+                    var filteredData = latestRundowns
+                        .GroupBy(j => j.Rundown.Field<string>("Barcode"))
+                        .Where(g =>
+                        {
+                            // Filtering based on status
+                            if (status == "All")
+                                return true;
 
-                string query = queryBuilder.ToString();
+                            if (status == "Pass")
+                                return g.All(r => r.Rundown.Field<bool>("Good"));
 
-                using (OleDbDataAdapter adapter = new OleDbDataAdapter(query, connection))
-                {
+                            if (status == "Open")
+                                return g.Any(r => !r.Rundown.Field<bool>("Good"));
+
+                            return false; // No match for the filter
+                        })
+                        .Where(g => // Additional filtering based on start and end date
+                        {
+                            var latestRundownTimestamp = g.Max(r => r.Rundown.Field<DateTime>("Timestamp"));
+
+                            // Case when both start and end dates are specified
+                            if (startDate != null && endDate != null)
+                            {
+                                return latestRundownTimestamp >= DateTime.Parse(startDate) && latestRundownTimestamp <= DateTime.Parse(endDate);
+                            }
+
+                            // Case when only start date is specified
+                            if (startDate != null && endDate == null)
+                            {
+                                return latestRundownTimestamp >= DateTime.Parse(startDate);
+                            }
+
+                            // Case when only end date is specified
+                            if (endDate != null && startDate == null)
+                            {
+                                return latestRundownTimestamp <= DateTime.Parse(endDate);
+                            }
+
+                            return true; // No timestamp filtering
+                        })
+                        .SelectMany(g => g);
+
+
                     rundownsTable.Clear();
-                    adapter.Fill(rundownsTable);
+
+                    // Define the columns for rundownsTable based on a sample Rundown DataRow, but only if there are no columns already defined.
+                    if (rundownsData.Rows.Count > 0 && rundownsTable.Columns.Count == 0)
+                    {
+                        DataRow sampleRundown = rundownsData.Rows[0];
+
+                        // Define the columns for rundownsTable.
+                        foreach (DataColumn col in sampleRundown.Table.Columns)
+                        {
+                            rundownsTable.Columns.Add(col.ColumnName, col.DataType);
+                        }
+                    }
+
+                    // Apply additional filters and populate the final table.
+                    foreach (var row in filteredData)
+                    {
+                        if (torqueSchedule != null && torqueSchedule != "All" && !row.Rundown.Field<string>("Barcode").StartsWith(torqueSchedule))
+                            continue;
+
+                        if (torqueNumber != null && torqueNumber != "All" && row.Rundown.Field<string>("Category4Label") != torqueNumber)
+                            continue;
+
+                        // Create a new row for the rundownsTable.
+                        DataRow newRow = rundownsTable.NewRow();
+
+                        // Iterate over the columns in rundownsData and add the corresponding values from the Rundown DataRow.
+                        foreach (DataColumn col in rundownsTable.Columns)
+                        {
+                            newRow[col.ColumnName] = row.Rundown[col.ColumnName];
+                        }
+
+                        // Add the newly created row to the rundownsTable.
+                        rundownsTable.Rows.Add(newRow);
+                    }
 
                     rundownsTable.Rows.Add(rundownsTable.NewRow());
                 }
             }
         }
+
 
         private void btnExportToExcel_Click(object sender, RoutedEventArgs e)
         {

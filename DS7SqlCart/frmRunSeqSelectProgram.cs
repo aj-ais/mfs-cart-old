@@ -67,6 +67,17 @@ namespace DS7TrqCartWpf
             modDatabase.AppendLogString("exit: UpdateBuildList()");
         }
 
+        public string GetRundownsConnectionString()
+        {
+            string rundownsFilePath = CartConfig.GenCfg.BuildDataPath + SelBuild + ".DS7BuildData.accdb";
+            return "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + rundownsFilePath + ";Persist Security Info=False;";
+        }
+
+        public string GetSequencesConnectionString()
+        {
+            return CartConfig.GenCfg.SeqLibRemoteconnectString;
+        }
+
         private void SetFormForSelectedBuild()
         {
             modDatabase.AppendLogString("enter: SetFormForSelectedBuild()");
