@@ -138,7 +138,7 @@ namespace DS7TrqCartWpf
             }
             set
             {
-                assemblyStations = value;
+                assemblyStations = new ObservableCollection<string>(value.OrderBy(s => s));
                 OnPropertyChanged("AssemblyStations");
             }
         }
