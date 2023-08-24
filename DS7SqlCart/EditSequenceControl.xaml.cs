@@ -723,7 +723,6 @@ namespace DS7TrqCartWpf
                 return;
             }
 
-            // Confirmation message box
             MessageBoxResult result = MessageBox.Show(
                 "Are you sure you want to insert the step?",
                 "Confirm Insert",
@@ -733,7 +732,7 @@ namespace DS7TrqCartWpf
 
             if (result != MessageBoxResult.Yes)
             {
-                return; // User clicked 'No', so exit
+                return;
             }
 
             try
