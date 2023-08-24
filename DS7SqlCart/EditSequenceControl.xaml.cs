@@ -723,6 +723,19 @@ namespace DS7TrqCartWpf
                 return;
             }
 
+            // Confirmation message box
+            MessageBoxResult result = MessageBox.Show(
+                "Are you sure you want to insert the step?",
+                "Confirm Insert",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+            );
+
+            if (result != MessageBoxResult.Yes)
+            {
+                return; // User clicked 'No', so exit
+            }
+
             try
             {
                 if (model.HasChanged)
@@ -770,8 +783,8 @@ namespace DS7TrqCartWpf
             {
                 App.RunSeqCtrl.DisplayException(ex);
             }
-
         }
+
 
         private void CopyStepToClipBoard()
         {
