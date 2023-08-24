@@ -689,7 +689,13 @@ namespace DS7TrqCartWpf
             }
 
             // Confirmation message box
-            MessageBoxResult result = MessageBox.Show("Are you sure you want to insert the step?", "Confirm Insert", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show(
+                "Are you sure you want to insert the step?",
+                "Confirm Insert",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+            );
+			
             if (result != MessageBoxResult.Yes)
             {
                 return; // User clicked 'No', so exit
