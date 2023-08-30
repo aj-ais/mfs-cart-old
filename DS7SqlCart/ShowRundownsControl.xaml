@@ -4,6 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:DS7TrqCartWpf"
+             xmlns:customControl="clr-namespace:DS7TrqCartSql"
+
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="416.25">
     <UserControl.Resources>
@@ -30,18 +32,22 @@
                 <TextBlock Text="End Date" Margin="0,0,0,5"/>
                 <DatePicker x:Name="cmbEndDatePicker" HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="100" />
             </StackPanel>
+
             <StackPanel Orientation="Vertical" Margin="5">
                 <TextBlock Text="Torque Schedule" Margin="0,0,0,5"/>
-                <ComboBox x:Name="cmbProgramShow" Height="26" MinWidth="100" 
-                          ItemsSource="{Binding Path=torqueScheduleComboboxValues}" 
-                          SelectionChanged="cmbProgram_SelectionChangedV2" SelectedIndex="0"/>
+                <customControl:MultiSelectComboBox x:Name="cmbProgramShow" Height="26" MinWidth="100" 
+                  ItemsSource="{Binding Path=torqueScheduleComboboxValues}" 
+                  SelectedItems="{Binding SelectedTorqueSchedules, Mode=TwoWay}" />
             </StackPanel>
+
             <StackPanel Orientation="Vertical" Margin="5">
                 <TextBlock Text="Torque Number" Margin="0,0,0,5"/>
-                <ComboBox x:Name="cmbAssemblyStationsShow" Height="26" MinWidth="100" 
-                          ItemsSource="{Binding Path=torqueNumberComboboxValues}" 
-                          SelectionChanged="cmbAssemblyStations_SelectionChangedV2" SelectedIndex="0"/>
+                <customControl:MultiSelectComboBox x:Name="cmbAssemblyStationsShow" Height="26" MinWidth="100" 
+                  ItemsSource="{Binding Path=torqueNumberComboboxValues}" 
+                  SelectedItems="{Binding SelectedAssemblyStations, Mode=TwoWay}" />
             </StackPanel>
+
+
             <StackPanel Orientation="Vertical" Margin="5">
                 <TextBlock Text="Status" Margin="0,0,0,5"/>
                 <ComboBox x:Name="cmbStatus" HorizontalAlignment="Center" MinWidth="100" Height="26" SelectedIndex="0">
@@ -50,6 +56,7 @@
                     <ComboBoxItem>Open</ComboBoxItem>
                 </ComboBox>
             </StackPanel>
+            
             <TextBlock x:Name="header" Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
         </StackPanel>
         <DataGrid Grid.Row="1" Name="ipAddress" Margin="5"
