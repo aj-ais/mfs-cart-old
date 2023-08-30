@@ -21,7 +21,7 @@ using System.Configuration;
 using System.Data.OleDb;
 using System.IO;
 using System.Data.SqlClient;
-
+using System.Collections.ObjectModel;
 
 namespace DS7TrqCartWpf
 {
@@ -61,6 +61,8 @@ namespace DS7TrqCartWpf
         List<string> torqueScheduleComboboxValues = new List<string>();
         List<string> torqueNumberComboboxValues = new List<string>();
 
+        public ObservableCollection<object> SelectedTorqueSchedules { get; set; } = new ObservableCollection<object>();
+        public ObservableCollection<object> SelectedAssemblyStations { get; set; } = new ObservableCollection<object>();
 
         public ShowRundownsControl()
         {
@@ -83,17 +85,16 @@ namespace DS7TrqCartWpf
 
                 LoadData();
 
-            }
+        }
             catch (Exception ex)
             {
                 string errmsg = "frmShowRundowns: RefreshDataTable: Failed to Requery RundownsDisplayCtl3." + Constants.vbCrLf + ex.Message;
-                DisplayErrorMessage(ref errmsg);
-            }
-        }
+        DisplayErrorMessage(ref errmsg);
+    }
+}
 
         private void refreshTorqueScheduleValues()
         {
-            // Clear existing values
             torqueScheduleComboboxValues.Clear();
 
             string connectionString = App.RunSeqCtrl.GetRundownsConnectionString();
@@ -102,7 +103,7 @@ namespace DS7TrqCartWpf
             {
                 connection.Open();
 
-                string query = "SELECT Barcode FROM [Rundowns]"; // Update with your table name
+                string query = "SELECT Barcode FROM [Rundowns]";
 
                 using (OleDbCommand command = new OleDbCommand(query, connection))
                 {
@@ -128,8 +129,12 @@ namespace DS7TrqCartWpf
 
             torqueScheduleComboboxValues.Insert(0, "All");
 
-            // Optionally, you can update the ComboBox with these values
             cmbProgramShow.ItemsSource = torqueScheduleComboboxValues;
+
+            // Select the "All" value by default
+            var selectedItems = new List<string> { "All" };
+            cmbProgramShow.SelectedItems = selectedItems;
+
             refreshTorqueNumberValues();
         }
 
@@ -144,12 +149,20 @@ namespace DS7TrqCartWpf
             {
                 connection.Open();
 
-                string selectedBarcode = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
                 StringBuilder queryBuilder = new StringBuilder("SELECT DISTINCT Category4Label FROM [Rundowns] WHERE 1=1 ");
 
-                if (!string.IsNullOrEmpty(selectedBarcode) && selectedBarcode != "All")
+                if (cmbProgramShow.SelectedItems != null && cmbProgramShow.SelectedItems.Count > 0)
                 {
-                    queryBuilder.Append($"AND Barcode LIKE '{selectedBarcode}%' ");
+                    var subqueries = cmbProgramShow.SelectedItems.Cast<string>()
+                                        .Where(barcode => !string.IsNullOrEmpty(barcode) && barcode != "All")
+                                        .Select(barcode => $"Barcode LIKE '{barcode.Replace(", ", "_")}%'");
+
+                    if (subqueries.Any())
+                    {
+                        queryBuilder.Append("AND (");
+                        queryBuilder.Append(string.Join(" OR ", subqueries));
+                        queryBuilder.Append(") ");
+                    }
                 }
 
                 string query = queryBuilder.ToString();
@@ -173,9 +186,11 @@ namespace DS7TrqCartWpf
             torqueNumberComboboxValues.Insert(0, "All");
 
             // Update the ComboBox with these values
-            cmbAssemblyStationsShow.ItemsSource = null; // This line can be necessary to refresh the binding
             cmbAssemblyStationsShow.ItemsSource = torqueNumberComboboxValues;
-            cmbAssemblyStationsShow.SelectedIndex = 0; // Optional: set the selected index to the first item
+
+            // Select the "All" value by default
+            var selectedItems = new List<string> { "All" };
+            cmbAssemblyStationsShow.SelectedItems = selectedItems;
         }
 
         void LoadData()
@@ -185,8 +200,8 @@ namespace DS7TrqCartWpf
 
             DateTime? startDate = cmbStartDatePicker.SelectedDate;
             DateTime? endDate = cmbEndDatePicker.SelectedDate?.Date.Add(new TimeSpan(23, 59, 59));
-            string torqueSchedule = cmbProgramShow.SelectedItem?.ToString().Replace(", ", "_");
-            string torqueNumber = cmbAssemblyStationsShow.SelectedItem?.ToString();
+            IEnumerable<string> torqueSchedules = cmbProgramShow.SelectedItems.Cast<string>().Select(s => s.Replace(", ", "_")).ToList<string>();
+            IEnumerable<string> torqueNumbers = cmbAssemblyStationsShow.SelectedItems.Cast<string>();
             string status = cmbStatus.Text;
 
             DataTable rundownsData = new DataTable();
@@ -231,46 +246,46 @@ namespace DS7TrqCartWpf
                                                     .First());
 
                     var filteredData = latestRundowns
-                        .GroupBy(j => j.Rundown.Field<string>("Barcode"))
-                        .Where(g =>
-                        {
-                            // Filtering based on status
-                            if (status == "All")
-                                return true;
+                    .GroupBy(j => j.Rundown.Field<string>("Barcode"))
+                    .Where(g =>
+                    {
+                        // Filtering based on status
+                        if (status == "All")
+                            return true;
 
-                            if (status == "Pass")
-                                return g.All(r => r.Rundown.Field<bool>("Good"));
+                        if (status == "Pass")
+                            return g.All(r => r.Rundown.Field<bool>("Good"));
 
-                            if (status == "Open")
-                                return g.Any(r => !r.Rundown.Field<bool>("Good"));
+                        if (status == "Open")
+                            return g.Any(r => !r.Rundown.Field<bool>("Good"));
 
-                            return false; // No match for the filter
-                        })
+                        return false; // No match for the filter
+                    })
                         .Where(g => // Additional filtering based on start and end date
+                    {
+                        var latestRundownTimestamp = g.Max(r => r.Rundown.Field<DateTime>("Timestamp"));
+
+                        // Case when both start and end dates are specified
+                        if (startDate != null && endDate != null)
                         {
-                            var latestRundownTimestamp = g.Max(r => r.Rundown.Field<DateTime>("Timestamp"));
+                            return latestRundownTimestamp >= startDate.Value && latestRundownTimestamp <= endDate.Value;
+                        }
 
-                            // Case when both start and end dates are specified
-                            if (startDate != null && endDate != null)
-                            {
-                                return latestRundownTimestamp >= startDate.Value && latestRundownTimestamp <= endDate.Value;
-                            }
+                        // Case when only start date is specified
+                        if (startDate != null && endDate == null)
+                        {
+                            return latestRundownTimestamp >= startDate.Value;
+                        }
 
-                            // Case when only start date is specified
-                            if (startDate != null && endDate == null)
-                            {
-                                return latestRundownTimestamp >= startDate.Value;
-                            }
+                        // Case when only end date is specified
+                        if (endDate != null && startDate == null)
+                        {
+                            return latestRundownTimestamp <= endDate.Value;
+                        }
 
-                            // Case when only end date is specified
-                            if (endDate != null && startDate == null)
-                            {
-                                return latestRundownTimestamp <= endDate.Value;
-                            }
-
-                            return true; // No timestamp filtering
-                        })
-                        .SelectMany(g => g);
+                        return true; // No timestamp filtering
+                    })
+                    .SelectMany(g => g);
 
                     rundownsTable.Clear();
 
@@ -289,10 +304,10 @@ namespace DS7TrqCartWpf
                     // Apply additional filters and populate the final table.
                     foreach (var row in filteredData)
                     {
-                        if (torqueSchedule != null && torqueSchedule != "All" && !row.Rundown.Field<string>("Barcode").StartsWith(torqueSchedule))
+                        if (!torqueSchedules.Contains("All") && !torqueSchedules.Any(ts => row.Rundown.Field<string>("Barcode").StartsWith(ts)))
                             continue;
 
-                        if (torqueNumber != null && torqueNumber != "All" && row.Rundown.Field<string>("Category4Label") != torqueNumber)
+                        if (!torqueNumbers.Contains("All") && !torqueNumbers.Contains(row.Rundown.Field<string>("Category4Label")))
                             continue;
 
                         // Create a new row for the rundownsTable.
@@ -313,7 +328,6 @@ namespace DS7TrqCartWpf
             }
         }
 
-
         private void btnExportToExcel_Click(object sender, RoutedEventArgs e)
         {
             GenerateExcelDataTables();
@@ -331,19 +345,24 @@ namespace DS7TrqCartWpf
             }
 
             XLWorkbook wb = new XLWorkbook();
+
             var ws = wb.Worksheets.Add("Mechanical");
 
             ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
-            ws.Range("A1:J1").Row(1).Merge();
-            var rngTitle = ws.Range("A1:J1");
+            ws.Range("A1:I1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:I1");
             rngTitle.Style.Font.Bold = true;
 
+            // Concatenate selected items into a comma-separated string for both comboboxes
+            string selectedPrograms = string.Join(", ", cmbProgramShow.SelectedItems.Cast<string>());
+            string selectedAssemblyStations = string.Join(", ", cmbAssemblyStationsShow.SelectedItems.Cast<string>());
+
             ws.Cells("A2").Value = "Project / Building";
-            ws.Cells("B2").Value = cmbProgramShow.Text;
+            ws.Cells("B2").Value = selectedPrograms;
             ws.Range("B2").Style.Fill.BackgroundColor = XLColor.Yellow;
 
             ws.Cells("A3").Value = "Torque Number";
-            ws.Cells("B3").Value = cmbAssemblyStationsShow.Text;
+            ws.Cells("B3").Value = selectedAssemblyStations;
             ws.Range("B3").Style.Fill.BackgroundColor = XLColor.Yellow;
 
             ws.Cells("A4").Value = "Status";
@@ -383,10 +402,10 @@ namespace DS7TrqCartWpf
                     targetTorqueObj != DBNull.Value ? targetTorqueObj : null
                 );
             }
+
             ws.Cell("A6").InsertTable(mechanicalTableToExport);
             rngTitle = ws.Range("A6:I6");
             rngTitle.Style.Font.Bold = true;
-            // rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
             ws.Columns("A:I").AdjustToContents();
 
             string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy HH-mm-ss")}.xlsx";
@@ -407,7 +426,7 @@ namespace DS7TrqCartWpf
             }
         }
 
-        // Custom class representing the rundown information
+
         public class RundownInfo
         {
             public int RundownId { get; set; }
