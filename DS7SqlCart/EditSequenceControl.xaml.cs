@@ -34,6 +34,8 @@ namespace DS7TrqCartWpf
         ClipBoardType ClipBoard;
 
         const string defaultSeqDescription = "Special Type";
+        private string _previousSelectedUnit = "Nm";
+
 
         // Base string for form's caption
         const string sTitle = "Edit Sequence";
@@ -994,5 +996,64 @@ namespace DS7TrqCartWpf
         {
 
         }
+
+
+        private void cmbTorqueUnits_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            convertTorqueWidgetUnits();
+        }
+
+        private void convertTorqueWidgetUnits()
+        {
+            string currentSelectedUnit = cmbTorqueUnits.SelectedItem as string;
+
+            double highTorque = Convert.ToDouble(txtHighTorque.Text);
+            double targetTorque = Convert.ToDouble(txtTargetTorque.Text);
+            double lowTorque = Convert.ToDouble(txtLowTorque.Text);
+            double thresholdTorque = Convert.ToDouble(txtThresholdTorque.Text);
+
+            // Convert all the values to Nm using the previous selected unit
+            highTorque = ConvertToNm(highTorque, _previousSelectedUnit);
+            targetTorque = ConvertToNm(targetTorque, _previousSelectedUnit);
+            lowTorque = ConvertToNm(lowTorque, _previousSelectedUnit);
+            thresholdTorque = ConvertToNm(thresholdTorque, _previousSelectedUnit);
+
+            // Convert Nm values to the newly selected unit
+            txtHighTorque.Text = ConvertFromNm(highTorque, currentSelectedUnit).ToString();
+            txtTargetTorque.Text = ConvertFromNm(targetTorque, currentSelectedUnit).ToString();
+            txtLowTorque.Text = ConvertFromNm(lowTorque, currentSelectedUnit).ToString();
+            txtThresholdTorque.Text = ConvertFromNm(thresholdTorque, currentSelectedUnit).ToString();
+
+            // Update the previous selected unit
+            _previousSelectedUnit = currentSelectedUnit;
+        }
+
+        private double ConvertToNm(double value, string unit)
+        {
+            switch (unit)
+            {
+                case "Nm": return value;
+                case "kgm": return value * 9.807;
+                case "kgcm": return value * 0.0981;
+                case "lb-ft": return value * 1.35582;
+                case "lb-in": return value * 0.113;
+                case "oz-in": return value * 0.007062;
+                default: throw new ArgumentException("Invalid unit");
+            }
+        }
+
+        private double ConvertFromNm(double value, string unit)
+        {
+            switch (unit)
+            {
+                case "Nm": return value;
+                case "kgm": return value / 9.81;
+                case "kgcm": return value / 0.0981;
+                case "lb-ft": return value / 1.35582;
+                case "oz-in": return value / 0.007062;
+                default: throw new ArgumentException("Invalid unit");
+            }
+        }
+
     }
 }
