@@ -660,7 +660,7 @@ namespace DS7TrqCartWpf
                     {
                         string str = null;
 
-                        if (myComm.ConvertTorqueToNm(Steps[Seq.Step_Renamed].TorqueUnits, Steps[Seq.Step_Renamed].TargetTorque) >= (dynamic)CartConfig.GenCfg.HighTorqueWarnLimit)
+                        if (myComm.ConvertTorqueValue(Steps[Seq.Step_Renamed].TorqueUnits, "lb-ft", Steps[Seq.Step_Renamed].TargetTorque) >= (dynamic)CartConfig.GenCfg.HighTorqueWarnLimit)
                         {
                             string val = Constants.vbCrLf;
                             str = "********* CAUTION! ********  High Torque Operation.  Make sure tool is properly supported to avoid injury." + val + val + "If Torque is over 120 Nm then use a Wrench.";

@@ -41,7 +41,9 @@ namespace DS7TrqCartWpf
         // Base string for form's caption
         const string sTitle = "Edit Sequence";
 
-        int maxStepNumber; 
+        int maxStepNumber;
+
+        private string torqueUnitsComboBoxValue = "";
 
         public EditSequenceControl()
         {
@@ -1034,11 +1036,29 @@ namespace DS7TrqCartWpf
             model.TorqueUnits.Add("oz-in");
             //model.PropertyChanged += OnModelChanges;
             cmbTorqueUnits.SelectionChanged += OnComboBoxModelChanges;
+            cmbTorqueUnits.MouseEnter += OnComboBoxEnter;
+        }
+
+        private void OnComboBoxEnter(object sender, EventArgs e)
+        {
+            if (cmbTorqueUnits.SelectedValue != null)
+            {
+                torqueUnitsComboBoxValue = cmbTorqueUnits.SelectedValue.ToString();
+            }
         }
 
         private void OnComboBoxModelChanges(object sender, SelectionChangedEventArgs e)
         {
             model.HasChanged = true;
+            if (cmbTorqueUnits.SelectedItem != null && torqueUnitsComboBoxValue != "") {
+                model.HighTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.HighTorque));
+                model.TargetTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.TargetTorque));
+                model.LowTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.LowTorque));
+                model.DownShiftTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.DownShiftTorque));
+                model.ThreshholdTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.ThreshholdTorque));
+                model.CtrlRefTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.CtrlRefTorque));
+                torqueUnitsComboBoxValue = "";
+            }
             UpdateEditButtons();
         }
 
