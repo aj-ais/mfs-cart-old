@@ -61,6 +61,7 @@ namespace DS7Cart
             doRunIdle(null); 
         }
 
+        // Nm
 
         public double ConvertTorqueFromNm(double OrigVal, string OrigUnits)
         {
@@ -72,19 +73,19 @@ namespace DS7Cart
                     functionReturnValue = (OrigVal);
                     break;
                 case "kgm":
-                    functionReturnValue = (OrigVal) * 0.101972;
+                    functionReturnValue = (OrigVal) * 0.1019716212977928;
                     break;
                 case "kgcm":
-                    functionReturnValue = (OrigVal) * 10.1972;
+                    functionReturnValue = (OrigVal) * 10.197162129779283;
                     break;
                 case "lb-ft":
-                    functionReturnValue = (OrigVal) * 0.737562149;
+                    functionReturnValue = (OrigVal) * 0.7375621492772657;
                     break;
                 case "lb-in":
-                    functionReturnValue = (OrigVal) * 8.85074;
+                    functionReturnValue = (OrigVal) * 8.85074576737892;
                     break;
                 case "oz-in":
-                    functionReturnValue = (OrigVal) * 141.612;
+                    functionReturnValue = (OrigVal) * 141.6119322780592;
                     break;
                 default:
                     functionReturnValue = (OrigVal);
@@ -103,19 +104,19 @@ namespace DS7Cart
                     functionReturnValue = (OrigVal);
                     break;
                 case "kgm":
-                    functionReturnValue = (OrigVal) / 0.101972;
+                    functionReturnValue = (OrigVal) / 0.1019716212977928;
                     break;
                 case "kgcm":
-                    functionReturnValue = (OrigVal) / 10.1972;
+                    functionReturnValue = (OrigVal) / 10.197162129779283;
                     break;
                 case "lb-ft":
-                    functionReturnValue = (OrigVal) / 0.737562149;
+                    functionReturnValue = (OrigVal) / 0.7375621492772657;
                     break;
                 case "lb-in":
-                    functionReturnValue = (OrigVal) / 8.85074;
+                    functionReturnValue = (OrigVal) / 8.85074576737892;
                     break;
                 case "oz-in":
-                    functionReturnValue = (OrigVal) / 141.612;
+                    functionReturnValue = (OrigVal) / 141.6119322780592;
                     break;
                 default:
                     functionReturnValue = (OrigVal);
@@ -130,6 +131,386 @@ namespace DS7Cart
 
         }
 
+
+        // kgm
+
+        public double ConvertTorqueFromKgm(double OrigVal, string OrigUnits)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) * 9.80665;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) * 100;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) * 7.233013851209894;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) * 86.796165979664;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) * 1388.7386556746;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToKgm(string OrigUnits, double OrigVal)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) / 9.80665;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) / 100;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) / 7.233013851209894;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) / 86.796165979664;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) / 1388.7386556746;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToKgm(string OrigUnits, object OrigVal)
+        {
+            return ConvertTorqueToKgm(OrigUnits, Convert.ToDouble(OrigVal));
+
+        }
+
+        // kgcm
+
+        public double ConvertTorqueFromKgcm(double OrigVal, string OrigUnits)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) * 0.0980665;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) * 0.01;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) * 0.072330138512099;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) * 0.8679616597966708;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) * 13.887386556746;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToKgcm(string OrigUnits, double OrigVal)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) / 0.0980665;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) / 0.01;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) / 0.072330138512099;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) / 0.8679616597966708;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) / 13.887386556746;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToKgcm(string OrigUnits, object OrigVal)
+        {
+            return ConvertTorqueToKgcm(OrigUnits, Convert.ToDouble(OrigVal));
+
+        }
+
+        // lb-ft
+
+        public double ConvertTorqueFromLbft(double OrigVal, string OrigUnits)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) * 1.3558179483314;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) * 0.138254954376;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) * 13.8254954376;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) * 12;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) * 192;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToLbft(string OrigUnits, double OrigVal)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) / 1.3558179483314;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) / 0.138254954376;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) / 13.8254954376;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) / 12;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) / 192;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToLbft(string OrigUnits, object OrigVal)
+        {
+            return ConvertTorqueToLbft(OrigUnits, Convert.ToDouble(OrigVal));
+
+        }
+
+        // lb-in
+
+        public double ConvertTorqueFromLbin(double OrigVal, string OrigUnits)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) * 0.1129848293333328;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) * 0.011521246229174;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) * 1.1521246229174;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) * 0.08333;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) * 16;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToLbin(string OrigUnits, double OrigVal)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) / 0.1129848293333328;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) / 0.011521246229174;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) / 1.1521246229174;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) / 0.08333;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal);
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal) / 16;
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToLbin(string OrigUnits, object OrigVal)
+        {
+            return ConvertTorqueToLbin(OrigUnits, Convert.ToDouble(OrigVal));
+
+        }
+
+        // oz-in
+
+        public double ConvertTorqueFromOzin(double OrigVal, string OrigUnits)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) * 0.0070615518333333;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) * 0.0007200778893234;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) * 0.07200778893234;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) * 0.0052083333474261;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) * 0.0625;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal);
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToOzin(string OrigUnits, double OrigVal)
+        {
+            double functionReturnValue;
+
+            switch (OrigUnits)
+            {
+                case "Nm":
+                    functionReturnValue = (OrigVal) / 0.0070615518333333;
+                    break;
+                case "kgm":
+                    functionReturnValue = (OrigVal) / 0.0007200778893234;
+                    break;
+                case "kgcm":
+                    functionReturnValue = (OrigVal) / 0.07200778893234;
+                    break;
+                case "lb-ft":
+                    functionReturnValue = (OrigVal) / 0.0052083333474261;
+                    break;
+                case "lb-in":
+                    functionReturnValue = (OrigVal) / 0.0625;
+                    break;
+                case "oz-in":
+                    functionReturnValue = (OrigVal);
+                    break;
+                default:
+                    functionReturnValue = (OrigVal);
+                    break;
+            }
+            return functionReturnValue;
+
+        }
+        public double ConvertTorqueToOzin(string OrigUnits, object OrigVal)
+        {
+            return ConvertTorqueToOzin(OrigUnits, Convert.ToDouble(OrigVal));
+
+        }
+
+        public double ConvertTorqueValue(string OrigUnits, string ConvertedUnits, object OrigVal)
+        {
+            double functionReturnValue;
+            switch (ConvertedUnits)
+            {
+                case "Nm":
+                    functionReturnValue = Math.Round(ConvertTorqueToNm(OrigUnits, OrigVal), 5);
+                    break;
+                case "kgm":
+                    functionReturnValue = Math.Round(ConvertTorqueToKgm(OrigUnits, OrigVal), 5);
+                    break;
+                case "kgcm":
+                    functionReturnValue = Math.Round(ConvertTorqueToKgcm(OrigUnits, OrigVal), 5);
+                    break;
+                case "lb-ft":
+                    functionReturnValue = Math.Round(ConvertTorqueToLbft(OrigUnits, OrigVal), 5);
+                    break;
+                case "lb-in":
+                    functionReturnValue = Math.Round(ConvertTorqueToLbin(OrigUnits, OrigVal), 5);
+                    break;
+                case "oz-in":
+                    functionReturnValue = Math.Round(ConvertTorqueToOzin(OrigUnits, OrigVal), 5);
+                    break;
+                default:
+                    functionReturnValue = Math.Round(ConvertTorqueToLbft(OrigUnits, OrigVal), 5);
+                    break;
+            }
+            return functionReturnValue;
+        }
 
         public int GetPSetNumberFromStepSpec(int nstep)
         {
@@ -949,7 +1330,7 @@ namespace DS7Cart
                 Torque = Convert.ToInt64(Steps[Seq.Step_Renamed].HighTqLim);
             }
 
-            Torque = ConvertTorqueToNm(trqUnits, Torque);
+            Torque = ConvertTorqueToLbft(trqUnits, Torque);
 
             return Torque;
         }
@@ -990,7 +1371,7 @@ namespace DS7Cart
 
             onSendCartStepParameters();
 
-            string trqUnits = "Nm";
+            string trqUnits = "lb-ft";
             if (Steps[Seq.Step_Renamed].TorqueUnits.Length > 0)
             {
                 trqUnits = Steps[Seq.Step_Renamed].TorqueUnits;
@@ -1004,22 +1385,22 @@ namespace DS7Cart
             BasicAppSettings.flRemFastTorqueLimit = 0;
 
             //High torque limit for current rundowm
-            BasicAppSettings.flTqHighLimit = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString()));// (float)(Steps[Seq.Step_Renamed].HighTqLim);
+            BasicAppSettings.flTqHighLimit = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString()));// (float)(Steps[Seq.Step_Renamed].HighTqLim);
 
             //Low torque limit for current rundowm
-            BasicAppSettings.flTqLowLimit = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString()));
+            BasicAppSettings.flTqLowLimit = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString()));
 
             //Torque from which angle mesurment starts
-            BasicAppSettings.flTqThreshold = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString()));
+            BasicAppSettings.flTqThreshold = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString()));
 
             //Torque when data collection starts.  Must be lower than everything else but higher than noise from free run
-            BasicAppSettings.flTqTrigger = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString()));
+            BasicAppSettings.flTqTrigger = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString()));
 
             //Torque to shut off first stage.  first stage is fast rundown to get bolt engauged.  Maybe same as threashold
-            BasicAppSettings.flTqTurnOffStage1 = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString()));
+            BasicAppSettings.flTqTurnOffStage1 = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString()));
 
             //Final Stage to stop tool motor.  Taget torque to achinve for staragy 1
-            BasicAppSettings.flTqTurnOffStage2 = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString()));
+            BasicAppSettings.flTqTurnOffStage2 = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString()));
 
 
             //Angle limit
@@ -1421,7 +1802,7 @@ namespace DS7Cart
 
             modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
 
-            float torq = sngTorque = (float)ConvertTorqueFromNm(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
+            float torq = sngTorque = (float)ConvertTorqueFromLbft(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
             float angl = sngAngle = res.rdresult.FINALANGLE;
             string tmst = strTimeStamp = res.rdresult.CREATIONTIME;
 
