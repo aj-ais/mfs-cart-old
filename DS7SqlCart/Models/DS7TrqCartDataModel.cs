@@ -406,7 +406,7 @@ namespace DS7TrqCartWpf
                 OnPropertyChanged("Fast");
             }
         }
-        public string NM
+        public string LB_FT
         {
             get
             {
@@ -633,7 +633,7 @@ namespace DS7TrqCartWpf
             Status = "Not Active";
             Step = "???";
             Fast = "???";
-            NM = "Nm";
+            LB_FT = "lb-ft";
             TestRunValue = "Test Run Status";
             SystemErrorDetails = "System Error Type Details";
             runButtonText = "Start";

@@ -154,20 +154,20 @@ namespace DS7Cart
 		{
 			string functionReturnValue = null;
 
-			switch (Units290) {
-				case "Nm":
+			switch (Units290.ToLower()) {
+				case "nm":
 					functionReturnValue = "Nm";
 					break;
-				case "Kgm":
+				case "kgm":
 					functionReturnValue = "kgm";
 					break;
-				case "Kgcm":
+				case "kgcm":
 					functionReturnValue = "kgcm";
 					break;
-				case "FtLb":
+				case "ftlb":
 					functionReturnValue = "lb-ft";
 					break;
-				case "InLb":
+				case "inlb":
 					functionReturnValue = "lb-in";
 					break;
 				default:

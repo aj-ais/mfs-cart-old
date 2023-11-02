@@ -60,7 +60,7 @@ namespace DS7TrqCartWpf
             cmbTorqueUnits.SelectedIndex = 0;
             for (i = 0; i <= cmbTorqueUnits.Items.Count - 1; i++)
             {
-                if (cmbTorqueUnits.Items[i].ToString() == Units)
+                if (cmbTorqueUnits.Items[i].ToString().ToLower() == Units.ToLower())
                 {
                     cmbTorqueUnits.SelectedIndex = i;
                     return;
@@ -317,9 +317,9 @@ namespace DS7TrqCartWpf
                 model.LowAngle = string.Empty;
                 model.PreFastThresholdTq = string.Empty;
                 
-                string nm = "Nm";
-                model.TorqueUnit = nm;
-                LoadTorqueUnits(ref nm);
+                string lb_ft = "lb-ft";
+                model.TorqueUnit = lb_ft;
+                LoadTorqueUnits(ref lb_ft);
 
             }
 
@@ -626,7 +626,7 @@ namespace DS7TrqCartWpf
             model.TargetAngle = "0";
             model.LowAngle = "0";
             model.PreFastThresholdTq = "0.5";
-            model.TorqueUnit = "Nm";
+            model.TorqueUnit = "lb-ft";
 
             //model.PropertyChanged += OnModelChanges;
 
