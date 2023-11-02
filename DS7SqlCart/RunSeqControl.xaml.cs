@@ -1708,7 +1708,7 @@ namespace DS7TrqCartWpf
 
             _ds7TrqCartDataModel.TorqueValue = "";
             _ds7TrqCartDataModel.AngleValue = "";
-            _ds7TrqCartDataModel.NM = "";
+            _ds7TrqCartDataModel.LB_FT = "";
             _ds7TrqCartDataModel.TorqueValueColor = "";
             _ds7TrqCartDataModel.AngleValueColor = "";
         }
@@ -1724,7 +1724,7 @@ namespace DS7TrqCartWpf
                     double fData;
                     Double.TryParse(FastData[i].PeakTorque.ToString(), out fData);
 
-                    _ds7TrqCartDataModel.NM = Steps[Seq.Step_Renamed].TorqueUnits;
+                    _ds7TrqCartDataModel.LB_FT = Steps[Seq.Step_Renamed].TorqueUnits;
                     _ds7TrqCartDataModel.TorqueValue = FmtTorque(Math.Round(Convert.ToDouble(FastData[i].PeakTorque), 2));
                     _ds7TrqCartDataModel.TorqueValueColor = FastData[i].CycleGood ? "Green" : "Red";
                     if (Steps[Seq.Step_Renamed].bAngleEnabled)
@@ -2080,7 +2080,7 @@ namespace DS7TrqCartWpf
             List<string> notConnected = new List<string>();
             foreach (var addr in addresses)
             {
-                List<string> toolNames = (from t in ToolLib.ToolInfo where t.strIPAddress == addr select t.strToolName + "=" + t.sngMaxTorque + "Nm").ToList<string>();
+                List<string> toolNames = (from t in ToolLib.ToolInfo where t.strIPAddress == addr select t.strToolName + "=" + myComm.ConvertTorqueValue("Nm", "lb-ft", t.sngMaxTorque) + "lb-ft").ToList<string>();
                 if (toolNames.Count > 0)
                 {
                     foreach (var toolName in toolNames)

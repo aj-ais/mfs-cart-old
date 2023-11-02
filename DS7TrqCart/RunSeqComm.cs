@@ -67,9 +67,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal);
                     break;
                 case "kgm":
@@ -98,9 +98,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal);
                     break;
                 case "kgm":
@@ -138,9 +138,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) * 9.80665;
                     break;
                 case "kgm":
@@ -169,9 +169,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) / 9.80665;
                     break;
                 case "kgm":
@@ -208,9 +208,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) * 0.0980665;
                     break;
                 case "kgm":
@@ -239,9 +239,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) / 0.0980665;
                     break;
                 case "kgm":
@@ -278,9 +278,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) * 1.3558179483314;
                     break;
                 case "kgm":
@@ -309,9 +309,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) / 1.3558179483314;
                     break;
                 case "kgm":
@@ -348,9 +348,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) * 0.1129848293333328;
                     break;
                 case "kgm":
@@ -379,9 +379,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) / 0.1129848293333328;
                     break;
                 case "kgm":
@@ -418,9 +418,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) * 0.0070615518333333;
                     break;
                 case "kgm":
@@ -449,9 +449,9 @@ namespace DS7Cart
         {
             double functionReturnValue;
 
-            switch (OrigUnits)
+            switch (OrigUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = (OrigVal) / 0.0070615518333333;
                     break;
                 case "kgm":
@@ -485,9 +485,9 @@ namespace DS7Cart
         public double ConvertTorqueValue(string OrigUnits, string ConvertedUnits, object OrigVal)
         {
             double functionReturnValue;
-            switch (ConvertedUnits)
+            switch (ConvertedUnits.ToLower())
             {
-                case "Nm":
+                case "nm":
                     functionReturnValue = Math.Round(ConvertTorqueToNm(OrigUnits, OrigVal), 5);
                     break;
                 case "kgm":
