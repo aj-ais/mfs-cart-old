@@ -30,9 +30,9 @@ namespace DS7TrqCartWpf
             return myComm.SelectSequenceByMID150(identificator);
         }
 
-        public double ConvertTorqueValue(string OrigUnits, string ConvertedUnits, object OrigVal)
+        public double ConvertTorqueValue(string OrigUnits, object OrigVal)
         {
-            return myComm.ConvertTorqueValue(OrigUnits, ConvertedUnits, OrigVal);
+            return myComm.ConvertTorqueValue(OrigUnits, "lb-ft", OrigVal);
         }
 
 

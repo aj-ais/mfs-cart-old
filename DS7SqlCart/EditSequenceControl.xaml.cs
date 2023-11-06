@@ -80,7 +80,6 @@ namespace DS7TrqCartWpf
 
         public void Initialize()
         {
-            InitComboBoxWithTorqueUnits();
             bSeqOpen = false;
             bSeqHasSteps = false;
 
@@ -1022,44 +1021,6 @@ namespace DS7TrqCartWpf
                 App.RunSeqCtrl.DisplayException(ex);
             }
 
-        }
-
-        private void InitComboBoxWithTorqueUnits()
-        {
-            //model.PropertyChanged -= OnModelChanges;
-            model.TorqueUnits.Clear();
-            model.TorqueUnits.Add("Nm");
-            model.TorqueUnits.Add("kgm");
-            model.TorqueUnits.Add("kgcm");
-            model.TorqueUnits.Add("lb-ft");
-            model.TorqueUnits.Add("lb-in");
-            model.TorqueUnits.Add("oz-in");
-            //model.PropertyChanged += OnModelChanges;
-            cmbTorqueUnits.SelectionChanged += OnComboBoxModelChanges;
-            cmbTorqueUnits.MouseEnter += OnComboBoxEnter;
-        }
-
-        private void OnComboBoxEnter(object sender, EventArgs e)
-        {
-            if (cmbTorqueUnits.SelectedValue != null)
-            {
-                torqueUnitsComboBoxValue = cmbTorqueUnits.SelectedValue.ToString();
-            }
-        }
-
-        private void OnComboBoxModelChanges(object sender, SelectionChangedEventArgs e)
-        {
-            model.HasChanged = true;
-            if (cmbTorqueUnits.SelectedItem != null && torqueUnitsComboBoxValue != "") {
-                model.HighTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.HighTorque));
-                model.TargetTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.TargetTorque));
-                model.LowTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.LowTorque));
-                model.DownShiftTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.DownShiftTorque));
-                model.ThreshholdTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.ThreshholdTorque));
-                model.CtrlRefTorque = Convert.ToString(App.RunSeqCtrl.ConvertTorqueValue(torqueUnitsComboBoxValue, cmbTorqueUnits.SelectedItem.ToString(), model.CtrlRefTorque));
-                torqueUnitsComboBoxValue = "";
-            }
-            UpdateEditButtons();
         }
 
         private void txtUPC_KeyDown(object sender, KeyEventArgs e)

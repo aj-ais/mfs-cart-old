@@ -1331,7 +1331,7 @@ namespace DS7Cart
                 Torque = Convert.ToInt64(Steps[Seq.Step_Renamed].HighTqLim);
             }
 
-            Torque = ConvertTorqueToLbft(trqUnits, Torque);
+            Torque = ConvertTorqueToNm(trqUnits, Torque);
 
             return Torque;
         }
@@ -1386,22 +1386,22 @@ namespace DS7Cart
             BasicAppSettings.flRemFastTorqueLimit = 0;
 
             //High torque limit for current rundowm
-            BasicAppSettings.flTqHighLimit = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString()));// (float)(Steps[Seq.Step_Renamed].HighTqLim);
+            BasicAppSettings.flTqHighLimit = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].HighTqLim.ToString().ToLower()));// (float)(Steps[Seq.Step_Renamed].HighTqLim);
 
             //Low torque limit for current rundowm
-            BasicAppSettings.flTqLowLimit = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString()));
+            BasicAppSettings.flTqLowLimit = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].LowTqLim.ToString().ToLower()));
 
             //Torque from which angle mesurment starts
-            BasicAppSettings.flTqThreshold = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString()));
+            BasicAppSettings.flTqThreshold = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].ThresholdTk.ToString().ToLower()));
 
             //Torque when data collection starts.  Must be lower than everything else but higher than noise from free run
-            BasicAppSettings.flTqTrigger = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString()));
+            BasicAppSettings.flTqTrigger = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].PreFasThres.ToString().ToLower()));
 
             //Torque to shut off first stage.  first stage is fast rundown to get bolt engauged.  Maybe same as threashold
-            BasicAppSettings.flTqTurnOffStage1 = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString()));
+            BasicAppSettings.flTqTurnOffStage1 = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].DownShiftTk.ToString().ToLower()));
 
             //Final Stage to stop tool motor.  Taget torque to achinve for staragy 1
-            BasicAppSettings.flTqTurnOffStage2 = (float)ConvertTorqueValue(trqUnits, "lb-ft", double.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString()));
+            BasicAppSettings.flTqTurnOffStage2 = (float)ConvertTorqueToNm(trqUnits, double.Parse(Steps[Seq.Step_Renamed].TargetTorque.ToString().ToLower()));
 
 
             //Angle limit
@@ -1805,7 +1805,7 @@ namespace DS7Cart
 
             modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
 
-            float torq = sngTorque = (float)ConvertTorqueFromLbft(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
+            float torq = sngTorque = (float)ConvertTorqueFromNm(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
             float angl = sngAngle = res.rdresult.FINALANGLE;
             string tmst = strTimeStamp = res.rdresult.CREATIONTIME;
 
