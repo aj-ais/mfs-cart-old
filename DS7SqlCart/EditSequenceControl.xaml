@@ -175,7 +175,9 @@
                         <TextBlock Grid.Row="7" Grid.Column="3" Grid.ColumnSpan="2"  Text="Prefast Threshold Tq" VerticalAlignment="Center" Margin="5,0"/>
                         <TextBox Grid.Row="7" Grid.Column="5" x:Name="txtPrefastThresholdTorque" Text="{Binding PreFastThresholdTq}"/>
                         <TextBlock Grid.Row="8" Grid.Column="3" Grid.ColumnSpan="2"  Text="Torque units" VerticalAlignment="Center" Margin="5,0"/>
-                        <ComboBox Grid.Row="8" Grid.Column="5" x:Name="cmbTorqueUnits" ItemsSource="{Binding TorqueUnits}"/>
+                        <ComboBox Grid.Row="8" Grid.Column="5" x:Name="cmbTorqueUnits" 
+                          ItemsSource="{Binding TorqueUnits}" 
+                          SelectionChanged="cmbTorqueUnits_SelectionChanged"/>
 
                         <TextBlock Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="2"  Text="Left-hand Tightening" VerticalAlignment="Center" Margin="5,0"/>
                         <CheckBox Grid.Row="9" Grid.Column="5" x:Name="chkLhsTightening" VerticalAlignment="Center" IsChecked="{Binding LeftHandTightening}"/>
