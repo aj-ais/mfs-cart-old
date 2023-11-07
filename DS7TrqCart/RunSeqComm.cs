@@ -1802,7 +1802,7 @@ namespace DS7Cart
 
             modDatabase.AppendLogString(string.Format("enter: PutRundownResults() {0} {1} {2}", pstrToolModel_Spindle, "!", "!"));
 
-            float torq = sngTorque = (float)ConvertTorqueFromNm(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
+            float torq = sngTorque = (float)ConvertTorqueFromLbft(res.rdresult.FINALTRQ, Steps[Seq.Step_Renamed].TorqueUnits);
             float angl = sngAngle = res.rdresult.FINALANGLE;
             string tmst = strTimeStamp = res.rdresult.CREATIONTIME;
 
