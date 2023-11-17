@@ -968,11 +968,11 @@ namespace DS7TrqCartWpf
 			}
 			set
 			{
-				if ((this._TorqueUnits != value))
+				if ((this._TorqueUnits != "lb-ft"))
 				{
-					this.OnTorqueUnitsChanging(value);
+					this.OnTorqueUnitsChanging("lb-ft");
 					this.SendPropertyChanging();
-					this._TorqueUnits = value;
+					this._TorqueUnits = "lb-ft";
 					this.SendPropertyChanged("TorqueUnits");
 					this.OnTorqueUnitsChanged();
 				}

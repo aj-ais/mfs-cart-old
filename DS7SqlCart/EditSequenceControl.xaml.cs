@@ -34,11 +34,15 @@ namespace DS7TrqCartWpf
         ClipBoardType ClipBoard;
 
         const string defaultSeqDescription = "Special Type";
+        private string _previousSelectedUnit = "lb-ft";
+
 
         // Base string for form's caption
         const string sTitle = "Edit Sequence";
 
-        int maxStepNumber; 
+        int maxStepNumber;
+
+        private string torqueUnitsComboBoxValue = "";
 
         public EditSequenceControl()
         {
@@ -55,7 +59,7 @@ namespace DS7TrqCartWpf
             cmbTorqueUnits.SelectedIndex = 0;
             for (i = 0; i <= cmbTorqueUnits.Items.Count - 1; i++)
             {
-                if (cmbTorqueUnits.Items[i].ToString() == Units)
+                if (cmbTorqueUnits.Items[i].ToString().ToLower() == Units.ToLower())
                 {
                     cmbTorqueUnits.SelectedIndex = i;
                     return;
@@ -75,7 +79,6 @@ namespace DS7TrqCartWpf
 
         public void Initialize()
         {
-            InitComboBoxWithTorqueUnits();
             bSeqOpen = false;
             bSeqHasSteps = false;
 
@@ -311,9 +314,9 @@ namespace DS7TrqCartWpf
                 model.LowAngle = string.Empty;
                 model.PreFastThresholdTq = string.Empty;
                 
-                string nm = "Nm";
-                model.TorqueUnit = nm;
-                LoadTorqueUnits(ref nm);
+                string lb_ft = "lb-ft";
+                model.TorqueUnit = lb_ft;
+                LoadTorqueUnits(ref lb_ft);
 
             }
 
@@ -618,7 +621,7 @@ namespace DS7TrqCartWpf
             model.TargetAngle = "0";
             model.LowAngle = "0";
             model.PreFastThresholdTq = "0.5";
-            model.TorqueUnit = "Nm";
+            model.TorqueUnit = "lb-ft";
 
             //model.PropertyChanged += OnModelChanges;
 
@@ -970,29 +973,110 @@ namespace DS7TrqCartWpf
 
         }
 
-        private void InitComboBoxWithTorqueUnits()
-        {
-            //model.PropertyChanged -= OnModelChanges;
-            model.TorqueUnits.Clear();
-            model.TorqueUnits.Add("Nm");
-            model.TorqueUnits.Add("kgm");
-            model.TorqueUnits.Add("kgcm");
-            model.TorqueUnits.Add("lb-ft");
-            model.TorqueUnits.Add("lb-in");
-            model.TorqueUnits.Add("oz-in");
-            //model.PropertyChanged += OnModelChanges;
-            cmbTorqueUnits.SelectionChanged += OnComboBoxModelChanges;
-        }
-
-        private void OnComboBoxModelChanges(object sender, SelectionChangedEventArgs e)
-        {
-            model.HasChanged = true;
-            UpdateEditButtons();
-        }
-
         private void txtUPC_KeyDown(object sender, KeyEventArgs e)
         {
 
         }
+
+
+        private void cmbTorqueUnits_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            convertTorqueWidgetUnits();
+        }
+
+        private void convertTorqueWidgetUnits()
+        {
+            string currentSelectedUnit = cmbTorqueUnits.SelectedItem as string;
+
+            double highTorque = Convert.ToDouble(txtHighTorque.Text);
+            double targetTorque = Convert.ToDouble(txtTargetTorque.Text);
+            double lowTorque = Convert.ToDouble(txtLowTorque.Text);
+            double thresholdTorque = Convert.ToDouble(txtThresholdTorque.Text);
+
+            // Convert all the values to Nm using the previous selected unit
+            highTorque = ConvertToLbft(highTorque, _previousSelectedUnit);
+            targetTorque = ConvertToLbft(targetTorque, _previousSelectedUnit);
+            lowTorque = ConvertToLbft(lowTorque, _previousSelectedUnit);
+            thresholdTorque = ConvertToLbft(thresholdTorque, _previousSelectedUnit);
+
+            // Convert Nm values to the newly selected unit
+            txtHighTorque.Text = ConvertFromLbft(highTorque, currentSelectedUnit).ToString();
+            txtTargetTorque.Text = ConvertFromLbft(targetTorque, currentSelectedUnit).ToString();
+            txtLowTorque.Text = ConvertFromLbft(lowTorque, currentSelectedUnit).ToString();
+            txtThresholdTorque.Text = ConvertFromLbft(thresholdTorque, currentSelectedUnit).ToString();
+
+            // Update the previous selected unit
+            _previousSelectedUnit = currentSelectedUnit;
+        }
+
+        private double ConvertToNm(double value, string unit)
+        {
+            switch (unit)
+            {
+                case "Nm": return value;
+                case "kgm": return value * 9.807;
+                case "kgcm": return value * 0.0981;
+                case "lb-ft": return value * 1.35582;
+                case "lb-in": return value * 0.113;
+                case "oz-in": return value * 0.007062;
+                default: throw new ArgumentException("Invalid unit");
+            }
+        }
+
+        private double ConvertFromNm(double value, string unit)
+        {
+            switch (unit)
+            {
+                case "Nm": return value;
+                case "kgm": return value / 9.81;
+                case "kgcm": return value / 0.0981;
+                case "lb-ft": return value / 1.35582;
+                case "oz-in": return value / 0.007062;
+                default: throw new ArgumentException("Invalid unit");
+            }
+        }
+
+        private double ConvertToLbft(double value, string unit)
+        {
+            switch (unit.ToLower())
+            {
+                case "nm":
+                    return value / 1.3558179483314;
+                case "kgm":
+                    return value / 0.138254954376;
+                case "kgcm":
+                    return value / 13.8254954376;
+                case "lb-ft":
+                    return value;
+                case "lb-in":
+                    return value / 12;
+                case "oz-in":
+                    return value / 192;
+                default:
+                    throw new ArgumentException("Invalid unit");
+            }
+        }
+
+        private double ConvertFromLbft(double value, string unit)
+        {
+            switch (unit.ToLower())
+            {
+                case "nm":
+                    return value * 1.3558179483314;
+                case "kgm":
+                    return value * 0.138254954376;
+                case "kgcm":
+                    return value * 13.8254954376;
+                case "lb-ft":
+                    return value;
+                case "lb-in":
+                    return value * 12;
+                case "oz-in":
+                    return value * 192;
+                default:
+                    throw new ArgumentException("Invalid unit");
+            }
+        }
+
     }
 }
