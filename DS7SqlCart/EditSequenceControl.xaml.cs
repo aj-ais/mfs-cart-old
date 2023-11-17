@@ -45,6 +45,8 @@ namespace DS7TrqCartWpf
 
         private string torqueUnitsComboBoxValue = "";
 
+        string _previousSelectedUnit = "lb-ft";
+
         public EditSequenceControl()
         {
             InitializeComponent();
@@ -1026,6 +1028,78 @@ namespace DS7TrqCartWpf
         private void txtUPC_KeyDown(object sender, KeyEventArgs e)
         {
 
+        }
+
+        private void cmbTorqueUnits_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            convertTorqueWidgetUnits();
+        }
+
+        private void convertTorqueWidgetUnits()
+        {
+            string currentSelectedUnit = cmbTorqueUnits.SelectedItem as string;
+
+            double highTorque = Convert.ToDouble(txtHighTorque.Text);
+            double targetTorque = Convert.ToDouble(txtTargetTorque.Text);
+            double lowTorque = Convert.ToDouble(txtLowTorque.Text);
+            double thresholdTorque = Convert.ToDouble(txtThresholdTorque.Text);
+
+            // Convert all the values to Nm using the previous selected unit
+            highTorque = ConvertToLbft(highTorque, _previousSelectedUnit);
+            targetTorque = ConvertToLbft(targetTorque, _previousSelectedUnit);
+            lowTorque = ConvertToLbft(lowTorque, _previousSelectedUnit);
+            thresholdTorque = ConvertToLbft(thresholdTorque, _previousSelectedUnit);
+
+            // Convert Nm values to the newly selected unit
+            txtHighTorque.Text = ConvertFromLbft(highTorque, currentSelectedUnit).ToString();
+            txtTargetTorque.Text = ConvertFromLbft(targetTorque, currentSelectedUnit).ToString();
+            txtLowTorque.Text = ConvertFromLbft(lowTorque, currentSelectedUnit).ToString();
+            txtThresholdTorque.Text = ConvertFromLbft(thresholdTorque, currentSelectedUnit).ToString();
+
+            // Update the previous selected unit
+            _previousSelectedUnit = currentSelectedUnit;
+        }
+
+        private double ConvertToLbft(double value, string unit)
+        {
+            switch (unit.ToLower())
+            {
+                case "nm":
+                    return value / 1.3558179483314;
+                case "kgm":
+                    return value / 0.138254954376;
+                case "kgcm":
+                    return value / 13.8254954376;
+                case "lb-ft":
+                    return value;
+                case "lb-in":
+                    return value / 12;
+                case "oz-in":
+                    return value / 192;
+                default:
+                    throw new ArgumentException("Invalid unit");
+            }
+        }
+
+        private double ConvertFromLbft(double value, string unit)
+        {
+            switch (unit.ToLower())
+            {
+                case "nm":
+                    return value * 1.3558179483314;
+                case "kgm":
+                    return value * 0.138254954376;
+                case "kgcm":
+                    return value * 13.8254954376;
+                case "lb-ft":
+                    return value;
+                case "lb-in":
+                    return value * 12;
+                case "oz-in":
+                    return value * 192;
+                default:
+                    throw new ArgumentException("Invalid unit");
+            }
         }
     }
 }
