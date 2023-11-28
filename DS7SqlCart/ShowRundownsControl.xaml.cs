@@ -138,6 +138,7 @@ namespace DS7TrqCartWpf
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
                     StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(category4LabelsForProgram[k]);
+                    steps = steps.Skip(1).ToArray();
                     combinedTable.Merge(GetFilteredMechanicalTableBySteps(mechanicalTable, category4LabelsForProgram[k], steps));
                 }
 
@@ -348,7 +349,6 @@ namespace DS7TrqCartWpf
                         SeqId = row.Field<int>("SeqId"),
                         StepNumber = row.Field<short?>("Step#"),
                         FastenerNum = row.Field<short?>("FastenerNum"),
-                        Barcode = row.Field<string>("Barcode"),
                         Description = row.Field<string>("Description"),
                         TorqueUnits = row.Field<string>("TorqueUnits"),
                         PeakTorque = row.Field<double?>("PeakTorque"),
@@ -356,7 +356,6 @@ namespace DS7TrqCartWpf
                         Timestamp = row.Field<DateTime?>("Timestamp"),
                         Good = row.Field<bool>("Good"),
                         TargetTorque = row.Field<double?>("TargetTorque"),
-                        ToolSerialNum = row.Field<string>("ToolSerialNum"),
                     })
                     .ToList();
 
@@ -377,15 +376,13 @@ namespace DS7TrqCartWpf
                             mechanicalTableToExport.Rows.Add(
                                 rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
-                                rundownRow.Barcode,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
                                 Math.Round(rundownRow.PeakTorque ?? 0, 2),
                                 rundownRow.FinalAngle,
                                 rundownRow.Good ? "Pass" : "Open",
                                 rundownRow.TorqueUnits,
-                                rundownRow.TargetTorque,
-                                rundownRow.ToolSerialNum
+                                rundownRow.TargetTorque
                             );
                         }
                         ws.Cell("A5").InsertTable(mechanicalTableToExport);
@@ -442,7 +439,10 @@ namespace DS7TrqCartWpf
             foreach (StepInfoType aStep in aSteps)
             {
                 tupleList.Add(GetFilteredMechanicalTableByStep(mainTable, category4Label, aStep, aStep.nFastenersReqd));
-                containsRundownData = tupleList.LastOrDefault().Item2;
+                if (tupleList.LastOrDefault().Item2)
+                {
+                    containsRundownData = tupleList.LastOrDefault().Item2;
+                }
                 filteredMechanicalTable.Merge(tupleList.LastOrDefault().Item1);
             }
 
@@ -478,20 +478,20 @@ namespace DS7TrqCartWpf
             filteredMechanicalTable.Columns.Add("Good", typeof(bool));
             filteredMechanicalTable.Columns.Add("TargetTorque", typeof(double));
 
-            var fastenerNumbers = Enumerable.Range(1, fastenerNumberCount).Select(i => (short)i).ToList();
+            IEnumerable<short> fastenerNumbers = Enumerable.Range(1, fastenerNumberCount).Select(i => (short)i).ToList();
 
             bool containsRundownData = false;
 
             try
             {
-                var fastenerRundownRecordsQuery = from rundown in mainTable.AsEnumerable()
+                IEnumerable<RundownInfo> fastenerRundownRecordsQuery = from rundown in mainTable.AsEnumerable()
                                   where rundown.Field<string>("Category4Label") == category4Label
                                   && rundown.Field<short?>("Step#") == defaultStepNumber
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                  && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good") == false)
+                                  && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good") == true)
                                   && rundown.Field<DateTime>("Timestamp") <= endDate
-                                  && rundown.Field<bool>("Good") == false
-                                                  group rundown by rundown.Field<short?>("FastenerNum") into g
+                                  && rundown.Field<bool>("Good")
+                                  group rundown by rundown.Field<short?>("FastenerNum") into g
                                   let latestRecord = g.OrderByDescending(r => r.Field<DateTime?>("Timestamp")).First()
                                   select new RundownInfo
                                   {
@@ -509,8 +509,10 @@ namespace DS7TrqCartWpf
                                       TargetTorque = latestRecord.Field<double?>("TargetTorque") ?? defaultTargetTorque
                                   };
 
-                var openRecordForFastenerQuery = from num in fastenerNumbers
-                                                 select new RundownInfo
+                IEnumerable<short> openFastenerNumbers = fastenerNumbers.Skip(fastenerRundownRecordsQuery.Count());
+
+                IOrderedEnumerable<RundownInfo> openRecordForFastenerQuery = from num in openFastenerNumbers
+                                                                             select new RundownInfo
                                                  {
                                                      RundownId = 0,
                                                      Category4Label = category4Label,
@@ -530,13 +532,13 @@ namespace DS7TrqCartWpf
                                                  missingFastener.FastenerNum
                                                  select missingFastener;
 
-                var combinedQuery = fastenerRundownRecordsQuery.Union(openRecordForFastenerQuery)
+                IEnumerable<RundownInfo> combinedQuery = fastenerRundownRecordsQuery.Union(openRecordForFastenerQuery)
                                                .GroupBy(r => r.FastenerNum)
                                                .Select(g => g.First());
 
                 containsRundownData = fastenerRundownRecordsQuery.Count() > 0;
 
-                foreach (var rundownRow in combinedQuery)
+                foreach (RundownInfo rundownRow in combinedQuery)
                 {
                     filteredMechanicalTable.Rows.Add(
                         rundownRow.RundownId,
