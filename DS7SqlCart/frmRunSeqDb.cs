@@ -333,11 +333,11 @@ namespace DS7TrqCartWpf
             return rc;
         }
 
-        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string category1Label, string category4Label)
+        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string buildingName, string category4Label)
         {
-            if (category1Label == "")
+            if (buildingName == "")
             {
-                category1Label = App.RunSeqCtrl.CurrBuild;
+                buildingName = App.RunSeqModel.SelectedBuildName;
             }
 
             if (category4Label == "")
@@ -350,7 +350,7 @@ namespace DS7TrqCartWpf
                 ctx.Log = Console.Out;
                 var seqWithSteps =
                     from sequence in ctx.Sequences
-                    where sequence.Category4Label == category4Label
+                    where sequence.Category4Label == category4Label && sequence.Category1Label.Contains(buildingName + ",")
                     join step in ctx.Steps on sequence.SeqID equals step.SeqID
                     where step.Step_ > 0
                     orderby sequence.SeqID, step.Step_
@@ -380,7 +380,6 @@ namespace DS7TrqCartWpf
 
                     TempSteps[st].UPC = aStep.UPC;
                     TempSteps[st].FNA = aStep.FNA;
-                    TempSteps[st].ImageFilePath = aStep.ImageFilePath;
                     TempSteps[st].TorqueUnits = aStep.TorqueUnits;
                     TempSteps[st].nFastenersReqd = (short)(aStep.NumberOfFasteners ?? 0);
 

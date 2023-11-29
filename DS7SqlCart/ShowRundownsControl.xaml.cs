@@ -137,7 +137,7 @@ namespace DS7TrqCartWpf
                 List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(cmbProgram.Text);
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
-                    StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(App.RunSeqCtrl.CurrSeqCat1, category4LabelsForProgram[k]);
+                    StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(App.RunSeqModel.SelectedBuildName, category4LabelsForProgram[k]);
                     steps = steps.Skip(1).ToArray();
                     combinedTable.Merge(GetFilteredElectricalTableBySteps(electricalTable, category4LabelsForProgram[k], steps));
                 }
@@ -232,14 +232,14 @@ namespace DS7TrqCartWpf
             {
                 string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
-                MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
+                MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
             }
             else if (!addedElectricalRows)
             {
-                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                MessageBox.Show($"Could not find any torque rundown data for building {App.RunSeqModel.SelectedBuildName}.",
                                          "Rundown Export",
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
@@ -296,16 +296,27 @@ namespace DS7TrqCartWpf
 
             bool addedElectricalRows = false;
 
+            var tupleList = new List<Tuple<DataTable, bool>>();
+
+            bool containsRundownData = false;
+
             if (electricalTable != null)
             {
                 for (short i = 1; i < App.RunSeqCtrl.Steps.Length; i++)
                 {
-                    var step = App.RunSeqCtrl.Steps[i];
+                    StepInfoType step = App.RunSeqCtrl.Steps[i];
 
                     short numberOfFastenersForStep = step.nFastenersReqd;
                     for (short j = 1; j <= numberOfFastenersForStep; j++)
                     {
-                        DataTable filteredElectricalTable = GetFilteredElectricalTable(electricalTable, category4Label, step, j);
+                        Tuple<DataTable, bool> filteredElectricalTableTuple = GetFilteredElectricalTable(electricalTable, category4Label, step, j);
+
+                        if (filteredElectricalTableTuple.Item2)
+                        {
+                            containsRundownData = filteredElectricalTableTuple.Item2;
+                        }
+
+                        DataTable filteredElectricalTable = filteredElectricalTableTuple.Item1;
 
                         // Create a new DataTable with the desired schema
                         DataTable filteredElectricalTableWithSchema = new DataTable();
@@ -394,6 +405,11 @@ namespace DS7TrqCartWpf
                 }
             }
 
+            if (!containsRundownData)
+            {
+                addedElectricalRows = false;
+            }
+
             if (addedElectricalRows)
             {
                 string regexSearch = new string(System.IO.Path.GetInvalidFileNameChars()) + new string(System.IO.Path.GetInvalidFileNameChars());
@@ -403,14 +419,14 @@ namespace DS7TrqCartWpf
 
                 string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{modifiedCategory4Label}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
-                MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
+                MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
             }
             else if (!addedElectricalRows)
             {
-                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                MessageBox.Show($"Could not find any torque rundown data for torque number {category4Label}.",
                                          "Rundown Export",
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
@@ -489,7 +505,7 @@ namespace DS7TrqCartWpf
                                                                        where rundown.Field<string>("Category4Label") == category4Label
                                                                        && rundown.Field<short?>("Step#") == defaultStepNumber
                                                                        && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                                                       && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good") == true)
+                                                                       && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good"))
                                                                        && rundown.Field<DateTime>("Timestamp") <= endDate
                                                                        && rundown.Field<bool>("Good")
                                                                        group rundown by rundown.Field<short?>("FastenerNum") into g
@@ -565,7 +581,7 @@ namespace DS7TrqCartWpf
 
             return Tuple.Create(filteredElectricalTable, containsRundownData);
         }
-        private DataTable GetFilteredElectricalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
+        private Tuple<DataTable, bool> GetFilteredElectricalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
         {
             DateTime defaultTimestamp = DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
@@ -573,6 +589,7 @@ namespace DS7TrqCartWpf
             string defaultStepUnits = aStep.TorqueUnits;
             string defaultDescription = aStep.Desc;
             double defaultTargetTorque = Convert.ToDouble(aStep.TargetTorque);
+
 
             DataTable filteredElectricalTable = new DataTable();
             filteredElectricalTable.Columns.Add("RundownId", typeof(int));
@@ -587,6 +604,8 @@ namespace DS7TrqCartWpf
             filteredElectricalTable.Columns.Add("Timestamp", typeof(DateTime));
             filteredElectricalTable.Columns.Add("Good", typeof(bool));
             filteredElectricalTable.Columns.Add("TargetTorque", typeof(double));
+
+            bool containsRundownData = false;
 
             try
             {
@@ -642,13 +661,14 @@ namespace DS7TrqCartWpf
                                                  select missingFastener;
 
                 var revisedQuery = fastenerRundownRecordsQuery;
-                bool containsRundownData = true;
 
                 if (fastenerRundownRecordsQuery.Count() == 0)
                 {
                     revisedQuery = openRecordForFastenerQuery;
                     containsRundownData = false;
                 }
+
+                containsRundownData = fastenerRundownRecordsQuery.Count() > 0;
 
                 var finalQuery = revisedQuery
                 .OrderByDescending(rundown => rundown.Timestamp)
@@ -717,7 +737,7 @@ namespace DS7TrqCartWpf
                 Console.WriteLine($"An error occurred: {ex.Message}");
             }
 
-            return filteredElectricalTable;
+            return new Tuple<DataTable, bool>(filteredElectricalTable, containsRundownData);
         }
 
         // Custom class representing the rundown information
