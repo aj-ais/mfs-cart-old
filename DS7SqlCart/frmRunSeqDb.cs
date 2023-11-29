@@ -212,8 +212,13 @@ namespace DS7TrqCartWpf
             return rc;
         }
 
-        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string category4Label)
+        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string category1Label, string category4Label)
         {
+            if (category1Label == "")
+            {
+                category1Label = App.RunSeqCtrl.CurrBuild;
+            }
+            
             if (category4Label == "")
             {
                 category4Label = CurrSeqCat4;
@@ -224,7 +229,7 @@ namespace DS7TrqCartWpf
                 ctx.Log = Console.Out;
                 var seqWithSteps =
                     from sequence in ctx.Sequences
-                    where sequence.Category4Label == category4Label
+                    where sequence.Category4Label == category4Label && sequence.Category1Label == category1Label
                     join step in ctx.Steps on sequence.SeqID equals step.SeqID
                     where step.Step_ > 0
                     orderby sequence.SeqID, step.Step_

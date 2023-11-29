@@ -99,8 +99,8 @@ namespace DS7TrqCartWpf
             var ws = wb.Worksheets.Add("Mechanical");
 
             ws.Cell("A1").Value = "Mechanical Torque Report Sheet";
-            ws.Range("A1:J1").Row(1).Merge();
-            var rngTitle = ws.Range("A1:J1");
+            ws.Range("A1:I1").Row(1).Merge();
+            var rngTitle = ws.Range("A1:I1");
             rngTitle.Style.Font.Bold = true;
 
             rngTitle = ws.Range("A2");
@@ -137,7 +137,7 @@ namespace DS7TrqCartWpf
                 List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(cmbProgram.Text);
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
-                    StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(category4LabelsForProgram[k]);
+                    StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(App.RunSeqCtrl.CurrSeqCat1, category4LabelsForProgram[k]);
                     steps = steps.Skip(1).ToArray();
                     combinedTable.Merge(GetFilteredMechanicalTableBySteps(mechanicalTable, category4LabelsForProgram[k], steps));
                 }
@@ -374,8 +374,8 @@ namespace DS7TrqCartWpf
                         foreach (var rundownRow in mechanicalTableQuery)
                         {
                             mechanicalTableToExport.Rows.Add(
-                                rundownRow.Category4Label.Split('-')[rundownRow.Category4Label.Split('-').Length - 1],
                                 rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
                                 rundownRow.Description,
                                 rundownRow.Timestamp,
                                 Math.Round(rundownRow.PeakTorque ?? 0, 2),
@@ -386,7 +386,7 @@ namespace DS7TrqCartWpf
                             );
                         }
                         ws.Cell("A5").InsertTable(mechanicalTableToExport);
-                        rngTitle = ws.Range("A5:K5");
+                        rngTitle = ws.Range("A5:I5");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
 
