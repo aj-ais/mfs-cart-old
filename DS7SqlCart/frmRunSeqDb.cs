@@ -333,8 +333,13 @@ namespace DS7TrqCartWpf
             return rc;
         }
 
-        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string category4Label)
+        public StepInfoType[] LinqBuildStepsAndReturnDataArray(string category1Label, string category4Label)
         {
+            if (category1Label == "")
+            {
+                category1Label = App.RunSeqCtrl.CurrBuild;
+            }
+
             if (category4Label == "")
             {
                 category4Label = CurrSeqCat4;
