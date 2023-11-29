@@ -137,7 +137,7 @@ namespace DS7TrqCartWpf
                 List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(cmbProgram.Text);
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
-                    StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(App.RunSeqCtrl.CurrSeqCat1, category4LabelsForProgram[k]);
+                    StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(App.RunSeqModel.SelectedBuildName, category4LabelsForProgram[k]);
                     steps = steps.Skip(1).ToArray();
                     combinedTable.Merge(GetFilteredMechanicalTableBySteps(mechanicalTable, category4LabelsForProgram[k], steps));
                 }
@@ -230,16 +230,16 @@ namespace DS7TrqCartWpf
 
             if (addedMechanicalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy")}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\FinalTrqRundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
-                MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
+                MessageBox.Show($"Exported final torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
             }
             else if (!addedMechanicalRows)
             {
-                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                MessageBox.Show($"Could not find any final torque rundown data for building {App.RunSeqModel.SelectedBuildName}.",
                                          "Rundown Export",
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
@@ -296,16 +296,27 @@ namespace DS7TrqCartWpf
 
             bool addedMechanicalRows = false;
 
+            var tupleList = new List<Tuple<DataTable, bool>>();
+
+            bool containsRundownData = false;
+
             if (mechanicalTable != null)
             {
                 for (short i = 1; i < App.RunSeqCtrl.Steps.Length; i++)
                 {
-                    var step = App.RunSeqCtrl.Steps[i];
+                    StepInfoType step = App.RunSeqCtrl.Steps[i];
 
                     short numberOfFastenersForStep = step.nFastenersReqd;
                     for (short j = 1; j <= numberOfFastenersForStep; j++)
                     {
-                        DataTable filteredMechanicalTable = GetFilteredMechanicalTable(mechanicalTable, category4Label, step, j);
+                        Tuple<DataTable, bool> filteredMechanicalTableTuple = GetFilteredMechanicalTable(mechanicalTable, category4Label, step, j);
+
+                        if (filteredMechanicalTableTuple.Item2)
+                        {
+                            containsRundownData = filteredMechanicalTableTuple.Item2;
+                        }
+
+                        DataTable filteredMechanicalTable = filteredMechanicalTableTuple.Item1;
 
                         // Create a new DataTable with the desired schema
                         DataTable filteredMechanicalTableWithSchema = new DataTable();
@@ -394,6 +405,11 @@ namespace DS7TrqCartWpf
                     }
             }
 
+            if (!containsRundownData)
+            {
+                addedMechanicalRows = false;
+            }
+
             if (addedMechanicalRows)
             {
                 string regexSearch = new string(System.IO.Path.GetInvalidFileNameChars()) + new string(System.IO.Path.GetInvalidFileNameChars());
@@ -401,15 +417,15 @@ namespace DS7TrqCartWpf
                 string modifiedCategory4Label = category4Label;
                 modifiedCategory4Label = r.Replace(modifiedCategory4Label, "");
 
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{modifiedCategory4Label}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\FinalTrqRundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{modifiedCategory4Label}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
-                MessageBox.Show($"Exported rundown data to {rundownExcelFilePath}.",
+                MessageBox.Show($"Exported final torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
                                           MessageBoxImage.Information);
             } else if (!addedMechanicalRows)
             {
-                MessageBox.Show($"Could not find any rundown data for torque schedule {category4Label}.",
+                MessageBox.Show($"Could not find any final torque rundown data for torque number {category4Label}.",
                                          "Rundown Export",
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
@@ -438,12 +454,15 @@ namespace DS7TrqCartWpf
 
             foreach (StepInfoType aStep in aSteps)
             {
-                tupleList.Add(GetFilteredMechanicalTableByStep(mainTable, category4Label, aStep, aStep.nFastenersReqd));
-                if (tupleList.LastOrDefault().Item2)
+                if (aStep.Desc.Contains("FinalTrq"))
                 {
-                    containsRundownData = tupleList.LastOrDefault().Item2;
+                    tupleList.Add(GetFilteredMechanicalTableByStep(mainTable, category4Label, aStep, aStep.nFastenersReqd));
+                    if (tupleList.LastOrDefault().Item2)
+                    {
+                        containsRundownData = tupleList.LastOrDefault().Item2;
+                    }
+                    filteredMechanicalTable.Merge(tupleList.LastOrDefault().Item1);
                 }
-                filteredMechanicalTable.Merge(tupleList.LastOrDefault().Item1);
             }
 
             if (!containsRundownData)
@@ -488,9 +507,10 @@ namespace DS7TrqCartWpf
                                   where rundown.Field<string>("Category4Label") == category4Label
                                   && rundown.Field<short?>("Step#") == defaultStepNumber
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                  && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good") == true)
+                                  && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good"))
                                   && rundown.Field<DateTime>("Timestamp") <= endDate
                                   && rundown.Field<bool>("Good")
+                                  && rundown.Field<string>("Description").Contains("FinalTrq")
                                   group rundown by rundown.Field<short?>("FastenerNum") into g
                                   let latestRecord = g.OrderByDescending(r => r.Field<DateTime?>("Timestamp")).First()
                                   select new RundownInfo
@@ -564,7 +584,7 @@ namespace DS7TrqCartWpf
 
             return Tuple.Create(filteredMechanicalTable, containsRundownData);
         }
-        private DataTable GetFilteredMechanicalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
+        private Tuple<DataTable, bool> GetFilteredMechanicalTable(DataTable mainTable, string category4Label, StepInfoType aStep, short defaultFastenerNumber)
         {
             DateTime defaultTimestamp = DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
@@ -572,6 +592,7 @@ namespace DS7TrqCartWpf
             string defaultStepUnits = aStep.TorqueUnits;
             string defaultDescription = aStep.Desc;
             double defaultTargetTorque = Convert.ToDouble(aStep.TargetTorque);
+
 
             DataTable filteredMechanicalTable = new DataTable();
             filteredMechanicalTable.Columns.Add("RundownId", typeof(int));
@@ -587,12 +608,20 @@ namespace DS7TrqCartWpf
             filteredMechanicalTable.Columns.Add("Good", typeof(bool));
             filteredMechanicalTable.Columns.Add("TargetTorque", typeof(double));
 
+            if (!defaultDescription.Contains("FinalTrq"))
+            {
+                return new Tuple<DataTable, bool>(filteredMechanicalTable, false);
+            }
+
+            bool containsRundownData = false;
+
             try
             {
                 var fastenerRundownRecordsQuery = from rundown in mechanicalTable.AsEnumerable()
                                        where rundown.Field<string>("Category4Label") == category4Label
                                        && rundown.Field<short?>("Step#") == defaultStepNumber
                                        && rundown.Field<short?>("FastenerNum") == defaultFastenerNumber
+                                       && defaultDescription.Contains("FinalTrq")
                                        group rundown by new RundownInfo
                                        {
                                            SeqId = rundown.Field<int?>("SeqId"),
@@ -641,13 +670,14 @@ namespace DS7TrqCartWpf
                                             select missingFastener;
 
                 var revisedQuery = fastenerRundownRecordsQuery;
-                bool containsRundownData = true;
 
                 if (fastenerRundownRecordsQuery.Count() == 0)
                 {
                     revisedQuery = openRecordForFastenerQuery;
                     containsRundownData = false;
                 }
+
+                containsRundownData = fastenerRundownRecordsQuery.Count() > 0;
 
                 var finalQuery = revisedQuery
                 .OrderByDescending(rundown => rundown.Timestamp)
@@ -716,7 +746,7 @@ namespace DS7TrqCartWpf
                 Console.WriteLine($"An error occurred: {ex.Message}");
             }
 
-            return filteredMechanicalTable;
+            return new Tuple<DataTable, bool>(filteredMechanicalTable, containsRundownData);
         }
 
         // Custom class representing the rundown information
