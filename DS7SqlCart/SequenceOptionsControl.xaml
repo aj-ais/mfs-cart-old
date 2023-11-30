@@ -40,6 +40,9 @@
 
             </Grid.ColumnDefinitions>
 
+            <RadioButton x:Name="radioStarImage" Grid.Row="0" Grid.Column="0" Content="Star Pattern" GroupName="pattern" IsChecked="{Binding SeqOptions.IsAllowStarPattern}" Click="Pattern_Clicked"/>
+            <RadioButton x:Name="radioCircleImage" Grid.Row="1" Grid.Column="0" Content="Circle Pattern" GroupName="pattern" IsChecked="{Binding SeqOptions.IsAllowCirclePattern}" Click="Pattern_Clicked"/>
+            <RadioButton x:Name="radioDefaultImage" Grid.Row="2" Grid.Column="0" Content="Default Pattern" GroupName="pattern" IsChecked="{Binding SeqOptions.IsAllowDefaultPattern}" Click="Pattern_Clicked"/>
             <CheckBox x:Name="chkAutoStep" Grid.Row="0" Grid.Column="1" Content="Auto Step" IsChecked="{Binding SeqOptions.IsAutoStep}" Click="Clicked"/>
             <CheckBox x:Name="chkMultipleToolsSelect" Grid.Row="1" Grid.Column="1" Content="Multiple Tools Select" IsChecked="{Binding SeqOptions.ISMultipleToolsSelect}" Click="Clicked"/>
             <CheckBox x:Name="chkDoLogTraces" Grid.Row="2" Grid.Column="1" Content="Log Traces" IsChecked="{Binding SeqOptions.IsDoLogTraces}" Click="Clicked"/>

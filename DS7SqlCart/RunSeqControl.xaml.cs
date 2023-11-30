@@ -417,15 +417,61 @@ namespace DS7TrqCartWpf
             var fastenerToSelect = Seq.Fast > totalFasteners ? Seq.Fast - totalFasteners : Seq.Fast - 1;
             var directoryExists = Steps[Seq.Step_Renamed].ImageFilePath != null &&  Directory.Exists(Steps[Seq.Step_Renamed].ImageFilePath);
             List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", totalFasteners).ToList();
-            fastenerFileNames.Sort(numberedStringComparer);
-            if (shouldSelectFastener && _ds7TrqCartDataModel.FastTable.Count() > 0)
+            if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.DEFAULT_PATTERN)
             {
-                _ds7TrqCartDataModel.FastenerImageBase = Steps[Seq.Step_Renamed].ImageFilePath;
-                _ds7TrqCartDataModel.FastenerImage = fastenerFileNames[fastenerToSelect];
+                fastenerFileNames.Sort(numberedStringComparer);
+                if (shouldSelectFastener && _ds7TrqCartDataModel.FastTable.Count() > 0)
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = Steps[Seq.Step_Renamed].ImageFilePath;
+                    _ds7TrqCartDataModel.FastenerImage = fastenerFileNames[fastenerToSelect];
+                }
+                else
+                {
+                    _ds7TrqCartDataModel.FastenerImage = null;
+                }
             }
-            else
+            else if (_ds7TrqCartDataModel.FastTable.Count() > 0)
             {
-                _ds7TrqCartDataModel.FastenerImage = null;
+                string fastener_bolt_default_image_path = $"";
+                string fastener_bolt_selected_image_path = $"";
+
+                if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
+                {
+                    fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                    fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                }
+                else if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.CIRCLE_PATTERN)
+                {
+                    fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                    fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                }
+
+                if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                }
+                else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
+                }
+                else
+                {
+                    _ds7TrqCartDataModel.FastenerImageBase = null;
+                }
+
+                if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                {
+                    string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                    if (System.IO.File.Exists(fastener_file_path))
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                    }
+                    else
+                    {
+                        _ds7TrqCartDataModel.FastenerImage = null;
+                    }
+                }
             }
 
             modDatabase.AppendLogString("exit: LoadFastTableCrossThread()");
@@ -1434,10 +1480,25 @@ namespace DS7TrqCartWpf
                 var numberedStringComparer = new NumberedStringComparer();
                 var directoryExists = Steps[Seq.Step_Renamed].ImageFilePath != null && Directory.Exists(Steps[Seq.Step_Renamed].ImageFilePath);
                 List<string> fastenerFileNames = directoryExists ? Directory.GetFiles(Steps[Seq.Step_Renamed].ImageFilePath).ToList() : Enumerable.Repeat("", totalFasteners).ToList();
-                fastenerFileNames.Sort(numberedStringComparer);
-                if (shouldSelectFastener)
+                string aPath = null;
+                if (_ds7TrqCartDataModel.FastenerImageBase != null)
                 {
-                    string aPath = fastenerFileNames[fastenerToSelect];
+                    aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                }
+
+                if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.DEFAULT_PATTERN)
+                {
+                    fastenerFileNames.Sort(numberedStringComparer);
+                    if (shouldSelectFastener)
+                    {
+                        aPath = fastenerFileNames[fastenerToSelect];
+                        if (_ds7TrqCartDataModel.FastenerImage != aPath && _ds7TrqCartDataModel.FastenerImage != null)
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = aPath;
+                        }
+                    }
+                } else
+                {
                     if (_ds7TrqCartDataModel.FastenerImage != aPath && _ds7TrqCartDataModel.FastenerImage != null)
                     {
                         _ds7TrqCartDataModel.FastenerImage = aPath;

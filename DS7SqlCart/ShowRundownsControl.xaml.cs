@@ -230,7 +230,7 @@ namespace DS7TrqCartWpf
 
             if (addedElectricalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{DateTime.Now.ToString("dd-MM-yyyy")}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
                 MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
@@ -474,7 +474,7 @@ namespace DS7TrqCartWpf
         private Tuple<DataTable, bool> GetFilteredElectricalTableByStep(DataTable mainTable, string category4Label, StepInfoType aStep, short fastenerNumberCount)
         {
             DateTime startDate = cmbStartDatePicker.SelectedDate ?? DateTime.MinValue;
-            DateTime endDate = DateTime.Now;
+            DateTime endDate = cmbEndDatePicker.SelectedDate ?? DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
             short defaultStepNumber = (short)aStep.Step_;
             string defaultStepUnits = aStep.TorqueUnits;
@@ -505,7 +505,7 @@ namespace DS7TrqCartWpf
                                                                        where rundown.Field<string>("Category4Label") == category4Label
                                                                        && rundown.Field<short?>("Step#") == defaultStepNumber
                                                                        && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                                                       && (rundown.Field<DateTime>("Timestamp") >= startDate || rundown.Field<bool>("Good"))
+                                                                       && rundown.Field<DateTime>("Timestamp") >= startDate
                                                                        && rundown.Field<DateTime>("Timestamp") <= endDate
                                                                        && rundown.Field<bool>("Good")
                                                                        group rundown by rundown.Field<short?>("FastenerNum") into g
