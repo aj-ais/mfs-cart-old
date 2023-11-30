@@ -512,6 +512,11 @@ namespace DS7TrqCartWpf
                     {
                         InvokeSelectSequenceByMID150(RunSequenceDropdownType.EquipmentType); // it should make CurrSeqCat1 = SelProgram
                     }
+
+                    if (SelEquipment != CurrEquipment || !String.IsNullOrEmpty(aNewSelection))
+                    {
+                        InvokeSelectSequenceByMID150(RunSequenceDropdownType.Equipment); // it should make CurrSeqCat1 = SelProgram
+                    }
                 });
 
             }
