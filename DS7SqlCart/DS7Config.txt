@@ -8,8 +8,10 @@
 =True
 [MultiToolsSelect]
 =True
-[Rerun Option]
-=1
+[RerunOption]
+=0
+[PatternOption]
+=2
 [ATG_IP_Addresses]
 =192.168.0.102,192.168.0.103,192.168.0.108
 [OP_IP_Addresses]

@@ -433,33 +433,79 @@ namespace DS7TrqCartWpf
             }
             else if (_ds7TrqCartDataModel.FastTable.Count() > 0)
             {
-                string fastener_bolt_default_image_path = $"{CartConfig.GenCfg.ImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
-                string fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.ImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.DEFAULT_PATTERN)
+                {
+                    string fastener_bolt_default_image_path = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                    string fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
 
-                if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
-                {
-                    _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
-                }
-                else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
-                {
-                    _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
-                }
-                else
-                {
-                    _ds7TrqCartDataModel.FastenerImageBase = null;
-                }
-
-                if (_ds7TrqCartDataModel.FastenerImageBase != null)
-                {
-                    string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
-
-                    if (System.IO.File.Exists(fastener_file_path))
+                    if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
                     {
-                        _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                    }
+                    else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                    {
+                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
                     }
                     else
                     {
-                        _ds7TrqCartDataModel.FastenerImage = null;
+                        _ds7TrqCartDataModel.FastenerImageBase = null;
+                    }
+
+                    if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                    {
+                        string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                        if (System.IO.File.Exists(fastener_file_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                        }
+                        else
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = null;
+                        }
+                    }
+                }
+                else
+                {
+                    string fastener_bolt_default_image_path = $"";
+                    string fastener_bolt_selected_image_path = $"";
+
+                    if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
+                    {
+                        fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                        fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                    }
+                    else if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.CIRCLE_PATTERN)
+                    {
+                        fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                        fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                    }
+
+                    if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
+                    {
+                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                    }
+                    else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                    {
+                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
+                    }
+                    else
+                    {
+                        _ds7TrqCartDataModel.FastenerImageBase = null;
+                    }
+
+                    if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                    {
+                        string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                        if (System.IO.File.Exists(fastener_file_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                        }
+                        else
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = null;
+                        }
                     }
                 }
             }
@@ -1472,35 +1518,47 @@ namespace DS7TrqCartWpf
                 {
                     aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
                 }
-                Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})", RegexOptions.IgnoreCase);
-                // Select by sequence or fastener
-                if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
+
+                if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.DEFAULT_PATTERN)
                 {
-                    // Select by step
-                    var currentStep = Steps[Seq.Step_Renamed];
-                    // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
-                    Regex parsePhaseRegex = new Regex(@"(\w) phase", RegexOptions.IgnoreCase);
+                    Regex parseMasterSwitchBoardRegex = new Regex(@"^MSB-(\d{1,2})-CB(\d{1,2})", RegexOptions.IgnoreCase);
+                    // Select by sequence or fastener
+                    if (parseMasterSwitchBoardRegex.IsMatch(cmbAssemblyStations.Text))
+                    {
+                        // Select by step
+                        var currentStep = Steps[Seq.Step_Renamed];
+                        // select picture by a phase, b phase, c phase, n phase, g phase, or grounding flag
+                        Regex parsePhaseRegex = new Regex(@"(\w) phase", RegexOptions.IgnoreCase);
 
-                    var phase = "Grounding_Jumper";
+                        var phase = "Grounding_Jumper";
 
-                    if (parsePhaseRegex.IsMatch(currentStep.Desc))
-                    {
-                        phase = parsePhaseRegex.Match(currentStep.Desc).Groups[1].ToString() + "_Phase";
+                        if (parsePhaseRegex.IsMatch(currentStep.Desc))
+                        {
+                            phase = parsePhaseRegex.Match(currentStep.Desc).Groups[1].ToString() + "_Phase";
+                        }
+                        else if (currentStep.Desc.ToLower().Contains("neutral"))
+                        {
+                            phase = "Neutral";
+                        }
+                        else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag"))
+                        {
+                            phase = "Ground_Bar";
+                        }
+                        aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
+                        if (_ds7TrqCartDataModel.FastenerImage != aPath)
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = aPath;
+                        }
                     }
-                    else if (currentStep.Desc.ToLower().Contains("neutral"))
+                    else
                     {
-                        phase = "Neutral";
+                        if (_ds7TrqCartDataModel.FastenerImage != aPath && _ds7TrqCartDataModel.FastenerImage != null)
+                        {
+                            _ds7TrqCartDataModel.FastenerImage = aPath;
+                        }
                     }
-                    else if (currentStep.Desc.ToLower().Contains("grounding bar") || currentStep.Desc.ToLower().Contains("grounding flag"))
-                    {
-                        phase = "Ground_Bar";
-                    }
-                    aPath = $"{_ds7TrqCartDataModel.FastenerImageBase}{phase}_MSB-{Seq.Fast}.png";
-                    if (_ds7TrqCartDataModel.FastenerImage != aPath)
-                    {
-                        _ds7TrqCartDataModel.FastenerImage = aPath;
-                    }
-                } else
+                }
+                else
                 {
                     if (_ds7TrqCartDataModel.FastenerImage != aPath && _ds7TrqCartDataModel.FastenerImage != null)
                     {
