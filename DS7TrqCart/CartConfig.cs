@@ -146,6 +146,10 @@ namespace DS7Cart
             // Current path for BuildData files
             public string BuildDataPath;
 
+            public string CircleImageDataPath;
+            public string StarImageDataPath;
+            public string DefaultImageDataPath;
+
             // Current path for Barcode files
             public string BarcodeDataPath;
 
@@ -264,6 +268,8 @@ namespace DS7Cart
         //public const string AlternateRundownsAndAudits = "Alternate rundowns and audits";
         public const string Rerun_Option = "RerunOption";
 
+        public const string Pattern_Option = "PatternOption";
+
         public const string MultiToolsSelectName = "MultiToolsSelect"; 
 
         //  ---- General Configuration ("Config") section
@@ -372,6 +378,7 @@ namespace DS7Cart
 
             public short AuditMethod_Renamed;
             public short RerunOption;
+            public short PatternOption;
             public bool AlternateRundownAudit;
             public bool bAllowTempChanges;
             public bool bAutoPrintAfterStep;
@@ -395,6 +402,13 @@ namespace DS7Cart
         {
             RERUN1FASTENER = 0,
             RERUNALLFASTENER = 1
+        }
+
+        public enum PatternOptions
+        {
+            STAR_PATTERN = 0,
+            CIRCLE_PATTERN = 1,
+            DEFAULT_PATTERN = 2
         }
 
         // Constants for bShowMsgs & bCreateFile param of "fRunSeqForm.OpenCurrBuildAndSeq"
@@ -684,6 +698,9 @@ namespace DS7Cart
 
             GenCfg.SeqLibPath = appDataFolderPath + "\\Sequence\\";
             GenCfg.BuildDataPath = appDataFolderPath + "\\History\\";
+            GenCfg.StarImageDataPath = appDataFolderPath + "\\Images\\Star\\";
+            GenCfg.CircleImageDataPath = appDataFolderPath + "\\Images\\Circle\\";
+            GenCfg.DefaultImageDataPath = appDataFolderPath + "\\Images\\Default\\";
             GenCfg.BarcodeDataPath = appDataFolderPath + "\\Barcodes\\";
             GenCfg.ImageDataPath = appDataFolderPath + "\\Images\\";
             GenCfg.ToolsNetDataPath = appDataFolderPath + "\\";
@@ -882,8 +899,14 @@ namespace DS7Cart
 
             SeqOpt.RerunOption = Convert.ToInt16((RerunOptions)Enum.Parse(typeof(RerunOptions), rerunOption));
 
+            string patternOption = Interaction.GetSetting(settingsKey, SeqOpSECTION, Pattern_Option, Convert.ToString(PatternOptions.DEFAULT_PATTERN));
 
+            if (INI.GetKeyValueWithUpdate(Pattern_Option, "", ref patternOption))
+            {
+                Interaction.SaveSetting(settingsKey, SeqOpSECTION, Pattern_Option, patternOption);
+            }
 
+            SeqOpt.PatternOption = Convert.ToInt16((PatternOptions)Enum.Parse(typeof(PatternOptions), patternOption));
 
 
             GenCfg.SerLibPath = Interaction.GetSetting(settingsKey, ConfigSECTION, SER_LIB_PATH);

@@ -752,6 +752,12 @@ namespace DS7TrqCartWpf
         public bool IsAllowRerun1Faster { get; set; }
         public bool IsAllowRerunAllInSteps { get; set; }
 
+        public bool IsAllowStarPattern { get; set; }
+
+        public bool IsAllowCirclePattern { get; set; }
+
+        public bool IsAllowDefaultPattern { get; set; }
+
         public bool IsDoLogTraces { get; set; }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -777,6 +783,25 @@ namespace DS7TrqCartWpf
             {
                 IsAllowRerun1Faster = true;
                 IsAllowRerunAllInSteps = false;
+            }
+
+            switch (Convert.ToInt16(DS7Cart.CartConfig.SeqOpt.PatternOption))
+            {
+                case 0:
+                    IsAllowStarPattern = true;
+                    IsAllowCirclePattern = false;
+                    IsAllowDefaultPattern = false;
+                    break;
+                case 1:
+                    IsAllowStarPattern = false;
+                    IsAllowCirclePattern = true;
+                    IsAllowDefaultPattern = false;
+                    break;
+                default:
+                    IsAllowStarPattern = false;
+                    IsAllowCirclePattern = false;
+                    IsAllowDefaultPattern = true;
+                    break;
             }
 
             ISMultipleToolsSelect = DS7Cart.ToolLib.pBoolMultiToolsEnabled;

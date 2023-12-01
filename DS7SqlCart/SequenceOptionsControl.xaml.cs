@@ -77,6 +77,22 @@ namespace DS7TrqCartWpf
             Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.Rerun_Option, rerun_Option);
             CartConfig.INI.WriteEntryKeyValue(CartConfig.Rerun_Option, "", rerun_Option);
 
+            if (model.SeqOptions.IsAllowDefaultPattern)
+            {
+                CartConfig.SeqOpt.PatternOption = (short)CartConfig.PatternOptions.DEFAULT_PATTERN;
+            }
+            else if (model.SeqOptions.IsAllowStarPattern)
+            {
+                CartConfig.SeqOpt.PatternOption = (short)CartConfig.PatternOptions.STAR_PATTERN;
+            }
+            else
+            {
+                CartConfig.SeqOpt.PatternOption = (short)CartConfig.PatternOptions.CIRCLE_PATTERN;
+            }
+
+            string pattern_Option = Convert.ToString(CartConfig.SeqOpt.PatternOption);
+            Interaction.SaveSetting(settingsKey, CartConfig.SeqOpSECTION, CartConfig.Pattern_Option, pattern_Option);
+            CartConfig.INI.WriteEntryKeyValue(CartConfig.Pattern_Option, "", pattern_Option);
 
             CartConfig.CurrCfg.DoLogTraces = model.SeqOptions.IsDoLogTraces;
             CartConfig.GenCfg.DoLogTraces = Convert.ToString(CartConfig.CurrCfg.DoLogTraces); 
@@ -245,6 +261,12 @@ namespace DS7TrqCartWpf
             }
 
             return addr;
+        }
+
+        private void Pattern_Clicked(object sender, RoutedEventArgs e)
+        {
+            btnApply.IsEnabled = true;
+            MainWindow.UpdateSecurityTimer();
         }
 
 
