@@ -279,12 +279,21 @@ namespace DS7TrqCartWpf
 
             if (addedElectricalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}.xlsx";
-                wb.SaveAs(rundownExcelFilePath);
-                MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}_{cmbStatus.Text}.xlsx";
+                try
+                {
+                    wb.SaveAs(rundownExcelFilePath);
+                    MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
+                                              "Rundown Export",
+                                              MessageBoxButton.OK,
+                                              MessageBoxImage.Information);
+                } catch (System.IO.IOException)
+                {
+                    MessageBox.Show($"Could not export torque rundown data to {rundownExcelFilePath}. Please check if a file by that name is open in Excel.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
-                                          MessageBoxImage.Information);
+                                          MessageBoxImage.Error);
+                }
             }
             else if (!addedElectricalRows)
             {
@@ -502,12 +511,22 @@ namespace DS7TrqCartWpf
                 string modifiedCategory4Label = category4Label;
                 modifiedCategory4Label = r.Replace(modifiedCategory4Label, "");
 
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{ReplaceInvalidChars(cmbProgram.Text)}_{modifiedCategory4Label}.xlsx";
-                wb.SaveAs(rundownExcelFilePath);
-                MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{ReplaceInvalidChars(cmbProgram.Text)}_{modifiedCategory4Label}_{cmbStatus.Text}.xlsx";
+                try
+                {
+                    wb.SaveAs(rundownExcelFilePath);
+                    MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
+                                              "Rundown Export",
+                                              MessageBoxButton.OK,
+                                              MessageBoxImage.Information);
+                }
+                catch (System.IO.IOException)
+                {
+                    MessageBox.Show($"Could not export torque rundown data to {rundownExcelFilePath}. Please check if a file by that name is open in Excel.",
                                           "Rundown Export",
                                           MessageBoxButton.OK,
-                                          MessageBoxImage.Information);
+                                          MessageBoxImage.Error);
+                }
             }
             else if (!addedElectricalRows)
             {
@@ -559,7 +578,7 @@ namespace DS7TrqCartWpf
         private Tuple<DataTable, bool> GetFilteredElectricalTableByStep(DataTable mainTable, string category4Label, StepInfoType aStep, short fastenerNumberCount)
         {
             DateTime startDate = cmbStartDatePicker.SelectedDate ?? DateTime.MinValue;
-            DateTime endDate = cmbEndDatePicker.SelectedDate ?? DateTime.Now;
+            DateTime endDate = cmbEndDatePicker.SelectedDate?.Date.Add(new TimeSpan(23, 59, 59)) ?? DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
             short defaultStepNumber = (short)aStep.Step_;
             string defaultStepUnits = aStep.TorqueUnits;
