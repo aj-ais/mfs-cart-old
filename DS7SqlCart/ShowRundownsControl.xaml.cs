@@ -279,7 +279,7 @@ namespace DS7TrqCartWpf
 
             if (addedMechanicalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}_{cmbStatus.Text}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("MM-dd-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}_{cmbStatus.Text}.xlsx";
                 try
                 {
                     wb.SaveAs(rundownExcelFilePath);
@@ -411,7 +411,7 @@ namespace DS7TrqCartWpf
                     .CopyToDataTable();
 
                 DataView sortedView = combinedTable.DefaultView;
-                sortedView.Sort = "SeqId, [Step#], FastenerNum";
+                sortedView.Sort = "SeqId, Category4Label, [Step#], FastenerNum";
                 DataTable sortedTable = sortedView.ToTable();
 
                 // Convert the sorted table to a list of RundownInfo objects
@@ -511,7 +511,7 @@ namespace DS7TrqCartWpf
                 string modifiedCategory4Label = category4Label;
                 modifiedCategory4Label = r.Replace(modifiedCategory4Label, "");
 
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{ReplaceInvalidChars(cmbProgram.Text)}_{modifiedCategory4Label}_{cmbStatus.Text}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("MM-dd-yyyy_HH-mm-ss")}_{ReplaceInvalidChars(cmbProgram.Text)}_{modifiedCategory4Label}_{cmbStatus.Text}.xlsx";
                 try
                 {
                     wb.SaveAs(rundownExcelFilePath);
@@ -555,7 +555,7 @@ namespace DS7TrqCartWpf
 
             var tupleList = new List<Tuple<DataTable, bool>>();
 
-            bool containsRundownData = cmbStatus.Text == "Open";
+            bool containsRundownData = cmbStatus.Text == "Open" || cmbStatus.Text == "All";
 
             foreach (StepInfoType aStep in aSteps)
             {
@@ -604,7 +604,7 @@ namespace DS7TrqCartWpf
 
             IEnumerable<short> fastenerNumbers = Enumerable.Range(1, fastenerNumberCount).Select(i => (short)i).ToList();
 
-            bool containsRundownData = cmbStatus.Text == "Open";
+            bool containsRundownData = cmbStatus.Text == "Open" || cmbStatus.Text == "All";
 
             try
             {
