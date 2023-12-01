@@ -1243,6 +1243,11 @@ namespace DS7TrqCartWpf
         {
             modDatabase.AppendLogString(string.Format("enter: ExtractAreasFromSequences() {0} {1} {2}", sProgram, "!", "!"));
 
+            if (sProgram == App.RunSeqCtrl.CurrBuild)
+            {
+                sProgram += ",";
+            }
+
             List<string>[] aList = new List<string>[2] { 
                 new List<string>(), 
                 new List<string> ()
@@ -1273,7 +1278,7 @@ namespace DS7TrqCartWpf
                         ctx.Log = Console.Out;
                         var seqs =
                             from sequence in ctx.Sequences
-                            where sequence.Category1Label == sProgram
+                            where sequence.Category1Label.Contains(sProgram)
                             join step in ctx.Steps on sequence.SeqID equals step.SeqID
                             orderby sequence.Category4Label
                             select new

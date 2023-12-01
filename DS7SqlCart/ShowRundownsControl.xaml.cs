@@ -88,10 +88,16 @@ namespace DS7TrqCartWpf
 
         private void btnExportToExcel_Click(object sender, RoutedEventArgs e)
         {
-            GenerateExcelDataTables();
+            GenerateExcelDataTables(App.RunSeqCtrl.CurrBuild);
         }
 
-        private void GenerateExcelDataTables()
+        private void btnExportSequenceToExcel_Click(object sender, RoutedEventArgs e)
+        {
+            GenerateExcelDataTables(cmbProgram.Text);
+        }
+
+
+        private void GenerateExcelDataTables(string sProgram)
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
 
@@ -110,6 +116,21 @@ namespace DS7TrqCartWpf
             ws.Cells("B2").Value = App.RunSeqCtrl.CurrBuild;
             rngTitle = ws.Range("B2");
             rngTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
+
+            var tableRow = 4;
+
+            if (sProgram != App.RunSeqCtrl.CurrBuild)
+            {
+                var rngSequenceTitle = ws.Range("A3");
+                ws.Cells("A3").Value = "Torque Schedule";
+                rngSequenceTitle.Style.Font.Bold = true;
+
+                ws.Cells("B3").Value = cmbProgram.Text;
+                rngSequenceTitle = ws.Range("B3");
+                rngSequenceTitle.Style.Fill.BackgroundColor = XLColor.Yellow;
+
+                tableRow += 1;
+            }
 
             string electrical_query = "(SeqId IS NOT NULL) OR (LEN(SeqId) > 0)";
             electricalTable = rundownsTable.Select(electrical_query).Length > 0 ? rundownsTable.Select(electrical_query).CopyToDataTable() : null;
@@ -134,7 +155,7 @@ namespace DS7TrqCartWpf
 
             if (electricalTable != null)
             {
-                List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(cmbProgram.Text);
+                List<string> category4LabelsForProgram = App.RunSeqCtrl.ExtractAreasFromSequences(sProgram);
                 for (short k = 0; k < category4LabelsForProgram.Count; k++)
                 {
                     StepInfoType[] steps = App.RunSeqCtrl.LinqBuildStepsAndReturnDataArray(App.RunSeqModel.SelectedBuildName, category4LabelsForProgram[k]);
@@ -207,20 +228,48 @@ namespace DS7TrqCartWpf
                         electricalTableToExport.Columns.Add("Target Torque");
                         foreach (var rundownRow in electricalTableQuery)
                         {
-                            electricalTableToExport.Rows.Add(
-                                rundownRow.FastenerNum,
-                                rundownRow.Category4Label,
-                                rundownRow.Description,
-                                rundownRow.Timestamp,
-                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
-                                rundownRow.FinalAngle,
-                                rundownRow.Good ? "Pass" : "Open",
-                                rundownRow.TorqueUnits,
-                                rundownRow.TargetTorque
-                            );
+                            if (cmbStatus.Text == "All") {
+                                electricalTableToExport.Rows.Add(
+                                    rundownRow.FastenerNum,
+                                    rundownRow.Category4Label,
+                                    rundownRow.Description,
+                                    rundownRow.Timestamp,
+                                    Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                    rundownRow.FinalAngle,
+                                    rundownRow.Good ? "Pass" : "Open",
+                                    rundownRow.TorqueUnits,
+                                    rundownRow.TargetTorque
+                                );
+                            } else if (cmbStatus.Text == "Pass" && rundownRow.Good)
+                            {
+                                electricalTableToExport.Rows.Add(
+                                    rundownRow.FastenerNum,
+                                    rundownRow.Category4Label,
+                                    rundownRow.Description,
+                                    rundownRow.Timestamp,
+                                    Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                    rundownRow.FinalAngle,
+                                    "Pass",
+                                    rundownRow.TorqueUnits,
+                                    rundownRow.TargetTorque
+                                );
+                            } else if (cmbStatus.Text == "Open" && !rundownRow.Good)
+                            {
+                                electricalTableToExport.Rows.Add(
+                                    rundownRow.FastenerNum,
+                                    rundownRow.Category4Label,
+                                    rundownRow.Description,
+                                    rundownRow.Timestamp,
+                                    Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                    rundownRow.FinalAngle,
+                                    "Open",
+                                    rundownRow.TorqueUnits,
+                                    rundownRow.TargetTorque
+                                );
+                            }
                         }
-                        ws.Cell("A4").InsertTable(electricalTableToExport);
-                        rngTitle = ws.Range("A4:I4");
+                        ws.Cell($"A{tableRow}").InsertTable(electricalTableToExport);
+                        rngTitle = ws.Range($"A{tableRow}:I{tableRow}");
                         rngTitle.Style.Font.Bold = true;
                         rngTitle.Style.Fill.BackgroundColor = XLColor.Cyan;
                         addedElectricalRows = true;
@@ -230,7 +279,7 @@ namespace DS7TrqCartWpf
 
             if (addedElectricalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("dd-MM-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
                 MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
@@ -239,19 +288,24 @@ namespace DS7TrqCartWpf
             }
             else if (!addedElectricalRows)
             {
-                MessageBox.Show($"Could not find any torque rundown data for building {App.RunSeqModel.SelectedBuildName}.",
+                MessageBox.Show($"Could not find any torque rundown data for building {App.RunSeqModel.SelectedBuildName}{(tableRow > 4 ? ", schedule" + cmbProgram.Text : "")}.",
                                          "Rundown Export",
                                          MessageBoxButton.OK,
                                          MessageBoxImage.Warning);
             }
         }
 
-        private void btnExportSequenceToExcel_Click(object sender, RoutedEventArgs e)
+        public string ReplaceInvalidChars(string filename)
         {
-            GenerateSequenceExcelDataTables();
+            return string.Join("_", filename.Split(System.IO.Path.GetInvalidFileNameChars()));
         }
 
-        private void GenerateSequenceExcelDataTables()
+        private void btnExportTorqueNumberToExcel_Click(object sender, RoutedEventArgs e)
+        {
+            GenerateTorqueNumberExcelDataTables();
+        }
+
+        private void GenerateTorqueNumberExcelDataTables()
         {
             int records = MyProject.Forms.fAdo.RundownsDisplayCtl3.Recordset.RecordCount;
 
@@ -384,17 +438,48 @@ namespace DS7TrqCartWpf
                     electricalTableToExport.Columns.Add("Target Torque");
                     foreach (var rundownRow in electricalTableQuery)
                     {
-                        electricalTableToExport.Rows.Add(
-                            rundownRow.FastenerNum,
-                            rundownRow.Category4Label,
-                            rundownRow.Description,
-                            rundownRow.Timestamp,
-                            Math.Round(rundownRow.PeakTorque ?? 0, 2),
-                            rundownRow.FinalAngle,
-                            rundownRow.Good ? "Pass" : "Open",
-                            rundownRow.TorqueUnits,
-                            rundownRow.TargetTorque
-                        );
+                        if (cmbStatus.Text == "All")
+                        {
+                            electricalTableToExport.Rows.Add(
+                                rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                rundownRow.FinalAngle,
+                                rundownRow.Good ? "Pass" : "Open",
+                                rundownRow.TorqueUnits,
+                                rundownRow.TargetTorque
+                            );
+                        }
+                        else if (cmbStatus.Text == "Pass" && rundownRow.Good)
+                        {
+                            electricalTableToExport.Rows.Add(
+                                rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                rundownRow.FinalAngle,
+                                "Pass",
+                                rundownRow.TorqueUnits,
+                                rundownRow.TargetTorque
+                            );
+                        }
+                        else if (cmbStatus.Text == "Open" && !rundownRow.Good)
+                        {
+                            electricalTableToExport.Rows.Add(
+                                rundownRow.FastenerNum,
+                                rundownRow.Category4Label,
+                                rundownRow.Description,
+                                rundownRow.Timestamp,
+                                Math.Round(rundownRow.PeakTorque ?? 0, 2),
+                                rundownRow.FinalAngle,
+                                "Open",
+                                rundownRow.TorqueUnits,
+                                rundownRow.TargetTorque
+                            );
+                        }
                     }
                     ws.Cell("A5").InsertTable(electricalTableToExport);
                     rngTitle = ws.Range("A5:I5");
@@ -417,7 +502,7 @@ namespace DS7TrqCartWpf
                 string modifiedCategory4Label = category4Label;
                 modifiedCategory4Label = r.Replace(modifiedCategory4Label, "");
 
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{modifiedCategory4Label}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{DateTime.Now.ToString("dd-MM-yyyy_HH-mm-ss")}_{ReplaceInvalidChars(cmbProgram.Text)}_{modifiedCategory4Label}.xlsx";
                 wb.SaveAs(rundownExcelFilePath);
                 MessageBox.Show($"Exported torque rundown data to {rundownExcelFilePath}.",
                                           "Rundown Export",
@@ -451,7 +536,7 @@ namespace DS7TrqCartWpf
 
             var tupleList = new List<Tuple<DataTable, bool>>();
 
-            bool containsRundownData = false;
+            bool containsRundownData = cmbStatus.Text == "Open";
 
             foreach (StepInfoType aStep in aSteps)
             {
@@ -497,7 +582,7 @@ namespace DS7TrqCartWpf
 
             IEnumerable<short> fastenerNumbers = Enumerable.Range(1, fastenerNumberCount).Select(i => (short)i).ToList();
 
-            bool containsRundownData = false;
+            bool containsRundownData = cmbStatus.Text == "Open";
 
             try
             {
@@ -605,7 +690,7 @@ namespace DS7TrqCartWpf
             filteredElectricalTable.Columns.Add("Good", typeof(bool));
             filteredElectricalTable.Columns.Add("TargetTorque", typeof(double));
 
-            bool containsRundownData = false;
+            bool containsRundownData = cmbStatus.Text == "Open";
 
             try
             {
@@ -797,6 +882,14 @@ namespace DS7TrqCartWpf
                     buildingLabel = cmbProgram.SelectedItem.ToString();
                 }
             }
+
+            var obj = Task.Run(() =>
+            {
+                Dispatcher.Invoke((Action)delegate () {
+                    App.RunSeqCtrl.OnSequencesSelectedIndexChanged();
+                });
+            });
+
             modDatabase.AppendLogString(string.Format("exit: cmbProgram_SelectionChanged() {0} {1}", "!", "!"));
         }
 
