@@ -612,8 +612,6 @@ namespace DS7TrqCartWpf
                                   where rundown.Field<string>("Category4Label") == category4Label
                                   && rundown.Field<short?>("Step#") == defaultStepNumber
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
-                                  && rundown.Field<DateTime>("Timestamp") >= startDate
-                                  && rundown.Field<DateTime>("Timestamp") <= endDate
                                   && rundown.Field<bool>("Good")
                                   && rundown.Field<string>("Description").Contains("FinalTrq")
                                   group rundown by rundown.Field<short?>("FastenerNum") into g
@@ -665,20 +663,23 @@ namespace DS7TrqCartWpf
 
                 foreach (RundownInfo rundownRow in combinedQuery)
                 {
-                    filteredMechanicalTable.Rows.Add(
-                        rundownRow.RundownId,
-                        rundownRow.Category4Label,
-                        rundownRow.SeqId,
-                        rundownRow.StepNumber,
-                        rundownRow.FastenerNum,
-                        rundownRow.Description,
-                        rundownRow.TorqueUnits,
-                        rundownRow.PeakTorque,
-                        rundownRow.FinalAngle,
-                        rundownRow.Timestamp,
-                        rundownRow.Good,
-                        rundownRow.TargetTorque
-                    );
+                    if (rundownRow.Timestamp >= startDate && rundownRow.Timestamp <= endDate)
+                    {
+                        filteredMechanicalTable.Rows.Add(
+                            rundownRow.RundownId,
+                            rundownRow.Category4Label,
+                            rundownRow.SeqId,
+                            rundownRow.StepNumber,
+                            rundownRow.FastenerNum,
+                            rundownRow.Description,
+                            rundownRow.TorqueUnits,
+                            rundownRow.PeakTorque,
+                            rundownRow.FinalAngle,
+                            rundownRow.Timestamp,
+                            rundownRow.Good,
+                            rundownRow.TargetTorque
+                        );
+                    }
                 }
             }
             catch (Exception ex)

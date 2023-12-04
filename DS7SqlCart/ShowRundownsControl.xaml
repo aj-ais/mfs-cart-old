@@ -27,7 +27,7 @@
                 <DatePicker x:Name="cmbStartDatePicker" HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="100" />
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="5">
-                <TextBlock Text="Start Date" Margin="0,0,0,5"/>
+                <TextBlock Text="End Date" Margin="0,0,0,5"/>
                 <DatePicker x:Name="cmbEndDatePicker" HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="100" />
             </StackPanel>
             <StackPanel Orientation="Vertical" Margin="5">
