@@ -279,7 +279,7 @@ namespace DS7TrqCartWpf
 
             if (addedElectricalRows)
             {
-                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("MM-dd-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("dd-MM-yyyy")}_{cmbStatus.Text}.xlsx";
+                string rundownExcelFilePath = $"{new KnownFolder(KnownFolderType.Downloads).Path}\\RundownData_{(tableRow > 4 ? ReplaceInvalidChars(cmbProgram.Text) + "_" : "")}{(cmbStartDatePicker.SelectedDate ?? DateTime.MinValue).ToString("MM-dd-yyyy")}_{(cmbEndDatePicker.SelectedDate ?? DateTime.Now).ToString("MM-dd-yyyy")}_{cmbStatus.Text}.xlsx";
                 try
                 {
                     wb.SaveAs(rundownExcelFilePath);
