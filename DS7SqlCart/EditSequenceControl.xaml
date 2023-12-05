@@ -84,7 +84,9 @@
                 AutoGenerateColumns="False"    
                 ItemsSource="{Binding Path=EditStepTable}"    
                 CanUserResizeRows="True"    
-                CanUserAddRows="False" SelectionChanged="stepTable_SelectionChanged">
+                CanUserAddRows="False"
+                CanUserDeleteRows="False"
+                SelectionChanged="stepTable_SelectionChanged">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Step #" Binding="{Binding Path=Step}" IsReadOnly="True" Width="100"/>
                         <DataGridTextColumn Header="Fastener Part #" Binding="{Binding Path=Fastener}" IsReadOnly="True" Width="100" />
@@ -181,11 +183,8 @@
                         <TextBox Grid.Row="6" Grid.Column="5" x:Name="txtRundownSpeed" Text="{Binding RundownSpeed}"/>
                         <TextBlock Grid.Row="7" Grid.Column="3" Grid.ColumnSpan="2"  Text="Prefast Threshold Tq" VerticalAlignment="Center" Margin="5,0"/>
                         <TextBox Grid.Row="7" Grid.Column="5" x:Name="txtPrefastThresholdTorque" Text="{Binding PreFastThresholdTq}"/>
-                        <TextBlock Grid.Row="8" Grid.Column="3" Grid.ColumnSpan="2"  Text="Torque units" VerticalAlignment="Center" Margin="5,0"/>
-                        <ComboBox Grid.Row="8" Grid.Column="5" x:Name="cmbTorqueUnits" ItemsSource="{Binding TorqueUnits}"/>
-
-                        <TextBlock Grid.Row="9" Grid.Column="3" Grid.ColumnSpan="2"  Text="Left-hand Tightening" VerticalAlignment="Center" Margin="5,0"/>
-                        <CheckBox Grid.Row="9" Grid.Column="5" x:Name="chkLhsTightening" VerticalAlignment="Center" IsChecked="{Binding LeftHandTightening}"/>
+                        <TextBlock Grid.Row="8" Grid.Column="3" Grid.ColumnSpan="2"  Text="Left-hand Tightening" VerticalAlignment="Center" Margin="5,0"/>
+                        <CheckBox Grid.Row="8" Grid.Column="5" x:Name="chkLhsTightening" VerticalAlignment="Center" IsChecked="{Binding LeftHandTightening}"/>
                     </Grid>
                 </TabItem>
                 <TabItem Header="Extra">

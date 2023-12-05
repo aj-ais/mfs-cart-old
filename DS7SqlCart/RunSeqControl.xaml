@@ -185,6 +185,7 @@
                 CanUserSortColumns="False"
                 SelectionMode="Single"
                 CanUserAddRows="False"
+                CanUserDeleteRows="False"
                 LostFocus="stepTable_LostFocus"
                 SelectionChanged="stepTable_SelectionChanged">
 
@@ -238,6 +239,7 @@
                 ItemsSource="{Binding Path=FastTable}"    
                 CanUserResizeRows="False"    
                 CanUserAddRows="False"
+                CanUserDeleteRows="False"
                 LostFocus="fastTable_LostFocus"
                 SelectionChanged="FastTable_SelectionChanged">
                 <DataGrid.Columns>

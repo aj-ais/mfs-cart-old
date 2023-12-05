@@ -55,25 +55,6 @@ namespace DS7TrqCartWpf
             DataContext = model;
         }
 
-        private void LoadTorqueUnits(ref string Units)
-        {
-            short i = 0;
-
-            cmbTorqueUnits.SelectedIndex = 0;
-            for (i = 0; i <= cmbTorqueUnits.Items.Count - 1; i++)
-            {
-                if (cmbTorqueUnits.Items[i].ToString().ToLower() == Units.ToLower())
-                {
-                    cmbTorqueUnits.SelectedIndex = i;
-                    return;
-                }
-            }
-            // If we get here, record contained invalid string.
-            // We default to "Nm"
-            cmbTorqueUnits.SelectedIndex = 0;
-
-        }
-
         public void OnCloseEditSequenceControl(object sender, CloseEventArgs e)
         {
             btnClose_Click(sender, null);
@@ -288,7 +269,6 @@ namespace DS7TrqCartWpf
 
                 string TorqueUnits = aStep.TorqueUnits.ToString();
                 model.TorqueUnit = TorqueUnits;
-                LoadTorqueUnits(ref TorqueUnits);
 
                 App.CurrEdit_Step = aStep.Step_; 
             }
@@ -320,7 +300,6 @@ namespace DS7TrqCartWpf
                 
                 string lb_ft = "lb-ft";
                 model.TorqueUnit = lb_ft;
-                LoadTorqueUnits(ref lb_ft);
 
             }
 
@@ -540,7 +519,7 @@ namespace DS7TrqCartWpf
                 aStep.TargetAng = Convert.ToInt16(model.TargetAngle);
                 aStep.Ang_L = Convert.ToInt16(model.LowAngle);
                 aStep.PreFasThres = (float)Convert.ToDouble(model.PreFastThresholdTq);
-                aStep.TorqueUnits = cmbTorqueUnits.Text;
+                aStep.TorqueUnits = "lb-ft";
 
                 UpdatedStepNumber = aStep.Step_.ToString(); 
 
@@ -802,7 +781,7 @@ namespace DS7TrqCartWpf
             ClipBoard.ThresholdTq = model.ThreshholdTorque;
             ClipBoard.ControlRefTq = model.CtrlRefTorque;
 
-            ClipBoard.TqUnits = cmbTorqueUnits.Text;
+            ClipBoard.TqUnits = "lb-ft";
 
             ClipBoard.DownshiftSpeed = model.DownShiftSpeed;
             ClipBoard.DownshiftTq = model.DownShiftTorque;
@@ -834,7 +813,6 @@ namespace DS7TrqCartWpf
             model.ThreshholdTorque = ClipBoard.ThresholdTq.ToString();
             model.CtrlRefTorque = ClipBoard.ControlRefTq.ToString();
 
-            cmbTorqueUnits.Text = ClipBoard.TqUnits.ToString();
             model.TorqueUnit = ClipBoard.TqUnits.ToString();
 
             model.DownShiftSpeed = ClipBoard.DownshiftSpeed.ToString();
@@ -1030,14 +1008,9 @@ namespace DS7TrqCartWpf
 
         }
 
-        private void cmbTorqueUnits_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            convertTorqueWidgetUnits();
-        }
-
         private void convertTorqueWidgetUnits()
         {
-            string currentSelectedUnit = cmbTorqueUnits.SelectedItem as string;
+            string currentSelectedUnit = "lb-ft";
 
             double highTorque = Convert.ToDouble(txtHighTorque.Text);
             double targetTorque = Convert.ToDouble(txtTargetTorque.Text);
