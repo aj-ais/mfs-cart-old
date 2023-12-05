@@ -46,7 +46,8 @@
                 ItemsSource="{Binding Path=IPAddressList}"  
                 Focusable="False"
                 CanUserResizeRows="False"    
-                CanUserAddRows="False">
+                CanUserAddRows="False"
+                CanUserDeleteRows="False">
                 <DataGrid.Columns>
                 <DataGridTemplateColumn Header="Status" Width="10"  IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
