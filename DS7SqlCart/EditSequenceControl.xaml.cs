@@ -667,6 +667,18 @@ namespace DS7TrqCartWpf
                 return;
             }
 
+            MessageBoxResult result = MessageBox.Show(
+                "Are you sure you want to insert the step?",
+                "Confirm Insert",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+            );
+
+            if (result != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
             try
             {
                 if (model.HasChanged)
