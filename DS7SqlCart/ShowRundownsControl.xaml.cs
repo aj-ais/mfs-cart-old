@@ -143,6 +143,7 @@ namespace DS7TrqCartWpf
             combinedTable.Columns.Add("RundownId", typeof(int));
             combinedTable.Columns.Add("Category4Label", typeof(string));
             combinedTable.Columns.Add("SeqId", typeof(int));
+            combinedTable.Columns.Add("StepId", typeof(int));
             combinedTable.Columns.Add("Step#", typeof(short));
             combinedTable.Columns.Add("FastenerNum", typeof(short));
             combinedTable.Columns.Add("Description", typeof(string));
@@ -202,6 +203,7 @@ namespace DS7TrqCartWpf
                             RundownId = row.Field<int>("RundownId"),
                             Category4Label = row.Field<string>("Category4Label"),
                             SeqId = row.Field<int>("SeqId"),
+                            StepId = row.Field<int>("StepId"),
                             StepNumber = row.Field<short?>("Step#"),
                             FastenerNum = row.Field<short?>("FastenerNum"),
                             Description = row.Field<string>("Description"),
@@ -347,6 +349,7 @@ namespace DS7TrqCartWpf
             combinedTable.Columns.Add("RundownId", typeof(int));
             combinedTable.Columns.Add("Category4Label", typeof(string));
             combinedTable.Columns.Add("SeqId", typeof(int));
+            combinedTable.Columns.Add("StepId", typeof(int));
             combinedTable.Columns.Add("Step#", typeof(short));
             combinedTable.Columns.Add("FastenerNum", typeof(short));
             combinedTable.Columns.Add("Description", typeof(string));
@@ -421,6 +424,7 @@ namespace DS7TrqCartWpf
                         RundownId = row.Field<int>("RundownId"),
                         Category4Label = row.Field<string>("Category4Label"),
                         SeqId = row.Field<int>("SeqId"),
+                        StepId = row.Field<int>("StepId"),
                         StepNumber = row.Field<short?>("Step#"),
                         FastenerNum = row.Field<short?>("FastenerNum"),
                         Description = row.Field<string>("Description"),
@@ -584,6 +588,7 @@ namespace DS7TrqCartWpf
             DateTime endDate = cmbEndDatePicker.SelectedDate?.Date.Add(new TimeSpan(23, 59, 59)) ?? DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
             short defaultStepNumber = (short)aStep.Step_;
+            int defaultStepId = aStep.StepId;
             string defaultStepUnits = aStep.TorqueUnits;
             string defaultDescription = aStep.Desc;
             double defaultTargetTorque = Convert.ToDouble(aStep.TargetTorque);
@@ -592,6 +597,7 @@ namespace DS7TrqCartWpf
             filteredMechanicalTable.Columns.Add("RundownId", typeof(int));
             filteredMechanicalTable.Columns.Add("Category4Label", typeof(string));
             filteredMechanicalTable.Columns.Add("SeqId", typeof(int));
+            filteredMechanicalTable.Columns.Add("StepId", typeof(int));
             filteredMechanicalTable.Columns.Add("Step#", typeof(short));
             filteredMechanicalTable.Columns.Add("FastenerNum", typeof(short));
             filteredMechanicalTable.Columns.Add("Description", typeof(string));
@@ -610,7 +616,7 @@ namespace DS7TrqCartWpf
             {
                 IEnumerable<RundownInfo> fastenerRundownRecordsQuery = from rundown in mainTable.AsEnumerable()
                                   where rundown.Field<string>("Category4Label") == category4Label
-                                  && rundown.Field<short?>("Step#") == defaultStepNumber
+                                  && rundown.Field<int?>("StepId") == defaultStepId
                                   && fastenerNumbers.Contains(rundown.Field<short?>("FastenerNum") ?? 0)
                                   && rundown.Field<bool>("Good")
                                   && rundown.Field<string>("Description").Contains("FinalTrq")
@@ -621,6 +627,7 @@ namespace DS7TrqCartWpf
                                       RundownId = latestRecord.Field<int?>("RundownId") ?? 0,
                                       Category4Label = category4Label,
                                       SeqId = latestRecord.Field<int?>("SeqId") ?? defaultSequenceId,
+                                      StepId = latestRecord.Field<int?>("StepId") ?? defaultStepId,
                                       StepNumber = latestRecord.Field<short?>("Step#") ?? defaultStepNumber,
                                       FastenerNum = latestRecord.Field<short?>("FastenerNum") ?? fastenerNumberCount,
                                       Description = latestRecord.Field<string>("Description") ?? defaultDescription,
@@ -640,6 +647,7 @@ namespace DS7TrqCartWpf
                                                      RundownId = 0,
                                                      Category4Label = category4Label,
                                                      SeqId = defaultSequenceId,
+                                                     StepId = defaultStepId,
                                                      StepNumber = defaultStepNumber,
                                                      FastenerNum = num,
                                                      Description = defaultDescription,
@@ -669,6 +677,7 @@ namespace DS7TrqCartWpf
                             rundownRow.RundownId,
                             rundownRow.Category4Label,
                             rundownRow.SeqId,
+                            rundownRow.StepId,
                             rundownRow.StepNumber,
                             rundownRow.FastenerNum,
                             rundownRow.Description,
@@ -694,6 +703,7 @@ namespace DS7TrqCartWpf
         {
             DateTime defaultTimestamp = DateTime.Now;
             int defaultSequenceId = App.RunSeqCtrl.CurrSeqId;
+            int defaultStepId = aStep.StepId;
             short defaultStepNumber = (short)aStep.Step_;
             string defaultStepUnits = aStep.TorqueUnits;
             string defaultDescription = aStep.Desc;
@@ -725,7 +735,7 @@ namespace DS7TrqCartWpf
             {
                 var fastenerRundownRecordsQuery = from rundown in mechanicalTable.AsEnumerable()
                                        where rundown.Field<string>("Category4Label") == category4Label
-                                       && rundown.Field<short?>("Step#") == defaultStepNumber
+                                       && rundown.Field<int?>("StepId") == defaultStepId
                                        && rundown.Field<short?>("FastenerNum") == defaultFastenerNumber
                                        && defaultDescription.Contains("FinalTrq")
                                        group rundown by new RundownInfo
@@ -811,6 +821,7 @@ namespace DS7TrqCartWpf
                             RundownId = mechanicalRundown.Field<int?>("RundownId") ?? 0,
                             Category4Label = mechanicalRundown.Field<string>("Category4Label"),
                             SeqId = mechanicalRundown.Field<int?>("SeqId"),
+                            StepId = mechanicalRundown.Field<int?>("StepId"),
                             StepNumber = mechanicalRundown.Field<short?>("Step#"),
                             FastenerNum = mechanicalRundown.Field<short?>("FastenerNum"),
                             Description = mechanicalRundown.Field<string>("Description"),
@@ -834,6 +845,7 @@ namespace DS7TrqCartWpf
                         rundownRow.RundownId,
                         rundownRow.Category4Label,
                         rundownRow.SeqId,
+                        rundownRow.StepId,
                         rundownRow.StepNumber,
                         rundownRow.FastenerNum,
                         rundownRow.Description,
@@ -860,6 +872,7 @@ namespace DS7TrqCartWpf
         {
             public int RundownId { get; set; }
             public int? SeqId { get; set; }
+            public int? StepId { get; set; }
             public short? StepNumber { get; set; }
             public short? FastenerNum { get; set; }
             public DateTime? Timestamp { get; set; }
