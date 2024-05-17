@@ -807,10 +807,7 @@ namespace DS7Cart
                         if (maxOPTools.Count > 0)
                         {
                             float derivedMaxTorque = (float)maxOPTools.DefaultIfEmpty().Max(m => m.MaxTorque);
-                            if (derivedMaxTorque > maxTorque)
-                            {
-                                toolinfo.sngMaxTorque = derivedMaxTorque;
-                            }
+                            toolinfo.sngMaxTorque = derivedMaxTorque;
                         }
                     }
 
