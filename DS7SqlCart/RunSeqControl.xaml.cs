@@ -438,30 +438,92 @@ namespace DS7TrqCartWpf
                     string fastener_bolt_default_image_path = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
                     string fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
 
-                    if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
-                    {
-                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
-                    }
-                    else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
-                    {
-                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
-                    }
-                    else
-                    {
-                        _ds7TrqCartDataModel.FastenerImageBase = null;
-                    }
+                    string fastener_bolt_24_image_path_1_to_24 = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\";
+                    string fastener_bolt_24_image_path_25_to_48 = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
 
-                    if (_ds7TrqCartDataModel.FastenerImageBase != null)
-                    {
-                        string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                    int current_flange_number = Convert.ToInt32(CurrSeqCat3.Split('-')[CurrSeqCat3.Split('-').Length - 1]);
 
-                        if (System.IO.File.Exists(fastener_file_path))
+                    bool utilize_1_to_24 = current_flange_number == 1 || current_flange_number % 2 == 0;
+
+                    if (nFasteners != 24)
+                    {
+                        if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
                         {
-                            _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                            _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                        }
+                        else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
                         }
                         else
                         {
-                            _ds7TrqCartDataModel.FastenerImage = null;
+                            _ds7TrqCartDataModel.FastenerImageBase = null;
+                        }
+
+                        if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                        {
+                            string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                            if (System.IO.File.Exists(fastener_file_path))
+                            {
+                                _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImage = null;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (utilize_1_to_24)
+                        {
+                            if (System.IO.Directory.Exists(fastener_bolt_24_image_path_1_to_24))
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_24_image_path_1_to_24;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = null;
+                            }
+
+                            if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                            {
+                                string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                                if (System.IO.File.Exists(fastener_file_path))
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                                }
+                                else
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = null;
+                                }
+                            }
+                        } else
+                        {
+                            if (System.IO.Directory.Exists(fastener_bolt_24_image_path_25_to_48))
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_24_image_path_25_to_48;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = null;
+                            }
+
+                            if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                            {
+                                string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                                if (System.IO.File.Exists(fastener_file_path))
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                                }
+                                else
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = null;
+                                }
+                            }
                         }
                     }
                 }
@@ -470,41 +532,90 @@ namespace DS7TrqCartWpf
                     string fastener_bolt_default_image_path = $"";
                     string fastener_bolt_selected_image_path = $"";
 
-                    if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
-                    {
-                        fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
-                        fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
-                    }
-                    else if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.CIRCLE_PATTERN)
-                    {
-                        fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
-                        fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
-                    }
+                    string fastener_bolt_24_image_path_1_to_24 = $"";
+                    string fastener_bolt_24_image_path_25_to_48 = $"";
 
-                    if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
-                    {
-                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
-                    }
-                    else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
-                    {
-                        _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
-                    }
-                    else
-                    {
-                        _ds7TrqCartDataModel.FastenerImageBase = null;
-                    }
+                    int current_flange_number = Convert.ToInt32(CurrSeqCat3.Split('-')[CurrSeqCat3.Split('-').Length - 1]);
 
-                    if (_ds7TrqCartDataModel.FastenerImageBase != null)
-                    {
-                        string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+                    bool utilize_1_to_24 = current_flange_number == 1 || current_flange_number % 2 == 0;
 
-                        if (System.IO.File.Exists(fastener_file_path))
+                    if (nFasteners != 24)
+                    {
+                        if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
                         {
-                            _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                            fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                            fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                        }
+                        else if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.CIRCLE_PATTERN)
+                        {
+                            fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                            fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
+                        }
+
+                        if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                        }
+                        else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
                         }
                         else
                         {
-                            _ds7TrqCartDataModel.FastenerImage = null;
+                            _ds7TrqCartDataModel.FastenerImageBase = null;
+                        }
+
+                        if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                        {
+                            string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                            if (System.IO.File.Exists(fastener_file_path))
+                            {
+                                _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImage = null;
+                            }
+                        }
+                    } else
+                    {
+                        if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
+                        {
+                            fastener_bolt_default_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                            fastener_bolt_selected_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                        }
+                        else if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.CIRCLE_PATTERN)
+                        {
+                            fastener_bolt_default_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                            fastener_bolt_selected_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                        }
+
+                        if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_selected_image_path;
+                        }
+                        else if (System.IO.Directory.Exists(fastener_bolt_default_image_path))
+                        {
+                            _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_default_image_path;
+                        }
+                        else
+                        {
+                            _ds7TrqCartDataModel.FastenerImageBase = null;
+                        }
+
+                        if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                        {
+                            string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                            if (System.IO.File.Exists(fastener_file_path))
+                            {
+                                _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImage = null;
+                            }
                         }
                     }
                 }
