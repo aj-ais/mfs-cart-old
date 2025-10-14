@@ -438,14 +438,20 @@ namespace DS7TrqCartWpf
                     string fastener_bolt_default_image_path = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
                     string fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display\\";
 
-                    string fastener_bolt_24_image_path_1_to_24 = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\";
-                    string fastener_bolt_24_image_path_25_to_48 = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                    string fastener_bolt_48_image_path_1_to_48ab = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48ab\\";
+                    string fastener_bolt_48_image_path_48_to_1ab = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1ab\\";
+                    string fastener_bolt_48_image_path_1_to_48cd = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48cd\\";
+                    string fastener_bolt_48_image_path_48_to_1cd = $"{CartConfig.GenCfg.DefaultImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1cd\\";
 
                     int current_flange_number = Convert.ToInt32(CurrSeqCat3.Split('-')[CurrSeqCat3.Split('-').Length - 1]);
 
-                    bool utilize_1_to_24 = current_flange_number == 1 || current_flange_number % 2 == 0;
+                    bool utilize_1_to_48ab = (CurrSeqCat3.Contains("TWA-") || CurrSeqCat3.Contains("TWB-")) && ((current_flange_number == 1 || current_flange_number % 2 == 0) && current_flange_number != 40);
+                    bool utilize_48_to_1ab = (CurrSeqCat3.Contains("TWA-") || CurrSeqCat3.Contains("TWB-")) && ((current_flange_number == 40 || current_flange_number % 2 != 0) && current_flange_number != 1);
 
-                    if (nFasteners != 24)
+                    bool utilize_1_to_48cd = (CurrSeqCat3.Contains("TWC-") || CurrSeqCat3.Contains("TWD-")) && ((current_flange_number == 1 || current_flange_number % 2 == 0) && current_flange_number != 32);
+                    bool utilize_48_to_1cd = (CurrSeqCat3.Contains("TWC-") || CurrSeqCat3.Contains("TWD-")) && ((current_flange_number == 32 || current_flange_number % 2 != 0) && current_flange_number != 1);
+
+                    if (nFasteners != 48)
                     {
                         if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
                         {
@@ -476,11 +482,11 @@ namespace DS7TrqCartWpf
                     }
                     else
                     {
-                        if (utilize_1_to_24)
+                        if (utilize_1_to_48ab)
                         {
-                            if (System.IO.Directory.Exists(fastener_bolt_24_image_path_1_to_24))
+                            if (System.IO.Directory.Exists(fastener_bolt_48_image_path_1_to_48ab))
                             {
-                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_24_image_path_1_to_24;
+                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_48_image_path_1_to_48ab;
                             }
                             else
                             {
@@ -500,11 +506,61 @@ namespace DS7TrqCartWpf
                                     _ds7TrqCartDataModel.FastenerImage = null;
                                 }
                             }
-                        } else
+                        } else if (utilize_48_to_1ab)
                         {
-                            if (System.IO.Directory.Exists(fastener_bolt_24_image_path_25_to_48))
+                            if (System.IO.Directory.Exists(fastener_bolt_48_image_path_48_to_1ab))
                             {
-                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_24_image_path_25_to_48;
+                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_48_image_path_48_to_1ab;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = null;
+                            }
+
+                            if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                            {
+                                string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                                if (System.IO.File.Exists(fastener_file_path))
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                                }
+                                else
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = null;
+                                }
+                            }
+                        }
+                        else if (utilize_1_to_48cd)
+                        {
+                            if (System.IO.Directory.Exists(fastener_bolt_48_image_path_1_to_48cd))
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_48_image_path_1_to_48cd;
+                            }
+                            else
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = null;
+                            }
+
+                            if (_ds7TrqCartDataModel.FastenerImageBase != null)
+                            {
+                                string fastener_file_path = $"{_ds7TrqCartDataModel.FastenerImageBase}f{Seq.Fast}.png";
+
+                                if (System.IO.File.Exists(fastener_file_path))
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = fastener_file_path;
+                                }
+                                else
+                                {
+                                    _ds7TrqCartDataModel.FastenerImage = null;
+                                }
+                            }
+                        }
+                        else if (utilize_48_to_1cd)
+                        {
+                            if (System.IO.Directory.Exists(fastener_bolt_48_image_path_48_to_1cd))
+                            {
+                                _ds7TrqCartDataModel.FastenerImageBase = fastener_bolt_48_image_path_48_to_1cd;
                             }
                             else
                             {
@@ -532,14 +588,20 @@ namespace DS7TrqCartWpf
                     string fastener_bolt_default_image_path = $"";
                     string fastener_bolt_selected_image_path = $"";
 
-                    string fastener_bolt_24_image_path_1_to_24 = $"";
-                    string fastener_bolt_24_image_path_25_to_48 = $"";
+                    string fastener_bolt_48_image_path_1_to_48ab = $"";
+                    string fastener_bolt_48_image_path_48_to_1ab = $"";
+                    string fastener_bolt_48_image_path_1_to_48cd = $"";
+                    string fastener_bolt_48_image_path_48_to_1cd = $"";
 
                     int current_flange_number = Convert.ToInt32(CurrSeqCat3.Split('-')[CurrSeqCat3.Split('-').Length - 1]);
 
-                    bool utilize_1_to_24 = current_flange_number == 1 || current_flange_number % 2 == 0;
+                    bool utilize_1_to_48ab = (CurrSeqCat3.Contains("TWA-") || CurrSeqCat3.Contains("TWB-")) && ((current_flange_number == 1 || current_flange_number % 2 == 0) && current_flange_number != 40);
+                    bool utilize_48_to_1ab = (CurrSeqCat3.Contains("TWA-") || CurrSeqCat3.Contains("TWB-")) && ((current_flange_number == 40 || current_flange_number % 2 != 0) && current_flange_number != 1);
 
-                    if (nFasteners != 24)
+                    bool utilize_1_to_48cd = (CurrSeqCat3.Contains("TWC-") || CurrSeqCat3.Contains("TWD-")) && ((current_flange_number == 1 || current_flange_number % 2 == 0) && current_flange_number != 32);
+                    bool utilize_48_to_1cd = (CurrSeqCat3.Contains("TWC-") || CurrSeqCat3.Contains("TWD-")) && ((current_flange_number == 32 || current_flange_number % 2 != 0) && current_flange_number != 1);
+
+                    if (nFasteners != 48)
                     {
                         if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
                         {
@@ -582,13 +644,46 @@ namespace DS7TrqCartWpf
                     {
                         if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.STAR_PATTERN)
                         {
-                            fastener_bolt_default_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
-                            fastener_bolt_selected_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                            if (utilize_1_to_48ab)
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48ab\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48ab\\";
+                            } else if (utilize_48_to_1ab)
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1ab\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1ab\\";
+                            } else if (utilize_1_to_48cd)
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48cd\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48cd\\";
+                            } else
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1cd\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1cd\\";
+                            }
                         }
                         else if (CartConfig.SeqOpt.PatternOption == (short)CartConfig.PatternOptions.CIRCLE_PATTERN)
                         {
-                            fastener_bolt_default_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
-                            fastener_bolt_selected_image_path = utilize_1_to_24 ? $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_24\\" : $"{CartConfig.GenCfg.StarImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_25_to_48\\";
+                            if (utilize_1_to_48ab)
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48ab\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48ab\\";
+                            }
+                            else if (utilize_48_to_1ab)
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1ab\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1ab\\";
+                            }
+                            else if (utilize_1_to_48cd)
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48cd\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_1_to_48cd\\";
+                            }
+                            else
+                            {
+                                fastener_bolt_default_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1cd\\";
+                                fastener_bolt_selected_image_path = $"{CartConfig.GenCfg.CircleImageDataPath}{nFasteners}Bolts_Flange_Torque_Display_48_to_1cd\\";
+                            }
                         }
 
                         if (System.IO.Directory.Exists(fastener_bolt_selected_image_path))
