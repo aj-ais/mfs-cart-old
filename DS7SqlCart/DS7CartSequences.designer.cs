@@ -39,7 +39,7 @@ namespace DS7TrqCartWpf
     #endregion
 		
 		public DS7CartSequencesDataContext() : 
-				base(global::DS7TrqCartWpf.Properties.Settings.Default.DS7CARTSEQUENCESConnectionString, mappingSource)
+				base(global::DS7TrqCartSql.Properties.Settings.Default.DS7CARTSEQUENCESConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
