@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29519.87
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "XSoftOpen", "XSoftOpen\XSoftOpen.vcxproj", "{93D44B62-6B0E-4B7E-A447-45739415C98A}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -18,6 +18,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DS7TrqCartSql", "DS7SqlCart\DS7TrqCartSql.csproj", "{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{E1742AA1-6E33-4E90-8F50-F121D0897850} = {E1742AA1-6E33-4E90-8F50-F121D0897850}
+	EndProjectSection
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "ds7setup", "ds7setup\ds7setup.vdproj", "{8CF31AFD-F636-437C-A97F-83B17A6A1BF2}"
 EndProject
@@ -69,14 +72,14 @@ Global
 		{34050FA7-609D-40C6-9809-A3FD023B039E}.Release|x86.Build.0 = Release|Any CPU
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|x64.Build.0 = Debug|Any CPU
+		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|x64.ActiveCfg = Debug|x64
+		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|x64.Build.0 = Debug|x64
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|x86.ActiveCfg = Debug|Any CPU
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Debug|x86.Build.0 = Debug|Any CPU
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|x64.ActiveCfg = Release|Any CPU
-		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|x64.Build.0 = Release|Any CPU
+		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|x64.ActiveCfg = Release|x64
+		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|x64.Build.0 = Release|x64
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|x86.ActiveCfg = Release|Any CPU
 		{87E2C8F0-2C71-4B13-93B9-CE322F4B1B0D}.Release|x86.Build.0 = Release|Any CPU
 		{8CF31AFD-F636-437C-A97F-83B17A6A1BF2}.Debug|Any CPU.ActiveCfg = Debug

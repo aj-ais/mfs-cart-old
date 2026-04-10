@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DS7CARTSEQUENCES" Class="DS7CartSequencesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\DATABASE\DS7CARTSEQUENCES.MDF;Integrated Security=True;Connect Timeout=30" SettingsObjectName="DS7TrqCartWpf.Properties.Settings" SettingsPropertyName="DS7CARTSEQUENCESConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\DATABASE\DS7CARTSEQUENCES.MDF;Integrated Security=True;Connect Timeout=30" SettingsObjectName="DS7TrqCartSql.Properties.Settings" SettingsPropertyName="DS7CARTSEQUENCESConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.Sequences" Member="Sequences">
     <Type Name="Sequence">
       <Column Name="SeqID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />

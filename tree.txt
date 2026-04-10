@@ -1,0 +1,780 @@
+Folder PATH listing
+Volume serial number is 82FC-8D28
+C:.
++---.vs
+|   +---DS7TrqCart
+|   |   +---CopilotIndices
+|   |   |   \---18.4.111.64248
+|   |   +---FileContentIndex
+|   |   \---v18
+|   |       +---ipch
+|   |       |   \---AutoPCH
+|   |       |       \---6ab18cece53d1308
+|   |       \---ResourceExplorer
+|   \---mfs-cart-old.slnx
+|       +---FileContentIndex
+|       \---v18
++---DOCS
++---ds7setup
++---DS7SqlCart
+|   +---bin
+|   |   +---Debug
+|   |   |   +---Config
+|   |   |   +---History
+|   |   |   \---Images
+|   |   |       +---10Bolts_Flange_Torque_Display
+|   |   |       +---12Bolts_Flange_Torque_Display
+|   |   |       +---4Bolts_Flange_Torque_Display
+|   |   |       +---6Bolts_Flange_Torque_Display
+|   |   |       +---8Bolts_Flange_Torque_Display
+|   |   |       +---Circle
+|   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---6Bolts_Flange_Torque_Display
+|   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   \---Default_Bolts_Flange_Torque_Display
+|   |   |       |       \---Regular Orientation
+|   |   |       +---Default
+|   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---20Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---24Bolts_Flange_Torque_Display_1_to_24
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---24Bolts_Flange_Torque_Display_25_to_48
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---2Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---6Bolts_Flange_Torque_Display
+|   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---Default_Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---MSB_CB_Panel_Torque_Display
+|   |   |       |   |   +---A_Phase_MSB
+|   |   |       |   |   +---B_Phase_MSB
+|   |   |       |   |   +---C_Phase_MSB
+|   |   |       |   |   +---Grounding_Jumper_MSB
+|   |   |       |   |   +---Ground_Bar_MSB
+|   |   |       |   |   \---Neutral_MSB
+|   |   |       |   \---PTX_Panel_Torque_Display
+|   |   |       |       +---A_Phase_PTX
+|   |   |       |       +---B_Phase_PTX
+|   |   |       |       +---C_Phase_PTX
+|   |   |       |       +---Ground_PTX
+|   |   |       |       \---Neutral_PTX
+|   |   |       +---Flange Images
+|   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |       |   +---Default_Bolts_Flange_Torque_Display
+|   |   |       |   +---MSB_CB_Panel_Torque_Display
+|   |   |       |   \---PTX_Panel_Torque_Display
+|   |   |       +---MSB_CB_Panel_Torque_Display
+|   |   |       \---Star
+|   |   +---Release
+|   |   |   +---Config
+|   |   |   \---Images
+|   |   |       +---Circle
+|   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---6Bolts_Flange_Torque_Display
+|   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   \---Default_Bolts_Flange_Torque_Display
+|   |   |       |       \---Regular Orientation
+|   |   |       +---Default
+|   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---20Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---24Bolts_Flange_Torque_Display_1_to_24
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---24Bolts_Flange_Torque_Display_25_to_48
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---2Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---6Bolts_Flange_Torque_Display
+|   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---Default_Bolts_Flange_Torque_Display
+|   |   |       |   |   \---Regular Orientation
+|   |   |       |   +---MSB_CB_Panel_Torque_Display
+|   |   |       |   |   +---A_Phase_MSB
+|   |   |       |   |   +---B_Phase_MSB
+|   |   |       |   |   +---C_Phase_MSB
+|   |   |       |   |   +---Grounding_Jumper_MSB
+|   |   |       |   |   +---Ground_Bar_MSB
+|   |   |       |   |   \---Neutral_MSB
+|   |   |       |   \---PTX_Panel_Torque_Display
+|   |   |       |       +---A_Phase_PTX
+|   |   |       |       +---B_Phase_PTX
+|   |   |       |       +---C_Phase_PTX
+|   |   |       |       +---Ground_PTX
+|   |   |       |       \---Neutral_PTX
+|   |   |       +---Flange Images
+|   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |       |   +---Default_Bolts_Flange_Torque_Display
+|   |   |       |   +---MSB_CB_Panel_Torque_Display
+|   |   |       |   \---PTX_Panel_Torque_Display
+|   |   |       \---Star
+|   |   +---x64
+|   |   |   +---Debug
+|   |   |   |   +---Config
+|   |   |   |   +---History
+|   |   |   |   \---Images
+|   |   |   |       +---10Bolts_Flange_Torque_Display
+|   |   |   |       +---12Bolts_Flange_Torque_Display
+|   |   |   |       +---4Bolts_Flange_Torque_Display
+|   |   |   |       +---6Bolts_Flange_Torque_Display
+|   |   |   |       +---8Bolts_Flange_Torque_Display
+|   |   |   |       +---Circle
+|   |   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---6Bolts_Flange_Torque_Display
+|   |   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   \---Default_Bolts_Flange_Torque_Display
+|   |   |   |       |       \---Regular Orientation
+|   |   |   |       +---Default
+|   |   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---20Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---24Bolts_Flange_Torque_Display_1_to_24
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---24Bolts_Flange_Torque_Display_25_to_48
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---2Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---6Bolts_Flange_Torque_Display
+|   |   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---Default_Bolts_Flange_Torque_Display
+|   |   |   |       |   |   \---Regular Orientation
+|   |   |   |       |   +---MSB_CB_Panel_Torque_Display
+|   |   |   |       |   |   +---A_Phase_MSB
+|   |   |   |       |   |   +---B_Phase_MSB
+|   |   |   |       |   |   +---C_Phase_MSB
+|   |   |   |       |   |   +---Grounding_Jumper_MSB
+|   |   |   |       |   |   +---Ground_Bar_MSB
+|   |   |   |       |   |   \---Neutral_MSB
+|   |   |   |       |   \---PTX_Panel_Torque_Display
+|   |   |   |       |       +---A_Phase_PTX
+|   |   |   |       |       +---B_Phase_PTX
+|   |   |   |       |       +---C_Phase_PTX
+|   |   |   |       |       +---Ground_PTX
+|   |   |   |       |       \---Neutral_PTX
+|   |   |   |       +---Flange Images
+|   |   |   |       |   +---10Bolts_Flange_Torque_Display
+|   |   |   |       |   +---12Bolts_Flange_Torque_Display
+|   |   |   |       |   +---4Bolts_Flange_Torque_Display
+|   |   |   |       |   +---8Bolts_Flange_Torque_Display
+|   |   |   |       |   +---Default_Bolts_Flange_Torque_Display
+|   |   |   |       |   +---MSB_CB_Panel_Torque_Display
+|   |   |   |       |   \---PTX_Panel_Torque_Display
+|   |   |   |       +---MSB_CB_Panel_Torque_Display
+|   |   |   |       \---Star
+|   |   |   \---Release
+|   |   |       +---Config
+|   |   |       \---Images
+|   |   |           +---Circle
+|   |   |           |   +---10Bolts_Flange_Torque_Display
+|   |   |           |   +---12Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---4Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---6Bolts_Flange_Torque_Display
+|   |   |           |   +---8Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   \---Default_Bolts_Flange_Torque_Display
+|   |   |           |       \---Regular Orientation
+|   |   |           +---Default
+|   |   |           |   +---10Bolts_Flange_Torque_Display
+|   |   |           |   +---12Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---20Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---24Bolts_Flange_Torque_Display_1_to_24
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---24Bolts_Flange_Torque_Display_25_to_48
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---2Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---4Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---6Bolts_Flange_Torque_Display
+|   |   |           |   +---8Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---Default_Bolts_Flange_Torque_Display
+|   |   |           |   |   \---Regular Orientation
+|   |   |           |   +---MSB_CB_Panel_Torque_Display
+|   |   |           |   |   +---A_Phase_MSB
+|   |   |           |   |   +---B_Phase_MSB
+|   |   |           |   |   +---C_Phase_MSB
+|   |   |           |   |   +---Grounding_Jumper_MSB
+|   |   |           |   |   +---Ground_Bar_MSB
+|   |   |           |   |   \---Neutral_MSB
+|   |   |           |   \---PTX_Panel_Torque_Display
+|   |   |           |       +---A_Phase_PTX
+|   |   |           |       +---B_Phase_PTX
+|   |   |           |       +---C_Phase_PTX
+|   |   |           |       +---Ground_PTX
+|   |   |           |       \---Neutral_PTX
+|   |   |           +---Flange Images
+|   |   |           |   +---10Bolts_Flange_Torque_Display
+|   |   |           |   +---12Bolts_Flange_Torque_Display
+|   |   |           |   +---4Bolts_Flange_Torque_Display
+|   |   |           |   +---8Bolts_Flange_Torque_Display
+|   |   |           |   +---Default_Bolts_Flange_Torque_Display
+|   |   |           |   +---MSB_CB_Panel_Torque_Display
+|   |   |           |   \---PTX_Panel_Torque_Display
+|   |   |           \---Star
+|   |   \---x86
+|   |       \---Debug
+|   +---Config
+|   +---Connected Services
+|   +---database
+|   |   +---ArchiveWorkfiles
+|   |   \---importFBDatabaseWorkFiles
+|   +---History
+|   +---Images
+|   |   +---Circle
+|   |   |   +---10Bolts_Flange_Torque_Display
+|   |   |   +---12Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---4Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---6Bolts_Flange_Torque_Display
+|   |   |   +---8Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   \---Default_Bolts_Flange_Torque_Display
+|   |   |       \---Regular Orientation
+|   |   +---Default
+|   |   |   +---10Bolts_Flange_Torque_Display
+|   |   |   +---12Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---20Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---24Bolts_Flange_Torque_Display_1_to_24
+|   |   |   |   \---Regular Orientation
+|   |   |   +---24Bolts_Flange_Torque_Display_25_to_48
+|   |   |   |   \---Regular Orientation
+|   |   |   +---2Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---4Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---6Bolts_Flange_Torque_Display
+|   |   |   +---8Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---Default_Bolts_Flange_Torque_Display
+|   |   |   |   \---Regular Orientation
+|   |   |   +---MSB_CB_Panel_Torque_Display
+|   |   |   |   +---A_Phase_MSB
+|   |   |   |   +---B_Phase_MSB
+|   |   |   |   +---C_Phase_MSB
+|   |   |   |   +---Grounding_Jumper_MSB
+|   |   |   |   +---Ground_Bar_MSB
+|   |   |   |   \---Neutral_MSB
+|   |   |   \---PTX_Panel_Torque_Display
+|   |   |       +---A_Phase_PTX
+|   |   |       +---B_Phase_PTX
+|   |   |       +---C_Phase_PTX
+|   |   |       +---Ground_PTX
+|   |   |       \---Neutral_PTX
+|   |   +---Flange Images
+|   |   |   +---10Bolts_Flange_Torque_Display
+|   |   |   +---12Bolts_Flange_Torque_Display
+|   |   |   +---4Bolts_Flange_Torque_Display
+|   |   |   +---8Bolts_Flange_Torque_Display
+|   |   |   +---Default_Bolts_Flange_Torque_Display
+|   |   |   +---MSB_CB_Panel_Torque_Display
+|   |   |   \---PTX_Panel_Torque_Display
+|   |   \---Star
+|   +---Models
+|   +---obj
+|   |   +---Debug
+|   |   |   \---TempPE
+|   |   +---Release
+|   |   |   \---TempPE
+|   |   +---x64
+|   |   |   +---Debug
+|   |   |   |   \---TempPE
+|   |   |   \---Release
+|   |   |       \---TempPE
+|   |   \---x86
+|   |       \---Debug
+|   |           \---TempPE
+|   \---Properties
++---DS7TrqCart
+|   +---bin
+|   +---database
+|   +---obj
+|   |   +---Debug
+|   |   |   \---TempPE
+|   |   \---Release
+|   \---Properties
+|       \---DataSources
++---DS7WpfCart
+|   +---bin
+|   |   +---Debug
+|   |   \---Release
+|   +---CartImport
+|   |   +---bin
+|   |   |   \---Release
+|   |   +---obj
+|   |   |   +---Debug
+|   |   |   \---Release
+|   |   \---Properties
+|   +---ChangePermissions
+|   |   +---bin
+|   |   |   +---Debug
+|   |   |   \---Release
+|   |   +---obj
+|   |   |   +---Debug
+|   |   |   |   \---TempPE
+|   |   |   \---Release
+|   |   \---Properties
+|   +---Config
+|   +---database
+|   +---Docs
+|   +---Images
+|   +---Models
+|   +---obj
+|   |   +---Debug
+|   |   \---Release
+|   \---Properties
++---NetBarcode
++---packages
+|   +---ClosedXML.0.95.4
+|   |   \---lib
+|   |       +---net40
+|   |       +---net46
+|   |       \---netstandard2.0
+|   +---DocumentFormat.OpenXml.2.19.0
+|   |   \---lib
+|   |       +---net35
+|   |       +---net40
+|   |       +---net46
+|   |       +---net6.0
+|   |       +---netstandard1.3
+|   |       \---netstandard2.0
+|   +---DocumentFormat.OpenXml.2.7.2
+|   |   \---lib
+|   |       +---net35
+|   |       +---net40
+|   |       +---net46
+|   |       \---netstandard1.3
+|   +---ExcelNumberFormat.1.0.10
+|   |   \---lib
+|   |       +---net20
+|   |       +---netstandard1.0
+|   |       \---netstandard2.0
+|   +---Microsoft.CodeAnalysis.VersionCheckAnalyzer.2.9.8
+|   |   +---analyzers
+|   |   |   \---dotnet
+|   |   |       +---cs
+|   |   |       +---de
+|   |   |       +---es
+|   |   |       +---fr
+|   |   |       +---it
+|   |   |       +---ja
+|   |   |       +---ko
+|   |   |       +---pl
+|   |   |       +---pt-BR
+|   |   |       +---ru
+|   |   |       +---tr
+|   |   |       +---zh-Hans
+|   |   |       \---zh-Hant
+|   |   +---build
+|   |   +---documentation
+|   |   +---editorconfig
+|   |   |   +---AllRulesDefault
+|   |   |   +---AllRulesDisabled
+|   |   |   +---AllRulesEnabled
+|   |   |   +---DataflowRulesDefault
+|   |   |   +---DataflowRulesEnabled
+|   |   |   +---PortedFromFxCopRulesDefault
+|   |   |   +---PortedFromFxCopRulesEnabled
+|   |   |   +---ReliabilityRulesDefault
+|   |   |   \---ReliabilityRulesEnabled
+|   |   +---rulesets
+|   |   \---tools
+|   +---Microsoft.CodeQuality.Analyzers.2.9.8
+|   |   +---analyzers
+|   |   |   \---dotnet
+|   |   |       +---cs
+|   |   |       |   +---cs
+|   |   |       |   +---de
+|   |   |       |   +---es
+|   |   |       |   +---fr
+|   |   |       |   +---it
+|   |   |       |   +---ja
+|   |   |       |   +---ko
+|   |   |       |   +---pl
+|   |   |       |   +---pt-BR
+|   |   |       |   +---ru
+|   |   |       |   +---tr
+|   |   |       |   +---zh-Hans
+|   |   |       |   \---zh-Hant
+|   |   |       \---vb
+|   |   |           +---cs
+|   |   |           +---de
+|   |   |           +---es
+|   |   |           +---fr
+|   |   |           +---it
+|   |   |           +---ja
+|   |   |           +---ko
+|   |   |           +---pl
+|   |   |           +---pt-BR
+|   |   |           +---ru
+|   |   |           +---tr
+|   |   |           +---zh-Hans
+|   |   |           \---zh-Hant
+|   |   +---build
+|   |   +---documentation
+|   |   +---editorconfig
+|   |   |   +---AllRulesDefault
+|   |   |   +---AllRulesDisabled
+|   |   |   +---AllRulesEnabled
+|   |   |   +---DataflowRulesDefault
+|   |   |   +---DataflowRulesEnabled
+|   |   |   +---DesignRulesDefault
+|   |   |   +---DesignRulesEnabled
+|   |   |   +---DocumentationRulesDefault
+|   |   |   +---DocumentationRulesEnabled
+|   |   |   +---MaintainabilityRulesDefault
+|   |   |   +---MaintainabilityRulesEnabled
+|   |   |   +---NamingRulesDefault
+|   |   |   +---NamingRulesEnabled
+|   |   |   +---PerformanceRulesDefault
+|   |   |   +---PerformanceRulesEnabled
+|   |   |   +---PortedFromFxCopRulesDefault
+|   |   |   +---PortedFromFxCopRulesEnabled
+|   |   |   +---ReliabilityRulesDefault
+|   |   |   +---ReliabilityRulesEnabled
+|   |   |   +---SecurityRulesDefault
+|   |   |   +---SecurityRulesEnabled
+|   |   |   +---UsageRulesDefault
+|   |   |   \---UsageRulesEnabled
+|   |   +---rulesets
+|   |   \---tools
+|   +---Microsoft.CSharp.4.7.0
+|   |   +---lib
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---net45
+|   |   |   +---netcore50
+|   |   |   +---netcoreapp2.0
+|   |   |   +---netstandard1.3
+|   |   |   +---netstandard2.0
+|   |   |   +---portable-net45+win8+wp8+wpa81
+|   |   |   +---uap10.0.16299
+|   |   |   +---win8
+|   |   |   +---wp80
+|   |   |   +---wpa81
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   \---ref
+|   |       +---MonoAndroid10
+|   |       +---MonoTouch10
+|   |       +---net45
+|   |       +---netcore50
+|   |       |   +---de
+|   |       |   +---es
+|   |       |   +---fr
+|   |       |   +---it
+|   |       |   +---ja
+|   |       |   +---ko
+|   |       |   +---ru
+|   |       |   +---zh-hans
+|   |       |   \---zh-hant
+|   |       +---netcoreapp2.0
+|   |       +---netstandard1.0
+|   |       |   +---de
+|   |       |   +---es
+|   |       |   +---fr
+|   |       |   +---it
+|   |       |   +---ja
+|   |       |   +---ko
+|   |       |   +---ru
+|   |       |   +---zh-hans
+|   |       |   \---zh-hant
+|   |       +---netstandard2.0
+|   |       +---portable-net45+win8+wp8+wpa81
+|   |       +---uap10.0.16299
+|   |       +---win8
+|   |       +---wp80
+|   |       +---wpa81
+|   |       +---xamarinios10
+|   |       +---xamarinmac20
+|   |       +---xamarintvos10
+|   |       \---xamarinwatchos10
+|   +---Microsoft.Office.Interop.PowerPoint.15.0.4420.1018
+|   |   \---lib
+|   |       +---net20
+|   |       \---netstandard2.0
+|   +---NetBarcode.1.4.0
+|   |   \---lib
+|   |       \---netstandard2.0
+|   +---Newtonsoft.Json.10.0.1
+|   |   +---lib
+|   |   |   +---net20
+|   |   |   +---net35
+|   |   |   +---net40
+|   |   |   +---net45
+|   |   |   +---netstandard1.0
+|   |   |   +---netstandard1.3
+|   |   |   \---portable-net45+win8+wpa81+wp8
+|   |   \---tools
+|   +---QRCoder.1.4.1
+|   |   \---lib
+|   |       +---net35
+|   |       +---net40
+|   |       +---netstandard1.1
+|   |       \---netstandard2.0
+|   +---Syroot.Windows.IO.KnownFolders.1.2.3
+|   |   \---lib
+|   |       \---netstandard2.0
+|   +---System.Buffers.4.4.0
+|   |   +---lib
+|   |   |   +---netcoreapp2.0
+|   |   |   +---netstandard1.1
+|   |   |   \---netstandard2.0
+|   |   \---ref
+|   |       +---netcoreapp2.0
+|   |       +---netstandard1.1
+|   |       \---netstandard2.0
+|   +---System.Collections.Immutable.1.5.0
+|   |   \---lib
+|   |       +---netstandard1.0
+|   |       +---netstandard1.3
+|   |       +---netstandard2.0
+|   |       \---portable-net45+win8+wp8+wpa81
+|   +---System.Drawing.Common.4.5.0
+|   |   +---lib
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---net461
+|   |   |   +---netstandard2.0
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   +---ref
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---net461
+|   |   |   +---netstandard2.0
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   \---runtimes
+|   |       +---unix
+|   |       |   \---lib
+|   |       |       \---netcoreapp2.0
+|   |       \---win
+|   |           \---lib
+|   |               \---netcoreapp2.0
+|   +---System.IO.FileSystem.Primitives.4.0.1
+|   |   +---lib
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---net46
+|   |   |   +---netstandard1.3
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   \---ref
+|   |       +---MonoAndroid10
+|   |       +---MonoTouch10
+|   |       +---net46
+|   |       +---netstandard1.3
+|   |       |   +---de
+|   |       |   +---es
+|   |       |   +---fr
+|   |       |   +---it
+|   |       |   +---ja
+|   |       |   +---ko
+|   |       |   +---ru
+|   |       |   +---zh-hans
+|   |       |   \---zh-hant
+|   |       +---xamarinios10
+|   |       +---xamarinmac20
+|   |       +---xamarintvos10
+|   |       \---xamarinwatchos10
+|   +---System.IO.Packaging.4.0.0
+|   |   +---lib
+|   |   |   +---net46
+|   |   |   \---netstandard1.3
+|   |   \---ref
+|   |       +---net46
+|   |       \---netstandard1.3
+|   +---System.Memory.4.5.3
+|   |   +---lib
+|   |   |   +---netcoreapp2.1
+|   |   |   +---netstandard1.1
+|   |   |   \---netstandard2.0
+|   |   \---ref
+|   |       \---netcoreapp2.1
+|   +---System.Numerics.Vectors.4.4.0
+|   |   +---lib
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---net46
+|   |   |   +---netcoreapp2.0
+|   |   |   +---netstandard1.0
+|   |   |   +---netstandard2.0
+|   |   |   +---portable-net45+win8+wp8+wpa81
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   \---ref
+|   |       +---MonoAndroid10
+|   |       +---MonoTouch10
+|   |       +---net46
+|   |       +---netcoreapp2.0
+|   |       +---netstandard1.0
+|   |       +---netstandard2.0
+|   |       +---xamarinios10
+|   |       +---xamarinmac20
+|   |       +---xamarintvos10
+|   |       \---xamarinwatchos10
+|   +---System.Reflection.Metadata.1.6.0
+|   |   \---lib
+|   |       +---netstandard1.1
+|   |       +---netstandard2.0
+|   |       \---portable-net45+win8
+|   +---System.Runtime.CompilerServices.Unsafe.4.5.2
+|   |   +---lib
+|   |   |   +---netcoreapp2.0
+|   |   |   +---netstandard1.0
+|   |   |   \---netstandard2.0
+|   |   \---ref
+|   |       +---netstandard1.0
+|   |       \---netstandard2.0
+|   +---System.Security.Principal.Windows.4.7.0
+|   |   +---lib
+|   |   |   +---net46
+|   |   |   +---net461
+|   |   |   +---netstandard1.3
+|   |   |   +---netstandard2.0
+|   |   |   \---uap10.0.16299
+|   |   +---ref
+|   |   |   +---net46
+|   |   |   +---net461
+|   |   |   +---netcoreapp3.0
+|   |   |   +---netstandard1.3
+|   |   |   |   +---de
+|   |   |   |   +---es
+|   |   |   |   +---fr
+|   |   |   |   +---it
+|   |   |   |   +---ja
+|   |   |   |   +---ko
+|   |   |   |   +---ru
+|   |   |   |   +---zh-hans
+|   |   |   |   \---zh-hant
+|   |   |   +---netstandard2.0
+|   |   |   \---uap10.0.16299
+|   |   \---runtimes
+|   |       +---unix
+|   |       |   \---lib
+|   |       |       +---netcoreapp2.0
+|   |       |       \---netcoreapp2.1
+|   |       \---win
+|   |           \---lib
+|   |               +---net46
+|   |               +---net461
+|   |               +---netcoreapp2.0
+|   |               +---netcoreapp2.1
+|   |               +---netstandard1.3
+|   |               \---uap10.0.16299
+|   +---System.Text.Encoding.CodePages.4.5.1
+|   |   +---lib
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---net46
+|   |   |   +---net461
+|   |   |   +---netstandard1.3
+|   |   |   +---netstandard2.0
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   +---ref
+|   |   |   +---MonoAndroid10
+|   |   |   +---MonoTouch10
+|   |   |   +---xamarinios10
+|   |   |   +---xamarinmac20
+|   |   |   +---xamarintvos10
+|   |   |   \---xamarinwatchos10
+|   |   \---runtimes
+|   |       \---win
+|   |           \---lib
+|   |               +---net461
+|   |               +---netcoreapp2.0
+|   |               +---netstandard1.3
+|   |               \---netstandard2.0
+|   \---System.Threading.Tasks.Extensions.4.5.3
+|       +---lib
+|       |   +---MonoAndroid10
+|       |   +---MonoTouch10
+|       |   +---netcoreapp2.1
+|       |   +---netstandard1.0
+|       |   +---netstandard2.0
+|       |   +---portable-net45+win8+wp8+wpa81
+|       |   +---xamarinios10
+|       |   +---xamarinmac20
+|       |   +---xamarintvos10
+|       |   \---xamarinwatchos10
+|       \---ref
+|           +---MonoAndroid10
+|           +---MonoTouch10
+|           +---netcoreapp2.1
+|           +---xamarinios10
+|           +---xamarinmac20
+|           +---xamarintvos10
+|           \---xamarinwatchos10
++---QRCoder
++---ref
++---x64
+|   +---Debug
+|   \---Release
+\---XSoftOpen
+    +---Debug
+    |   \---XSoftOpen.tlog
+    +---Release
+    |   \---XSoftOpen.tlog
+    \---x64
+        +---Debug
+        |   \---XSoftOpen.tlog
+        \---Release
+            \---XSoftOpen.tlog

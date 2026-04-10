@@ -37,12 +37,6 @@ namespace DS7TrqCartWpf
         }
 
 
-
-
-
-
-
-
         public void InitializeMyComm()
         {
             if(myComm == null)

@@ -20,7 +20,7 @@
     <ApplicationIcon>vscart.ico</ApplicationIcon>
     <RootNamespace>DS7Cart</RootNamespace>
     <FileUpgradeFlags />
-    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <TargetFrameworkProfile>
     </TargetFrameworkProfile>
     <IsWebBootstrapper>false</IsWebBootstrapper>
